@@ -1,7 +1,7 @@
-﻿{
+{
   "project": "rbos",
-  "locked": true,
-  "lock_reason": "Pre-126 lock active. Execution begins when Phase 126 lands on redblue main.",
+  "locked": false,
+  "lock_reason": "Unlocked at Redblue core v0.4.0 (Phases 001-135 complete on main).",
   "pending": 6,
   "phases": [
     {
