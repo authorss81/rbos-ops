@@ -110,30 +110,120 @@ PY
 mark_phase_status() {
     local phase_id="$1"
     local new_status="$2"
-    python3 - "$OPS_ROOT/phases.json" "$phase_id" "$new_status" <<'PY'
+    local outcome_file="$LOG_DIR/${WORKER_ID}.outcome.json"
+    python3 - "$OPS_ROOT/phases.json" "$phase_id" "$new_status" "$outcome_file" "${3:-}" "${4:-}" "${5:-}" <<'PY'
 import json, sys
+from pathlib import Path
 
-path, pid, status = sys.argv[1], sys.argv[2], sys.argv[3]
-with open(path, "r", encoding="utf-8") as fh:
-    data = json.load(fh)
+path, pid, status, out_path, issue_num, issue_url, inc_attempt = sys.argv[1:8]
+pfile = Path(path)
+data = json.loads(pfile.read_text(encoding="utf-8"))
 
-pending = 0
-completed = 0
+reopened = 0
+attempts = 0
 for p in data.get("phases", []):
     if p.get("id") == pid:
+        reopened = int(p.get("reopened_count") or 0)
+        attempts = int(p.get("attempts") or 0)
+        if inc_attempt == "inc_attempt":
+            attempts += 1
+            if attempts >= 3 and status == "pending":
+                status = "needs_human"
+        p["attempts"] = attempts
         p["status"] = status
-    if p.get("status") == "pending":
-        pending += 1
-    elif p.get("status") == "completed":
-        completed += 1
+        if issue_num:
+            p["upstream_issue_number"] = int(issue_num)
+        if issue_url:
+            p["upstream_issue_url"] = issue_url
+        break
 
-data["pending"] = pending
-data["completed"] = completed
+data["pending"] = sum(1 for p in data.get("phases", []) if p.get("status") == "pending")
+data["completed"] = sum(1 for p in data.get("phases", []) if p.get("status") == "completed")
 
-with open(path, "w", encoding="utf-8", newline="\n") as fh:
-    json.dump(data, fh, indent=2)
-    fh.write("\n")
+pfile.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+
+outcome = {
+    "phase_id": pid,
+    "status": status,
+    "attempts": attempts,
+    "reopened_count": reopened,
+}
+if issue_num:
+    outcome["upstream_issue_number"] = int(issue_num)
+if issue_url:
+    outcome["upstream_issue_url"] = issue_url
+Path(out_path).write_text(json.dumps(outcome, indent=2) + "\n", encoding="utf-8")
 PY
+}
+
+detect_core_blocker() {
+    local target_name="$1"
+    local phase_log="$2"
+    local ledger="$TARGET_REPO/docs/OUT_OF_SCOPE_FINDINGS_LEDGER.md"
+    if git -C "$TARGET_REPO" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+        if git -C "$TARGET_REPO" diff -U0 -- "docs/OUT_OF_SCOPE_FINDINGS_LEDGER.md" 2>/dev/null | grep -E "^\+" | grep -q "\[BLOCKED_BY_CORE\]"; then
+            return 0
+        fi
+    fi
+    if [ -f "$ledger" ] && grep -F "[BLOCKED_BY_CORE]" "$ledger" | grep -qF "$target_name"; then
+        return 0
+    fi
+    if grep -qE "BLOCKED_BY_CORE|\[BLOCKED_BY_CORE\]" "$phase_log" 2>/dev/null; then
+        return 0
+    fi
+    return 1
+}
+
+file_upstream_blocker_issue() {
+    local phase_id="$1"
+    local target_name="$2"
+    local phase_title="$3"
+    local phase_log="$4"
+    local ops_slug="${OPS_REPO_SLUG:-authorss81/ops}"
+    local tag_key="${ops_slug}:${phase_id}"
+    local ledger="$TARGET_REPO/docs/OUT_OF_SCOPE_FINDINGS_LEDGER.md"
+
+    local snippet
+    snippet="$(grep -F "[BLOCKED_BY_CORE]" "$ledger" 2>/dev/null | grep -F "$target_name" | tail -n 3 || true)"
+    [ -n "$snippet" ] || snippet="$(tail -n 30 "$phase_log" 2>/dev/null || echo 'See downstream worker logs.')"
+
+    local token="${UPSTREAM_ISSUE_TOKEN:-${GH_PAT:-${GITHUB_TOKEN:-}}}"
+    if ! command -v gh >/dev/null 2>&1 || [ -z "$token" ]; then
+        log "WARN: Unable to query/create authorss81/rbops issue (missing gh or token)."
+        return 0
+    fi
+
+    local existing_json existing_num existing_url
+    existing_json=$(GH_TOKEN="$token" gh issue list -R "authorss81/rbops" --state open --search "${tag_key} in:title" --limit 5 --json number,url 2>/dev/null || echo '[]')
+    existing_num=$(printf '%s' "$existing_json" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d[0]['number'] if d else '')" 2>/dev/null || true)
+    existing_url=$(printf '%s' "$existing_json" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d[0]['url'] if d else '')" 2>/dev/null || true)
+    if [ -n "$existing_num" ]; then
+        printf '%s|%s\n' "$existing_num" "$existing_url"
+        return 0
+    fi
+
+    local issue_title issue_body created_url created_num
+    issue_title="[BLOCKED_BY_CORE] ${tag_key} (${target_name}) — ${phase_title}"
+    issue_title="${issue_title:0:180}"
+    issue_body=$(cat <<EOF_ISSUE
+Automated upstream blocker filed by ${ops_slug}.
+
+- Downstream Ops: ${ops_slug}
+- Downstream Phase: ${phase_id}
+- Target Component: ${target_name}
+- Title: ${phase_title}
+
+### Ledger / Minimal Reproduction Snippet
+\`\`\`
+${snippet}
+\`\`\`
+EOF_ISSUE
+)
+    created_url=$(GH_TOKEN="$token" gh issue create -R "authorss81/rbops" --title "$issue_title" --body "$issue_body" 2>/dev/null || true)
+    if [ -n "$created_url" ]; then
+        created_num="${created_url##*/}"
+        printf '%s|%s\n' "$created_num" "$created_url"
+    fi
 }
 
 build_prompt() {
@@ -257,12 +347,30 @@ Ensure ops-core/verify.sh $target_name exits 0 cleanly."
         done
     fi
 
+    if detect_core_blocker "$target_name" "$phase_log"; then
+        local reopened_now issue_info issue_num issue_url
+        reopened_now=$(python3 -c "import json,sys; d=json.load(open(sys.argv[1])); p=next(x for x in d['phases'] if x['id']==sys.argv[2]); print(int(p.get('reopened_count') or 0))" "$OPS_ROOT/phases.json" "$phase_id")
+        if [ "$reopened_now" -ge 2 ]; then
+            log "BLOCKED_PERMANENT: Phase $phase_id ($target_name) still blocked after $reopened_now upstream resolutions."
+            mark_phase_status "$phase_id" "blocked_permanent"
+            return 0
+        fi
+        issue_info="$(file_upstream_blocker_issue "$phase_id" "$target_name" "$phase_title" "$phase_log" || true)"
+        issue_num="${issue_info%%|*}"
+        issue_url="${issue_info#*|}"
+        [ "$issue_url" != "$issue_info" ] || issue_url=""
+        log "DEFERRED_UPSTREAM: Phase $phase_id skipped pending upstream fix ($issue_num). Other packages will continue."
+        mark_phase_status "$phase_id" "deferred_upstream" "$issue_num" "$issue_url"
+        return 0
+    fi
+
     if "$SCRIPT_DIR/verify.sh" "$target_name" "$TARGET_REPO"; then
         log "SUCCESS: Phase $phase_id ($target_name) passed verification gate!"
         mark_phase_status "$phase_id" "completed"
         return 0
     else
-        log "FAILURE: Phase $phase_id ($target_name) failed verification gate."
+        log "FAILURE: Phase $phase_id ($target_name) failed verification gate; recording attempt."
+        mark_phase_status "$phase_id" "pending" "" "" "inc_attempt"
         return 1
     fi
 }

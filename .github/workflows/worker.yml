@@ -30,9 +30,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Inspect Queue & Available OpenCode Secrets (Max 18 / 2 CI Reserved)
+      - name: Unblock Resolved [BLOCKED_BY_CORE] Phases & Inspect Queue
         id: preflight
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           K1: ${{ secrets.OPENCODE_KEY_1 }}
           K2: ${{ secrets.OPENCODE_KEY_2 }}
           K3: ${{ secrets.OPENCODE_KEY_3 }}
@@ -56,14 +57,42 @@ jobs:
           CROSS_TOKEN: ${{ secrets.GH_PAT || secrets.RB_ECOSYSTEM_TOKEN || secrets.REDBLUE_TOKEN }}
           DEPLOY_KEY: ${{ secrets.REDBLUE_DEPLOY_KEY || secrets.TARGET_DEPLOY_KEY }}
         run: |
-          python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import json, os
+          python3 - <<'PY' > /tmp/preflight_out.txt
+          import json, os, subprocess
 
           with open("phases.json", "r", encoding="utf-8") as fh:
               data = json.load(fh)
 
-          locked = bool(data.get("locked", False))
           phases = data.get("phases", [])
+          changed = False
+          for p in phases:
+              if p.get("status") != "deferred_upstream":
+                  continue
+              inum = p.get("upstream_issue_number")
+              if not inum:
+                  continue
+              proc = subprocess.run(
+                  ["gh", "api", f"repos/authorss81/rbops/issues/{inum}", "--jq", ".state"],
+                  capture_output=True, text=True
+              )
+              if proc.returncode == 0 and proc.stdout.strip() == "closed":
+                  reopened = int(p.get("reopened_count") or 0)
+                  if reopened >= 2:
+                      p["status"] = "blocked_permanent"
+                  else:
+                      p["status"] = "pending"
+                      p["attempts"] = 0
+                      p["reopened_count"] = reopened + 1
+                  changed = True
+
+          if changed:
+              data["pending"] = sum(1 for p in phases if p.get("status") == "pending")
+              data["completed"] = sum(1 for p in phases if p.get("status") == "completed")
+              with open("phases.json", "w", encoding="utf-8", newline="\n") as fh:
+                  json.dump(data, fh, indent=2)
+                  fh.write("\n")
+
+          locked = bool(data.get("locked", False))
           completed = {p["id"] for p in phases if p.get("status") == "completed"}
           eligible = [
               p["id"] for p in phases
@@ -78,7 +107,6 @@ jobs:
               if len(active_slots) >= 18:
                   break
 
-          # Serial tracks with dependent chains run 1 unblocked frontier phase safely per tick
           if "rbos" in ("rbos",) and len(active_slots) > 1:
               active_slots = active_slots[:1]
 
@@ -90,6 +118,14 @@ jobs:
           print(f"worker_count={len(active_slots)}")
           print(f"push_ready={'true' if push_ready else 'false'}")
           PY
+          if ! git diff --quiet phases.json; then
+            git config user.name "rbops-bot"
+            git config user.email "rbops-bot@users.noreply.github.com"
+            git add phases.json
+            git commit -m "chore(unblock): re-queue phases resolved by authorss81/rbops [skip ci]" || true
+            git push origin main || true
+          fi
+          cat /tmp/preflight_out.txt >> "$GITHUB_OUTPUT"
 
   execute:
     name: Execute Worker ${{ matrix.worker_id }}
@@ -216,6 +252,8 @@ jobs:
           K19: ${{ secrets.OPENCODE_KEY_19 }}
           K20: ${{ secrets.OPENCODE_KEY_20 }}
           FORCED_PHASE: ${{ github.event.inputs.phase_id }}
+          OPS_REPO_SLUG: ${{ github.repository }}
+          UPSTREAM_ISSUE_TOKEN: ${{ secrets.GH_PAT || secrets.RB_ECOSYSTEM_TOKEN || secrets.REDBLUE_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           VAR="K${{ matrix.worker_id }}"
           export OPENCODE_API_KEY="${!VAR:-}"
@@ -247,13 +285,45 @@ jobs:
             git -C target-repo diff --cached > "work-worker-${{ matrix.worker_id }}.patch" || true
           fi
 
-          git pull --rebase origin main || true
-          git add phases.json
-          if ! git diff --cached --quiet; then
+          OUTCOME_FILE="logs/worker-${{ matrix.worker_id }}.outcome.json"
+          if [ -f "$OUTCOME_FILE" ]; then
             git config user.name "rbops-bot"
             git config user.email "rbops-bot@users.noreply.github.com"
-            git commit -m "chore(phases): mark worker-${{ matrix.worker_id }} progress [skip ci]"
-            git push origin main || true
+            for attempt in 1 2 3 4 5; do
+              git checkout -- phases.json || true
+              git pull --rebase origin main || true
+              python3 - "$OUTCOME_FILE" <<'PY'
+          import json, sys
+          from pathlib import Path
+          out = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          pfile = Path("phases.json")
+          data = json.loads(pfile.read_text(encoding="utf-8"))
+          for p in data.get("phases", []):
+              if p.get("id") == out.get("phase_id"):
+                  p["status"] = out["status"]
+                  p["attempts"] = out.get("attempts", p.get("attempts", 0))
+                  if "reopened_count" in out:
+                      p["reopened_count"] = out["reopened_count"]
+                  if out.get("upstream_issue_number"):
+                      p["upstream_issue_number"] = out["upstream_issue_number"]
+                  if out.get("upstream_issue_url"):
+                      p["upstream_issue_url"] = out["upstream_issue_url"]
+          data["pending"] = sum(1 for p in data.get("phases", []) if p.get("status") == "pending")
+          data["completed"] = sum(1 for p in data.get("phases", []) if p.get("status") == "completed")
+          pfile.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+          PY
+              git add phases.json
+              if ! git diff --cached --quiet; then
+                OUT_ST=$(jq -r '.status // "update"' "$OUTCOME_FILE" 2>/dev/null || echo "update")
+                git commit -m "chore(phases): record worker-${{ matrix.worker_id }} (${OUT_ST}) [skip ci]" || true
+                if git push origin main; then
+                  break
+                fi
+                sleep 2
+              else
+                break
+              fi
+            done
           fi
 
       - name: Upload Worker Logs & Patch Artifacts

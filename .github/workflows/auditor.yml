@@ -37,12 +37,13 @@ jobs:
           repository: authorss81/rb-pkg
           path: rb-pkg
 
-      - name: Audit Pending Queue & Synthesize Missing Phases
+      - name: Unblock Resolved & Synthesize Missing Phases
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           FORCE_AUDIT: ${{ github.event.inputs.force || 'false' }}
         run: |
           python3 - <<'PY'
-          import json, os
+          import json, os, subprocess
           from pathlib import Path
 
           with open("phases.json", "r", encoding="utf-8") as fh:
@@ -53,6 +54,23 @@ jobs:
               raise SystemExit(0)
 
           phases = data.get("phases", [])
+          for p in phases:
+              if p.get("status") != "deferred_upstream":
+                  continue
+              inum = p.get("upstream_issue_number")
+              if not inum:
+                  continue
+              proc = subprocess.run(
+                  ["gh", "api", f"repos/authorss81/rbops/issues/{inum}", "--jq", ".state"],
+                  capture_output=True, text=True
+              )
+              if proc.returncode == 0 and proc.stdout.strip() == "closed":
+                  reopened = int(p.get("reopened_count") or 0)
+                  p["status"] = "blocked_permanent" if reopened >= 2 else "pending"
+                  if p["status"] == "pending":
+                      p["attempts"] = 0
+                      p["reopened_count"] = reopened + 1
+
           pending = [p for p in phases if p.get("status") == "pending"]
           force = os.environ.get("FORCE_AUDIT", "false").lower() == "true"
 
