@@ -251,12 +251,5 @@
       "status": "pending",
       "timeout_min": 120
     }
-  ],
-  "summary": {
-    "total": 14,
-    "completed": 1,
-    "pending": 13,
-    "in_progress": 0,
-    "blocked": 0
-  }
+  ]
 }
