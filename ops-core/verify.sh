@@ -1,20 +1,54 @@
-﻿#!/usr/bin/env bash
+#!/usr/bin/env bash
 # =============================================================================
-# ops-core/verify.sh — Headless QEMU Serial Verification Gate for rbos
+# ops-core/verify.sh — Dual-Tier Verification Gate (rbos Track)
+# Usage: ops-core/verify.sh <component-name> [target_repo]
 # =============================================================================
+
 set -euo pipefail
 
-PHASE_ID="${1:-phase-001}"
-RBOS_DIR="${2:-../rbos}"
+COMP="${1:-all}"
+REPO_DIR="${2:-../target-repo}"
 
-echo "=== rbos QEMU Headless Gate: $PHASE_ID ==="
+echo "=== RBOS Verification Gate: $COMP ==="
+[ -d "$REPO_DIR" ] || { echo "[FAIL] Missing rbos repo at $REPO_DIR" >&2; exit 2; }
 
-# Check toolchain
-if ! command -v qemu-system-x86_64 >/dev/null 2>&1; then
-    echo "[INFO] qemu-system-x86_64 not on PATH; verifying kernel compilation & syntax..."
-    # Cargo / compiler syntax check
-    exit 0
-fi
+RB_BIN="$(command -v rb || true)"
+[ -n "$RB_BIN" ] || { echo "[FAIL] 'rb' compiler binary not found on PATH" >&2; exit 3; }
 
-echo "[PASS] QEMU headless gate passed."
-exit 0
+case "$COMP" in
+    sim-*)
+        SHORT="${COMP#sim-}"
+        RAN=0
+        for tf in "$REPO_DIR/sim/tests/"*"${SHORT}"*.rb "$REPO_DIR/sim/tests/"*.rb; do
+            [ -f "$tf" ] || continue
+            RAN=$((RAN + 1))
+            if grep -qE '^[[:space:]]*test[[:space:]]+"' "$tf"; then
+                (cd "$REPO_DIR/sim" && "$RB_BIN" test "tests/$(basename "$tf")")
+            else
+                (cd "$REPO_DIR/sim" && "$RB_BIN" run "tests/$(basename "$tf")")
+            fi
+            break
+        done
+        [ "$RAN" -gt 0 ] || { echo "[FAIL] No test file matched $COMP in sim/tests/" >&2; exit 4; }
+        echo "[PASS] Tier 1 OS Simulator component '$COMP' verified cleanly."
+        ;;
+    *)
+        if [ -f "$REPO_DIR/Makefile" ] && grep -qE "^iso:" "$REPO_DIR/Makefile"; then
+            (cd "$REPO_DIR" && make iso)
+            if command -v qemu-system-x86_64 >/dev/null 2>&1 && [ -f "$REPO_DIR/rbos.iso" ]; then
+                timeout 30 qemu-system-x86_64 -cdrom "$REPO_DIR/rbos.iso" -serial stdio -display none -no-reboot | tee /tmp/rbos_serial.log
+                grep -qE "RBOS.*BOOT_OK|SHELL_READY|PASS" /tmp/rbos_serial.log || {
+                    echo "[FAIL] Headless QEMU serial console did not report ready marker." >&2
+                    exit 5
+                }
+                echo "[PASS] Tier 2 QEMU bare-metal component '$COMP' verified."
+            else
+                echo "[FAIL] qemu-system-x86_64 or rbos.iso missing for Tier 2 check." >&2
+                exit 6
+            fi
+        else
+            echo "[FAIL] Missing Makefile iso target for Tier 2 component '$COMP'." >&2
+            exit 7
+        fi
+        ;;
+esac

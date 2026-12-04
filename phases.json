@@ -1,48 +1,251 @@
 {
   "project": "rbos",
+  "target": "authorss81/rbos",
   "locked": false,
-  "lock_reason": "Unlocked at Redblue core v0.4.0 (Phases 001-135 complete on main).",
-  "pending": 6,
+  "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
+  "pending": 14,
+  "completed": 0,
   "phases": [
     {
-      "id": "phase-001",
+      "id": "rbos-001",
+      "tier": 1,
       "layer": 1,
-      "title": "Bare-metal multiboot stub, GDT, IDT & serial console",
+      "component": "sim-cpu",
+      "title": "Tier 1 OS Simulator: 64-bit CPU Emulator, ALU & MMIO UART Console",
+      "goal": "Implement pure-Redblue CPU state machine (registers, decoder, ALU, branches, trap vector, MMIO serial UART) in sim/src/cpu.rb with deterministic unit tests in sim/tests/sim-cpu_test.rb.",
+      "accept": [
+        "ops-core/verify.sh sim-cpu exits 0",
+        "All CPU instruction & trap invariants pass via rb test"
+      ],
+      "depends_on": [],
       "status": "pending",
-      "timeout_min": 120
+      "timeout_min": 90
     },
     {
-      "id": "phase-002",
+      "id": "rbos-002",
+      "tier": 1,
       "layer": 2,
-      "title": "Physical frame allocator, 4KB virtual paging & per-fiber bump arenas",
+      "component": "sim-mem",
+      "title": "Tier 1 OS Simulator: MMU Frame Bitmap, 4KB Paging & Per-Fiber Bump Arena",
+      "goal": "Implement simulated physical frame allocator, page table translation, TLB invalidate, and O(1) bump arenas in sim/src/mem.rb with sim/tests/sim-mem_test.rb.",
+      "accept": [
+        "ops-core/verify.sh sim-mem exits 0",
+        "Page fault, double-free, and arena reset edge cases pass"
+      ],
+      "depends_on": [
+        "rbos-001"
+      ],
       "status": "pending",
-      "timeout_min": 120
+      "timeout_min": 90
     },
     {
-      "id": "phase-003",
+      "id": "rbos-003",
+      "tier": 1,
       "layer": 3,
-      "title": "Preemptive fiber scheduler, Task Control Blocks & timer interrupts",
+      "component": "sim-sched",
+      "title": "Tier 1 OS Simulator: Task Control Blocks, Preemptive Fiber Scheduler & IPC",
+      "goal": "Implement simulated TCB table, priority/round-robin preemptive timer ticks, work-stealing run queue, and bounded IPC queues in sim/src/sched.rb.",
+      "accept": [
+        "ops-core/verify.sh sim-sched exits 0",
+        "Context yield, preemption, and IPC send/recv pass via rb test"
+      ],
+      "depends_on": [
+        "rbos-002"
+      ],
       "status": "pending",
-      "timeout_min": 120
+      "timeout_min": 90
     },
     {
-      "id": "phase-004",
+      "id": "rbos-004",
+      "tier": 1,
       "layer": 4,
-      "title": "VirtIO drivers: Block disk, Net Ethernet, Input keyboard/mouse, GPU display",
+      "component": "sim-drivers",
+      "title": "Tier 1 OS Simulator: Simulated VirtIO Block, Console, Net & Clock Peripherals",
+      "goal": "Implement simulated VirtIO descriptor rings and block/console/clock/network device abstractions in sim/src/drivers.rb.",
+      "accept": [
+        "ops-core/verify.sh sim-drivers exits 0",
+        "Ring buffer wraparound and block sector read/write pass"
+      ],
+      "depends_on": [
+        "rbos-003"
+      ],
       "status": "pending",
-      "timeout_min": 120
+      "timeout_min": 90
     },
     {
-      "id": "phase-005",
+      "id": "rbos-005",
+      "tier": 1,
       "layer": 5,
-      "title": "Virtual File System (VFS), RAMFS, TarFS & SimpleFS",
+      "component": "sim-vfs",
+      "title": "Tier 1 OS Simulator: Virtual File System (VFS), RAMFS, TarFS & DevFS",
+      "goal": "Implement hierarchical inode tree, mount table, fd table, RAMFS, DevFS (`/dev/uart`, `/dev/null`), and TarFS reader in sim/src/vfs.rb.",
+      "accept": [
+        "ops-core/verify.sh sim-vfs exits 0",
+        "Path canonicalization, mount isolation, and fd bounds pass"
+      ],
+      "depends_on": [
+        "rbos-004"
+      ],
+      "status": "pending",
+      "timeout_min": 90
+    },
+    {
+      "id": "rbos-006",
+      "tier": 1,
+      "layer": 6,
+      "component": "sim-shell",
+      "title": "Tier 1 OS Simulator: Bootloader, init, Interactive Shell (sh) & Desktop Compositor Model",
+      "goal": "Implement simulated boot sequence, PID 1 init, built-in shell commands (`ls`, `cat`, `echo`, `ps`, `mem`, `mkdir`, `kill`, `uname`), and TUI desktop framebuffer model in sim/src/shell.rb.",
+      "accept": [
+        "ops-core/verify.sh sim-shell exits 0",
+        "Boot-to-shell command transcripts pass deterministically"
+      ],
+      "depends_on": [
+        "rbos-005"
+      ],
       "status": "pending",
       "timeout_min": 120
     },
     {
-      "id": "phase-006",
+      "id": "rbos-007",
+      "tier": 2,
+      "layer": 1,
+      "component": "boot-idt",
+      "title": "Tier 2 Layer 1: Bare-Metal Multiboot2 Stub, GDT, IDT & COM1 Serial Console (QEMU)",
+      "goal": "Implement x86_64 Multiboot2 entry, GDT, IDT, and COM1 serial output with Makefile `iso` target verified via headless QEMU serial console.",
+      "requires_core": [
+        "phase-155..162 (Native/Perceus Gate or C/ASM Layer 1 Foundation)"
+      ],
+      "accept": [
+        "ops-core/verify.sh boot-idt exits 0",
+        "qemu-system-x86_64 -cdrom rbos.iso -serial stdio prints RBOS_L1_BOOT_OK"
+      ],
+      "depends_on": [
+        "rbos-006"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-008",
+      "tier": 2,
+      "layer": 2,
+      "component": "mem-paging",
+      "title": "Tier 2 Layer 2: Physical Frame Allocator, 4KB Virtual Paging & Per-Fiber Bump Arenas",
+      "goal": "Implement hardware memory map parser, physical page bitmap, 4-level x86_64 page tables, kernel heap, and per-fiber bump arenas in kernel/mem/.",
+      "requires_core": [
+        "phase-149",
+        "phase-159"
+      ],
+      "accept": [
+        "ops-core/verify.sh mem-paging exits 0",
+        "Headless QEMU serial asserts frame alloc + 4KB map/unmap + arena reuse"
+      ],
+      "depends_on": [
+        "rbos-007"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-009",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-fibers",
+      "title": "Tier 2 Layer 3: Preemptive Fiber Scheduler, TCB, PIT/APIC Timer & Chase-Lev Run Queue",
+      "goal": "Implement Task Control Blocks, register context switching, timer IRQ preemption, and Chase-Lev work-stealing queues in kernel/sched/.",
+      "accept": [
+        "ops-core/verify.sh sched-fibers exits 0",
+        "Headless QEMU serial proves preemptive multi-fiber interleaving"
+      ],
+      "depends_on": [
+        "rbos-008"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-010",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-blk-gpu",
+      "title": "Tier 2 Layer 4a: VirtIO-Block Disk & VirtIO-GPU Framebuffer Drivers",
+      "goal": "Implement PCI/MMIO VirtIO transport, VirtIO-Block sector I/O, and VirtIO-GPU framebuffer initialization in kernel/drivers/.",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-gpu exits 0",
+        "Headless QEMU verifies block R/W checksum & GPU scanout"
+      ],
+      "depends_on": [
+        "rbos-009"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-011",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-peripherals",
+      "title": "Tier 2 Layer 4b: VirtIO-Net, VirtIO-Input (Keyboard/Mouse), ACPI & NVMe Peripherals",
+      "goal": "Implement VirtIO-Net Ethernet frames, VirtIO-Input HID events, ACPI shutdown state, and NVMe/USB-HID support per Section 25.7.",
+      "accept": [
+        "ops-core/verify.sh virtio-peripherals exits 0",
+        "Headless QEMU confirms VirtIO-Net MAC probe & ACPI poweroff"
+      ],
+      "depends_on": [
+        "rbos-010"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-012",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-storage",
+      "title": "Tier 2 Layer 5: Kernel VFS, RAMFS, TarFS, DevFS & Read/Write SimpleFS",
+      "goal": "Implement kernel VFS mount layer, DevFS device nodes, TarFS initrd loader, and persistent SimpleFS over VirtIO-Block in fs/.",
+      "accept": [
+        "ops-core/verify.sh vfs-storage exits 0",
+        "Headless QEMU verifies file create, write, read, and TarFS listing"
+      ],
+      "depends_on": [
+        "rbos-011"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-013",
+      "tier": 2,
       "layer": 6,
-      "title": "Userland shell (init, sh) & framebuffer desktop window manager",
+      "component": "userland-shell",
+      "title": "Tier 2 Layer 6a: Sovereign Userland init, sh & Coreutils",
+      "goal": "Implement userland runtime, PID 1 init, interactive `sh` shell, and coreutils over VFS & COM1 serial in userland/.",
+      "accept": [
+        "ops-core/verify.sh userland-shell exits 0",
+        "Headless QEMU serial script executes init -> sh -> coreutils"
+      ],
+      "depends_on": [
+        "rbos-012"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-014",
+      "tier": 2,
+      "layer": 6,
+      "component": "desktop-wm",
+      "title": "Tier 2 Layer 6b: Framebuffer Desktop Window Compositor & Terminal Workspace",
+      "goal": "Implement 2D window compositor, terminal pane rendering, and VirtIO-Input cursor routing over VirtIO-GPU framebuffer in desktop/.",
+      "accept": [
+        "ops-core/verify.sh desktop-wm exits 0",
+        "make run launches desktop compositor cleanly in QEMU"
+      ],
+      "depends_on": [
+        "rbos-013"
+      ],
       "status": "pending",
       "timeout_min": 120
     }

@@ -1,0 +1,89 @@
+name: Nightly Resumable Ecosystem Sweep
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+    inputs:
+      resume_cursor:
+        description: "Target cursor to resume from (optional)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  sweep:
+    name: 6-Hour Checkpointed Ecosystem Sweep (authorss81/rbos-ops)
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+
+    steps:
+      - name: Checkout Ops Repository
+        uses: actions/checkout@v4
+
+      - name: Checkout Target Repository (authorss81/rbos)
+        uses: actions/checkout@v4
+        with:
+          repository: authorss81/rbos
+          path: target-repo
+
+      - name: Install Prebuilt Redblue Compiler (`rb`)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sudo mkdir -p /usr/local/bin
+          if gh release download --repo authorss81/redblue --pattern "rb" --dir /tmp --clobber 2>/dev/null; then
+            sudo mv /tmp/rb /usr/local/bin/rb
+            sudo chmod +x /usr/local/bin/rb
+            rb version
+          else
+            git clone --depth 1 https://github.com/authorss81/redblue.git /tmp/redblue-src
+            cargo build --release --manifest-path /tmp/redblue-src/Cargo.toml --bin rb
+            sudo cp /tmp/redblue-src/target/release/rb /usr/local/bin/rb
+            sudo chmod +x /usr/local/bin/rb
+          fi
+
+      - name: Run Resumable Sweep with Checkpoint
+        env:
+          CURSOR: ${{ github.event.inputs.resume_cursor }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          chmod +x ops-core/verify.sh
+          START_TIME=$(date +%s)
+          MAX_DURATION=19800
+          mkdir -p state
+          STATUS_FILE="state/sweep_status.json"
+          echo "=== Starting Nightly Sweep for authorss81/rbos at $(date) ==="
+          echo "Running repository-level verification for authorss81/rbos..."
+          FAILED=()
+          COMPLETED=0
+          if [ "rbos" = "rbos" ]; then
+            for tf in target-repo/sim/tests/*.rb; do
+              [ -f "$tf" ] || continue
+              NAME=$(basename "$tf" .rb)
+              echo "--- Verifying $NAME ---"
+              rb test "$tf" || rb run "$tf" || FAILED+=("$NAME")
+              COMPLETED=$((COMPLETED + 1))
+            done
+          elif [ "rbos" = "rean" ]; then
+            ops-core/verify.sh "all" target-repo || FAILED+=("rean")
+            COMPLETED=1
+          fi
+          cat <<EOF > "$STATUS_FILE"
+          {
+            "status": "completed",
+            "cursor": "",
+            "completed": $COMPLETED,
+            "failed_count": ${#FAILED[@]},
+            "timestamp": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          }
+          EOF
+          git config user.name "rbops-bot"
+          git config user.email "rbops-bot@users.noreply.github.com"
+          git add "$STATUS_FILE"
+          git commit -m "chore(sweep): complete nightly verification sweep [skip ci]" || true
+          git push origin main || true
+          [ "${#FAILED[@]}" -eq 0 ] || { echo "Failures: ${FAILED[*]}"; exit 1; }

@@ -1,39 +1,37 @@
-name: Autonomous Package Worker
+name: Autonomous Pipeline Worker
 
 on:
   workflow_dispatch:
-  repository_dispatch:
-    types: [ worker_tick ]
+    inputs:
+      phase_id:
+        description: "Optional specific phase id to execute on worker 1"
+        required: false
+        default: ""
+  schedule:
+    - cron: '35 */6 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: authorss81-rbos-ops-workers
+  cancel-in-progress: false
 
 jobs:
-  worker:
-    name: Parallel Worker Matrix
+  prepare:
+    name: Prepare Key Ring & Queue Preflight
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        worker_id: [1, 2, 3, 4, 5]
-      fail-fast: false
-
+    timeout-minutes: 5
+    outputs:
+      should_run: ${{ steps.preflight.outputs.should_run }}
+      worker_matrix: ${{ steps.preflight.outputs.worker_matrix }}
+      worker_count: ${{ steps.preflight.outputs.worker_count }}
+      push_ready: ${{ steps.preflight.outputs.push_ready }}
     steps:
-      - name: Checkout Ops Repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Pre-126 Gate & Lease Lock Verification
-        id: check
-        run: |
-          LOCKED=$(jq -r '.locked // false' phases.json)
-          PENDING=$(jq -r '.pending // 0' phases.json)
-          if [ "$LOCKED" = "true" ]; then
-            echo "[LOCKED] Core compiler Phase 126 lock is active. Worker ${{ matrix.worker_id }} idling safely."
-            exit 0
-          fi
-          if [ "$PENDING" -eq 0 ]; then
-            echo "[EMPTY] Queue pending is 0. Triggering perpetual auditor..."
-            gh workflow run auditor.yml || true
-            exit 0
-          fi
-
-      - name: Select Token From Standby Key Ring & Execute
+      - name: Inspect Queue & Available OpenCode Secrets (Max 18 / 2 CI Reserved)
+        id: preflight
         env:
           K1: ${{ secrets.OPENCODE_KEY_1 }}
           K2: ${{ secrets.OPENCODE_KEY_2 }}
@@ -43,27 +41,227 @@ jobs:
           K6: ${{ secrets.OPENCODE_KEY_6 }}
           K7: ${{ secrets.OPENCODE_KEY_7 }}
           K8: ${{ secrets.OPENCODE_KEY_8 }}
+          K9: ${{ secrets.OPENCODE_KEY_9 }}
+          K10: ${{ secrets.OPENCODE_KEY_10 }}
+          K11: ${{ secrets.OPENCODE_KEY_11 }}
+          K12: ${{ secrets.OPENCODE_KEY_12 }}
+          K13: ${{ secrets.OPENCODE_KEY_13 }}
+          K14: ${{ secrets.OPENCODE_KEY_14 }}
+          K15: ${{ secrets.OPENCODE_KEY_15 }}
+          K16: ${{ secrets.OPENCODE_KEY_16 }}
+          K17: ${{ secrets.OPENCODE_KEY_17 }}
+          K18: ${{ secrets.OPENCODE_KEY_18 }}
+          K19: ${{ secrets.OPENCODE_KEY_19 }}
+          K20: ${{ secrets.OPENCODE_KEY_20 }}
+          CROSS_TOKEN: ${{ secrets.GH_PAT || secrets.RB_ECOSYSTEM_TOKEN || secrets.REDBLUE_TOKEN }}
+          DEPLOY_KEY: ${{ secrets.REDBLUE_DEPLOY_KEY || secrets.TARGET_DEPLOY_KEY }}
         run: |
-          echo "Worker ${{ matrix.worker_id }} initializing with rotating token ring..."
-          KEYS=("$K1" "$K2" "$K3" "$K4" "$K5" "$K6" "$K7" "$K8")
-          ACTIVE_KEY=""
-          for K in "${KEYS[@]}"; do
-            if [ -n "$K" ]; then
-              STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://api.opencode.ai/v1/models -H "Authorization: Bearer $K" || true)
-              if [ "$STATUS" -eq 200 ]; then
-                ACTIVE_KEY="$K"
-                echo "Worker ${{ matrix.worker_id }} authenticated successfully."
-                break
-              elif [ "$STATUS" -eq 429 ]; then
-                echo "Rate limit reached (429). Rotating to next standby key..."
-                continue
-              fi
-            fi
-          done
-          
-          if [ -z "$ACTIVE_KEY" ]; then
-            echo "No viable API key available in ring."
-            exit 1
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+
+          with open("phases.json", "r", encoding="utf-8") as fh:
+              data = json.load(fh)
+
+          locked = bool(data.get("locked", False))
+          phases = data.get("phases", [])
+          completed = {p["id"] for p in phases if p.get("status") == "completed"}
+          eligible = [
+              p["id"] for p in phases
+              if p.get("status") == "pending"
+              and all(d in completed for d in (p.get("depends_on") or []))
+          ]
+
+          active_slots = []
+          for idx in range(1, 21):
+              if os.environ.get(f"K{idx}", "").strip():
+                  active_slots.append(idx)
+              if len(active_slots) >= 18:
+                  break
+
+          # Serial tracks with dependent chains run 1 unblocked frontier phase safely per tick
+          if "rbos" in ("rbos",) and len(active_slots) > 1:
+              active_slots = active_slots[:1]
+
+          should_run = (not locked) and len(eligible) > 0 and len(active_slots) > 0
+          push_ready = bool(os.environ.get("CROSS_TOKEN", "").strip() or os.environ.get("DEPLOY_KEY", "").strip())
+
+          print(f"should_run={'true' if should_run else 'false'}")
+          print(f"worker_matrix={json.dumps(active_slots)}")
+          print(f"worker_count={len(active_slots)}")
+          print(f"push_ready={'true' if push_ready else 'false'}")
+          PY
+
+  execute:
+    name: Execute Worker ${{ matrix.worker_id }}
+    needs: [prepare]
+    if: needs.prepare.outputs.should_run == 'true' && needs.prepare.outputs.worker_count != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    strategy:
+      max-parallel: 18
+      fail-fast: false
+      matrix:
+        worker_id: ${{ fromJson(needs.prepare.outputs.worker_matrix) }}
+
+    steps:
+      - name: Checkout Ops Repository
+        uses: actions/checkout@v4
+
+      - name: Install System Utilities & OpenCode CLI (>= 1.18.0)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq jq ripgrep curl
+          curl -fsSL https://opencode.ai/install | bash -s -- --version 1.18.34
+          "$HOME/.opencode/bin/opencode" --version
+          echo "$HOME/.opencode/bin" >> "$GITHUB_PATH"
+
+      - name: Configure Global OpenCode Permissions
+        run: |
+          mkdir -p "$HOME/.config/opencode"
+          cat > "$HOME/.config/opencode/opencode.json" <<'JSON'
+          {
+            "$schema": "https://opencode.ai/config.json",
+            "default_agent": "build",
+            "permission": {
+              "external_directory": { "**": "allow" },
+              "bash": "allow",
+              "edit": "allow",
+              "webfetch": "allow"
+            },
+            "provider": {
+              "opencode": {
+                "options": {
+                  "headerTimeout": 60000,
+                  "chunkTimeout": 45000
+                }
+              }
+            }
+          }
+          JSON
+
+      - name: Install Prebuilt Redblue Compiler (`rb`)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sudo mkdir -p /usr/local/bin
+          if gh release download --repo authorss81/redblue --pattern "rb" --dir /tmp --clobber 2>/dev/null; then
+            sudo mv /tmp/rb /usr/local/bin/rb
+            sudo chmod +x /usr/local/bin/rb
+            rb version
+          else
+            echo "::warning::Prebuilt 'rb' release asset missing on authorss81/redblue; falling back to cargo build --release"
+            git clone --depth 1 https://github.com/authorss81/redblue.git /tmp/redblue-src
+            cargo build --release --manifest-path /tmp/redblue-src/Cargo.toml --bin rb
+            sudo cp /tmp/redblue-src/target/release/rb /usr/local/bin/rb
+            sudo chmod +x /usr/local/bin/rb
+            rb version
           fi
-          
-          echo "Worker ${{ matrix.worker_id }} operational. Standing ready for dispatch."
+
+      - name: Clone Target Repository (authorss81/rbos)
+        id: target_git
+        env:
+          CROSS_TOKEN: ${{ secrets.GH_PAT || secrets.RB_ECOSYSTEM_TOKEN || secrets.REDBLUE_TOKEN }}
+          DEPLOY_KEY: ${{ secrets.TARGET_DEPLOY_KEY || secrets.REDBLUE_DEPLOY_KEY }}
+        run: |
+          if [ -n "$DEPLOY_KEY" ]; then
+            mkdir -p "$HOME/.ssh" && chmod 700 "$HOME/.ssh"
+            SSHKEY="$HOME/.ssh/target_key"
+            if printf '%s' "$DEPLOY_KEY" | grep -q 'BEGIN OPENSSH PRIVATE KEY'; then
+              printf '%s' "$DEPLOY_KEY" > "$SSHKEY"
+            else
+              printf '%s' "$DEPLOY_KEY" | base64 -d > "$SSHKEY"
+            fi
+            chmod 600 "$SSHKEY"
+            ssh-keyscan -t ed25519 github.com > "$HOME/.ssh/known_hosts_rb" 2>/dev/null
+            SSHOPTS="ssh -i $SSHKEY -o IdentitiesOnly=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts_rb -o StrictHostKeyChecking=yes"
+            echo "GIT_SSH_COMMAND=$SSHOPTS" >> "$GITHUB_ENV"
+            export GIT_SSH_COMMAND="$SSHOPTS"
+            git clone --depth 50 "git@github.com:authorss81/rbos.git" target-repo
+          elif [ -n "$CROSS_TOKEN" ]; then
+            git clone --depth 50 "https://x-access-token:${CROSS_TOKEN}@github.com/authorss81/rbos.git" target-repo
+          else
+            git clone --depth 50 "https://github.com/authorss81/rbos.git" target-repo
+            echo "::warning::No GH_PAT or TARGET_DEPLOY_KEY secret configured; target changes will be uploaded as patch artifacts rather than pushed."
+          fi
+          git -C target-repo config user.name "rbops-bot"
+          git -C target-repo config user.email "rbops-bot@users.noreply.github.com"
+
+          prc=0
+          git -C target-repo push --dry-run origin HEAD:main >/dev/null 2>&1 || prc=$?
+          if [ "$prc" -eq 0 ]; then
+            echo "can_push=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "can_push=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Bind Dedicated OpenCode Key & Run Dispatch
+        env:
+          K1: ${{ secrets.OPENCODE_KEY_1 }}
+          K2: ${{ secrets.OPENCODE_KEY_2 }}
+          K3: ${{ secrets.OPENCODE_KEY_3 }}
+          K4: ${{ secrets.OPENCODE_KEY_4 }}
+          K5: ${{ secrets.OPENCODE_KEY_5 }}
+          K6: ${{ secrets.OPENCODE_KEY_6 }}
+          K7: ${{ secrets.OPENCODE_KEY_7 }}
+          K8: ${{ secrets.OPENCODE_KEY_8 }}
+          K9: ${{ secrets.OPENCODE_KEY_9 }}
+          K10: ${{ secrets.OPENCODE_KEY_10 }}
+          K11: ${{ secrets.OPENCODE_KEY_11 }}
+          K12: ${{ secrets.OPENCODE_KEY_12 }}
+          K13: ${{ secrets.OPENCODE_KEY_13 }}
+          K14: ${{ secrets.OPENCODE_KEY_14 }}
+          K15: ${{ secrets.OPENCODE_KEY_15 }}
+          K16: ${{ secrets.OPENCODE_KEY_16 }}
+          K17: ${{ secrets.OPENCODE_KEY_17 }}
+          K18: ${{ secrets.OPENCODE_KEY_18 }}
+          K19: ${{ secrets.OPENCODE_KEY_19 }}
+          K20: ${{ secrets.OPENCODE_KEY_20 }}
+          FORCED_PHASE: ${{ github.event.inputs.phase_id }}
+        run: |
+          VAR="K${{ matrix.worker_id }}"
+          export OPENCODE_API_KEY="${!VAR:-}"
+          [ -n "$OPENCODE_API_KEY" ] || { echo "No API key bound for slot ${{ matrix.worker_id }}"; exit 1; }
+          export WORKER_ID="worker-${{ matrix.worker_id }}"
+          export WORKER_INDEX=$(( ${{ matrix.worker_id }} - 1 ))
+          export ORG_NAME="authorss81"
+          export TARGET_REPO="$PWD/target-repo"
+          export RB_PKG_DIR="$PWD/rb-pkg"
+          chmod +x ops-core/dispatch.sh ops-core/verify.sh
+          if [ -n "$FORCED_PHASE" ] && [ "${{ matrix.worker_id }}" -eq 1 ]; then
+            ops-core/dispatch.sh run "$FORCED_PHASE"
+          else
+            ops-core/dispatch.sh tick
+          fi
+
+      - name: Land Target & Ops State Changes
+        if: always()
+        run: |
+          if [ "${{ steps.target_git.outputs.can_push }}" = "true" ]; then
+            git -C target-repo add -A
+            if ! git -C target-repo diff --cached --quiet; then
+              git -C target-repo commit -m "feat(authorss81): worker-${{ matrix.worker_id }} delivery [skip ci]"
+              git -C target-repo pull --rebase origin main || true
+              git -C target-repo push origin main
+            fi
+          else
+            git -C target-repo add -A
+            git -C target-repo diff --cached > "work-worker-${{ matrix.worker_id }}.patch" || true
+          fi
+
+          git pull --rebase origin main || true
+          git add phases.json
+          if ! git diff --cached --quiet; then
+            git config user.name "rbops-bot"
+            git config user.email "rbops-bot@users.noreply.github.com"
+            git commit -m "chore(phases): mark worker-${{ matrix.worker_id }} progress [skip ci]"
+            git push origin main || true
+          fi
+
+      - name: Upload Worker Logs & Patch Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: worker-${{ matrix.worker_id }}-artifacts
+          path: |
+            logs/
+            work-worker-*.patch
+          if-no-files-found: ignore

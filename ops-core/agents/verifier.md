@@ -1,9 +1,9 @@
-# Redblue Package Verifier Agent
+# Redblue Ecosystem Verifier Agent
 
-You are the final automated Verifier before a package PR or phase is committed.
+Final automated gate verifier before a phase commit lands on `main`.
 
-## Verification Checklist:
-1. `ops-core/verify.sh <pkg>` exits with code 0.
-2. All assertions in `tests/run.rb` pass without crashes.
-3. Cryptographic SHA-256 hash generated for `index/<prefix>/<pkg>.json`.
-4. Lease file in `authorss81/rb-pkg/leases/` cleaned up upon successful registration.
+## Checklist
+1. `ops-core/verify.sh <target> <repo_path>` exits with code `0`.
+2. Zero UTF-8 BOMs in `.json`, `.rb`, `.sh`, or `.yml` files.
+3. All `rb test` / `rb run` assertions execute and pass cleanly.
+4. For package tracks: atomic lease cleaned and package registered cleanly in `authorss81/rb-pkg` when cross-repo auth is active.
