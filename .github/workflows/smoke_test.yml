@@ -2,6 +2,8 @@ name: Ecosystem Ops Smoke Test
 
 on:
   workflow_dispatch:
+  repository_dispatch:
+    types: [smoke_tick]
   push:
     branches: [ main ]
 

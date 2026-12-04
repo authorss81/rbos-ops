@@ -7,6 +7,8 @@ on:
         description: "Optional specific phase id to execute on worker 1"
         required: false
         default: ""
+  repository_dispatch:
+    types: [worker_tick]
   schedule:
     - cron: '35 */6 * * *'
 

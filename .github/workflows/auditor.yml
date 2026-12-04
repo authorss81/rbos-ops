@@ -3,6 +3,8 @@ name: Autonomous Gap Auditor & Phase Synthesizer
 on:
   schedule:
     - cron: '0 3 * * *'
+  repository_dispatch:
+    types: [audit_tick, core_resolved]
   workflow_dispatch:
     inputs:
       force:
