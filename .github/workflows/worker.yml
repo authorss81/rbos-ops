@@ -295,6 +295,23 @@ jobs:
           OUTCOME_FILE="logs/worker-${{ matrix.worker_id }}.outcome.json"
           if [ -f "$OUTCOME_FILE" ]; then
             OUT_ST=$(jq -r '.status // "update"' "$OUTCOME_FILE" 2>/dev/null || echo "update")
+            T_NAME=$(jq -r '.target_name // ""' "$OUTCOME_FILE" 2>/dev/null || true)
+            C_ID=$(jq -r '.concept_id // ""' "$OUTCOME_FILE" 2>/dev/null || true)
+            T_TITLE=$(jq -r '.title // ""' "$OUTCOME_FILE" 2>/dev/null || true)
+            if [ "$OUT_ST" = "completed" ] && [ "$PUSHED_TARGET" = "true" ] && [ "rbos" = "pkg" ] && [ -n "$T_NAME" ] && [ -d "rb-pkg/scripts" ]; then
+              SRC_HASH=$(find "target-repo/packages/${T_NAME}/src" -type f 2>/dev/null | sort | xargs sha256sum 2>/dev/null | sha256sum | cut -d' ' -f1 || echo "none")
+              chmod +x rb-pkg/scripts/*.sh || true
+              for rtry in 1 2 3 4 5; do
+                git -C rb-pkg fetch origin main >/dev/null 2>&1 || true
+                git -C rb-pkg reset --hard origin/main >/dev/null 2>&1 || true
+                if [ -n "$C_ID" ]; then
+                  rb-pkg/scripts/register_capability.sh "$C_ID" "authorss81" "$T_NAME" "$T_TITLE" || true
+                  git -C rb-pkg add capabilities/ || true
+                fi
+                rb-pkg/scripts/register_package.sh "$T_NAME" "authorss81" "0.1.0" "$SRC_HASH" && break || true
+                sleep 2
+              done
+            fi
             if [ "$OUT_ST" = "completed" ] && [ "$PUSHED_TARGET" != "true" ]; then
               echo "::warning::Skipping phases.json completed transition because target push did not land."
             else

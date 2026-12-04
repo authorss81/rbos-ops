@@ -91,20 +91,23 @@ jobs:
           if track == "pkg":
               pkg_dir = Path("target-repo/packages")
               existing_dirs = {p.name for p in pkg_dir.iterdir() if p.is_dir()} if pkg_dir.exists() else set()
-              tax_dir = Path(f"rb-pkg/taxonomy/{domain}")
+              tax_root = Path("rb-pkg/taxonomy") if domain == "all" else Path(f"rb-pkg/taxonomy/{domain}")
               idx = len(phases) + 1
-              if tax_dir.exists():
-                  for tf in sorted(tax_dir.glob("*.json")):
+              indexed_names = {p.stem for p in Path("rb-pkg/index").rglob("*.json")} if Path("rb-pkg/index").exists() else set()
+              leased_names = {p.stem for p in Path("rb-pkg/leases").glob("*.json")} if Path("rb-pkg/leases").exists() else set()
+              if tax_root.exists():
+                  for tf in sorted(tax_root.rglob("*.json")):
                       tax = json.loads(tf.read_text(encoding="utf-8"))
+                      dom_tag = tax.get("domain", domain)
                       for concept in tax.get("concepts", []):
                           cname = concept["canonical_name"]
                           cid = concept["id"]
-                          if cname in existing_targets or cname in existing_dirs:
+                          if cname in existing_targets or cname in existing_dirs or cname in indexed_names or cname in leased_names:
                               continue
                           if Path(f"rb-pkg/capabilities/{cid}.json").exists():
                               continue
                           phases.append({
-                              "id": f"pkg-{domain}-{idx:03d}",
+                              "id": f"pkg-{dom_tag}-{idx:03d}",
                               "package": cname,
                               "concept_id": cid,
                               "title": concept["title"],

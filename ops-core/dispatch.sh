@@ -121,10 +121,16 @@ data = json.loads(pfile.read_text(encoding="utf-8"))
 
 reopened = 0
 attempts = 0
+target_name = ""
+concept_id = ""
+phase_title = ""
 for p in data.get("phases", []):
     if p.get("id") == pid:
         reopened = int(p.get("reopened_count") or 0)
         attempts = int(p.get("attempts") or 0)
+        target_name = p.get("package") or p.get("app") or p.get("component") or pid
+        concept_id = p.get("concept_id") or ""
+        phase_title = p.get("title") or ""
         if inc_attempt == "inc_attempt":
             attempts += 1
             if attempts >= 3 and status == "pending":
@@ -147,6 +153,9 @@ outcome = {
     "status": status,
     "attempts": attempts,
     "reopened_count": reopened,
+    "target_name": target_name,
+    "concept_id": concept_id,
+    "title": phase_title,
 }
 if issue_num:
     outcome["upstream_issue_number"] = int(issue_num)
