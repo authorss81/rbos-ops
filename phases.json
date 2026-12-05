@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 2,
+  "pending": 4,
   "completed": 15,
   "phases": [
     {
@@ -321,6 +321,38 @@
       ],
       "depends_on": [
         "rbos-016"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-018",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-snd",
+      "title": "Tier 2 Driver: VirtIO-Sound PCM audio stream queue driver",
+      "goal": "Tier 2 Driver: VirtIO-Sound PCM audio stream queue driver",
+      "accept": [
+        "ops-core/verify.sh virtio-snd exits 0"
+      ],
+      "depends_on": [
+        "rbos-017"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-019",
+      "tier": 1,
+      "layer": 5,
+      "component": "sim-ipc-pipes",
+      "title": "Tier 1 OS Simulator: POSIX pipes, ring buffers & signals test suite",
+      "goal": "Tier 1 OS Simulator: POSIX pipes, ring buffers & signals test suite",
+      "accept": [
+        "ops-core/verify.sh sim-ipc-pipes exits 0"
+      ],
+      "depends_on": [
+        "rbos-018"
       ],
       "status": "pending",
       "timeout_min": 120
