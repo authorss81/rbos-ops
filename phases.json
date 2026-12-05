@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 0,
+  "pending": 5,
   "completed": 24,
   "phases": [
     {
@@ -454,6 +454,86 @@
       "timeout_min": 120,
       "attempts": 0,
       "reopened_count": 0
+    },
+    {
+      "id": "rbos-025",
+      "tier": 2,
+      "layer": 1,
+      "component": "smp-apic",
+      "title": "SMP bring-up: ACPI MADT parse, per-CPU APIC init, IPI delivery, and multicore QEMU boot",
+      "goal": "SMP bring-up: ACPI MADT parse, per-CPU APIC init, IPI delivery, and multicore QEMU boot",
+      "accept": [
+        "ops-core/verify.sh smp-apic exits 0"
+      ],
+      "depends_on": [
+        "rbos-024"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-026",
+      "tier": 2,
+      "layer": 2,
+      "component": "mmap-demand",
+      "title": "Demand-paged anonymous mmap with copy-on-write fork and swap-backed reclaim",
+      "goal": "Demand-paged anonymous mmap with copy-on-write fork and swap-backed reclaim",
+      "accept": [
+        "ops-core/verify.sh mmap-demand exits 0"
+      ],
+      "depends_on": [
+        "rbos-025"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-027",
+      "tier": 2,
+      "layer": 3,
+      "component": "posix-signals",
+      "title": "POSIX signal delivery: pending masks, handlers, sigreturn, and kill/raise syscalls",
+      "goal": "POSIX signal delivery: pending masks, handlers, sigreturn, and kill/raise syscalls",
+      "accept": [
+        "ops-core/verify.sh posix-signals exits 0"
+      ],
+      "depends_on": [
+        "rbos-026"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-028",
+      "tier": 2,
+      "layer": 5,
+      "component": "net-tcpip",
+      "title": "TCP/IP stack: ARP, IPv4, UDP, TCP sockets over VirtIO-Net with QEMU loopback checks",
+      "goal": "TCP/IP stack: ARP, IPv4, UDP, TCP sockets over VirtIO-Net with QEMU loopback checks",
+      "accept": [
+        "ops-core/verify.sh net-tcpip exits 0"
+      ],
+      "depends_on": [
+        "rbos-027"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-029",
+      "tier": 2,
+      "layer": 6,
+      "component": "dyn-linker",
+      "title": "Userland dynamic linker: ELF64 PT_DYNAMIC relocation, shared-library load, and lazy PLT binding",
+      "goal": "Userland dynamic linker: ELF64 PT_DYNAMIC relocation, shared-library load, and lazy PLT binding",
+      "accept": [
+        "ops-core/verify.sh dyn-linker exits 0"
+      ],
+      "depends_on": [
+        "rbos-028"
+      ],
+      "status": "pending",
+      "timeout_min": 120
     }
   ]
 }
