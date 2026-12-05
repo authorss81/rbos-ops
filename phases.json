@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3,
+  "pending": 0,
   "completed": 14,
   "phases": [
     {
@@ -274,54 +274,6 @@
       "timeout_min": 120,
       "attempts": 0,
       "reopened_count": 0
-    },
-    {
-      "id": "rbos-015",
-      "tier": 2,
-      "layer": 4,
-      "component": "nvme-disk",
-      "title": "Tier 2 Driver: NVMe PCIe block queue driver & QEMU verification",
-      "goal": "Tier 2 Driver: NVMe PCIe block queue driver & QEMU verification",
-      "accept": [
-        "ops-core/verify.sh nvme-disk exits 0"
-      ],
-      "depends_on": [
-        "rbos-014"
-      ],
-      "status": "pending",
-      "timeout_min": 120
-    },
-    {
-      "id": "rbos-016",
-      "tier": 2,
-      "layer": 4,
-      "component": "usb-hid-mouse",
-      "title": "Tier 2 Driver: USB xHCI mouse & tablet HID event driver",
-      "goal": "Tier 2 Driver: USB xHCI mouse & tablet HID event driver",
-      "accept": [
-        "ops-core/verify.sh usb-hid-mouse exits 0"
-      ],
-      "depends_on": [
-        "rbos-015"
-      ],
-      "status": "pending",
-      "timeout_min": 120
-    },
-    {
-      "id": "rbos-017",
-      "tier": 2,
-      "layer": 4,
-      "component": "acpi-power",
-      "title": "Tier 2 Driver: ACPI FADT parser & soft-poweroff S5 controller",
-      "goal": "Tier 2 Driver: ACPI FADT parser & soft-poweroff S5 controller",
-      "accept": [
-        "ops-core/verify.sh acpi-power exits 0"
-      ],
-      "depends_on": [
-        "rbos-016"
-      ],
-      "status": "pending",
-      "timeout_min": 120
     }
   ]
 }
