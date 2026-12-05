@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 1,
+  "pending": 6,
   "completed": 18,
   "phases": [
     {
@@ -359,6 +359,86 @@
       ],
       "depends_on": [
         "rbos-018"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-020",
+      "tier": 1,
+      "layer": 1,
+      "component": "gdt-tss",
+      "title": "GDT and TSS setup for ring transitions",
+      "goal": "GDT and TSS setup for ring transitions",
+      "accept": [
+        "ops-core/verify.sh gdt-tss exits 0"
+      ],
+      "depends_on": [
+        "rbos-019"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-021",
+      "tier": 1,
+      "layer": 1,
+      "component": "irq-timer",
+      "title": "PIC/APIC IRQ routing and periodic timer ticks",
+      "goal": "PIC/APIC IRQ routing and periodic timer ticks",
+      "accept": [
+        "ops-core/verify.sh irq-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-020"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-022",
+      "tier": 1,
+      "layer": 2,
+      "component": "kheap-allocator",
+      "title": "Kernel heap allocator with fixed-size slabs",
+      "goal": "Kernel heap allocator with fixed-size slabs",
+      "accept": [
+        "ops-core/verify.sh kheap-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-021"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-023",
+      "tier": 1,
+      "layer": 3,
+      "component": "syscall-entry",
+      "title": "Syscall entry path and dispatch ABI",
+      "goal": "Syscall entry path and dispatch ABI",
+      "accept": [
+        "ops-core/verify.sh syscall-entry exits 0"
+      ],
+      "depends_on": [
+        "rbos-022"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-024",
+      "tier": 2,
+      "layer": 4,
+      "component": "elf-loader",
+      "title": "ELF64 loader for userland process execution",
+      "goal": "ELF64 loader for userland process execution",
+      "accept": [
+        "ops-core/verify.sh elf-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-023"
       ],
       "status": "pending",
       "timeout_min": 120
