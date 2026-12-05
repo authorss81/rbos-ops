@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 5,
+  "pending": 10,
   "completed": 14,
   "phases": [
     {
@@ -351,6 +351,86 @@
       ],
       "depends_on": [
         "rbos-018"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-020",
+      "tier": 2,
+      "layer": 2,
+      "component": "demand-paging",
+      "title": "Tier 2 Layer 2: Demand-zero paging, copy-on-write faults, and mmap-backed user regions with QEMU serial assertions",
+      "goal": "Tier 2 Layer 2: Demand-zero paging, copy-on-write faults, and mmap-backed user regions with QEMU serial assertions",
+      "accept": [
+        "ops-core/verify.sh demand-paging exits 0"
+      ],
+      "depends_on": [
+        "rbos-019"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-021",
+      "tier": 2,
+      "layer": 3,
+      "component": "smp-apic",
+      "title": "Tier 2 Layer 3: ACPI MADT AP bring-up, local APIC/IPI timers, and per-CPU spinlocks verified under QEMU -smp 4",
+      "goal": "Tier 2 Layer 3: ACPI MADT AP bring-up, local APIC/IPI timers, and per-CPU spinlocks verified under QEMU -smp 4",
+      "accept": [
+        "ops-core/verify.sh smp-apic exits 0"
+      ],
+      "depends_on": [
+        "rbos-020"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-022",
+      "tier": 2,
+      "layer": 4,
+      "component": "net-tcpip",
+      "title": "Tier 2 Layer 4: VirtIO-Net backed ARP/IPv4/ICMP/UDP/TCP stack with socket layer and QEMU user-mode network test",
+      "goal": "Tier 2 Layer 4: VirtIO-Net backed ARP/IPv4/ICMP/UDP/TCP stack with socket layer and QEMU user-mode network test",
+      "accept": [
+        "ops-core/verify.sh net-tcpip exits 0"
+      ],
+      "depends_on": [
+        "rbos-021"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-023",
+      "tier": 2,
+      "layer": 5,
+      "component": "procfs-sysfs",
+      "title": "Tier 2 Layer 5: ProcFS and SysFS kernel object filesystems exposing CPU, memory, and device state through VFS",
+      "goal": "Tier 2 Layer 5: ProcFS and SysFS kernel object filesystems exposing CPU, memory, and device state through VFS",
+      "accept": [
+        "ops-core/verify.sh procfs-sysfs exits 0"
+      ],
+      "depends_on": [
+        "rbos-022"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-024",
+      "tier": 2,
+      "layer": 6,
+      "component": "elf-loader",
+      "title": "Tier 2 Layer 6: ELF64 PT_LOAD loader, argv/envp stack construction, and execve path verified by headless QEMU userland run",
+      "goal": "Tier 2 Layer 6: ELF64 PT_LOAD loader, argv/envp stack construction, and execve path verified by headless QEMU userland run",
+      "accept": [
+        "ops-core/verify.sh elf-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-023"
       ],
       "status": "pending",
       "timeout_min": 120
