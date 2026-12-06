@@ -46,6 +46,7 @@ jobs:
             sudo chmod +x /usr/local/bin/rb
           fi
 
+
       - name: Run Resumable Sweep with Checkpoint
         env:
           CURSOR: ${{ github.event.inputs.resume_cursor }}
@@ -65,7 +66,7 @@ jobs:
               [ -f "$tf" ] || continue
               NAME=$(basename "$tf" .rb)
               echo "--- Verifying $NAME ---"
-              rb test "$tf" || rb run "$tf" || FAILED+=("$NAME")
+              (cd target-repo/sim && (rb test "tests/$(basename "$tf")" || rb run "tests/$(basename "$tf")")) || FAILED+=("$NAME")
               COMPLETED=$((COMPLETED + 1))
             done
           elif [ "rbos" = "rean" ]; then
