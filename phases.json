@@ -487,7 +487,9 @@
         "rbos-025"
       ],
       "status": "pending",
-      "timeout_min": 120
+      "timeout_min": 120,
+      "attempts": 1,
+      "reopened_count": 0
     },
     {
       "id": "rbos-027",
