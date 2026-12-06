@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3,
+  "pending": 8,
   "completed": 21,
   "phases": [
     {
@@ -445,6 +445,86 @@
       ],
       "depends_on": [
         "rbos-023"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-025",
+      "tier": 2,
+      "layer": 2,
+      "component": "vm-guard-pages",
+      "title": "Tier 2 Layer 2: mprotect guard pages, SMAP-safe copy_to/from_user, and stack-growth faults verified in QEMU",
+      "goal": "Tier 2 Layer 2: mprotect guard pages, SMAP-safe copy_to/from_user, and stack-growth faults verified in QEMU",
+      "accept": [
+        "ops-core/verify.sh vm-guard-pages exits 0"
+      ],
+      "depends_on": [
+        "rbos-024"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-026",
+      "tier": 2,
+      "layer": 3,
+      "component": "futex-wait-queues",
+      "title": "Tier 2 Layer 3: futex wait/wake hash queues, robust futex cleanup, and priority-inheriting mutexes verified under QEMU -smp 2",
+      "goal": "Tier 2 Layer 3: futex wait/wake hash queues, robust futex cleanup, and priority-inheriting mutexes verified under QEMU -smp 2",
+      "accept": [
+        "ops-core/verify.sh futex-wait-queues exits 0"
+      ],
+      "depends_on": [
+        "rbos-025"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-027",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-rng-entropy",
+      "title": "Tier 2 Layer 4: VirtIO-RNG entropy pool, getrandom syscall backing, and early-boot seeding verified in QEMU",
+      "goal": "Tier 2 Layer 4: VirtIO-RNG entropy pool, getrandom syscall backing, and early-boot seeding verified in QEMU",
+      "accept": [
+        "ops-core/verify.sh virtio-rng-entropy exits 0"
+      ],
+      "depends_on": [
+        "rbos-026"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-028",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-readonly",
+      "title": "Tier 2 Layer 5: read-only Ext2 inode/dirent parser mounted over VirtIO-Block with VFS dcache integration",
+      "goal": "Tier 2 Layer 5: read-only Ext2 inode/dirent parser mounted over VirtIO-Block with VFS dcache integration",
+      "accept": [
+        "ops-core/verify.sh ext2-readonly exits 0"
+      ],
+      "depends_on": [
+        "rbos-027"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-029",
+      "tier": 2,
+      "layer": 6,
+      "component": "posix-signals",
+      "title": "Tier 2 Layer 6: POSIX signal delivery, sigaction/sigreturn frames, and kill/raise verified by headless QEMU userland",
+      "goal": "Tier 2 Layer 6: POSIX signal delivery, sigaction/sigreturn frames, and kill/raise verified by headless QEMU userland",
+      "accept": [
+        "ops-core/verify.sh posix-signals exits 0"
+      ],
+      "depends_on": [
+        "rbos-028"
       ],
       "status": "pending",
       "timeout_min": 120
