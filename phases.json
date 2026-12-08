@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 8,
+  "pending": 13,
   "completed": 29,
   "phases": [
     {
@@ -687,6 +687,86 @@
       ],
       "depends_on": [
         "rbos-037"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-039",
+      "tier": 1,
+      "layer": 1,
+      "component": "gdt-idt-tss",
+      "title": "x86-64 GDT, IDT, and TSS descriptor tables",
+      "goal": "x86-64 GDT, IDT, and TSS descriptor tables",
+      "accept": [
+        "ops-core/verify.sh gdt-idt-tss exits 0"
+      ],
+      "depends_on": [
+        "rbos-038"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-040",
+      "tier": 1,
+      "layer": 2,
+      "component": "page-fault-handler",
+      "title": "Demand paging and copy-on-write page fault resolution",
+      "goal": "Demand paging and copy-on-write page fault resolution",
+      "accept": [
+        "ops-core/verify.sh page-fault-handler exits 0"
+      ],
+      "depends_on": [
+        "rbos-039"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-041",
+      "tier": 1,
+      "layer": 3,
+      "component": "pci-enumeration",
+      "title": "PCI/PCIe bus enumeration and BAR mapping",
+      "goal": "PCI/PCIe bus enumeration and BAR mapping",
+      "accept": [
+        "ops-core/verify.sh pci-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-040"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-042",
+      "tier": 2,
+      "layer": 4,
+      "component": "block-buffer-cache",
+      "title": "VFS block buffer cache over block devices",
+      "goal": "VFS block buffer cache over block devices",
+      "accept": [
+        "ops-core/verify.sh block-buffer-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-041"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-043",
+      "tier": 2,
+      "layer": 5,
+      "component": "elf-user-loader",
+      "title": "ELF64 user binary loader for init and exec",
+      "goal": "ELF64 user binary loader for init and exec",
+      "accept": [
+        "ops-core/verify.sh elf-user-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-042"
       ],
       "status": "pending",
       "timeout_min": 120
