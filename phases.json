@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4,
+  "pending": 8,
   "completed": 29,
   "phases": [
     {
@@ -623,6 +623,70 @@
       ],
       "depends_on": [
         "rbos-033"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-035",
+      "tier": 1,
+      "layer": 3,
+      "component": "serial-uart",
+      "title": "16550 UART driver with IRQ-driven RX/TX ring buffers",
+      "goal": "16550 UART driver with IRQ-driven RX/TX ring buffers",
+      "accept": [
+        "ops-core/verify.sh serial-uart exits 0"
+      ],
+      "depends_on": [
+        "rbos-034"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-036",
+      "tier": 1,
+      "layer": 2,
+      "component": "acpi-tables",
+      "title": "ACPI table discovery and MADT/RDSP parsing",
+      "goal": "ACPI table discovery and MADT/RDSP parsing",
+      "accept": [
+        "ops-core/verify.sh acpi-tables exits 0"
+      ],
+      "depends_on": [
+        "rbos-035"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-037",
+      "tier": 2,
+      "layer": 4,
+      "component": "ext2-fs",
+      "title": "Read-only ext2 filesystem driver over block layer",
+      "goal": "Read-only ext2 filesystem driver over block layer",
+      "accept": [
+        "ops-core/verify.sh ext2-fs exits 0"
+      ],
+      "depends_on": [
+        "rbos-036"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-038",
+      "tier": 2,
+      "layer": 5,
+      "component": "futex-wait",
+      "title": "Futex wait/wake primitive for userspace synchronization",
+      "goal": "Futex wait/wake primitive for userspace synchronization",
+      "accept": [
+        "ops-core/verify.sh futex-wait exits 0"
+      ],
+      "depends_on": [
+        "rbos-037"
       ],
       "status": "pending",
       "timeout_min": 120
