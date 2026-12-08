@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 0,
+  "pending": 5,
   "completed": 29,
   "phases": [
     {
@@ -544,6 +544,86 @@
       "timeout_min": 120,
       "attempts": 1,
       "reopened_count": 0
+    },
+    {
+      "id": "rbos-030",
+      "tier": 1,
+      "layer": 2,
+      "component": "ps2-keyboard-irq",
+      "title": "PS/2 keyboard interrupt driver",
+      "goal": "PS/2 keyboard interrupt driver",
+      "accept": [
+        "ops-core/verify.sh ps2-keyboard-irq exits 0"
+      ],
+      "depends_on": [
+        "rbos-029"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-031",
+      "tier": 1,
+      "layer": 2,
+      "component": "pit-hpet-clock",
+      "title": "PIT/HPET monotonic clock and tick source",
+      "goal": "PIT/HPET monotonic clock and tick source",
+      "accept": [
+        "ops-core/verify.sh pit-hpet-clock exits 0"
+      ],
+      "depends_on": [
+        "rbos-030"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-032",
+      "tier": 1,
+      "layer": 3,
+      "component": "fd-table-dup",
+      "title": "Per-process file descriptor table with dup semantics",
+      "goal": "Per-process file descriptor table with dup semantics",
+      "accept": [
+        "ops-core/verify.sh fd-table-dup exits 0"
+      ],
+      "depends_on": [
+        "rbos-031"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-033",
+      "tier": 1,
+      "layer": 3,
+      "component": "kpipe-ringbuf",
+      "title": "Kernel anonymous pipe with blocking ring buffer",
+      "goal": "Kernel anonymous pipe with blocking ring buffer",
+      "accept": [
+        "ops-core/verify.sh kpipe-ringbuf exits 0"
+      ],
+      "depends_on": [
+        "rbos-032"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-034",
+      "tier": 1,
+      "layer": 4,
+      "component": "tmpfs-vfs",
+      "title": "In-memory tmpfs mounted via VFS",
+      "goal": "In-memory tmpfs mounted via VFS",
+      "accept": [
+        "ops-core/verify.sh tmpfs-vfs exits 0"
+      ],
+      "depends_on": [
+        "rbos-033"
+      ],
+      "status": "pending",
+      "timeout_min": 120
     }
   ]
 }
