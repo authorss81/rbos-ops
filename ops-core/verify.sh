@@ -17,9 +17,8 @@ RB_BIN="$(command -v rb || true)"
 
 case "$COMP" in
     sim-*)
-        SHORT="${COMP#sim-}"
         RAN=0
-        for tf in "$REPO_DIR/sim/tests/"*"${SHORT}"*.rb "$REPO_DIR/sim/tests/"*.rb; do
+        for tf in "$REPO_DIR/sim/tests/"*.rb; do
             [ -f "$tf" ] || continue
             RAN=$((RAN + 1))
             if grep -qE '^[[:space:]]*test[[:space:]]+"' "$tf"; then
@@ -27,13 +26,15 @@ case "$COMP" in
             else
                 (cd "$REPO_DIR/sim" && "$RB_BIN" run "tests/$(basename "$tf")")
             fi
-            break
         done
-        [ "$RAN" -gt 0 ] || { echo "[FAIL] No test file matched $COMP in sim/tests/" >&2; exit 4; }
-        echo "[PASS] Tier 1 OS Simulator component '$COMP' verified cleanly."
+        [ "$RAN" -gt 0 ] || { echo "[FAIL] No test file found in sim/tests/" >&2; exit 4; }
+        echo "[PASS] Tier 1 OS Simulator regression suite ($RAN file(s)) verified cleanly for '$COMP'."
         ;;
     *)
         if [ -f "$REPO_DIR/Makefile" ] && grep -qE "^iso:" "$REPO_DIR/Makefile"; then
+            if grep -qE "^sim-test:" "$REPO_DIR/Makefile"; then
+                (cd "$REPO_DIR" && "$RB_BIN" --version >/dev/null && make sim-test)
+            fi
             (cd "$REPO_DIR" && make iso)
             if command -v qemu-system-x86_64 >/dev/null 2>&1 && [ -f "$REPO_DIR/rbos.iso" ]; then
                 timeout 30 qemu-system-x86_64 -cdrom "$REPO_DIR/rbos.iso" -serial stdio -display none -no-reboot | tee /tmp/rbos_serial.log
