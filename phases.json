@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 18,
+  "pending": 23,
   "completed": 29,
   "phases": [
     {
@@ -849,6 +849,86 @@
       ],
       "depends_on": [
         "rbos-047"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-049",
+      "tier": 2,
+      "layer": 2,
+      "component": "slab-kmalloc",
+      "title": "Kernel slab allocator with kmalloc/kfree size classes and per-CPU caches",
+      "goal": "Kernel slab allocator with kmalloc/kfree size classes and per-CPU caches",
+      "accept": [
+        "ops-core/verify.sh slab-kmalloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-048"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-050",
+      "tier": 2,
+      "layer": 4,
+      "component": "pci-msix-interrupts",
+      "title": "PCI MSI/MSI-X capability parsing and message-signaled IRQ routing",
+      "goal": "PCI MSI/MSI-X capability parsing and message-signaled IRQ routing",
+      "accept": [
+        "ops-core/verify.sh pci-msix-interrupts exits 0"
+      ],
+      "depends_on": [
+        "rbos-049"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-051",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-page-cache",
+      "title": "Unified VFS page cache with readahead and writeback for block-backed files",
+      "goal": "Unified VFS page cache with readahead and writeback for block-backed files",
+      "accept": [
+        "ops-core/verify.sh vfs-page-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-050"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-052",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-init-supervisor",
+      "title": "PID 1 init supervisor with service units, restarts, and dependency ordering",
+      "goal": "PID 1 init supervisor with service units, restarts, and dependency ordering",
+      "accept": [
+        "ops-core/verify.sh userland-init-supervisor exits 0"
+      ],
+      "depends_on": [
+        "rbos-051"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-053",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-boot-harness",
+      "title": "Deterministic QEMU boot harness for kernel, disk, and userland smoke tests",
+      "goal": "Deterministic QEMU boot harness for kernel, disk, and userland smoke tests",
+      "accept": [
+        "ops-core/verify.sh qemu-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-052"
       ],
       "status": "pending",
       "timeout_min": 120
