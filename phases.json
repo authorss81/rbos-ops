@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 13,
+  "pending": 18,
   "completed": 29,
   "phases": [
     {
@@ -769,6 +769,86 @@
       ],
       "depends_on": [
         "rbos-042"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-044",
+      "tier": 1,
+      "layer": 2,
+      "component": "acpi-rsdp-discovery",
+      "title": "ACPI RSDP/XSDT table discovery",
+      "goal": "ACPI RSDP/XSDT table discovery",
+      "accept": [
+        "ops-core/verify.sh acpi-rsdp-discovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-043"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-045",
+      "tier": 1,
+      "layer": 3,
+      "component": "syscall-msr-dispatch",
+      "title": "x86_64 SYSCALL/SYSRET dispatch path",
+      "goal": "x86_64 SYSCALL/SYSRET dispatch path",
+      "accept": [
+        "ops-core/verify.sh syscall-msr-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-044"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-046",
+      "tier": 1,
+      "layer": 4,
+      "component": "elf64-process-loader",
+      "title": "ELF64 user process loader",
+      "goal": "ELF64 user process loader",
+      "accept": [
+        "ops-core/verify.sh elf64-process-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-045"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-047",
+      "tier": 2,
+      "layer": 3,
+      "component": "virtio-net-driver",
+      "title": "VirtIO-net PCI driver with RX/TX virtqueues",
+      "goal": "VirtIO-net PCI driver with RX/TX virtqueues",
+      "accept": [
+        "ops-core/verify.sh virtio-net-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-046"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-048",
+      "tier": 2,
+      "layer": 4,
+      "component": "ext2-readonly-fs",
+      "title": "Read-only ext2 filesystem driver",
+      "goal": "Read-only ext2 filesystem driver",
+      "accept": [
+        "ops-core/verify.sh ext2-readonly-fs exits 0"
+      ],
+      "depends_on": [
+        "rbos-047"
       ],
       "status": "pending",
       "timeout_min": 120
