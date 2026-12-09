@@ -62,9 +62,12 @@ jobs:
           FAILED=()
           COMPLETED=0
           if [ "rbos" = "rbos" ]; then
-            for tf in target-repo/sim/tests/*.rb; do
+            for tf in target-repo/sim/tests/*.rbl target-repo/sim/tests/*.redblue target-repo/sim/tests/*.rb; do
               [ -f "$tf" ] || continue
-              NAME=$(basename "$tf" .rb)
+              NAME=$(basename "$tf")
+              NAME="${NAME%.rbl}"
+              NAME="${NAME%.redblue}"
+              NAME="${NAME%.rb}"
               echo "--- Verifying $NAME ---"
               (cd target-repo/sim && (rb test "tests/$(basename "$tf")" || rb run "tests/$(basename "$tf")")) || FAILED+=("$NAME")
               COMPLETED=$((COMPLETED + 1))

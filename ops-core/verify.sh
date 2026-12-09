@@ -18,7 +18,7 @@ RB_BIN="$(command -v rb || true)"
 case "$COMP" in
     sim-*)
         RAN=0
-        for tf in "$REPO_DIR/sim/tests/"*.rb; do
+        for tf in "$REPO_DIR/sim/tests/"*.rbl "$REPO_DIR/sim/tests/"*.redblue "$REPO_DIR/sim/tests/"*.rb; do
             [ -f "$tf" ] || continue
             RAN=$((RAN + 1))
             if grep -qE '^[[:space:]]*test[[:space:]]+"' "$tf"; then
