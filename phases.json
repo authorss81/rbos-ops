@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 23,
+  "pending": 29,
   "completed": 29,
   "phases": [
     {
@@ -551,18 +551,19 @@
       "layer": 2,
       "component": "ps2-keyboard-irq",
       "title": "PS/2 keyboard interrupt driver",
-      "goal": "PS/2 keyboard interrupt driver",
+      "goal": "PS/2 keyboard interrupt driver [AUTO-REMEDIATED from needs_human: verify existing code with ops-core/verify.sh and fix only remaining blockers/edge-case tests without deleting working code.]",
       "accept": [
         "ops-core/verify.sh ps2-keyboard-irq exits 0"
       ],
       "depends_on": [
         "rbos-029"
       ],
-      "status": "needs_human",
+      "status": "pending",
       "timeout_min": 120,
-      "attempts": 3,
+      "attempts": 0,
       "reopened_count": 0,
-      "deferred_attempts": 0
+      "deferred_attempts": 0,
+      "needs_human_requeued": 1
     },
     {
       "id": "rbos-031",
@@ -928,6 +929,86 @@
       ],
       "depends_on": [
         "rbos-052"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-054",
+      "tier": 2,
+      "layer": 2,
+      "component": "rtc-cmos-clock",
+      "title": "CMOS RTC wall-clock and uptime source",
+      "goal": "CMOS RTC wall-clock and uptime source",
+      "accept": [
+        "ops-core/verify.sh rtc-cmos-clock exits 0"
+      ],
+      "depends_on": [
+        "rbos-053"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-055",
+      "tier": 2,
+      "layer": 4,
+      "component": "tty-line-discipline",
+      "title": "TTY core with canonical line discipline",
+      "goal": "TTY core with canonical line discipline",
+      "accept": [
+        "ops-core/verify.sh tty-line-discipline exits 0"
+      ],
+      "depends_on": [
+        "rbos-054"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-056",
+      "tier": 2,
+      "layer": 3,
+      "component": "fd-poll-readiness",
+      "title": "poll(2) readiness multiplexing for pipes and devices",
+      "goal": "poll(2) readiness multiplexing for pipes and devices",
+      "accept": [
+        "ops-core/verify.sh fd-poll-readiness exits 0"
+      ],
+      "depends_on": [
+        "rbos-055"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-057",
+      "tier": 2,
+      "layer": 5,
+      "component": "execve-argv-loader",
+      "title": "execve syscall with argv/envp stack setup",
+      "goal": "execve syscall with argv/envp stack setup",
+      "accept": [
+        "ops-core/verify.sh execve-argv-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-056"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-058",
+      "tier": 2,
+      "layer": 4,
+      "component": "cpio-initramfs-unpack",
+      "title": "Boot-time cpio initramfs unpack into RAMFS",
+      "goal": "Boot-time cpio initramfs unpack into RAMFS",
+      "accept": [
+        "ops-core/verify.sh cpio-initramfs-unpack exits 0"
+      ],
+      "depends_on": [
+        "rbos-057"
       ],
       "status": "pending",
       "timeout_min": 120
