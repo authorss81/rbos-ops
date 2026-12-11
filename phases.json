@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 180,
+  "pending": 209,
   "completed": 29,
   "phases": [
     {
@@ -3503,6 +3503,470 @@
       ],
       "depends_on": [
         "rbos-212"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-214",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-xsave-avx",
+      "title": "XSAVE/AVX extended processor-state context switching",
+      "goal": "XSAVE/AVX extended processor-state context switching",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-xsave-avx exits 0"
+      ],
+      "depends_on": [
+        "rbos-213"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-215",
+      "tier": 2,
+      "layer": 1,
+      "component": "boot-acpi-srat-numa",
+      "title": "ACPI SRAT/SLIT NUMA topology discovery",
+      "goal": "ACPI SRAT/SLIT NUMA topology discovery",
+      "accept": [
+        "ops-core/verify.sh boot-acpi-srat-numa exits 0"
+      ],
+      "depends_on": [
+        "rbos-214"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-216",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-numa-aware-allocator",
+      "title": "NUMA-aware physical and slab allocation policies",
+      "goal": "NUMA-aware physical and slab allocation policies",
+      "accept": [
+        "ops-core/verify.sh mm-numa-aware-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-215"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-217",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-kmemleak-tracking",
+      "title": "Kernel allocation leak detection with stack traces",
+      "goal": "Kernel allocation leak detection with stack traces",
+      "accept": [
+        "ops-core/verify.sh mm-kmemleak-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-216"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-218",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-eevdf",
+      "title": "EEVDF fair scheduler with eligibility and lag tracking",
+      "goal": "EEVDF fair scheduler with eligibility and lag tracking",
+      "accept": [
+        "ops-core/verify.sh sched-eevdf exits 0"
+      ],
+      "depends_on": [
+        "rbos-217"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-219",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-lockdep-validator",
+      "title": "Lock dependency validator for mutexes, spinlocks and rwlocks",
+      "goal": "Lock dependency validator for mutexes, spinlocks and rwlocks",
+      "accept": [
+        "ops-core/verify.sh kernel-lockdep-validator exits 0"
+      ],
+      "depends_on": [
+        "rbos-218"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-220",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-queue-pair",
+      "title": "NVMe controller with admin and I/O queue pairs",
+      "goal": "NVMe controller with admin and I/O queue pairs",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-queue-pair exits 0"
+      ],
+      "depends_on": [
+        "rbos-219"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-221",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fuse-client",
+      "title": "FUSE client with request queue and userspace daemon transport",
+      "goal": "FUSE client with request queue and userspace daemon transport",
+      "accept": [
+        "ops-core/verify.sh vfs-fuse-client exits 0"
+      ],
+      "depends_on": [
+        "rbos-220"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-222",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-dbus-broker",
+      "title": "Minimal D-Bus message broker and client library",
+      "goal": "Minimal D-Bus message broker and client library",
+      "accept": [
+        "ops-core/verify.sh userland-dbus-broker exits 0"
+      ],
+      "depends_on": [
+        "rbos-221"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-223",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-tcg-instruction-tracer",
+      "title": "QEMU TCG instruction trace and replay harness",
+      "goal": "QEMU TCG instruction trace and replay harness",
+      "accept": [
+        "ops-core/verify.sh qemu-tcg-instruction-tracer exits 0"
+      ],
+      "depends_on": [
+        "rbos-222"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-224",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-gdt-tss",
+      "title": "GDT, TSS, and per-CPU descriptor setup",
+      "goal": "GDT, TSS, and per-CPU descriptor setup",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-gdt-tss exits 0"
+      ],
+      "depends_on": [
+        "rbos-223"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-225",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-buddy-frame-allocator",
+      "title": "Buddy physical frame allocator",
+      "goal": "Buddy physical frame allocator",
+      "accept": [
+        "ops-core/verify.sh mm-buddy-frame-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-224"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-226",
+      "tier": 1,
+      "layer": 2,
+      "component": "irq-ioapic-msi-routing",
+      "title": "IOAPIC and MSI interrupt routing",
+      "goal": "IOAPIC and MSI interrupt routing",
+      "accept": [
+        "ops-core/verify.sh irq-ioapic-msi-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-225"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-227",
+      "tier": 1,
+      "layer": 3,
+      "component": "sched-smp-load-balancer",
+      "title": "SMP runqueue load balancing",
+      "goal": "SMP runqueue load balancing",
+      "accept": [
+        "ops-core/verify.sh sched-smp-load-balancer exits 0"
+      ],
+      "depends_on": [
+        "rbos-226"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-228",
+      "tier": 1,
+      "layer": 3,
+      "component": "pci-enumeration-config-space",
+      "title": "PCI bus enumeration and BAR assignment",
+      "goal": "PCI bus enumeration and BAR assignment",
+      "accept": [
+        "ops-core/verify.sh pci-enumeration-config-space exits 0"
+      ],
+      "depends_on": [
+        "rbos-227"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-229",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-e1000-net",
+      "title": "Intel e1000/e1000e network driver",
+      "goal": "Intel e1000/e1000e network driver",
+      "accept": [
+        "ops-core/verify.sh driver-e1000-net exits 0"
+      ],
+      "depends_on": [
+        "rbos-228"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-230",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-inode-dentry-cache",
+      "title": "VFS inode and dentry caches",
+      "goal": "VFS inode and dentry caches",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-dentry-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-229"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-231",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-init-service-manager",
+      "title": "PID 1 init and service supervision",
+      "goal": "PID 1 init and service supervision",
+      "accept": [
+        "ops-core/verify.sh userland-init-service-manager exits 0"
+      ],
+      "depends_on": [
+        "rbos-230"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-232",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-boot-smoke-matrix",
+      "title": "QEMU boot smoke-test matrix",
+      "goal": "QEMU boot smoke-test matrix",
+      "accept": [
+        "ops-core/verify.sh qemu-boot-smoke-matrix exits 0"
+      ],
+      "depends_on": [
+        "rbos-231"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-233",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-interrupt-stubs",
+      "title": "x86-64 IDT interrupt and exception entry stubs",
+      "goal": "x86-64 IDT interrupt and exception entry stubs",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-interrupt-stubs exits 0"
+      ],
+      "depends_on": [
+        "rbos-232"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-234",
+      "tier": 1,
+      "layer": 1,
+      "component": "boot-multiboot2-handoff",
+      "title": "Multiboot2 boot handoff and early boot environment",
+      "goal": "Multiboot2 boot handoff and early boot environment",
+      "accept": [
+        "ops-core/verify.sh boot-multiboot2-handoff exits 0"
+      ],
+      "depends_on": [
+        "rbos-233"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-235",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-physical-memory-map",
+      "title": "Physical memory map and early frame bookkeeping",
+      "goal": "Physical memory map and early frame bookkeeping",
+      "accept": [
+        "ops-core/verify.sh mm-physical-memory-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-234"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-236",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-vma-anonymous-fault",
+      "title": "Per-process VMA tracking and anonymous page-fault fill",
+      "goal": "Per-process VMA tracking and anonymous page-fault fill",
+      "accept": [
+        "ops-core/verify.sh mm-vma-anonymous-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-235"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-237",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-ahci-sata",
+      "title": "AHCI SATA controller and block device driver",
+      "goal": "AHCI SATA controller and block device driver",
+      "accept": [
+        "ops-core/verify.sh driver-ahci-sata exits 0"
+      ],
+      "depends_on": [
+        "rbos-236"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-238",
+      "tier": 1,
+      "layer": 3,
+      "component": "sched-round-robin-core",
+      "title": "Preemptive round-robin scheduler core",
+      "goal": "Preemptive round-robin scheduler core",
+      "accept": [
+        "ops-core/verify.sh sched-round-robin-core exits 0"
+      ],
+      "depends_on": [
+        "rbos-237"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-239",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-fd-table",
+      "title": "Process file descriptor table and open-file description layer",
+      "goal": "Process file descriptor table and open-file description layer",
+      "accept": [
+        "ops-core/verify.sh vfs-fd-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-238"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-240",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-tmpfs-ramfs",
+      "title": "In-memory tmpfs/ramfs filesystem",
+      "goal": "In-memory tmpfs/ramfs filesystem",
+      "accept": [
+        "ops-core/verify.sh vfs-tmpfs-ramfs exits 0"
+      ],
+      "depends_on": [
+        "rbos-239"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-241",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-shell-utils",
+      "title": "Minimal userland shell and core utilities",
+      "goal": "Minimal userland shell and core utilities",
+      "accept": [
+        "ops-core/verify.sh userland-shell-utils exits 0"
+      ],
+      "depends_on": [
+        "rbos-240"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-242",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-boot-smoke-image",
+      "title": "Reproducible QEMU boot image and smoke test harness",
+      "goal": "Reproducible QEMU boot image and smoke test harness",
+      "accept": [
+        "ops-core/verify.sh qemu-boot-smoke-image exits 0"
+      ],
+      "depends_on": [
+        "rbos-241"
       ],
       "status": "pending",
       "timeout_min": 120
