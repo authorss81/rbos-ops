@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 28,
+  "pending": 57,
   "completed": 29,
   "phases": [
     {
@@ -558,12 +558,13 @@
       "depends_on": [
         "rbos-029"
       ],
-      "status": "needs_human",
+      "status": "blocked_permanent",
       "timeout_min": 120,
       "attempts": 3,
       "reopened_count": 0,
       "deferred_attempts": 0,
-      "needs_human_requeued": 1
+      "needs_human_requeued": 1,
+      "retired_reason": "needs_human attempts exhausted; awaiting targeted audit phase"
     },
     {
       "id": "rbos-031",
@@ -576,7 +577,7 @@
         "ops-core/verify.sh pit-hpet-clock exits 0"
       ],
       "depends_on": [
-        "rbos-030"
+        "rbos-029"
       ],
       "status": "pending",
       "timeout_min": 120
@@ -1009,6 +1010,470 @@
       ],
       "depends_on": [
         "rbos-057"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-059",
+      "tier": 1,
+      "layer": 1,
+      "component": "gdt-idt-bootstrap",
+      "title": "GDT/IDT bootstrap and exception stubs",
+      "goal": "GDT/IDT bootstrap and exception stubs",
+      "accept": [
+        "ops-core/verify.sh gdt-idt-bootstrap exits 0"
+      ],
+      "depends_on": [
+        "rbos-058"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-060",
+      "tier": 1,
+      "layer": 2,
+      "component": "pmm-frame-allocator",
+      "title": "Physical memory frame allocator",
+      "goal": "Physical memory frame allocator",
+      "accept": [
+        "ops-core/verify.sh pmm-frame-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-059"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-061",
+      "tier": 1,
+      "layer": 2,
+      "component": "vmm-demand-paging",
+      "title": "4-level paging and virtual memory manager",
+      "goal": "4-level paging and virtual memory manager",
+      "accept": [
+        "ops-core/verify.sh vmm-demand-paging exits 0"
+      ],
+      "depends_on": [
+        "rbos-060"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-062",
+      "tier": 1,
+      "layer": 2,
+      "component": "buddy-heap-allocator",
+      "title": "Buddy-based kernel heap allocator",
+      "goal": "Buddy-based kernel heap allocator",
+      "accept": [
+        "ops-core/verify.sh buddy-heap-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-061"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-063",
+      "tier": 1,
+      "layer": 3,
+      "component": "pit-irq-timer",
+      "title": "PIT timer and IRQ dispatch",
+      "goal": "PIT timer and IRQ dispatch",
+      "accept": [
+        "ops-core/verify.sh pit-irq-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-062"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-064",
+      "tier": 1,
+      "layer": 3,
+      "component": "ps2-keyboard-driver",
+      "title": "PS/2 keyboard scancode driver",
+      "goal": "PS/2 keyboard scancode driver",
+      "accept": [
+        "ops-core/verify.sh ps2-keyboard-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-063"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-065",
+      "tier": 1,
+      "layer": 3,
+      "component": "pci-device-enumeration",
+      "title": "PCI bus enumeration and probing",
+      "goal": "PCI bus enumeration and probing",
+      "accept": [
+        "ops-core/verify.sh pci-device-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-064"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-066",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-inode-core",
+      "title": "VFS core with inode and dentry operations",
+      "goal": "VFS core with inode and dentry operations",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-core exits 0"
+      ],
+      "depends_on": [
+        "rbos-065"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-067",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-ci-smoke-test",
+      "title": "QEMU boot smoke-test harness",
+      "goal": "QEMU boot smoke-test harness",
+      "accept": [
+        "ops-core/verify.sh qemu-ci-smoke-test exits 0"
+      ],
+      "depends_on": [
+        "rbos-066"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-068",
+      "tier": 2,
+      "layer": 2,
+      "component": "tlb-shootdown-ipi",
+      "title": "Cross-CPU TLB shootdown with batched IPI invalidation",
+      "goal": "Cross-CPU TLB shootdown with batched IPI invalidation",
+      "accept": [
+        "ops-core/verify.sh tlb-shootdown-ipi exits 0"
+      ],
+      "depends_on": [
+        "rbos-067"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-069",
+      "tier": 2,
+      "layer": 2,
+      "component": "ioapic-irq-routing",
+      "title": "IOAPIC redirection table and legacy ISA IRQ routing",
+      "goal": "IOAPIC redirection table and legacy ISA IRQ routing",
+      "accept": [
+        "ops-core/verify.sh ioapic-irq-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-068"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-070",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-spinlock-irqsave",
+      "title": "Ticket spinlocks with IRQ-safe critical sections",
+      "goal": "Ticket spinlocks with IRQ-safe critical sections",
+      "accept": [
+        "ops-core/verify.sh kernel-spinlock-irqsave exits 0"
+      ],
+      "depends_on": [
+        "rbos-069"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-071",
+      "tier": 2,
+      "layer": 3,
+      "component": "kthread-kernel-stacks",
+      "title": "Kernel threads with guarded stacks and joinable lifecycle",
+      "goal": "Kernel threads with guarded stacks and joinable lifecycle",
+      "accept": [
+        "ops-core/verify.sh kthread-kernel-stacks exits 0"
+      ],
+      "depends_on": [
+        "rbos-070"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-072",
+      "tier": 2,
+      "layer": 4,
+      "component": "ahci-sata-driver",
+      "title": "AHCI SATA controller and block-device driver",
+      "goal": "AHCI SATA controller and block-device driver",
+      "accept": [
+        "ops-core/verify.sh ahci-sata-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-071"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-073",
+      "tier": 2,
+      "layer": 4,
+      "component": "e1000-net-driver",
+      "title": "Intel e1000/e1000e PCI network driver with RX/TX rings",
+      "goal": "Intel e1000/e1000e PCI network driver with RX/TX rings",
+      "accept": [
+        "ops-core/verify.sh e1000-net-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-072"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-074",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dcache-pathwalk",
+      "title": "Dentry cache and component-wise VFS path resolution",
+      "goal": "Dentry cache and component-wise VFS path resolution",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-pathwalk exits 0"
+      ],
+      "depends_on": [
+        "rbos-073"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-075",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-mount-namespace",
+      "title": "Per-process mount namespaces and stacked VFS mounts",
+      "goal": "Per-process mount namespaces and stacked VFS mounts",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-namespace exits 0"
+      ],
+      "depends_on": [
+        "rbos-074"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-076",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-posix-libc",
+      "title": "Minimal POSIX libc syscall wrappers and C runtime",
+      "goal": "Minimal POSIX libc syscall wrappers and C runtime",
+      "accept": [
+        "ops-core/verify.sh userland-posix-libc exits 0"
+      ],
+      "depends_on": [
+        "rbos-075"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-077",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-gdbstub-harness",
+      "title": "Deterministic QEMU gdbstub debugging harness",
+      "goal": "Deterministic QEMU gdbstub debugging harness",
+      "accept": [
+        "ops-core/verify.sh qemu-gdbstub-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-076"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-078",
+      "tier": 2,
+      "layer": 1,
+      "component": "boot-multiboot2-entry",
+      "title": "Multiboot2 Entry, Long Mode Transition and Higher-Half Kernel Bootstrap",
+      "goal": "Multiboot2 Entry, Long Mode Transition and Higher-Half Kernel Bootstrap",
+      "accept": [
+        "ops-core/verify.sh boot-multiboot2-entry exits 0"
+      ],
+      "depends_on": [
+        "rbos-077"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-079",
+      "tier": 2,
+      "layer": 1,
+      "component": "irq-vector-dispatch",
+      "title": "IDT Vector Table, Exception Stubs and IRQ Dispatch Framework",
+      "goal": "IDT Vector Table, Exception Stubs and IRQ Dispatch Framework",
+      "accept": [
+        "ops-core/verify.sh irq-vector-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-078"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-080",
+      "tier": 2,
+      "layer": 2,
+      "component": "pmm-zone-buddy-allocator",
+      "title": "Multiboot2 Memory Map Parser and Zone-Aware Buddy Frame Allocator",
+      "goal": "Multiboot2 Memory Map Parser and Zone-Aware Buddy Frame Allocator",
+      "accept": [
+        "ops-core/verify.sh pmm-zone-buddy-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-079"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-081",
+      "tier": 2,
+      "layer": 2,
+      "component": "vm-kernel-address-space",
+      "title": "Four-Level Kernel Page Tables, Physmap and W^X Enforcement",
+      "goal": "Four-Level Kernel Page Tables, Physmap and W^X Enforcement",
+      "accept": [
+        "ops-core/verify.sh vm-kernel-address-space exits 0"
+      ],
+      "depends_on": [
+        "rbos-080"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-082",
+      "tier": 2,
+      "layer": 3,
+      "component": "pci-bar-resource-mapper",
+      "title": "PCI Configuration Scan, BAR Sizing and MMIO Resource Mapping",
+      "goal": "PCI Configuration Scan, BAR Sizing and MMIO Resource Mapping",
+      "accept": [
+        "ops-core/verify.sh pci-bar-resource-mapper exits 0"
+      ],
+      "depends_on": [
+        "rbos-081"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-083",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-blk-request-queue",
+      "title": "Virtio-PCI Block Queue Setup, Sector I/O and Completion Handling",
+      "goal": "Virtio-PCI Block Queue Setup, Sector I/O and Completion Handling",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-request-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-082"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-084",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-superblock-registry",
+      "title": "VFS Superblock, Inode, Dentry and File-Operation Registry",
+      "goal": "VFS Superblock, Inode, Dentry and File-Operation Registry",
+      "accept": [
+        "ops-core/verify.sh vfs-superblock-registry exits 0"
+      ],
+      "depends_on": [
+        "rbos-083"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-085",
+      "tier": 2,
+      "layer": 5,
+      "component": "fat32-readonly-filesystem",
+      "title": "Read-Only FAT32 Filesystem Driver with LFN and Cluster Mapping",
+      "goal": "Read-Only FAT32 Filesystem Driver with LFN and Cluster Mapping",
+      "accept": [
+        "ops-core/verify.sh fat32-readonly-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-084"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-086",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-elf-tls-loader",
+      "title": "ELF64 Userland Loader with TLS, argv/envp and Ring-3 Entry",
+      "goal": "ELF64 Userland Loader with TLS, argv/envp and Ring-3 Entry",
+      "accept": [
+        "ops-core/verify.sh userland-elf-tls-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-085"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-087",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virt-machine-harness",
+      "title": "QEMU q35/virt Boot Harness with Serial Capture and Exit Codes",
+      "goal": "QEMU q35/virt Boot Harness with Serial Capture and Exit Codes",
+      "accept": [
+        "ops-core/verify.sh qemu-virt-machine-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-086"
       ],
       "status": "pending",
       "timeout_min": 120
