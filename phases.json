@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 56,
+  "pending": 74,
   "completed": 29,
   "phases": [
     {
@@ -1479,6 +1479,294 @@
       ],
       "depends_on": [
         "rbos-086"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-088",
+      "tier": 1,
+      "layer": 1,
+      "component": "boot-gdt-idt",
+      "title": "GDT/IDT bring-up",
+      "goal": "GDT/IDT bring-up",
+      "accept": [
+        "ops-core/verify.sh boot-gdt-idt exits 0"
+      ],
+      "depends_on": [
+        "rbos-087"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-089",
+      "tier": 1,
+      "layer": 1,
+      "component": "pmm-bitmap-allocator",
+      "title": "Physical memory bitmap allocator",
+      "goal": "Physical memory bitmap allocator",
+      "accept": [
+        "ops-core/verify.sh pmm-bitmap-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-088"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-090",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-heap-slab",
+      "title": "Kernel slab heap allocator",
+      "goal": "Kernel slab heap allocator",
+      "accept": [
+        "ops-core/verify.sh kernel-heap-slab exits 0"
+      ],
+      "depends_on": [
+        "rbos-089"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-091",
+      "tier": 1,
+      "layer": 2,
+      "component": "acpi-madt-parser",
+      "title": "ACPI MADT discovery",
+      "goal": "ACPI MADT discovery",
+      "accept": [
+        "ops-core/verify.sh acpi-madt-parser exits 0"
+      ],
+      "depends_on": [
+        "rbos-090"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-092",
+      "tier": 1,
+      "layer": 2,
+      "component": "hpet-apic-timer",
+      "title": "HPET/APIC periodic timer",
+      "goal": "HPET/APIC periodic timer",
+      "accept": [
+        "ops-core/verify.sh hpet-apic-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-091"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-093",
+      "tier": 1,
+      "layer": 3,
+      "component": "framebuffer-console",
+      "title": "Framebuffer text console",
+      "goal": "Framebuffer text console",
+      "accept": [
+        "ops-core/verify.sh framebuffer-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-092"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-094",
+      "tier": 2,
+      "layer": 4,
+      "component": "ramfs-filesystem",
+      "title": "In-memory ramfs filesystem",
+      "goal": "In-memory ramfs filesystem",
+      "accept": [
+        "ops-core/verify.sh ramfs-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-093"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-095",
+      "tier": 2,
+      "layer": 4,
+      "component": "process-scheduler-rr",
+      "title": "Round-robin process scheduler",
+      "goal": "Round-robin process scheduler",
+      "accept": [
+        "ops-core/verify.sh process-scheduler-rr exits 0"
+      ],
+      "depends_on": [
+        "rbos-094"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-096",
+      "tier": 1,
+      "layer": 1,
+      "component": "gdt-tss-ring3",
+      "title": "GDT, TSS, and ring-3 segment setup",
+      "goal": "GDT, TSS, and ring-3 segment setup",
+      "accept": [
+        "ops-core/verify.sh gdt-tss-ring3 exits 0"
+      ],
+      "depends_on": [
+        "rbos-095"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-097",
+      "tier": 1,
+      "layer": 1,
+      "component": "idt-exception-framework",
+      "title": "IDT and CPU exception dispatch framework",
+      "goal": "IDT and CPU exception dispatch framework",
+      "accept": [
+        "ops-core/verify.sh idt-exception-framework exits 0"
+      ],
+      "depends_on": [
+        "rbos-096"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-098",
+      "tier": 1,
+      "layer": 1,
+      "component": "pmm-e820-memory-map",
+      "title": "Bootloader E820 memory map ingestion",
+      "goal": "Bootloader E820 memory map ingestion",
+      "accept": [
+        "ops-core/verify.sh pmm-e820-memory-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-097"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-099",
+      "tier": 1,
+      "layer": 2,
+      "component": "paging-higher-half-direct-map",
+      "title": "Higher-half kernel paging and direct physical map",
+      "goal": "Higher-half kernel paging and direct physical map",
+      "accept": [
+        "ops-core/verify.sh paging-higher-half-direct-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-098"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-100",
+      "tier": 2,
+      "layer": 3,
+      "component": "pci-msi-x-interrupts",
+      "title": "PCI MSI-X capability and vector routing",
+      "goal": "PCI MSI-X capability and vector routing",
+      "accept": [
+        "ops-core/verify.sh pci-msi-x-interrupts exits 0"
+      ],
+      "depends_on": [
+        "rbos-099"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-101",
+      "tier": 2,
+      "layer": 3,
+      "component": "virtio-pci-modern-transport",
+      "title": "Modern virtio 1.1 PCI transport core",
+      "goal": "Modern virtio 1.1 PCI transport core",
+      "accept": [
+        "ops-core/verify.sh virtio-pci-modern-transport exits 0"
+      ],
+      "depends_on": [
+        "rbos-100"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-102",
+      "tier": 1,
+      "layer": 4,
+      "component": "block-device-layer",
+      "title": "Generic block device abstraction and request path",
+      "goal": "Generic block device abstraction and request path",
+      "accept": [
+        "ops-core/verify.sh block-device-layer exits 0"
+      ],
+      "depends_on": [
+        "rbos-101"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-103",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-file-descriptor-table",
+      "title": "Per-process file descriptor table and file objects",
+      "goal": "Per-process file descriptor table and file objects",
+      "accept": [
+        "ops-core/verify.sh vfs-file-descriptor-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-102"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-104",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-elf-dynamic-linker",
+      "title": "ELF dynamic linking and shared-library loading",
+      "goal": "ELF dynamic linking and shared-library loading",
+      "accept": [
+        "ops-core/verify.sh userland-elf-dynamic-linker exits 0"
+      ],
+      "depends_on": [
+        "rbos-103"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-105",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-debug-exit-harness",
+      "title": "QEMU isa-debug-exit boot test harness",
+      "goal": "QEMU isa-debug-exit boot test harness",
+      "accept": [
+        "ops-core/verify.sh qemu-debug-exit-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-104"
       ],
       "status": "pending",
       "timeout_min": 120
