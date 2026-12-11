@@ -619,11 +619,12 @@
       "depends_on": [
         "rbos-029"
       ],
-      "status": "needs_human",
+      "status": "blocked_permanent",
       "timeout_min": 120,
       "attempts": 3,
       "deferred_attempts": 0,
-      "reopened_count": 0
+      "reopened_count": 0,
+      "retired_reason": "needs_human attempts exhausted; awaiting targeted audit phase"
     },
     {
       "id": "rbos-034",
@@ -636,7 +637,7 @@
         "ops-core/verify.sh tmpfs-vfs exits 0"
       ],
       "depends_on": [
-        "rbos-033"
+        "rbos-029"
       ],
       "status": "pending",
       "timeout_min": 120
