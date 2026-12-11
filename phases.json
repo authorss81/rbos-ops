@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 74,
+  "pending": 104,
   "completed": 29,
   "phases": [
     {
@@ -1767,6 +1767,486 @@
       ],
       "depends_on": [
         "rbos-104"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-106",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-fpu-sse-context",
+      "title": "x86_64 FPU/SSE state save and restore for context switches",
+      "goal": "x86_64 FPU/SSE state save and restore for context switches",
+      "accept": [
+        "ops-core/verify.sh x86-fpu-sse-context exits 0"
+      ],
+      "depends_on": [
+        "rbos-105"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-107",
+      "tier": 1,
+      "layer": 2,
+      "component": "percpu-page-allocator",
+      "title": "Per-CPU page allocator with magazine caches and zone-aware fallback",
+      "goal": "Per-CPU page allocator with magazine caches and zone-aware fallback",
+      "accept": [
+        "ops-core/verify.sh percpu-page-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-106"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-108",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-cfs-redblack",
+      "title": "CFS-style fair scheduler with red-black runqueue and vruntime accounting",
+      "goal": "CFS-style fair scheduler with red-black runqueue and vruntime accounting",
+      "accept": [
+        "ops-core/verify.sh sched-cfs-redblack exits 0"
+      ],
+      "depends_on": [
+        "rbos-107"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-109",
+      "tier": 2,
+      "layer": 3,
+      "component": "dma-engine-ioport",
+      "title": "Generic DMA engine with IOMMU-safe scatter-gather mapping",
+      "goal": "Generic DMA engine with IOMMU-safe scatter-gather mapping",
+      "accept": [
+        "ops-core/verify.sh dma-engine-ioport exits 0"
+      ],
+      "depends_on": [
+        "rbos-108"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-110",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-scsi-driver",
+      "title": "VirtIO-SCSI HBA with control, event, and per-LUN request queues",
+      "goal": "VirtIO-SCSI HBA with control, event, and per-LUN request queues",
+      "accept": [
+        "ops-core/verify.sh virtio-scsi-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-109"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-111",
+      "tier": 2,
+      "layer": 4,
+      "component": "net-ipv6-stack",
+      "title": "IPv6, ICMPv6, NDP, and dual-stack socket support",
+      "goal": "IPv6, ICMPv6, NDP, and dual-stack socket support",
+      "accept": [
+        "ops-core/verify.sh net-ipv6-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-110"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-112",
+      "tier": 2,
+      "layer": 5,
+      "component": "iso9660-filesystem",
+      "title": "ISO9660/Joliet read-only filesystem with Rock Ridge support",
+      "goal": "ISO9660/Joliet read-only filesystem with Rock Ridge support",
+      "accept": [
+        "ops-core/verify.sh iso9660-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-111"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-113",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-9p-client",
+      "title": "9P2000.L filesystem client for QEMU virtfs host sharing",
+      "goal": "9P2000.L filesystem client for QEMU virtfs host sharing",
+      "accept": [
+        "ops-core/verify.sh vfs-9p-client exits 0"
+      ],
+      "depends_on": [
+        "rbos-112"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-114",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-getty-login",
+      "title": "getty/login session manager with account authentication and accounting",
+      "goal": "getty/login session manager with account authentication and accounting",
+      "accept": [
+        "ops-core/verify.sh userland-getty-login exits 0"
+      ],
+      "depends_on": [
+        "rbos-113"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-115",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-smp-stress-harness",
+      "title": "Deterministic QEMU SMP and fault-injection stress harness",
+      "goal": "Deterministic QEMU SMP and fault-injection stress harness",
+      "accept": [
+        "ops-core/verify.sh qemu-smp-stress-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-114"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-116",
+      "tier": 1,
+      "layer": 1,
+      "component": "pic-8259-remap",
+      "title": "Legacy 8259 PIC Remap, Masking and IRQ Handoff",
+      "goal": "Legacy 8259 PIC Remap, Masking and IRQ Handoff",
+      "accept": [
+        "ops-core/verify.sh pic-8259-remap exits 0"
+      ],
+      "depends_on": [
+        "rbos-115"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-117",
+      "tier": 2,
+      "layer": 2,
+      "component": "pmm-watermark-reclaim",
+      "title": "Physical Frame Watermarks and Background Reclaim",
+      "goal": "Physical Frame Watermarks and Background Reclaim",
+      "accept": [
+        "ops-core/verify.sh pmm-watermark-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-116"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-118",
+      "tier": 2,
+      "layer": 2,
+      "component": "vmm-copy-on-write",
+      "title": "Copy-on-Write Anonymous Page Sharing for fork()",
+      "goal": "Copy-on-Write Anonymous Page Sharing for fork()",
+      "accept": [
+        "ops-core/verify.sh vmm-copy-on-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-117"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-119",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-mutex-pi",
+      "title": "Priority-Inheritance Kernel Mutex",
+      "goal": "Priority-Inheritance Kernel Mutex",
+      "accept": [
+        "ops-core/verify.sh kernel-mutex-pi exits 0"
+      ],
+      "depends_on": [
+        "rbos-118"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-120",
+      "tier": 1,
+      "layer": 3,
+      "component": "ktimer-wheel",
+      "title": "Hierarchical Kernel Timer Wheel",
+      "goal": "Hierarchical Kernel Timer Wheel",
+      "accept": [
+        "ops-core/verify.sh ktimer-wheel exits 0"
+      ],
+      "depends_on": [
+        "rbos-119"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-121",
+      "tier": 2,
+      "layer": 3,
+      "component": "workqueue-deferred",
+      "title": "Deferred Kernel Workqueues",
+      "goal": "Deferred Kernel Workqueues",
+      "accept": [
+        "ops-core/verify.sh workqueue-deferred exits 0"
+      ],
+      "depends_on": [
+        "rbos-120"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-122",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-file-locking",
+      "title": "POSIX Advisory File Locking",
+      "goal": "POSIX Advisory File Locking",
+      "accept": [
+        "ops-core/verify.sh vfs-file-locking exits 0"
+      ],
+      "depends_on": [
+        "rbos-121"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-123",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-devtmpfs",
+      "title": "Device Node Filesystem (devtmpfs)",
+      "goal": "Device Node Filesystem (devtmpfs)",
+      "accept": [
+        "ops-core/verify.sh vfs-devtmpfs exits 0"
+      ],
+      "depends_on": [
+        "rbos-122"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-124",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-coreutils",
+      "title": "Minimal POSIX Coreutils Suite",
+      "goal": "Minimal POSIX Coreutils Suite",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils exits 0"
+      ],
+      "depends_on": [
+        "rbos-123"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-125",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-coverage-harness",
+      "title": "QEMU Boot Coverage and Trace Harness",
+      "goal": "QEMU Boot Coverage and Trace Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-coverage-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-124"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-126",
+      "tier": 2,
+      "layer": 1,
+      "component": "kernel-log-ring-buffer",
+      "title": "Kernel Log Ring Buffer with Serial Console Sink",
+      "goal": "Kernel Log Ring Buffer with Serial Console Sink",
+      "accept": [
+        "ops-core/verify.sh kernel-log-ring-buffer exits 0"
+      ],
+      "depends_on": [
+        "rbos-125"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-127",
+      "tier": 2,
+      "layer": 1,
+      "component": "cpu-cpuid-feature-gate",
+      "title": "CPUID Feature Detection and ISA Capability Gate",
+      "goal": "CPUID Feature Detection and ISA Capability Gate",
+      "accept": [
+        "ops-core/verify.sh cpu-cpuid-feature-gate exits 0"
+      ],
+      "depends_on": [
+        "rbos-126"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-128",
+      "tier": 2,
+      "layer": 2,
+      "component": "pmm-page-refcount",
+      "title": "Physical Page Refcount Map and Copy-Share Lifecycle",
+      "goal": "Physical Page Refcount Map and Copy-Share Lifecycle",
+      "accept": [
+        "ops-core/verify.sh pmm-page-refcount exits 0"
+      ],
+      "depends_on": [
+        "rbos-127"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-129",
+      "tier": 2,
+      "layer": 2,
+      "component": "vmm-ioremap-mmio",
+      "title": "Kernel ioremap for Cache-Disabled MMIO Regions",
+      "goal": "Kernel ioremap for Cache-Disabled MMIO Regions",
+      "accept": [
+        "ops-core/verify.sh vmm-ioremap-mmio exits 0"
+      ],
+      "depends_on": [
+        "rbos-128"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-130",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-tickless-idle",
+      "title": "Tickless Idle Scheduling with Deadline Programming",
+      "goal": "Tickless Idle Scheduling with Deadline Programming",
+      "accept": [
+        "ops-core/verify.sh sched-tickless-idle exits 0"
+      ],
+      "depends_on": [
+        "rbos-129"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-131",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-watchdog-timer",
+      "title": "Per-CPU Watchdog Timer and Hang Diagnostic",
+      "goal": "Per-CPU Watchdog Timer and Hang Diagnostic",
+      "accept": [
+        "ops-core/verify.sh driver-watchdog-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-130"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-132",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-symlink-hardlink",
+      "title": "VFS Symbolic and Hard Link Resolution",
+      "goal": "VFS Symbolic and Hard Link Resolution",
+      "accept": [
+        "ops-core/verify.sh vfs-symlink-hardlink exits 0"
+      ],
+      "depends_on": [
+        "rbos-131"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-133",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ioctl-dispatch",
+      "title": "VFS File-Operation IOCTL Dispatch Layer",
+      "goal": "VFS File-Operation IOCTL Dispatch Layer",
+      "accept": [
+        "ops-core/verify.sh vfs-ioctl-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-132"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-134",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-auxv-stack-builder",
+      "title": "Userland Initial Stack and Auxiliary Vector Builder",
+      "goal": "Userland Initial Stack and Auxiliary Vector Builder",
+      "accept": [
+        "ops-core/verify.sh userland-auxv-stack-builder exits 0"
+      ],
+      "depends_on": [
+        "rbos-133"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-135",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-hotplug-pci-harness",
+      "title": "QEMU PCI Hotplug and Rescan Test Harness",
+      "goal": "QEMU PCI Hotplug and Rescan Test Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-hotplug-pci-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-134"
       ],
       "status": "pending",
       "timeout_min": 120
