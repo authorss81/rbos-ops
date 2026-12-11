@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 157,
+  "pending": 181,
   "completed": 29,
   "phases": [
     {
@@ -599,11 +599,12 @@
       "depends_on": [
         "rbos-029"
       ],
-      "status": "needs_human",
+      "status": "blocked_permanent",
       "timeout_min": 120,
       "attempts": 3,
       "deferred_attempts": 0,
-      "reopened_count": 0
+      "reopened_count": 0,
+      "retired_reason": "needs_human attempts exhausted; awaiting targeted audit phase"
     },
     {
       "id": "rbos-033",
@@ -616,7 +617,7 @@
         "ops-core/verify.sh kpipe-ringbuf exits 0"
       ],
       "depends_on": [
-        "rbos-032"
+        "rbos-029"
       ],
       "status": "pending",
       "timeout_min": 120
@@ -3113,6 +3114,390 @@
       ],
       "depends_on": [
         "rbos-188"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-190",
+      "tier": 2,
+      "layer": 4,
+      "component": "pty-multiplexor",
+      "title": "PTY master/slave multiplexer",
+      "goal": "PTY master/slave multiplexer",
+      "accept": [
+        "ops-core/verify.sh pty-multiplexor exits 0"
+      ],
+      "depends_on": [
+        "rbos-189"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-191",
+      "tier": 1,
+      "layer": 3,
+      "component": "pipe-fifo-ipc",
+      "title": "Pipes and named FIFO IPC",
+      "goal": "Pipes and named FIFO IPC",
+      "accept": [
+        "ops-core/verify.sh pipe-fifo-ipc exits 0"
+      ],
+      "depends_on": [
+        "rbos-190"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-192",
+      "tier": 2,
+      "layer": 4,
+      "component": "unix-domain-sockets",
+      "title": "Unix domain stream sockets",
+      "goal": "Unix domain stream sockets",
+      "accept": [
+        "ops-core/verify.sh unix-domain-sockets exits 0"
+      ],
+      "depends_on": [
+        "rbos-191"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-193",
+      "tier": 1,
+      "layer": 2,
+      "component": "signal-delivery",
+      "title": "POSIX-like signal generation and delivery",
+      "goal": "POSIX-like signal generation and delivery",
+      "accept": [
+        "ops-core/verify.sh signal-delivery exits 0"
+      ],
+      "depends_on": [
+        "rbos-192"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-194",
+      "tier": 2,
+      "layer": 4,
+      "component": "procfs-visibility",
+      "title": "procfs process and system introspection",
+      "goal": "procfs process and system introspection",
+      "accept": [
+        "ops-core/verify.sh procfs-visibility exits 0"
+      ],
+      "depends_on": [
+        "rbos-193"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-195",
+      "tier": 1,
+      "layer": 3,
+      "component": "elf-userland-loader",
+      "title": "ELF64 userland loader",
+      "goal": "ELF64 userland loader",
+      "accept": [
+        "ops-core/verify.sh elf-userland-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-194"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-196",
+      "tier": 2,
+      "layer": 5,
+      "component": "pid1-init-bootstrap",
+      "title": "PID 1 init bootstrap and reaping",
+      "goal": "PID 1 init bootstrap and reaping",
+      "accept": [
+        "ops-core/verify.sh pid1-init-bootstrap exits 0"
+      ],
+      "depends_on": [
+        "rbos-195"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-197",
+      "tier": 1,
+      "layer": 2,
+      "component": "rtc-pit-timekeeping",
+      "title": "PIT/RTC monotonic timekeeping",
+      "goal": "PIT/RTC monotonic timekeeping",
+      "accept": [
+        "ops-core/verify.sh rtc-pit-timekeeping exits 0"
+      ],
+      "depends_on": [
+        "rbos-196"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-198",
+      "tier": 1,
+      "layer": 1,
+      "component": "gdt-idt-descriptor-tables",
+      "title": "Early GDT, IDT, and TSS setup",
+      "goal": "Early GDT, IDT, and TSS setup",
+      "accept": [
+        "ops-core/verify.sh gdt-idt-descriptor-tables exits 0"
+      ],
+      "depends_on": [
+        "rbos-197"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-199",
+      "tier": 1,
+      "layer": 2,
+      "component": "slab-kernel-allocator",
+      "title": "Slab allocator with size-class caches",
+      "goal": "Slab allocator with size-class caches",
+      "accept": [
+        "ops-core/verify.sh slab-kernel-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-198"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-200",
+      "tier": 1,
+      "layer": 4,
+      "component": "serial-console-logging",
+      "title": "16550 UART console and kernel logging",
+      "goal": "16550 UART console and kernel logging",
+      "accept": [
+        "ops-core/verify.sh serial-console-logging exits 0"
+      ],
+      "depends_on": [
+        "rbos-199"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-201",
+      "tier": 1,
+      "layer": 4,
+      "component": "block-device-abstraction",
+      "title": "Generic block device and request layer",
+      "goal": "Generic block device and request layer",
+      "accept": [
+        "ops-core/verify.sh block-device-abstraction exits 0"
+      ],
+      "depends_on": [
+        "rbos-200"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-202",
+      "tier": 2,
+      "layer": 4,
+      "component": "initrd-ramdisk-loader",
+      "title": "Initrd archive loader and ramdisk backend",
+      "goal": "Initrd archive loader and ramdisk backend",
+      "accept": [
+        "ops-core/verify.sh initrd-ramdisk-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-201"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-203",
+      "tier": 1,
+      "layer": 6,
+      "component": "syscall-entry-user-transition",
+      "title": "SYSCALL/SYSRET user transition gate",
+      "goal": "SYSCALL/SYSRET user transition gate",
+      "accept": [
+        "ops-core/verify.sh syscall-entry-user-transition exits 0"
+      ],
+      "depends_on": [
+        "rbos-202"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-204",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-vma-anonymous-mmap",
+      "title": "Anonymous VMA mapping, brk expansion and unmapping",
+      "goal": "Anonymous VMA mapping, brk expansion and unmapping",
+      "accept": [
+        "ops-core/verify.sh mm-vma-anonymous-mmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-203"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-205",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-swap-reclaim",
+      "title": "Swap-backed page reclaim and fault-in",
+      "goal": "Swap-backed page reclaim and fault-in",
+      "accept": [
+        "ops-core/verify.sh mm-swap-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-204"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-206",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-rcu-synchronization",
+      "title": "Sleepable RCU grace periods and deferred reclamation",
+      "goal": "Sleepable RCU grace periods and deferred reclamation",
+      "accept": [
+        "ops-core/verify.sh kernel-rcu-synchronization exits 0"
+      ],
+      "depends_on": [
+        "rbos-205"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-207",
+      "tier": 2,
+      "layer": 3,
+      "component": "ipc-sysv-shared-memory",
+      "title": "System V shared memory segments",
+      "goal": "System V shared memory segments",
+      "accept": [
+        "ops-core/verify.sh ipc-sysv-shared-memory exits 0"
+      ],
+      "depends_on": [
+        "rbos-206"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-208",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-usb-mass-storage",
+      "title": "USB mass storage class driver over xHCI",
+      "goal": "USB mass storage class driver over xHCI",
+      "accept": [
+        "ops-core/verify.sh driver-usb-mass-storage exits 0"
+      ],
+      "depends_on": [
+        "rbos-207"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-209",
+      "tier": 2,
+      "layer": 4,
+      "component": "input-event-subsystem",
+      "title": "Input core with evdev character devices",
+      "goal": "Input core with evdev character devices",
+      "accept": [
+        "ops-core/verify.sh input-event-subsystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-208"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-210",
+      "tier": 2,
+      "layer": 4,
+      "component": "net-udp-datagram-sockets",
+      "title": "UDP/IPv4 datagram socket layer",
+      "goal": "UDP/IPv4 datagram socket layer",
+      "accept": [
+        "ops-core/verify.sh net-udp-datagram-sockets exits 0"
+      ],
+      "depends_on": [
+        "rbos-209"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-211",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-fat32-writable",
+      "title": "Writable FAT32 filesystem support",
+      "goal": "Writable FAT32 filesystem support",
+      "accept": [
+        "ops-core/verify.sh fs-fat32-writable exits 0"
+      ],
+      "depends_on": [
+        "rbos-210"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-212",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-directory-mutations",
+      "title": "VFS directory mutation operations",
+      "goal": "VFS directory mutation operations",
+      "accept": [
+        "ops-core/verify.sh vfs-directory-mutations exits 0"
+      ],
+      "depends_on": [
+        "rbos-211"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-213",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-gpu-harness",
+      "title": "QEMU virtio-gpu scanout and modeset harness",
+      "goal": "QEMU virtio-gpu scanout and modeset harness",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-gpu-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-212"
       ],
       "status": "pending",
       "timeout_min": 120
