@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 133,
+  "pending": 157,
   "completed": 29,
   "phases": [
     {
@@ -2731,6 +2731,390 @@
       ],
       "depends_on": [
         "rbos-164"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-166",
+      "tier": 1,
+      "layer": 1,
+      "component": "early-serial-console",
+      "title": "16550 UART early console and panic output",
+      "goal": "16550 UART early console and panic output",
+      "accept": [
+        "ops-core/verify.sh early-serial-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-165"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-167",
+      "tier": 1,
+      "layer": 1,
+      "component": "acpi-table-parser",
+      "title": "ACPI RSDP/XSDT table discovery and validation",
+      "goal": "ACPI RSDP/XSDT table discovery and validation",
+      "accept": [
+        "ops-core/verify.sh acpi-table-parser exits 0"
+      ],
+      "depends_on": [
+        "rbos-166"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-168",
+      "tier": 1,
+      "layer": 1,
+      "component": "apic-ioapic-interrupts",
+      "title": "Local APIC, IOAPIC routing, and interrupt dispatch",
+      "goal": "Local APIC, IOAPIC routing, and interrupt dispatch",
+      "accept": [
+        "ops-core/verify.sh apic-ioapic-interrupts exits 0"
+      ],
+      "depends_on": [
+        "rbos-167"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-169",
+      "tier": 1,
+      "layer": 1,
+      "component": "hpet-pit-timer",
+      "title": "Monotonic timer from TSC, HPET, and PIT calibration",
+      "goal": "Monotonic timer from TSC, HPET, and PIT calibration",
+      "accept": [
+        "ops-core/verify.sh hpet-pit-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-168"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-170",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-slab-allocator",
+      "title": "Buddy page allocator plus slab caches",
+      "goal": "Buddy page allocator plus slab caches",
+      "accept": [
+        "ops-core/verify.sh kernel-slab-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-169"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-171",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-thread-scheduler",
+      "title": "Preemptive kernel threads and round-robin scheduler",
+      "goal": "Preemptive kernel threads and round-robin scheduler",
+      "accept": [
+        "ops-core/verify.sh kernel-thread-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-170"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-172",
+      "tier": 1,
+      "layer": 3,
+      "component": "syscall-entry-dispatch",
+      "title": "Syscall entry, argument validation, and dispatch table",
+      "goal": "Syscall entry, argument validation, and dispatch table",
+      "accept": [
+        "ops-core/verify.sh syscall-entry-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-171"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-173",
+      "tier": 2,
+      "layer": 4,
+      "component": "elf64-userloader",
+      "title": "ELF64 static executable loader for ring-3",
+      "goal": "ELF64 static executable loader for ring-3",
+      "accept": [
+        "ops-core/verify.sh elf64-userloader exits 0"
+      ],
+      "depends_on": [
+        "rbos-172"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-174",
+      "tier": 2,
+      "layer": 5,
+      "component": "initramfs-ramfs",
+      "title": "Initramfs unpacking and minimal ramfs tree",
+      "goal": "Initramfs unpacking and minimal ramfs tree",
+      "accept": [
+        "ops-core/verify.sh initramfs-ramfs exits 0"
+      ],
+      "depends_on": [
+        "rbos-173"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-175",
+      "tier": 1,
+      "layer": 1,
+      "component": "multiboot2-boot-protocol",
+      "title": "Multiboot2 header parsing and long-mode handoff",
+      "goal": "Multiboot2 header parsing and long-mode handoff",
+      "accept": [
+        "ops-core/verify.sh multiboot2-boot-protocol exits 0"
+      ],
+      "depends_on": [
+        "rbos-174"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-176",
+      "tier": 1,
+      "layer": 1,
+      "component": "cpu-descriptor-tables",
+      "title": "GDT, IDT, TSS, and IST setup",
+      "goal": "GDT, IDT, TSS, and IST setup",
+      "accept": [
+        "ops-core/verify.sh cpu-descriptor-tables exits 0"
+      ],
+      "depends_on": [
+        "rbos-175"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-177",
+      "tier": 1,
+      "layer": 2,
+      "component": "physical-frame-allocator",
+      "title": "Buddy/bitmap physical page allocator",
+      "goal": "Buddy/bitmap physical page allocator",
+      "accept": [
+        "ops-core/verify.sh physical-frame-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-176"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-178",
+      "tier": 1,
+      "layer": 3,
+      "component": "pci-enumeration-config",
+      "title": "PCI bus enumeration and BAR decoding",
+      "goal": "PCI bus enumeration and BAR decoding",
+      "accept": [
+        "ops-core/verify.sh pci-enumeration-config exits 0"
+      ],
+      "depends_on": [
+        "rbos-177"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-179",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-path-resolution",
+      "title": "Path walking with mounts and symlink handling",
+      "goal": "Path walking with mounts and symlink handling",
+      "accept": [
+        "ops-core/verify.sh vfs-path-resolution exits 0"
+      ],
+      "depends_on": [
+        "rbos-178"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-180",
+      "tier": 1,
+      "layer": 5,
+      "component": "tmpfs-dynamic",
+      "title": "Dynamic in-memory tmpfs",
+      "goal": "Dynamic in-memory tmpfs",
+      "accept": [
+        "ops-core/verify.sh tmpfs-dynamic exits 0"
+      ],
+      "depends_on": [
+        "rbos-179"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-181",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-libc-shim",
+      "title": "Minimal userland startup and libc shim",
+      "goal": "Minimal userland startup and libc shim",
+      "accept": [
+        "ops-core/verify.sh userland-libc-shim exits 0"
+      ],
+      "depends_on": [
+        "rbos-180"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-182",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-image-builder",
+      "title": "Reproducible QEMU boot image builder",
+      "goal": "Reproducible QEMU boot image builder",
+      "accept": [
+        "ops-core/verify.sh qemu-image-builder exits 0"
+      ],
+      "depends_on": [
+        "rbos-181"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-183",
+      "tier": 1,
+      "layer": 3,
+      "component": "sched-multilevel-feedback",
+      "title": "Preemptive multilevel feedback scheduler with per-CPU runqueues",
+      "goal": "Preemptive multilevel feedback scheduler with per-CPU runqueues",
+      "accept": [
+        "ops-core/verify.sh sched-multilevel-feedback exits 0"
+      ],
+      "depends_on": [
+        "rbos-182"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-184",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-mutex-rwlock",
+      "title": "Sleeping mutex and reader-writer lock primitives",
+      "goal": "Sleeping mutex and reader-writer lock primitives",
+      "accept": [
+        "ops-core/verify.sh kernel-mutex-rwlock exits 0"
+      ],
+      "depends_on": [
+        "rbos-183"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-185",
+      "tier": 2,
+      "layer": 2,
+      "component": "dma-coherent-allocator",
+      "title": "Coherent and streaming DMA buffer allocator",
+      "goal": "Coherent and streaming DMA buffer allocator",
+      "accept": [
+        "ops-core/verify.sh dma-coherent-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-184"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-186",
+      "tier": 2,
+      "layer": 4,
+      "component": "usb-xhci-hid-keyboard",
+      "title": "xHCI host controller with USB HID keyboard support",
+      "goal": "xHCI host controller with USB HID keyboard support",
+      "accept": [
+        "ops-core/verify.sh usb-xhci-hid-keyboard exits 0"
+      ],
+      "depends_on": [
+        "rbos-185"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-187",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-dentry-inode-cache",
+      "title": "Dentry and inode caches with LRU reclaim",
+      "goal": "Dentry and inode caches with LRU reclaim",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-inode-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-186"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-188",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-poll-select-epoll",
+      "title": "poll/select event multiplexing over VFS file objects",
+      "goal": "poll/select event multiplexing over VFS file objects",
+      "accept": [
+        "ops-core/verify.sh vfs-poll-select-epoll exits 0"
+      ],
+      "depends_on": [
+        "rbos-187"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-189",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-coreutils-shell",
+      "title": "Minimal POSIX shell and coreutils userland",
+      "goal": "Minimal POSIX shell and coreutils userland",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-shell exits 0"
+      ],
+      "depends_on": [
+        "rbos-188"
       ],
       "status": "pending",
       "timeout_min": 120
