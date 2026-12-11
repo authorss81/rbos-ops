@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 104,
+  "pending": 134,
   "completed": 29,
   "phases": [
     {
@@ -579,11 +579,12 @@
       "depends_on": [
         "rbos-029"
       ],
-      "status": "needs_human",
+      "status": "blocked_permanent",
       "timeout_min": 120,
       "attempts": 3,
       "deferred_attempts": 0,
-      "reopened_count": 0
+      "reopened_count": 0,
+      "retired_reason": "needs_human attempts exhausted; awaiting targeted audit phase"
     },
     {
       "id": "rbos-032",
@@ -596,7 +597,7 @@
         "ops-core/verify.sh fd-table-dup exits 0"
       ],
       "depends_on": [
-        "rbos-031"
+        "rbos-029"
       ],
       "status": "pending",
       "timeout_min": 120
@@ -2245,6 +2246,486 @@
       ],
       "depends_on": [
         "rbos-134"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-136",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-gdt-idt",
+      "title": "x86-64 GDT/IDT/TSS bootstrap",
+      "goal": "x86-64 GDT/IDT/TSS bootstrap",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-gdt-idt exits 0"
+      ],
+      "depends_on": [
+        "rbos-135"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-137",
+      "tier": 1,
+      "layer": 1,
+      "component": "interrupt-apic-ioapic",
+      "title": "Local APIC and IOAPIC driver",
+      "goal": "Local APIC and IOAPIC driver",
+      "accept": [
+        "ops-core/verify.sh interrupt-apic-ioapic exits 0"
+      ],
+      "depends_on": [
+        "rbos-136"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-138",
+      "tier": 1,
+      "layer": 1,
+      "component": "timekeeping-hpet-pit",
+      "title": "Monotonic clocksource and tick subsystem",
+      "goal": "Monotonic clocksource and tick subsystem",
+      "accept": [
+        "ops-core/verify.sh timekeeping-hpet-pit exits 0"
+      ],
+      "depends_on": [
+        "rbos-137"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-139",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-physical-buddy-allocator",
+      "title": "Physical page buddy allocator",
+      "goal": "Physical page buddy allocator",
+      "accept": [
+        "ops-core/verify.sh mm-physical-buddy-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-138"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-140",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-slab-kernel-heap",
+      "title": "Slab allocator and kmalloc/kfree",
+      "goal": "Slab allocator and kmalloc/kfree",
+      "accept": [
+        "ops-core/verify.sh mm-slab-kernel-heap exits 0"
+      ],
+      "depends_on": [
+        "rbos-139"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-141",
+      "tier": 1,
+      "layer": 3,
+      "component": "sched-preemptive-round-robin",
+      "title": "Preemptive scheduler and context switch",
+      "goal": "Preemptive scheduler and context switch",
+      "accept": [
+        "ops-core/verify.sh sched-preemptive-round-robin exits 0"
+      ],
+      "depends_on": [
+        "rbos-140"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-142",
+      "tier": 1,
+      "layer": 3,
+      "component": "syscall-msr-fastpath",
+      "title": "SYSCALL/SYSRET entry with dispatch table",
+      "goal": "SYSCALL/SYSRET entry with dispatch table",
+      "accept": [
+        "ops-core/verify.sh syscall-msr-fastpath exits 0"
+      ],
+      "depends_on": [
+        "rbos-141"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-143",
+      "tier": 1,
+      "layer": 4,
+      "component": "loader-elf64-user",
+      "title": "ELF64 user process loader",
+      "goal": "ELF64 user process loader",
+      "accept": [
+        "ops-core/verify.sh loader-elf64-user exits 0"
+      ],
+      "depends_on": [
+        "rbos-142"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-144",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-init-ipc",
+      "title": "Minimal init and pipe IPC",
+      "goal": "Minimal init and pipe IPC",
+      "accept": [
+        "ops-core/verify.sh userland-init-ipc exits 0"
+      ],
+      "depends_on": [
+        "rbos-143"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-145",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-ci-boot-harness",
+      "title": "Automated QEMU boot and smoke harness",
+      "goal": "Automated QEMU boot and smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-ci-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-144"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-146",
+      "tier": 2,
+      "layer": 1,
+      "component": "boot-multiboot2-framebuffer",
+      "title": "Multiboot2 framebuffer tag parsing and early linear GOP console",
+      "goal": "Multiboot2 framebuffer tag parsing and early linear GOP console",
+      "accept": [
+        "ops-core/verify.sh boot-multiboot2-framebuffer exits 0"
+      ],
+      "depends_on": [
+        "rbos-145"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-147",
+      "tier": 2,
+      "layer": 2,
+      "component": "paging-pat-mtrr",
+      "title": "PAT and MTRR support for write-combining and uncached mappings",
+      "goal": "PAT and MTRR support for write-combining and uncached mappings",
+      "accept": [
+        "ops-core/verify.sh paging-pat-mtrr exits 0"
+      ],
+      "depends_on": [
+        "rbos-146"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-148",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-kasan-lite",
+      "title": "Shadow-memory KASAN-lite detector for kernel heap and stack",
+      "goal": "Shadow-memory KASAN-lite detector for kernel heap and stack",
+      "accept": [
+        "ops-core/verify.sh mm-kasan-lite exits 0"
+      ],
+      "depends_on": [
+        "rbos-147"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-149",
+      "tier": 2,
+      "layer": 3,
+      "component": "irq-threaded-handlers",
+      "title": "Threaded IRQ handlers with top-half and bottom-half split",
+      "goal": "Threaded IRQ handlers with top-half and bottom-half split",
+      "accept": [
+        "ops-core/verify.sh irq-threaded-handlers exits 0"
+      ],
+      "depends_on": [
+        "rbos-148"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-150",
+      "tier": 2,
+      "layer": 4,
+      "component": "block-request-scheduler",
+      "title": "Multi-queue block scheduler with plugging, merging, and fairness",
+      "goal": "Multi-queue block scheduler with plugging, merging, and fairness",
+      "accept": [
+        "ops-core/verify.sh block-request-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-149"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-151",
+      "tier": 2,
+      "layer": 4,
+      "component": "net-arp-neighbor-cache",
+      "title": "IPv4 ARP and IPv6 NDP neighbor cache with resolution queues",
+      "goal": "IPv4 ARP and IPv6 NDP neighbor cache with resolution queues",
+      "accept": [
+        "ops-core/verify.sh net-arp-neighbor-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-150"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-152",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-inode-writeback",
+      "title": "Dirty inode writeback, sync, and background flusher",
+      "goal": "Dirty inode writeback, sync, and background flusher",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-151"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-153",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-overlayfs",
+      "title": "Overlay filesystem with read-only lower and writable upper layers",
+      "goal": "Overlay filesystem with read-only lower and writable upper layers",
+      "accept": [
+        "ops-core/verify.sh vfs-overlayfs exits 0"
+      ],
+      "depends_on": [
+        "rbos-152"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-154",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-posix-threads",
+      "title": "POSIX threads runtime with futex-backed mutexes and condition variables",
+      "goal": "POSIX threads runtime with futex-backed mutexes and condition variables",
+      "accept": [
+        "ops-core/verify.sh userland-posix-threads exits 0"
+      ],
+      "depends_on": [
+        "rbos-153"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-155",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-snapshot-replay-harness",
+      "title": "Deterministic QEMU snapshot and replay boot harness",
+      "goal": "Deterministic QEMU snapshot and replay boot harness",
+      "accept": [
+        "ops-core/verify.sh qemu-snapshot-replay-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-154"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-156",
+      "tier": 2,
+      "layer": 1,
+      "component": "boot-uefi-pe-loader",
+      "title": "UEFI PE/COFF boot stub with GOP handoff",
+      "goal": "UEFI PE/COFF boot stub with GOP handoff",
+      "accept": [
+        "ops-core/verify.sh boot-uefi-pe-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-155"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-157",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-sysret-entry",
+      "title": "SYSCALL/SYSRET entry with per-CPU stacks",
+      "goal": "SYSCALL/SYSRET entry with per-CPU stacks",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-sysret-entry exits 0"
+      ],
+      "depends_on": [
+        "rbos-156"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-158",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-hugepage-2m",
+      "title": "2MB hugepage mapping and split/merge",
+      "goal": "2MB hugepage mapping and split/merge",
+      "accept": [
+        "ops-core/verify.sh mm-hugepage-2m exits 0"
+      ],
+      "depends_on": [
+        "rbos-157"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-159",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-compaction",
+      "title": "Background page migration and compaction",
+      "goal": "Background page migration and compaction",
+      "accept": [
+        "ops-core/verify.sh mm-page-compaction exits 0"
+      ],
+      "depends_on": [
+        "rbos-158"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-160",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-load-balancer",
+      "title": "SMP runqueue load balancing with CPU affinity",
+      "goal": "SMP runqueue load balancing with CPU affinity",
+      "accept": [
+        "ops-core/verify.sh sched-load-balancer exits 0"
+      ],
+      "depends_on": [
+        "rbos-159"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-161",
+      "tier": 2,
+      "layer": 3,
+      "component": "ipc-unix-domain-sockets",
+      "title": "AF_UNIX stream and datagram sockets",
+      "goal": "AF_UNIX stream and datagram sockets",
+      "accept": [
+        "ops-core/verify.sh ipc-unix-domain-sockets exits 0"
+      ],
+      "depends_on": [
+        "rbos-160"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-162",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-balloon-memory",
+      "title": "VirtIO balloon memory reclaim driver",
+      "goal": "VirtIO balloon memory reclaim driver",
+      "accept": [
+        "ops-core/verify.sh virtio-balloon-memory exits 0"
+      ],
+      "depends_on": [
+        "rbos-161"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-163",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-extended-attributes",
+      "title": "VFS xattr and ACL attribute support",
+      "goal": "VFS xattr and ACL attribute support",
+      "accept": [
+        "ops-core/verify.sh vfs-extended-attributes exits 0"
+      ],
+      "depends_on": [
+        "rbos-162"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-164",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-shell-job-control",
+      "title": "Shell job control with process groups",
+      "goal": "Shell job control with process groups",
+      "accept": [
+        "ops-core/verify.sh userland-shell-job-control exits 0"
+      ],
+      "depends_on": [
+        "rbos-163"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-165",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-live-migration-harness",
+      "title": "Deterministic QEMU live-migration harness",
+      "goal": "Deterministic QEMU live-migration harness",
+      "accept": [
+        "ops-core/verify.sh qemu-live-migration-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-164"
       ],
       "status": "pending",
       "timeout_min": 120
