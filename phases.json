@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 308,
+  "pending": 333,
   "completed": 29,
   "phases": [
     {
@@ -5510,6 +5510,406 @@
       ],
       "depends_on": [
         "rbos-337"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-339",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-debugreg-hw-breakpoints",
+      "title": "x86-64 Debug Registers and Hardware Breakpoint/ Watchpoint Support",
+      "goal": "x86-64 Debug Registers and Hardware Breakpoint/ Watchpoint Support",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-debugreg-hw-breakpoints exits 0"
+      ],
+      "depends_on": [
+        "rbos-338"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-340",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-memblock-early-allocator",
+      "title": "Early Memblock Physical Memory Reservation and Handoff",
+      "goal": "Early Memblock Physical Memory Reservation and Handoff",
+      "accept": [
+        "ops-core/verify.sh mm-memblock-early-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-339"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-341",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-zsmalloc-pool",
+      "title": "Zsmalloc Compressed Object Pool with Page Mapping",
+      "goal": "Zsmalloc Compressed Object Pool with Page Mapping",
+      "accept": [
+        "ops-core/verify.sh mm-zsmalloc-pool exits 0"
+      ],
+      "depends_on": [
+        "rbos-340"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-342",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-irq-affinity",
+      "title": "IRQ Affinity Control and Per-CPU Interrupt Balancing",
+      "goal": "IRQ Affinity Control and Per-CPU Interrupt Balancing",
+      "accept": [
+        "ops-core/verify.sh kernel-irq-affinity exits 0"
+      ],
+      "depends_on": [
+        "rbos-341"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-343",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-admin-queue",
+      "title": "NVMe Admin Queue, Identify and Feature Management",
+      "goal": "NVMe Admin Queue, Identify and Feature Management",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-admin-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-342"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-344",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-pvpanic",
+      "title": "QEMU pvpanic Device for Guest Panic Notification",
+      "goal": "QEMU pvpanic Device for Guest Panic Notification",
+      "accept": [
+        "ops-core/verify.sh driver-pvpanic exits 0"
+      ],
+      "depends_on": [
+        "rbos-343"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-345",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fscrypt-encryption",
+      "title": "Per-File Content Encryption with fscrypt Key Management",
+      "goal": "Per-File Content Encryption with fscrypt Key Management",
+      "accept": [
+        "ops-core/verify.sh vfs-fscrypt-encryption exits 0"
+      ],
+      "depends_on": [
+        "rbos-344"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-346",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-debugfs",
+      "title": "debugfs Pseudo-Filesystem for Kernel Debug Interfaces",
+      "goal": "debugfs Pseudo-Filesystem for Kernel Debug Interfaces",
+      "accept": [
+        "ops-core/verify.sh vfs-debugfs exits 0"
+      ],
+      "depends_on": [
+        "rbos-345"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-347",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-syslogd",
+      "title": "Userland Syslog Daemon with /dev/log and Persistent Logging",
+      "goal": "Userland Syslog Daemon with /dev/log and Persistent Logging",
+      "accept": [
+        "ops-core/verify.sh userland-syslogd exits 0"
+      ],
+      "depends_on": [
+        "rbos-346"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-348",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-microvm-harness",
+      "title": "QEMU microvm Machine Boot and Minimal Device Harness",
+      "goal": "QEMU microvm Machine Boot and Minimal Device Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-microvm-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-347"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-349",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-syscall-fastpath",
+      "title": "x86-64 SYSCALL/SYSRET fast path",
+      "goal": "x86-64 SYSCALL/SYSRET fast path",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-syscall-fastpath exits 0"
+      ],
+      "depends_on": [
+        "rbos-348"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-350",
+      "tier": 1,
+      "layer": 1,
+      "component": "mm-slab-allocator-hardening",
+      "title": "Slab allocator with redzones and poisoning",
+      "goal": "Slab allocator with redzones and poisoning",
+      "accept": [
+        "ops-core/verify.sh mm-slab-allocator-hardening exits 0"
+      ],
+      "depends_on": [
+        "rbos-349"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-351",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-timer-wheel",
+      "title": "Hierarchical timer wheel and per-CPU clockevents",
+      "goal": "Hierarchical timer wheel and per-CPU clockevents",
+      "accept": [
+        "ops-core/verify.sh kernel-timer-wheel exits 0"
+      ],
+      "depends_on": [
+        "rbos-350"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-352",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-workqueue-concurrency",
+      "title": "Multi-threaded workqueue with flush semantics",
+      "goal": "Multi-threaded workqueue with flush semantics",
+      "accept": [
+        "ops-core/verify.sh kernel-workqueue-concurrency exits 0"
+      ],
+      "depends_on": [
+        "rbos-351"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-353",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-uart-16550",
+      "title": "16550 UART driver with IRQ-driven console",
+      "goal": "16550 UART driver with IRQ-driven console",
+      "accept": [
+        "ops-core/verify.sh driver-uart-16550 exits 0"
+      ],
+      "depends_on": [
+        "rbos-352"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-354",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-fanotify",
+      "title": "fanotify file-event notification",
+      "goal": "fanotify file-event notification",
+      "accept": [
+        "ops-core/verify.sh vfs-fanotify exits 0"
+      ],
+      "depends_on": [
+        "rbos-353"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-355",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-ci-boot-matrix",
+      "title": "QEMU boot and smoke-test matrix",
+      "goal": "QEMU boot and smoke-test matrix",
+      "accept": [
+        "ops-core/verify.sh qemu-ci-boot-matrix exits 0"
+      ],
+      "depends_on": [
+        "rbos-354"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-356",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-gdt-idt-tss",
+      "title": "x86-64 GDT, IDT, and TSS privilege setup",
+      "goal": "x86-64 GDT, IDT, and TSS privilege setup",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-gdt-idt-tss exits 0"
+      ],
+      "depends_on": [
+        "rbos-355"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-357",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-local-apic-timer",
+      "title": "Local APIC and periodic timer interrupt source",
+      "goal": "Local APIC and periodic timer interrupt source",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-local-apic-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-356"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-358",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-physical-frame-allocator",
+      "title": "Buddy physical frame allocator over E820 memory map",
+      "goal": "Buddy physical frame allocator over E820 memory map",
+      "accept": [
+        "ops-core/verify.sh mm-physical-frame-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-357"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-359",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-kernel-heap-kmalloc",
+      "title": "Kernel heap with kmalloc/kfree and slab-backed caches",
+      "goal": "Kernel heap with kmalloc/kfree and slab-backed caches",
+      "accept": [
+        "ops-core/verify.sh mm-kernel-heap-kmalloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-358"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-360",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-preemptive-scheduler",
+      "title": "Preemptive round-robin thread scheduler",
+      "goal": "Preemptive round-robin thread scheduler",
+      "accept": [
+        "ops-core/verify.sh kernel-preemptive-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-359"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-361",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-syscall-dispatch-table",
+      "title": "Syscall entry, dispatch table, and user pointer validation",
+      "goal": "Syscall entry, dispatch table, and user pointer validation",
+      "accept": [
+        "ops-core/verify.sh kernel-syscall-dispatch-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-360"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-362",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-pci-enumeration",
+      "title": "PCI bus enumeration and BAR mapping",
+      "goal": "PCI bus enumeration and BAR mapping",
+      "accept": [
+        "ops-core/verify.sh driver-pci-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-361"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-363",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-init-shell",
+      "title": "Userland init and minimal interactive shell",
+      "goal": "Userland init and minimal interactive shell",
+      "accept": [
+        "ops-core/verify.sh userland-init-shell exits 0"
+      ],
+      "depends_on": [
+        "rbos-362"
       ],
       "status": "pending",
       "timeout_min": 120
