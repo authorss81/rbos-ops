@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 333,
+  "pending": 360,
   "completed": 29,
   "phases": [
     {
@@ -5910,6 +5910,438 @@
       ],
       "depends_on": [
         "rbos-362"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-364",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-ist-stacks",
+      "title": "Per-CPU Interrupt Stack Table for #DF, NMI, MCE, and #DB",
+      "goal": "Per-CPU Interrupt Stack Table for #DF, NMI, MCE, and #DB",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-ist-stacks exits 0"
+      ],
+      "depends_on": [
+        "rbos-363"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-365",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-table-reclaim",
+      "title": "Page-table teardown and intermediate-table reclaim",
+      "goal": "Page-table teardown and intermediate-table reclaim",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-364"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-366",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-rt-bandwidth-throttle",
+      "title": "Real-time bandwidth throttling and runtime accounting",
+      "goal": "Real-time bandwidth throttling and runtime accounting",
+      "accept": [
+        "ops-core/verify.sh sched-rt-bandwidth-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-365"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-367",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-fw-cfg-qemu",
+      "title": "QEMU fw_cfg DMA driver for boot metadata",
+      "goal": "QEMU fw_cfg DMA driver for boot metadata",
+      "accept": [
+        "ops-core/verify.sh driver-fw-cfg-qemu exits 0"
+      ],
+      "depends_on": [
+        "rbos-366"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-368",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-mem-hotplug",
+      "title": "VirtIO-MEM pluggable memory device driver",
+      "goal": "VirtIO-MEM pluggable memory device driver",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-mem-hotplug exits 0"
+      ],
+      "depends_on": [
+        "rbos-367"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-369",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-statx-metadata",
+      "title": "statx(2) extended metadata and mount identity",
+      "goal": "statx(2) extended metadata and mount identity",
+      "accept": [
+        "ops-core/verify.sh vfs-statx-metadata exits 0"
+      ],
+      "depends_on": [
+        "rbos-368"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-370",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-openat2-resolve",
+      "title": "openat2(2) RESOLVE_* path-resolution flags",
+      "goal": "openat2(2) RESOLVE_* path-resolution flags",
+      "accept": [
+        "ops-core/verify.sh vfs-openat2-resolve exits 0"
+      ],
+      "depends_on": [
+        "rbos-369"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-371",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-mount-propagation",
+      "title": "Mount propagation groups and peer event forwarding",
+      "goal": "Mount propagation groups and peer event forwarding",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-propagation exits 0"
+      ],
+      "depends_on": [
+        "rbos-370"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-372",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-coredump-notes",
+      "title": "ELF core dumps with NT_PRSTATUS and NT_FILE notes",
+      "goal": "ELF core dumps with NT_PRSTATUS and NT_FILE notes",
+      "accept": [
+        "ops-core/verify.sh userland-coredump-notes exits 0"
+      ],
+      "depends_on": [
+        "rbos-371"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-373",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-mem-hotplug-harness",
+      "title": "Deterministic QEMU virtio-mem hotplug harness",
+      "goal": "Deterministic QEMU virtio-mem hotplug harness",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-mem-hotplug-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-372"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-374",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-speculation-mitigations",
+      "title": "x86-64 Speculation Mitigations: Retpoline, IBRS/STIBP/SSBD & CPU Feature Gating",
+      "goal": "x86-64 Speculation Mitigations: Retpoline, IBRS/STIBP/SSBD & CPU Feature Gating",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-speculation-mitigations exits 0"
+      ],
+      "depends_on": [
+        "rbos-373"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-375",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-khugepaged-thp",
+      "title": "Transparent Huge Pages: khugepaged Collapse, 2MB Faults & Shrinker",
+      "goal": "Transparent Huge Pages: khugepaged Collapse, 2MB Faults & Shrinker",
+      "accept": [
+        "ops-core/verify.sh mm-khugepaged-thp exits 0"
+      ],
+      "depends_on": [
+        "rbos-374"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-376",
+      "tier": 1,
+      "layer": 3,
+      "component": "ipc-posix-message-queues",
+      "title": "POSIX Message Queues: mq_open/mq_send/mq_receive with mqueuefs",
+      "goal": "POSIX Message Queues: mq_open/mq_send/mq_receive with mqueuefs",
+      "accept": [
+        "ops-core/verify.sh ipc-posix-message-queues exits 0"
+      ],
+      "depends_on": [
+        "rbos-375"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-377",
+      "tier": 1,
+      "layer": 3,
+      "component": "ipc-sysv-semaphores",
+      "title": "SysV Semaphores: semget/semop/semctl with SEM_UNDO and Blocking",
+      "goal": "SysV Semaphores: semget/semop/semctl with SEM_UNDO and Blocking",
+      "accept": [
+        "ops-core/verify.sh ipc-sysv-semaphores exits 0"
+      ],
+      "depends_on": [
+        "rbos-376"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-378",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-sdhci-emmc",
+      "title": "SDHCI/eMMC Block Driver with ADMA2, Card Init & Read/Write Path",
+      "goal": "SDHCI/eMMC Block Driver with ADMA2, Card Init & Read/Write Path",
+      "accept": [
+        "ops-core/verify.sh driver-sdhci-emmc exits 0"
+      ],
+      "depends_on": [
+        "rbos-377"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-379",
+      "tier": 2,
+      "layer": 4,
+      "component": "net-napi-polling",
+      "title": "NAPI/softirq Packet Polling with Budgets, GRO & Backpressure",
+      "goal": "NAPI/softirq Packet Polling with Budgets, GRO & Backpressure",
+      "accept": [
+        "ops-core/verify.sh net-napi-polling exits 0"
+      ],
+      "depends_on": [
+        "rbos-378"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-380",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-direct-io",
+      "title": "O_DIRECT Direct I/O Path: Bypass Page Cache with Alignment Checks",
+      "goal": "O_DIRECT Direct I/O Path: Bypass Page Cache with Alignment Checks",
+      "accept": [
+        "ops-core/verify.sh vfs-direct-io exits 0"
+      ],
+      "depends_on": [
+        "rbos-379"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-381",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-f2fs-readonly",
+      "title": "F2FS Read-Only Driver: Superblock, NAT/SIT Parsing & File Reads",
+      "goal": "F2FS Read-Only Driver: Superblock, NAT/SIT Parsing & File Reads",
+      "accept": [
+        "ops-core/verify.sh fs-f2fs-readonly exits 0"
+      ],
+      "depends_on": [
+        "rbos-380"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-382",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-auditd",
+      "title": "Userland Audit Daemon: Rule Evaluation, Netlink Events & Persistent Log",
+      "goal": "Userland Audit Daemon: Rule Evaluation, Netlink Events & Persistent Log",
+      "accept": [
+        "ops-core/verify.sh userland-auditd exits 0"
+      ],
+      "depends_on": [
+        "rbos-381"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-383",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-nvme-harness",
+      "title": "QEMU NVMe Boot Harness: Namespace, I/O Queue & Data Integrity Checks",
+      "goal": "QEMU NVMe Boot Harness: Namespace, I/O Queue & Data Integrity Checks",
+      "accept": [
+        "ops-core/verify.sh qemu-nvme-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-382"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-384",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-boot-multiboot2",
+      "title": "Multiboot2 boot and higher-half entry",
+      "goal": "Multiboot2 boot and higher-half entry",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-boot-multiboot2 exits 0"
+      ],
+      "depends_on": [
+        "rbos-383"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-385",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-vma-map",
+      "title": "Virtual memory area descriptor tree",
+      "goal": "Virtual memory area descriptor tree",
+      "accept": [
+        "ops-core/verify.sh mm-vma-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-384"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-386",
+      "tier": 1,
+      "layer": 3,
+      "component": "sched-cfs-fair-scheduler",
+      "title": "Fair scheduler with red-black runqueues",
+      "goal": "Fair scheduler with red-black runqueues",
+      "accept": [
+        "ops-core/verify.sh sched-cfs-fair-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-385"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-387",
+      "tier": 1,
+      "layer": 3,
+      "component": "ipc-pipe-ring-buffer",
+      "title": "Anonymous pipe with ring buffer and blocking IO",
+      "goal": "Anonymous pipe with ring buffer and blocking IO",
+      "accept": [
+        "ops-core/verify.sh ipc-pipe-ring-buffer exits 0"
+      ],
+      "depends_on": [
+        "rbos-386"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-388",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-dentry-cache",
+      "title": "Dentry and inode cache with LRU reclaim",
+      "goal": "Dentry and inode cache with LRU reclaim",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-387"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-389",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-ext2-write",
+      "title": "ext2 write support with journal-free consistency",
+      "goal": "ext2 write support with journal-free consistency",
+      "accept": [
+        "ops-core/verify.sh fs-ext2-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-388"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-390",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-init-rc",
+      "title": "PID 1 init with service supervision",
+      "goal": "PID 1 init with service supervision",
+      "accept": [
+        "ops-core/verify.sh userland-init-rc exits 0"
+      ],
+      "depends_on": [
+        "rbos-389"
       ],
       "status": "pending",
       "timeout_min": 120
