@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 212,
+  "pending": 242,
   "completed": 29,
   "phases": [
     {
@@ -3968,6 +3968,486 @@
       ],
       "depends_on": [
         "rbos-241"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-243",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-fsgsbase",
+      "title": "x86-64 FSGSBASE User Segment Base Access",
+      "goal": "x86-64 FSGSBASE User Segment Base Access",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-fsgsbase exits 0"
+      ],
+      "depends_on": [
+        "rbos-242"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-244",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-file-backed-mmap",
+      "title": "File-Backed mmap with Page Cache Population",
+      "goal": "File-Backed mmap with Page Cache Population",
+      "accept": [
+        "ops-core/verify.sh mm-file-backed-mmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-243"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-245",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-real-time-fifo",
+      "title": "SCHED_FIFO/SCHED_RR Real-Time Scheduling Classes",
+      "goal": "SCHED_FIFO/SCHED_RR Real-Time Scheduling Classes",
+      "accept": [
+        "ops-core/verify.sh sched-real-time-fifo exits 0"
+      ],
+      "depends_on": [
+        "rbos-244"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-246",
+      "tier": 2,
+      "layer": 3,
+      "component": "ipc-eventfd-timerfd",
+      "title": "eventfd and timerfd Descriptor IPC Primitives",
+      "goal": "eventfd and timerfd Descriptor IPC Primitives",
+      "accept": [
+        "ops-core/verify.sh ipc-eventfd-timerfd exits 0"
+      ],
+      "depends_on": [
+        "rbos-245"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-247",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-i2c-hid-touchpad",
+      "title": "I2C-HID Touchpad Driver with Input Events",
+      "goal": "I2C-HID Touchpad Driver with Input Events",
+      "accept": [
+        "ops-core/verify.sh driver-i2c-hid-touchpad exits 0"
+      ],
+      "depends_on": [
+        "rbos-246"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-248",
+      "tier": 2,
+      "layer": 4,
+      "component": "net-dhcp-client",
+      "title": "DHCPv4 Client for IPv4 Autoconfiguration",
+      "goal": "DHCPv4 Client for IPv4 Autoconfiguration",
+      "accept": [
+        "ops-core/verify.sh net-dhcp-client exits 0"
+      ],
+      "depends_on": [
+        "rbos-247"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-249",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-ext4-journal-recovery",
+      "title": "ext4 Journal (JBD2) Replay and Recovery",
+      "goal": "ext4 Journal (JBD2) Replay and Recovery",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-journal-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-248"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-250",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-inotify-watch",
+      "title": "inotify Watch and Event Notification VFS Hooks",
+      "goal": "inotify Watch and Event Notification VFS Hooks",
+      "accept": [
+        "ops-core/verify.sh vfs-inotify-watch exits 0"
+      ],
+      "depends_on": [
+        "rbos-249"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-251",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-network-manager",
+      "title": "Userland Network Configuration Manager",
+      "goal": "Userland Network Configuration Manager",
+      "accept": [
+        "ops-core/verify.sh userland-network-manager exits 0"
+      ],
+      "depends_on": [
+        "rbos-250"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-252",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-firmware-ovmf-boot",
+      "title": "QEMU OVMF UEFI Boot Harness",
+      "goal": "QEMU OVMF UEFI Boot Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-firmware-ovmf-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-251"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-253",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-smap-smep",
+      "title": "SMAP/SMEP supervisor access hardening for kernel uaccess",
+      "goal": "SMAP/SMEP supervisor access hardening for kernel uaccess",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-smap-smep exits 0"
+      ],
+      "depends_on": [
+        "rbos-252"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-254",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-tsc-deadline",
+      "title": "Invariant TSC calibration and TSC-deadline one-shot timer",
+      "goal": "Invariant TSC calibration and TSC-deadline one-shot timer",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-tsc-deadline exits 0"
+      ],
+      "depends_on": [
+        "rbos-253"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-255",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-poison-guard",
+      "title": "Page allocator poisoning and use-after-free detection",
+      "goal": "Page allocator poisoning and use-after-free detection",
+      "accept": [
+        "ops-core/verify.sh mm-page-poison-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-254"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-256",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-zswap-compressed-swap",
+      "title": "Compressed swap cache with LRU-bounded zswap pool",
+      "goal": "Compressed swap cache with LRU-bounded zswap pool",
+      "accept": [
+        "ops-core/verify.sh mm-zswap-compressed-swap exits 0"
+      ],
+      "depends_on": [
+        "rbos-255"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-257",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-nohz-full-isolation",
+      "title": "Full dynticks CPU isolation for dedicated real-time cores",
+      "goal": "Full dynticks CPU isolation for dedicated real-time cores",
+      "accept": [
+        "ops-core/verify.sh sched-nohz-full-isolation exits 0"
+      ],
+      "depends_on": [
+        "rbos-256"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-258",
+      "tier": 1,
+      "layer": 3,
+      "component": "ipc-signalfd",
+      "title": "signalfd(2) signal-to-file-descriptor delivery",
+      "goal": "signalfd(2) signal-to-file-descriptor delivery",
+      "accept": [
+        "ops-core/verify.sh ipc-signalfd exits 0"
+      ],
+      "depends_on": [
+        "rbos-257"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-259",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-vsock",
+      "title": "VirtIO-vsock host-guest socket transport driver",
+      "goal": "VirtIO-vsock host-guest socket transport driver",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-vsock exits 0"
+      ],
+      "depends_on": [
+        "rbos-258"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-260",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-fallocate-punch-hole",
+      "title": "VFS fallocate(2) allocation and hole punching",
+      "goal": "VFS fallocate(2) allocation and hole punching",
+      "accept": [
+        "ops-core/verify.sh vfs-fallocate-punch-hole exits 0"
+      ],
+      "depends_on": [
+        "rbos-259"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-261",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-udev-device-manager",
+      "title": "Userland device manager with hotplug rules and devtmpfs nodes",
+      "goal": "Userland device manager with hotplug rules and devtmpfs nodes",
+      "accept": [
+        "ops-core/verify.sh userland-udev-device-manager exits 0"
+      ],
+      "depends_on": [
+        "rbos-260"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-262",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-blkdebug-fault-harness",
+      "title": "QEMU blkdebug disk fault-injection boot harness",
+      "goal": "QEMU blkdebug disk fault-injection boot harness",
+      "accept": [
+        "ops-core/verify.sh qemu-blkdebug-fault-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-261"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-263",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-pku-protection-keys",
+      "title": "x86-64 PKU: Protection Key Allocation, PKRU Context Switch & WRPKRU Faults",
+      "goal": "x86-64 PKU: Protection Key Allocation, PKRU Context Switch & WRPKRU Faults",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-pku-protection-keys exits 0"
+      ],
+      "depends_on": [
+        "rbos-262"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-264",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-memory-hotplug-acpi",
+      "title": "ACPI Memory Device Hotplug: Block Online/Offline, Memmap & Zone Updates",
+      "goal": "ACPI Memory Device Hotplug: Block Online/Offline, Memmap & Zone Updates",
+      "accept": [
+        "ops-core/verify.sh mm-memory-hotplug-acpi exits 0"
+      ],
+      "depends_on": [
+        "rbos-263"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-265",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-cpu-affinity-cpuset",
+      "title": "CPU Affinity & Cpuset Partitions with Scheduler Migration Hooks",
+      "goal": "CPU Affinity & Cpuset Partitions with Scheduler Migration Hooks",
+      "accept": [
+        "ops-core/verify.sh sched-cpu-affinity-cpuset exits 0"
+      ],
+      "depends_on": [
+        "rbos-264"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-266",
+      "tier": 2,
+      "layer": 3,
+      "component": "ipc-sysv-message-queues",
+      "title": "SysV Message Queues: msgget/msgsnd/msgrcv with Bounded Blocking Semantics",
+      "goal": "SysV Message Queues: msgget/msgsnd/msgrcv with Bounded Blocking Semantics",
+      "accept": [
+        "ops-core/verify.sh ipc-sysv-message-queues exits 0"
+      ],
+      "depends_on": [
+        "rbos-265"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-267",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-usb-hub-enumeration",
+      "title": "USB Hub Enumeration: Tier Topology, Port Power/Reset & Device Removal",
+      "goal": "USB Hub Enumeration: Tier Topology, Port Power/Reset & Device Removal",
+      "accept": [
+        "ops-core/verify.sh driver-usb-hub-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-266"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-268",
+      "tier": 2,
+      "layer": 4,
+      "component": "net-ipv4-fragment-reassembly",
+      "title": "IPv4 Fragmentation & Reassembly with Overlap & Timeout Handling",
+      "goal": "IPv4 Fragmentation & Reassembly with Overlap & Timeout Handling",
+      "accept": [
+        "ops-core/verify.sh net-ipv4-fragment-reassembly exits 0"
+      ],
+      "depends_on": [
+        "rbos-267"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-269",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-fiemap-extent-map",
+      "title": "VFS FIEMAP ioctl: Physical Extent Reporting for Block Filesystems",
+      "goal": "VFS FIEMAP ioctl: Physical Extent Reporting for Block Filesystems",
+      "accept": [
+        "ops-core/verify.sh vfs-fiemap-extent-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-268"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-270",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-splice-sendfile",
+      "title": "Zero-Copy splice/tee/vmsplice & sendfile through Pipe Buffers",
+      "goal": "Zero-Copy splice/tee/vmsplice & sendfile through Pipe Buffers",
+      "accept": [
+        "ops-core/verify.sh vfs-splice-sendfile exits 0"
+      ],
+      "depends_on": [
+        "rbos-269"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-271",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-vdso-clock-gettime",
+      "title": "vDSO Clock Fast Path: gettimeofday/clock_gettime from Seqlock VVAR",
+      "goal": "vDSO Clock Fast Path: gettimeofday/clock_gettime from Seqlock VVAR",
+      "accept": [
+        "ops-core/verify.sh userland-vdso-clock-gettime exits 0"
+      ],
+      "depends_on": [
+        "rbos-270"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-272",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtiofs-share-harness",
+      "title": "QEMU virtiofs Host-Share Harness with Read/Write/Consistency Checks",
+      "goal": "QEMU virtiofs Host-Share Harness with Read/Write/Consistency Checks",
+      "accept": [
+        "ops-core/verify.sh qemu-virtiofs-share-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-271"
       ],
       "status": "pending",
       "timeout_min": 120
