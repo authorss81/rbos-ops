@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 279,
+  "pending": 309,
   "completed": 29,
   "phases": [
     {
@@ -5025,6 +5025,486 @@
       ],
       "depends_on": [
         "rbos-307"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-309",
+      "tier": 1,
+      "layer": 1,
+      "component": "efi-bootloader",
+      "title": "UEFI Bootloader: GOP Console, Memory Map Handoff & Kernel ELF Load",
+      "goal": "UEFI Bootloader: GOP Console, Memory Map Handoff & Kernel ELF Load",
+      "accept": [
+        "ops-core/verify.sh efi-bootloader exits 0"
+      ],
+      "depends_on": [
+        "rbos-308"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-310",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-module-loader",
+      "title": "Kernel Module Loader: ELF Relocation, Symbol Resolution & Unload",
+      "goal": "Kernel Module Loader: ELF Relocation, Symbol Resolution & Unload",
+      "accept": [
+        "ops-core/verify.sh kernel-module-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-309"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-311",
+      "tier": 1,
+      "layer": 3,
+      "component": "ipc-shared-memory",
+      "title": "POSIX Shared Memory: shm_open, mmap Aliasing & Object Lifetime",
+      "goal": "POSIX Shared Memory: shm_open, mmap Aliasing & Object Lifetime",
+      "accept": [
+        "ops-core/verify.sh ipc-shared-memory exits 0"
+      ],
+      "depends_on": [
+        "rbos-310"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-312",
+      "tier": 1,
+      "layer": 3,
+      "component": "ipc-message-queues",
+      "title": "System V Message Queues: Priority Ordering, Blocking & Limits",
+      "goal": "System V Message Queues: Priority Ordering, Blocking & Limits",
+      "accept": [
+        "ops-core/verify.sh ipc-message-queues exits 0"
+      ],
+      "depends_on": [
+        "rbos-311"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-313",
+      "tier": 2,
+      "layer": 3,
+      "component": "seccomp-filter",
+      "title": "Seccomp BPF: Syscall Filtering, TSYNC & Immutable Modes",
+      "goal": "Seccomp BPF: Syscall Filtering, TSYNC & Immutable Modes",
+      "accept": [
+        "ops-core/verify.sh seccomp-filter exits 0"
+      ],
+      "depends_on": [
+        "rbos-312"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-314",
+      "tier": 2,
+      "layer": 3,
+      "component": "ptrace-debugger",
+      "title": "ptrace: Attach, Stop/Cont, Register & Memory Inspection",
+      "goal": "ptrace: Attach, Stop/Cont, Register & Memory Inspection",
+      "accept": [
+        "ops-core/verify.sh ptrace-debugger exits 0"
+      ],
+      "depends_on": [
+        "rbos-313"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-315",
+      "tier": 1,
+      "layer": 4,
+      "component": "virtio-input-driver",
+      "title": "Virtio Input Driver: Keyboard/Tablet Event Queue to evdev",
+      "goal": "Virtio Input Driver: Keyboard/Tablet Event Queue to evdev",
+      "accept": [
+        "ops-core/verify.sh virtio-input-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-314"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-316",
+      "tier": 1,
+      "layer": 4,
+      "component": "net-udp-socket-layer",
+      "title": "UDP Socket Layer: Datagrams, Bind/Connect & Queue Backpressure",
+      "goal": "UDP Socket Layer: Datagrams, Bind/Connect & Queue Backpressure",
+      "accept": [
+        "ops-core/verify.sh net-udp-socket-layer exits 0"
+      ],
+      "depends_on": [
+        "rbos-315"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-317",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-io-uring",
+      "title": "io_uring: Submission/Completion Rings, SQPOLL & Async File Ops",
+      "goal": "io_uring: Submission/Completion Rings, SQPOLL & Async File Ops",
+      "accept": [
+        "ops-core/verify.sh vfs-io-uring exits 0"
+      ],
+      "depends_on": [
+        "rbos-316"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-318",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-quota",
+      "title": "Filesystem Quotas: Per-User/Group Block & Inode Accounting",
+      "goal": "Filesystem Quotas: Per-User/Group Block & Inode Accounting",
+      "accept": [
+        "ops-core/verify.sh vfs-quota exits 0"
+      ],
+      "depends_on": [
+        "rbos-317"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-319",
+      "tier": 1,
+      "layer": 1,
+      "component": "boot-pvh-elf-entry",
+      "title": "PVH ELF Boot Entry for QEMU -kernel Direct Loading",
+      "goal": "PVH ELF Boot Entry for QEMU -kernel Direct Loading",
+      "accept": [
+        "ops-core/verify.sh boot-pvh-elf-entry exits 0"
+      ],
+      "depends_on": [
+        "rbos-318"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-320",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-cet-shadow-stack",
+      "title": "Intel CET Shadow Stack and IBT Enablement",
+      "goal": "Intel CET Shadow Stack and IBT Enablement",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-cet-shadow-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-319"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-321",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-kfence-lite",
+      "title": "KFENCE-Lite Sampling Memory Error Detector",
+      "goal": "KFENCE-Lite Sampling Memory Error Detector",
+      "accept": [
+        "ops-core/verify.sh mm-kfence-lite exits 0"
+      ],
+      "depends_on": [
+        "rbos-320"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-322",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-zram-compressed-ram",
+      "title": "ZRAM Compressed Swap Block Device",
+      "goal": "ZRAM Compressed Swap Block Device",
+      "accept": [
+        "ops-core/verify.sh mm-zram-compressed-ram exits 0"
+      ],
+      "depends_on": [
+        "rbos-321"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-323",
+      "tier": 1,
+      "layer": 3,
+      "component": "ipc-pidfd-handle",
+      "title": "PID File Descriptors for Race-Free Process Control",
+      "goal": "PID File Descriptors for Race-Free Process Control",
+      "accept": [
+        "ops-core/verify.sh ipc-pidfd-handle exits 0"
+      ],
+      "depends_on": [
+        "rbos-322"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-324",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-psi-pressure",
+      "title": "Pressure Stall Information Accounting",
+      "goal": "Pressure Stall Information Accounting",
+      "accept": [
+        "ops-core/verify.sh sched-psi-pressure exits 0"
+      ],
+      "depends_on": [
+        "rbos-323"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-325",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-pci-sriov-vf",
+      "title": "PCIe SR-IOV Virtual Function Discovery and Assignment",
+      "goal": "PCIe SR-IOV Virtual Function Discovery and Assignment",
+      "accept": [
+        "ops-core/verify.sh driver-pci-sriov-vf exits 0"
+      ],
+      "depends_on": [
+        "rbos-324"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-326",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fanotify-events",
+      "title": "Fanotify Filesystem-Wide Event Notification",
+      "goal": "Fanotify Filesystem-Wide Event Notification",
+      "accept": [
+        "ops-core/verify.sh vfs-fanotify-events exits 0"
+      ],
+      "depends_on": [
+        "rbos-325"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-327",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-cron-daemon",
+      "title": "Minimal Cron Daemon for Periodic Userland Jobs",
+      "goal": "Minimal Cron Daemon for Periodic Userland Jobs",
+      "accept": [
+        "ops-core/verify.sh userland-cron-daemon exits 0"
+      ],
+      "depends_on": [
+        "rbos-326"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-328",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-afl-fuzz-harness",
+      "title": "QEMU AFL Persistent Fuzzing Harness",
+      "goal": "QEMU AFL Persistent Fuzzing Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-afl-fuzz-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-327"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-329",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-kpti-isolation",
+      "title": "Kernel Page-Table Isolation (KPTI) for user/kernel address-space separation",
+      "goal": "Kernel Page-Table Isolation (KPTI) for user/kernel address-space separation",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-kpti-isolation exits 0"
+      ],
+      "depends_on": [
+        "rbos-328"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-330",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-kaslr-randomize",
+      "title": "Kernel and userland ASLR with entropy-seeded slide randomization",
+      "goal": "Kernel and userland ASLR with entropy-seeded slide randomization",
+      "accept": [
+        "ops-core/verify.sh mm-kaslr-randomize exits 0"
+      ],
+      "depends_on": [
+        "rbos-329"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-331",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-memfd-create",
+      "title": "memfd_create anonymous file-backed memory objects",
+      "goal": "memfd_create anonymous file-backed memory objects",
+      "accept": [
+        "ops-core/verify.sh mm-memfd-create exits 0"
+      ],
+      "depends_on": [
+        "rbos-330"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-332",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtiofs",
+      "title": "Virtio-fs shared filesystem driver over virtio-pci modern transport",
+      "goal": "Virtio-fs shared filesystem driver over virtio-pci modern transport",
+      "accept": [
+        "ops-core/verify.sh driver-virtiofs exits 0"
+      ],
+      "depends_on": [
+        "rbos-331"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-333",
+      "tier": 1,
+      "layer": 4,
+      "component": "net-loopback-interface",
+      "title": "Loopback network interface with local routing and socket delivery",
+      "goal": "Loopback network interface with local routing and socket delivery",
+      "accept": [
+        "ops-core/verify.sh net-loopback-interface exits 0"
+      ],
+      "depends_on": [
+        "rbos-332"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-334",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-chacha-csprng",
+      "title": "ChaCha20 CSPRNG entropy subsystem and /dev/random character device",
+      "goal": "ChaCha20 CSPRNG entropy subsystem and /dev/random character device",
+      "accept": [
+        "ops-core/verify.sh driver-chacha-csprng exits 0"
+      ],
+      "depends_on": [
+        "rbos-333"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-335",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-directory-cursor",
+      "title": "Directory iteration cursor for getdents64 with stable offsets",
+      "goal": "Directory iteration cursor for getdents64 with stable offsets",
+      "accept": [
+        "ops-core/verify.sh vfs-directory-cursor exits 0"
+      ],
+      "depends_on": [
+        "rbos-334"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-336",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fadvise-hints",
+      "title": "fadvise/madvise page-cache and readahead hint plumbing",
+      "goal": "fadvise/madvise page-cache and readahead hint plumbing",
+      "accept": [
+        "ops-core/verify.sh vfs-fadvise-hints exits 0"
+      ],
+      "depends_on": [
+        "rbos-335"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-337",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-disk-utils",
+      "title": "Userland mkfs/fsck disk utilities for ext2 and FAT32",
+      "goal": "Userland mkfs/fsck disk utilities for ext2 and FAT32",
+      "accept": [
+        "ops-core/verify.sh userland-disk-utils exits 0"
+      ],
+      "depends_on": [
+        "rbos-336"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-338",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-core-dump-harness",
+      "title": "QEMU guest core-dump and register-state forensic harness",
+      "goal": "QEMU guest core-dump and register-state forensic harness",
+      "accept": [
+        "ops-core/verify.sh qemu-core-dump-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-337"
       ],
       "status": "pending",
       "timeout_min": 120
