@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 209,
+  "pending": 213,
   "completed": 29,
   "phases": [
     {
@@ -551,20 +551,20 @@
       "layer": 2,
       "component": "ps2-keyboard-irq",
       "title": "PS/2 keyboard interrupt driver",
-      "goal": "PS/2 keyboard interrupt driver [AUTO-REMEDIATED from needs_human: verify existing code with ops-core/verify.sh and fix only remaining blockers/edge-case tests without deleting working code.]",
+      "goal": "Requeued after retirement. Work only inside src/ps2-keyboard-irq/: read src/ and tests/, then WRITE code. Add at least one new edge-case/failure test per public function that tests/ does not already cover, and fix src/ so all tests (old and new) pass. Original goal: PS/2 keyboard interrupt driver [AUTO-REMEDIATED from needs_human: verify existing code with ops-core/verify.sh and fix only remaining blockers/edge-case tests without deleting working code.]",
       "accept": [
         "ops-core/verify.sh ps2-keyboard-irq exits 0"
       ],
       "depends_on": [
         "rbos-029"
       ],
-      "status": "blocked_permanent",
+      "status": "pending",
       "timeout_min": 120,
-      "attempts": 3,
+      "attempts": 0,
       "reopened_count": 0,
       "deferred_attempts": 0,
       "needs_human_requeued": 1,
-      "retired_reason": "needs_human attempts exhausted; awaiting targeted audit phase"
+      "requeued_at": "2026-12-12T01:23:36Z"
     },
     {
       "id": "rbos-031",
@@ -572,19 +572,19 @@
       "layer": 2,
       "component": "pit-hpet-clock",
       "title": "PIT/HPET monotonic clock and tick source",
-      "goal": "PIT/HPET monotonic clock and tick source",
+      "goal": "Requeued after retirement. Work only inside src/pit-hpet-clock/: read src/ and tests/, then WRITE code. Add at least one new edge-case/failure test per public function that tests/ does not already cover, and fix src/ so all tests (old and new) pass. Original goal: PIT/HPET monotonic clock and tick source",
       "accept": [
         "ops-core/verify.sh pit-hpet-clock exits 0"
       ],
       "depends_on": [
         "rbos-029"
       ],
-      "status": "blocked_permanent",
+      "status": "pending",
       "timeout_min": 120,
-      "attempts": 3,
+      "attempts": 0,
       "deferred_attempts": 0,
       "reopened_count": 0,
-      "retired_reason": "needs_human attempts exhausted; awaiting targeted audit phase"
+      "requeued_at": "2026-12-12T01:23:36Z"
     },
     {
       "id": "rbos-032",
@@ -592,19 +592,19 @@
       "layer": 3,
       "component": "fd-table-dup",
       "title": "Per-process file descriptor table with dup semantics",
-      "goal": "Per-process file descriptor table with dup semantics",
+      "goal": "Requeued after retirement. Work only inside src/fd-table-dup/: read src/ and tests/, then WRITE code. Add at least one new edge-case/failure test per public function that tests/ does not already cover, and fix src/ so all tests (old and new) pass. Original goal: Per-process file descriptor table with dup semantics",
       "accept": [
         "ops-core/verify.sh fd-table-dup exits 0"
       ],
       "depends_on": [
         "rbos-029"
       ],
-      "status": "blocked_permanent",
+      "status": "pending",
       "timeout_min": 120,
-      "attempts": 3,
+      "attempts": 0,
       "deferred_attempts": 0,
       "reopened_count": 0,
-      "retired_reason": "needs_human attempts exhausted; awaiting targeted audit phase"
+      "requeued_at": "2026-12-12T01:23:36Z"
     },
     {
       "id": "rbos-033",
@@ -612,19 +612,19 @@
       "layer": 3,
       "component": "kpipe-ringbuf",
       "title": "Kernel anonymous pipe with blocking ring buffer",
-      "goal": "Kernel anonymous pipe with blocking ring buffer",
+      "goal": "Requeued after retirement. Work only inside src/kpipe-ringbuf/: read src/ and tests/, then WRITE code. Add at least one new edge-case/failure test per public function that tests/ does not already cover, and fix src/ so all tests (old and new) pass. Original goal: Kernel anonymous pipe with blocking ring buffer",
       "accept": [
         "ops-core/verify.sh kpipe-ringbuf exits 0"
       ],
       "depends_on": [
         "rbos-029"
       ],
-      "status": "blocked_permanent",
+      "status": "pending",
       "timeout_min": 120,
-      "attempts": 3,
+      "attempts": 0,
       "deferred_attempts": 0,
       "reopened_count": 0,
-      "retired_reason": "needs_human attempts exhausted; awaiting targeted audit phase"
+      "requeued_at": "2026-12-12T01:23:36Z"
     },
     {
       "id": "rbos-034",
