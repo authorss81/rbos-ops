@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 410,
+  "pending": 430,
   "completed": 29,
   "phases": [
     {
@@ -7124,6 +7124,326 @@
       ],
       "depends_on": [
         "rbos-438"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-440",
+      "tier": 2,
+      "layer": 2,
+      "component": "arch-x86-64-five-level-paging",
+      "title": "x86-64 five-level paging (LA57) support with feature-gated 4/5-level walkers",
+      "goal": "x86-64 five-level paging (LA57) support with feature-gated 4/5-level walkers",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-five-level-paging exits 0"
+      ],
+      "depends_on": [
+        "rbos-439"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-441",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-edf-deadline",
+      "title": "Earliest-deadline-first realtime scheduling class with admission control",
+      "goal": "Earliest-deadline-first realtime scheduling class with admission control",
+      "accept": [
+        "ops-core/verify.sh sched-edf-deadline exits 0"
+      ],
+      "depends_on": [
+        "rbos-440"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-442",
+      "tier": 2,
+      "layer": 3,
+      "component": "ipc-memfd-shared-memory",
+      "title": "memfd_create backed shared memory with sealing and mmap sharing",
+      "goal": "memfd_create backed shared memory with sealing and mmap sharing",
+      "accept": [
+        "ops-core/verify.sh ipc-memfd-shared-memory exits 0"
+      ],
+      "depends_on": [
+        "rbos-441"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-443",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-inotify-fanotify",
+      "title": "inotify watch descriptors with fanotify-style mount marks",
+      "goal": "inotify watch descriptors with fanotify-style mount marks",
+      "accept": [
+        "ops-core/verify.sh vfs-inotify-fanotify exits 0"
+      ],
+      "depends_on": [
+        "rbos-442"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-444",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-vdso-trampoline",
+      "title": "vDSO trampoline mapping for fast gettimeofday and clock_gettime",
+      "goal": "vDSO trampoline mapping for fast gettimeofday and clock_gettime",
+      "accept": [
+        "ops-core/verify.sh userland-vdso-trampoline exits 0"
+      ],
+      "depends_on": [
+        "rbos-443"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-445",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-aarch64-virt-harness",
+      "title": "QEMU aarch64 virt-machine boot and smoke-test harness",
+      "goal": "QEMU aarch64 virt-machine boot and smoke-test harness",
+      "accept": [
+        "ops-core/verify.sh qemu-aarch64-virt-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-444"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-446",
+      "tier": 1,
+      "layer": 1,
+      "component": "driver-pci-msix",
+      "title": "PCI MSI-X vector allocation and routing",
+      "goal": "PCI MSI-X vector allocation and routing",
+      "accept": [
+        "ops-core/verify.sh driver-pci-msix exits 0"
+      ],
+      "depends_on": [
+        "rbos-445"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-447",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-cache-writeback",
+      "title": "Unified page cache with dirty writeback",
+      "goal": "Unified page cache with dirty writeback",
+      "accept": [
+        "ops-core/verify.sh mm-page-cache-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-446"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-448",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-transparent-hugepages",
+      "title": "Transparent huge page collapsing for anonymous memory",
+      "goal": "Transparent huge page collapsing for anonymous memory",
+      "accept": [
+        "ops-core/verify.sh mm-transparent-hugepages exits 0"
+      ],
+      "depends_on": [
+        "rbos-447"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-449",
+      "tier": 1,
+      "layer": 3,
+      "component": "sched-cfs-load-balancer",
+      "title": "Per-CPU runqueue load balancing",
+      "goal": "Per-CPU runqueue load balancing",
+      "accept": [
+        "ops-core/verify.sh sched-cfs-load-balancer exits 0"
+      ],
+      "depends_on": [
+        "rbos-448"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-450",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-renameat2-exchange",
+      "title": "Atomic RENAME_EXCHANGE and RENAME_NOREPLACE",
+      "goal": "Atomic RENAME_EXCHANGE and RENAME_NOREPLACE",
+      "accept": [
+        "ops-core/verify.sh vfs-renameat2-exchange exits 0"
+      ],
+      "depends_on": [
+        "rbos-449"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-451",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-fiemap-extents",
+      "title": "FIEMAP physical extent reporting",
+      "goal": "FIEMAP physical extent reporting",
+      "accept": [
+        "ops-core/verify.sh vfs-fiemap-extents exits 0"
+      ],
+      "depends_on": [
+        "rbos-450"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-452",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-dynamic-linker",
+      "title": "ELF dynamic linker and shared library loader",
+      "goal": "ELF dynamic linker and shared library loader",
+      "accept": [
+        "ops-core/verify.sh userland-dynamic-linker exits 0"
+      ],
+      "depends_on": [
+        "rbos-451"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-453",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-riscv64-virt-harness",
+      "title": "QEMU riscv64 virt boot harness",
+      "goal": "QEMU riscv64 virt boot harness",
+      "accept": [
+        "ops-core/verify.sh qemu-riscv64-virt-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-452"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-454",
+      "tier": 1,
+      "layer": 2,
+      "component": "sched-smp-bringup",
+      "title": "SMP secondary CPU bringup and per-CPU run queues",
+      "goal": "SMP secondary CPU bringup and per-CPU run queues",
+      "accept": [
+        "ops-core/verify.sh sched-smp-bringup exits 0"
+      ],
+      "depends_on": [
+        "rbos-453"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-455",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-mount-namespaces",
+      "title": "Per-process mount namespaces and bind mounts",
+      "goal": "Per-process mount namespaces and bind mounts",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-namespaces exits 0"
+      ],
+      "depends_on": [
+        "rbos-454"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-456",
+      "tier": 1,
+      "layer": 3,
+      "component": "ipc-eventfd-signalfd",
+      "title": "eventfd, signalfd, and timerfd unified pollable IPC",
+      "goal": "eventfd, signalfd, and timerfd unified pollable IPC",
+      "accept": [
+        "ops-core/verify.sh ipc-eventfd-signalfd exits 0"
+      ],
+      "depends_on": [
+        "rbos-455"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-457",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-nvme-queue",
+      "title": "NVMe controller with admin and I/O queue pairs",
+      "goal": "NVMe controller with admin and I/O queue pairs",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-456"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-458",
+      "tier": 2,
+      "layer": 4,
+      "component": "net-tcp-congestion",
+      "title": "TCP congestion control with pluggable algorithms",
+      "goal": "TCP congestion control with pluggable algorithms",
+      "accept": [
+        "ops-core/verify.sh net-tcp-congestion exits 0"
+      ],
+      "depends_on": [
+        "rbos-457"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-459",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-x86-64-uefi-harness",
+      "title": "QEMU x86-64 UEFI boot and CI harness",
+      "goal": "QEMU x86-64 UEFI boot and CI harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-uefi-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-458"
       ],
       "status": "pending",
       "timeout_min": 120
