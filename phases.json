@@ -604,9 +604,10 @@
       "status": "pending",
       "timeout_min": 84,
       "attempts": 0,
-      "deferred_attempts": 1,
+      "deferred_attempts": 0,
       "reopened_count": 0,
-      "requeued_at": "2026-12-12T01:23:36Z"
+      "requeued_at": "2026-12-12T01:23:36Z",
+      "note": "re-armed: deferred by the review gate refusing to run (the target repo's opencode.json had no strict reviewer block) and by spent free-tier keys, with attempts=0, so no attempt budget was used"
     },
     {
       "id": "rbos-033",
@@ -624,9 +625,10 @@
       "status": "pending",
       "timeout_min": 120,
       "attempts": 0,
-      "deferred_attempts": 1,
+      "deferred_attempts": 0,
       "reopened_count": 0,
-      "requeued_at": "2026-12-12T01:23:36Z"
+      "requeued_at": "2026-12-12T01:23:36Z",
+      "note": "re-armed: deferred by the review gate refusing to run (the target repo's opencode.json had no strict reviewer block) and by spent free-tier keys, with attempts=0, so no attempt budget was used"
     },
     {
       "id": "rbos-034",
@@ -644,8 +646,9 @@
       "status": "pending",
       "timeout_min": 120,
       "attempts": 0,
-      "deferred_attempts": 1,
-      "reopened_count": 0
+      "deferred_attempts": 0,
+      "reopened_count": 0,
+      "note": "re-armed: deferred by the review gate refusing to run (the target repo's opencode.json had no strict reviewer block) and by spent free-tier keys, with attempts=0, so no attempt budget was used"
     },
     {
       "id": "rbos-035",
