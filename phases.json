@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 268,
+  "pending": 279,
   "completed": 29,
   "phases": [
     {
@@ -4849,6 +4849,182 @@
       ],
       "depends_on": [
         "rbos-296"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-298",
+      "tier": 1,
+      "layer": 1,
+      "component": "pmm-buddy-allocator",
+      "title": "Buddy-system physical page allocator",
+      "goal": "Buddy-system physical page allocator",
+      "accept": [
+        "ops-core/verify.sh pmm-buddy-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-297"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-299",
+      "tier": 1,
+      "layer": 3,
+      "component": "serial-uart-16550",
+      "title": "16550-compatible UART console driver",
+      "goal": "16550-compatible UART console driver",
+      "accept": [
+        "ops-core/verify.sh serial-uart-16550 exits 0"
+      ],
+      "depends_on": [
+        "rbos-298"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-300",
+      "tier": 1,
+      "layer": 4,
+      "component": "ps2-input-controller",
+      "title": "PS/2 keyboard and mouse driver",
+      "goal": "PS/2 keyboard and mouse driver",
+      "accept": [
+        "ops-core/verify.sh ps2-input-controller exits 0"
+      ],
+      "depends_on": [
+        "rbos-299"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-301",
+      "tier": 1,
+      "layer": 4,
+      "component": "block-bio-layer",
+      "title": "Block I/O request layer",
+      "goal": "Block I/O request layer",
+      "accept": [
+        "ops-core/verify.sh block-bio-layer exits 0"
+      ],
+      "depends_on": [
+        "rbos-300"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-302",
+      "tier": 1,
+      "layer": 5,
+      "component": "initramfs-cpio-loader",
+      "title": "CPIO initramfs unpack and root mount",
+      "goal": "CPIO initramfs unpack and root mount",
+      "accept": [
+        "ops-core/verify.sh initramfs-cpio-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-301"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-303",
+      "tier": 1,
+      "layer": 2,
+      "component": "kmalloc-slab-allocator",
+      "title": "Kernel heap slab allocator with size-class caches",
+      "goal": "Kernel heap slab allocator with size-class caches",
+      "accept": [
+        "ops-core/verify.sh kmalloc-slab-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-302"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-304",
+      "tier": 1,
+      "layer": 3,
+      "component": "hpet-timer",
+      "title": "HPET/APIC timer calibration and monotonic tick source",
+      "goal": "HPET/APIC timer calibration and monotonic tick source",
+      "accept": [
+        "ops-core/verify.sh hpet-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-303"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-305",
+      "tier": 2,
+      "layer": 3,
+      "component": "acpi-power-management",
+      "title": "ACPI power management for reboot and shutdown",
+      "goal": "ACPI power management for reboot and shutdown",
+      "accept": [
+        "ops-core/verify.sh acpi-power-management exits 0"
+      ],
+      "depends_on": [
+        "rbos-304"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-306",
+      "tier": 1,
+      "layer": 5,
+      "component": "scheduler-round-robin",
+      "title": "Preemptive round-robin process scheduler",
+      "goal": "Preemptive round-robin process scheduler",
+      "accept": [
+        "ops-core/verify.sh scheduler-round-robin exits 0"
+      ],
+      "depends_on": [
+        "rbos-305"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-307",
+      "tier": 1,
+      "layer": 5,
+      "component": "syscall-dispatch",
+      "title": "Syscall entry, dispatch table, and user/kernel copy",
+      "goal": "Syscall entry, dispatch table, and user/kernel copy",
+      "accept": [
+        "ops-core/verify.sh syscall-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-306"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-308",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-ci-matrix",
+      "title": "QEMU boot and smoke-test CI matrix",
+      "goal": "QEMU boot and smoke-test CI matrix",
+      "accept": [
+        "ops-core/verify.sh qemu-ci-matrix exits 0"
+      ],
+      "depends_on": [
+        "rbos-307"
       ],
       "status": "pending",
       "timeout_min": 120
