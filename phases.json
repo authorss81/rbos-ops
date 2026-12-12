@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 268,
+  "pending": 267,
   "completed": 29,
   "phases": [
     {
@@ -579,12 +579,14 @@
       "depends_on": [
         "rbos-029"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "timeout_min": 120,
       "attempts": 0,
       "deferred_attempts": 2,
       "reopened_count": 0,
-      "requeued_at": "2026-12-12T01:23:36Z"
+      "requeued_at": "2026-12-12T01:23:36Z",
+      "claimed_by": "worker-1",
+      "claimed_at": "2026-12-12T13:15:54Z"
     },
     {
       "id": "rbos-032",
