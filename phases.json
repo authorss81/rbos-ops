@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 430,
+  "pending": 460,
   "completed": 29,
   "phases": [
     {
@@ -7444,6 +7444,486 @@
       ],
       "depends_on": [
         "rbos-458"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-460",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-idle-reclaim",
+      "title": "Idle-Page Tracking & Background Reclaim Daemon",
+      "goal": "Idle-Page Tracking & Background Reclaim Daemon",
+      "accept": [
+        "ops-core/verify.sh mm-page-idle-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-459"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-461",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-amx-tile-context",
+      "title": "x86-64 AMX Tile State Context Switching",
+      "goal": "x86-64 AMX Tile State Context Switching",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-amx-tile-context exits 0"
+      ],
+      "depends_on": [
+        "rbos-460"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-462",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-livepatch-module",
+      "title": "Kernel Livepatch: Hot Function Patching & Consistency Model",
+      "goal": "Kernel Livepatch: Hot Function Patching & Consistency Model",
+      "accept": [
+        "ops-core/verify.sh kernel-livepatch-module exits 0"
+      ],
+      "depends_on": [
+        "rbos-461"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-463",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-gpu-3d-pipeline",
+      "title": "VirtIO-GPU 3D Command Submission Pipeline",
+      "goal": "VirtIO-GPU 3D Command Submission Pipeline",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-3d-pipeline exits 0"
+      ],
+      "depends_on": [
+        "rbos-462"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-464",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-usb-audio-class",
+      "title": "USB Audio Class 1.0 Streaming Driver",
+      "goal": "USB Audio Class 1.0 Streaming Driver",
+      "accept": [
+        "ops-core/verify.sh driver-usb-audio-class exits 0"
+      ],
+      "depends_on": [
+        "rbos-463"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-465",
+      "tier": 2,
+      "layer": 4,
+      "component": "net-ipv4-route-cache",
+      "title": "IPv4 FIB, Longest-Prefix Match & Route Cache",
+      "goal": "IPv4 FIB, Longest-Prefix Match & Route Cache",
+      "accept": [
+        "ops-core/verify.sh net-ipv4-route-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-464"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-466",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-casefold-lookup",
+      "title": "Case-Insensitive Casefold Directory Lookup",
+      "goal": "Case-Insensitive Casefold Directory Lookup",
+      "accept": [
+        "ops-core/verify.sh vfs-casefold-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-465"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-467",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-project-quota",
+      "title": "Per-Project Quota Accounting & Enforcement",
+      "goal": "Per-Project Quota Accounting & Enforcement",
+      "accept": [
+        "ops-core/verify.sh vfs-project-quota exits 0"
+      ],
+      "depends_on": [
+        "rbos-466"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-468",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-container-namespaces",
+      "title": "Userland Container Runtime: Mount, PID & UTS Namespaces",
+      "goal": "Userland Container Runtime: Mount, PID & UTS Namespaces",
+      "accept": [
+        "ops-core/verify.sh userland-container-namespaces exits 0"
+      ],
+      "depends_on": [
+        "rbos-467"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-469",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-pcie-aer-injection-harness",
+      "title": "QEMU PCIe AER Error-Injection Boot Harness",
+      "goal": "QEMU PCIe AER Error-Injection Boot Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-pcie-aer-injection-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-468"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-470",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-cet-ibt-tracking",
+      "title": "x86-64 CET indirect branch tracking (ENDBR64) with #CP delivery",
+      "goal": "x86-64 CET indirect branch tracking (ENDBR64) with #CP delivery",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-cet-ibt-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-469"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-471",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-hugetlbfs-shm",
+      "title": "Hugetlbfs and MAP_HUGETLB/SHM_HUGETLB reserved hugepage pool",
+      "goal": "Hugetlbfs and MAP_HUGETLB/SHM_HUGETLB reserved hugepage pool",
+      "accept": [
+        "ops-core/verify.sh mm-hugetlbfs-shm exits 0"
+      ],
+      "depends_on": [
+        "rbos-470"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-472",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-damon-access-monitor",
+      "title": "DAMON virtual-address access monitoring with sysfs admin",
+      "goal": "DAMON virtual-address access monitoring with sysfs admin",
+      "accept": [
+        "ops-core/verify.sh mm-damon-access-monitor exits 0"
+      ],
+      "depends_on": [
+        "rbos-471"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-473",
+      "tier": 2,
+      "layer": 3,
+      "component": "ipc-membarrier-sync",
+      "title": "membarrier(2) global and private-expedited memory barriers",
+      "goal": "membarrier(2) global and private-expedited memory barriers",
+      "accept": [
+        "ops-core/verify.sh ipc-membarrier-sync exits 0"
+      ],
+      "depends_on": [
+        "rbos-472"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-474",
+      "tier": 2,
+      "layer": 3,
+      "component": "security-apparmor-lsm",
+      "title": "AppArmor path-based LSM with profile load and enforce mode",
+      "goal": "AppArmor path-based LSM with profile load and enforce mode",
+      "accept": [
+        "ops-core/verify.sh security-apparmor-lsm exits 0"
+      ],
+      "depends_on": [
+        "rbos-473"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-475",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-zoned-namespaces",
+      "title": "NVMe Zoned Namespace (ZNS) queues and zone append",
+      "goal": "NVMe Zoned Namespace (ZNS) queues and zone append",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-zoned-namespaces exits 0"
+      ],
+      "depends_on": [
+        "rbos-474"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-476",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-iommu-sva-pasid",
+      "title": "IOMMU shared virtual addressing with PASID and page-request service",
+      "goal": "IOMMU shared virtual addressing with PASID and page-request service",
+      "accept": [
+        "ops-core/verify.sh driver-iommu-sva-pasid exits 0"
+      ],
+      "depends_on": [
+        "rbos-475"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-477",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-nfs-client",
+      "title": "NFSv3 client with RPC, file handles and page cache",
+      "goal": "NFSv3 client with RPC, file handles and page cache",
+      "accept": [
+        "ops-core/verify.sh vfs-nfs-client exits 0"
+      ],
+      "depends_on": [
+        "rbos-476"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-478",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-ssh-daemon",
+      "title": "Userland SSH daemon with Curve25519 and Ed25519 auth",
+      "goal": "Userland SSH daemon with Curve25519 and Ed25519 auth",
+      "accept": [
+        "ops-core/verify.sh userland-ssh-daemon exits 0"
+      ],
+      "depends_on": [
+        "rbos-477"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-479",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-realtime-latency-harness",
+      "title": "QEMU realtime wakeup-latency harness with cyclictest histogram",
+      "goal": "QEMU realtime wakeup-latency harness with cyclictest histogram",
+      "accept": [
+        "ops-core/verify.sh qemu-realtime-latency-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-478"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-480",
+      "tier": 2,
+      "layer": 1,
+      "component": "boot-x86-64-pxe-http-loader",
+      "title": "x86-64 PXE/HTTP network boot loader",
+      "goal": "x86-64 PXE/HTTP network boot loader",
+      "accept": [
+        "ops-core/verify.sh boot-x86-64-pxe-http-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-479"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-481",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-multi-gen-lru-reclaim",
+      "title": "Multi-generational LRU page reclaim",
+      "goal": "Multi-generational LRU page reclaim",
+      "accept": [
+        "ops-core/verify.sh mm-multi-gen-lru-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-480"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-482",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-numa-page-demotion-promotion",
+      "title": "NUMA tiering demotion and promotion",
+      "goal": "NUMA tiering demotion and promotion",
+      "accept": [
+        "ops-core/verify.sh mm-numa-page-demotion-promotion exits 0"
+      ],
+      "depends_on": [
+        "rbos-481"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-483",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-uclamp-utilization-clamp",
+      "title": "Per-task utilization clamping (uclamp)",
+      "goal": "Per-task utilization clamping (uclamp)",
+      "accept": [
+        "ops-core/verify.sh sched-uclamp-utilization-clamp exits 0"
+      ],
+      "depends_on": [
+        "rbos-482"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-484",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-ftrace-function-graph",
+      "title": "ftrace function-graph tracing",
+      "goal": "ftrace function-graph tracing",
+      "accept": [
+        "ops-core/verify.sh kernel-ftrace-function-graph exits 0"
+      ],
+      "depends_on": [
+        "rbos-483"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-485",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-module-signature-verification",
+      "title": "Signed kernel module verification",
+      "goal": "Signed kernel module verification",
+      "accept": [
+        "ops-core/verify.sh kernel-module-signature-verification exits 0"
+      ],
+      "depends_on": [
+        "rbos-484"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-486",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-spi-controller-core",
+      "title": "SPI controller framework and transfers",
+      "goal": "SPI controller framework and transfers",
+      "accept": [
+        "ops-core/verify.sh driver-spi-controller-core exits 0"
+      ],
+      "depends_on": [
+        "rbos-485"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-487",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-efivarfs",
+      "title": "EFI variable filesystem (efivarfs)",
+      "goal": "EFI variable filesystem (efivarfs)",
+      "accept": [
+        "ops-core/verify.sh vfs-efivarfs exits 0"
+      ],
+      "depends_on": [
+        "rbos-486"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-488",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-logind-session-manager",
+      "title": "Session and seat management daemon",
+      "goal": "Session and seat management daemon",
+      "accept": [
+        "ops-core/verify.sh userland-logind-session-manager exits 0"
+      ],
+      "depends_on": [
+        "rbos-487"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-489",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-pmem-nvdimm-harness",
+      "title": "QEMU persistent-memory (NVDIMM) boot harness",
+      "goal": "QEMU persistent-memory (NVDIMM) boot harness",
+      "accept": [
+        "ops-core/verify.sh qemu-pmem-nvdimm-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-488"
       ],
       "status": "pending",
       "timeout_min": 120
