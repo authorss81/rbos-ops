@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 360,
+  "pending": 388,
   "completed": 29,
   "phases": [
     {
@@ -6342,6 +6342,454 @@
       ],
       "depends_on": [
         "rbos-389"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-391",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-umip",
+      "title": "x86-64 UMIP: User-Mode Instruction Prevention and Emulated SGDT/SIDT",
+      "goal": "x86-64 UMIP: User-Mode Instruction Prevention and Emulated SGDT/SIDT",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-umip exits 0"
+      ],
+      "depends_on": [
+        "rbos-390"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-392",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-ksm-merge",
+      "title": "KSM: Stable-Tree Page Merging, Rmap COW Break and Scan Control",
+      "goal": "KSM: Stable-Tree Page Merging, Rmap COW Break and Scan Control",
+      "accept": [
+        "ops-core/verify.sh mm-ksm-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-391"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-393",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-futex-pi",
+      "title": "Priority-Inheritance Futexes with Robust List and Deadlock Detection",
+      "goal": "Priority-Inheritance Futexes with Robust List and Deadlock Detection",
+      "accept": [
+        "ops-core/verify.sh kernel-futex-pi exits 0"
+      ],
+      "depends_on": [
+        "rbos-392"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-394",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-cgroup-cpu-controller",
+      "title": "cgroup v2 CPU Controller: Hierarchical Weight and Bandwidth Throttling",
+      "goal": "cgroup v2 CPU Controller: Hierarchical Weight and Bandwidth Throttling",
+      "accept": [
+        "ops-core/verify.sh sched-cgroup-cpu-controller exits 0"
+      ],
+      "depends_on": [
+        "rbos-393"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-395",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-virtio-console",
+      "title": "Virtio Console Driver with Multiport Control Queue and hvc Registration",
+      "goal": "Virtio Console Driver with Multiport Control Queue and hvc Registration",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-394"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-396",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-tpm2-crb",
+      "title": "TPM 2.0 CRB/TIS Driver with /dev/tpm0 and PCR Operations",
+      "goal": "TPM 2.0 CRB/TIS Driver with /dev/tpm0 and PCR Operations",
+      "accept": [
+        "ops-core/verify.sh driver-tpm2-crb exits 0"
+      ],
+      "depends_on": [
+        "rbos-395"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-397",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-idmapped-mount",
+      "title": "idmapped Mounts: Per-Mount UID/GID Translation for VFS Access and Metadata",
+      "goal": "idmapped Mounts: Per-Mount UID/GID Translation for VFS Access and Metadata",
+      "accept": [
+        "ops-core/verify.sh vfs-idmapped-mount exits 0"
+      ],
+      "depends_on": [
+        "rbos-396"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-398",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-remap-file-range",
+      "title": "FICLONE/FICLONERANGE Reflink with Safe Copy Fallback",
+      "goal": "FICLONE/FICLONERANGE Reflink with Safe Copy Fallback",
+      "accept": [
+        "ops-core/verify.sh vfs-remap-file-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-397"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-399",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-dns-resolver",
+      "title": "Userland Stub DNS Resolver with getaddrinfo, Hosts and Negative Caching",
+      "goal": "Userland Stub DNS Resolver with getaddrinfo, Hosts and Negative Caching",
+      "accept": [
+        "ops-core/verify.sh userland-dns-resolver exits 0"
+      ],
+      "depends_on": [
+        "rbos-398"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-400",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-vsock-harness",
+      "title": "QEMU vhost-vsock Harness for Host-Guest CID, RX/TX and Reconnect",
+      "goal": "QEMU vhost-vsock Harness for Host-Guest CID, RX/TX and Reconnect",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-vsock-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-399"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-401",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-smp-boot",
+      "title": "SMP bring-up with AP trampoline and per-CPU stacks",
+      "goal": "SMP bring-up with AP trampoline and per-CPU stacks",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-smp-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-400"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-402",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-buddy-page-allocator",
+      "title": "Buddy physical page allocator with zone and fragmentation accounting",
+      "goal": "Buddy physical page allocator with zone and fragmentation accounting",
+      "accept": [
+        "ops-core/verify.sh mm-buddy-page-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-401"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-403",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-slab-kmem-cache",
+      "title": "Slab/slub object cache with per-CPU magazines and reclaim",
+      "goal": "Slab/slub object cache with per-CPU magazines and reclaim",
+      "accept": [
+        "ops-core/verify.sh mm-slab-kmem-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-402"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-404",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-lapic-timer-irq",
+      "title": "Local APIC timer and IRQ vector dispatch",
+      "goal": "Local APIC timer and IRQ vector dispatch",
+      "accept": [
+        "ops-core/verify.sh arch-lapic-timer-irq exits 0"
+      ],
+      "depends_on": [
+        "rbos-403"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-405",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-pci-bus-enumeration",
+      "title": "PCI/PCIe configuration space enumeration and resource assignment",
+      "goal": "PCI/PCIe configuration space enumeration and resource assignment",
+      "accept": [
+        "ops-core/verify.sh driver-pci-bus-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-404"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-406",
+      "tier": 1,
+      "layer": 3,
+      "component": "block-bio-mq-scheduler",
+      "title": "Multi-queue block layer with bio submission and merge",
+      "goal": "Multi-queue block layer with bio submission and merge",
+      "accept": [
+        "ops-core/verify.sh block-bio-mq-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-405"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-407",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-inode-dcache",
+      "title": "VFS inode cache and dentry cache with LRU reclaim",
+      "goal": "VFS inode cache and dentry cache with LRU reclaim",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-dcache exits 0"
+      ],
+      "depends_on": [
+        "rbos-406"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-408",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-page-cache-writeback",
+      "title": "Page cache with dirty tracking and background writeback",
+      "goal": "Page cache with dirty tracking and background writeback",
+      "accept": [
+        "ops-core/verify.sh vfs-page-cache-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-407"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-409",
+      "tier": 1,
+      "layer": 5,
+      "component": "kernel-elf-user-loader",
+      "title": "ELF64 user process loader with address-space setup",
+      "goal": "ELF64 user process loader with address-space setup",
+      "accept": [
+        "ops-core/verify.sh kernel-elf-user-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-408"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-410",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-smp-boot-harness",
+      "title": "QEMU automated boot and SMP regression harness",
+      "goal": "QEMU automated boot and SMP regression harness",
+      "accept": [
+        "ops-core/verify.sh qemu-smp-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-409"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-411",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-descriptor-tables",
+      "title": "GDT/IDT/TSS and privilege transition setup",
+      "goal": "GDT/IDT/TSS and privilege transition setup",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-descriptor-tables exits 0"
+      ],
+      "depends_on": [
+        "rbos-410"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-412",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-fault-handler",
+      "title": "Page fault decode with demand-zero and stack growth",
+      "goal": "Page fault decode with demand-zero and stack growth",
+      "accept": [
+        "ops-core/verify.sh mm-page-fault-handler exits 0"
+      ],
+      "depends_on": [
+        "rbos-411"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-413",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-serial-16550-console",
+      "title": "16550 UART console with IRQ-driven RX ring",
+      "goal": "16550 UART console with IRQ-driven RX ring",
+      "accept": [
+        "ops-core/verify.sh driver-serial-16550-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-412"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-414",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-ioapic-interrupt-routing",
+      "title": "IOAPIC redirection table and legacy IRQ routing",
+      "goal": "IOAPIC redirection table and legacy IRQ routing",
+      "accept": [
+        "ops-core/verify.sh driver-ioapic-interrupt-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-413"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-415",
+      "tier": 1,
+      "layer": 4,
+      "component": "kernel-sched-round-robin",
+      "title": "Preemptive round-robin scheduler with context switch",
+      "goal": "Preemptive round-robin scheduler with context switch",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-round-robin exits 0"
+      ],
+      "depends_on": [
+        "rbos-414"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-416",
+      "tier": 1,
+      "layer": 4,
+      "component": "kernel-syscall-dispatch",
+      "title": "MSR-based syscall entry and dispatch table",
+      "goal": "MSR-based syscall entry and dispatch table",
+      "accept": [
+        "ops-core/verify.sh kernel-syscall-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-415"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-417",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-path-walk",
+      "title": "Component-wise path resolution with mount crossing",
+      "goal": "Component-wise path resolution with mount crossing",
+      "accept": [
+        "ops-core/verify.sh vfs-path-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-416"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-418",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-init-pid1",
+      "title": "PID1 init with reaping and service supervision",
+      "goal": "PID1 init with reaping and service supervision",
+      "accept": [
+        "ops-core/verify.sh userland-init-pid1 exits 0"
+      ],
+      "depends_on": [
+        "rbos-417"
       ],
       "status": "pending",
       "timeout_min": 120
