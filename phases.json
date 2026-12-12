@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 242,
+  "pending": 267,
   "completed": 29,
   "phases": [
     {
@@ -4448,6 +4448,406 @@
       ],
       "depends_on": [
         "rbos-271"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-273",
+      "tier": 1,
+      "layer": 1,
+      "component": "lapic-ioapic-msi",
+      "title": "Local APIC, IOAPIC, and MSI interrupt routing",
+      "goal": "Local APIC, IOAPIC, and MSI interrupt routing",
+      "accept": [
+        "ops-core/verify.sh lapic-ioapic-msi exits 0"
+      ],
+      "depends_on": [
+        "rbos-272"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-274",
+      "tier": 1,
+      "layer": 1,
+      "component": "slab-kernel-heap",
+      "title": "Slab allocator over physical page backend",
+      "goal": "Slab allocator over physical page backend",
+      "accept": [
+        "ops-core/verify.sh slab-kernel-heap exits 0"
+      ],
+      "depends_on": [
+        "rbos-273"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-275",
+      "tier": 1,
+      "layer": 2,
+      "component": "pci-enumeration-bars",
+      "title": "PCI bus enumeration and BAR mapping",
+      "goal": "PCI bus enumeration and BAR mapping",
+      "accept": [
+        "ops-core/verify.sh pci-enumeration-bars exits 0"
+      ],
+      "depends_on": [
+        "rbos-274"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-276",
+      "tier": 2,
+      "layer": 2,
+      "component": "ahci-sata-block-driver",
+      "title": "AHCI SATA controller and block device",
+      "goal": "AHCI SATA controller and block device",
+      "accept": [
+        "ops-core/verify.sh ahci-sata-block-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-275"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-277",
+      "tier": 2,
+      "layer": 3,
+      "component": "ext2-read-write-fs",
+      "title": "Ext2 read/write filesystem driver",
+      "goal": "Ext2 read/write filesystem driver",
+      "accept": [
+        "ops-core/verify.sh ext2-read-write-fs exits 0"
+      ],
+      "depends_on": [
+        "rbos-276"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-278",
+      "tier": 2,
+      "layer": 4,
+      "component": "posix-signal-delivery",
+      "title": "POSIX signal delivery and masks",
+      "goal": "POSIX signal delivery and masks",
+      "accept": [
+        "ops-core/verify.sh posix-signal-delivery exits 0"
+      ],
+      "depends_on": [
+        "rbos-277"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-279",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-boot-test-harness",
+      "title": "QEMU boot and regression harness",
+      "goal": "QEMU boot and regression harness",
+      "accept": [
+        "ops-core/verify.sh qemu-boot-test-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-278"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-280",
+      "tier": 1,
+      "layer": 1,
+      "component": "sim-irq-controller",
+      "title": "Tier 1 Simulator: Programmable Interrupt Controller and IRQ Dispatch",
+      "goal": "Tier 1 Simulator: Programmable Interrupt Controller and IRQ Dispatch",
+      "accept": [
+        "ops-core/verify.sh sim-irq-controller exits 0"
+      ],
+      "depends_on": [
+        "rbos-279"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-281",
+      "tier": 1,
+      "layer": 3,
+      "component": "sim-priority-mutex",
+      "title": "Tier 1 Simulator: Priority-Inheritance Mutex and Bounded Wait Queues",
+      "goal": "Tier 1 Simulator: Priority-Inheritance Mutex and Bounded Wait Queues",
+      "accept": [
+        "ops-core/verify.sh sim-priority-mutex exits 0"
+      ],
+      "depends_on": [
+        "rbos-280"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-282",
+      "tier": 1,
+      "layer": 5,
+      "component": "sim-fuse-mount",
+      "title": "Tier 1 Simulator: FUSE Userspace Filesystem Bridge and Mount Lifecycle",
+      "goal": "Tier 1 Simulator: FUSE Userspace Filesystem Bridge and Mount Lifecycle",
+      "accept": [
+        "ops-core/verify.sh sim-fuse-mount exits 0"
+      ],
+      "depends_on": [
+        "rbos-281"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-283",
+      "tier": 2,
+      "layer": 1,
+      "component": "boot-limine-protocol",
+      "title": "x86-64 Limine Boot Protocol Handoff and Memory Map Import",
+      "goal": "x86-64 Limine Boot Protocol Handoff and Memory Map Import",
+      "accept": [
+        "ops-core/verify.sh boot-limine-protocol exits 0"
+      ],
+      "depends_on": [
+        "rbos-282"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-284",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-userfaultfd",
+      "title": "Userfaultfd Registration, Missing-Fault Delivery and Copy Resolution",
+      "goal": "Userfaultfd Registration, Missing-Fault Delivery and Copy Resolution",
+      "accept": [
+        "ops-core/verify.sh mm-userfaultfd exits 0"
+      ],
+      "depends_on": [
+        "rbos-283"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-285",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-deadline-edf",
+      "title": "Earliest-Deadline-First Scheduler with Admission Control",
+      "goal": "Earliest-Deadline-First Scheduler with Admission Control",
+      "accept": [
+        "ops-core/verify.sh sched-deadline-edf exits 0"
+      ],
+      "depends_on": [
+        "rbos-284"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-286",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-rtl8139-net",
+      "title": "RTL8139 PCI Fast Ethernet Driver with RX/TX Rings",
+      "goal": "RTL8139 PCI Fast Ethernet Driver with RX/TX Rings",
+      "accept": [
+        "ops-core/verify.sh driver-rtl8139-net exits 0"
+      ],
+      "depends_on": [
+        "rbos-285"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-287",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-posix-acl",
+      "title": "POSIX ACL Storage, Inheritance and Access-Check Evaluation",
+      "goal": "POSIX ACL Storage, Inheritance and Access-Check Evaluation",
+      "accept": [
+        "ops-core/verify.sh vfs-posix-acl exits 0"
+      ],
+      "depends_on": [
+        "rbos-286"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-288",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-package-manager",
+      "title": "Userland Package Manager with Signed Repository Index",
+      "goal": "Userland Package Manager with Signed Repository Index",
+      "accept": [
+        "ops-core/verify.sh userland-package-manager exits 0"
+      ],
+      "depends_on": [
+        "rbos-287"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-289",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-tpm-swtpm-harness",
+      "title": "QEMU swtpm Attestation Harness and Boot Measurement Log",
+      "goal": "QEMU swtpm Attestation Harness and Boot Measurement Log",
+      "accept": [
+        "ops-core/verify.sh qemu-tpm-swtpm-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-288"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-290",
+      "tier": 1,
+      "layer": 2,
+      "component": "mmap-vma-management",
+      "title": "VMA-based mmap/munmap/mprotect with fault-driven population",
+      "goal": "VMA-based mmap/munmap/mprotect with fault-driven population",
+      "accept": [
+        "ops-core/verify.sh mmap-vma-management exits 0"
+      ],
+      "depends_on": [
+        "rbos-289"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-291",
+      "tier": 1,
+      "layer": 2,
+      "component": "process-fork-exec-wait",
+      "title": "POSIX fork/execve/waitpid process lifecycle",
+      "goal": "POSIX fork/execve/waitpid process lifecycle",
+      "accept": [
+        "ops-core/verify.sh process-fork-exec-wait exits 0"
+      ],
+      "depends_on": [
+        "rbos-290"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-292",
+      "tier": 1,
+      "layer": 3,
+      "component": "syscall-dispatch-abi",
+      "title": "Unified syscall entry, table dispatch, and ABI validation",
+      "goal": "Unified syscall entry, table dispatch, and ABI validation",
+      "accept": [
+        "ops-core/verify.sh syscall-dispatch-abi exits 0"
+      ],
+      "depends_on": [
+        "rbos-291"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-293",
+      "tier": 1,
+      "layer": 2,
+      "component": "hrtimer-tick-subsystem",
+      "title": "Clock sources, high-resolution timers, and timekeeping",
+      "goal": "Clock sources, high-resolution timers, and timekeeping",
+      "accept": [
+        "ops-core/verify.sh hrtimer-tick-subsystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-292"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-294",
+      "tier": 2,
+      "layer": 4,
+      "component": "procfs-sysfs-pseudo",
+      "title": "Synthetic procfs and sysfs pseudo-filesystems",
+      "goal": "Synthetic procfs and sysfs pseudo-filesystems",
+      "accept": [
+        "ops-core/verify.sh procfs-sysfs-pseudo exits 0"
+      ],
+      "depends_on": [
+        "rbos-293"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-295",
+      "tier": 2,
+      "layer": 1,
+      "component": "ramdisk-initramfs-cpio",
+      "title": "CPIO initramfs unpacking and early rootfs mount",
+      "goal": "CPIO initramfs unpacking and early rootfs mount",
+      "accept": [
+        "ops-core/verify.sh ramdisk-initramfs-cpio exits 0"
+      ],
+      "depends_on": [
+        "rbos-294"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-296",
+      "tier": 2,
+      "layer": 6,
+      "component": "dynamic-linker-ldso",
+      "title": "Userland ELF dynamic linker with lazy PLT resolution",
+      "goal": "Userland ELF dynamic linker with lazy PLT resolution",
+      "accept": [
+        "ops-core/verify.sh dynamic-linker-ldso exits 0"
+      ],
+      "depends_on": [
+        "rbos-295"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-297",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-gdb-trace-harness",
+      "title": "QEMU gdbstub, semihosting, and trace-mode debugging harness",
+      "goal": "QEMU gdbstub, semihosting, and trace-mode debugging harness",
+      "accept": [
+        "ops-core/verify.sh qemu-gdb-trace-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-296"
       ],
       "status": "pending",
       "timeout_min": 120
