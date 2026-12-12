@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 389,
+  "pending": 410,
   "completed": 29,
   "phases": [
     {
@@ -6788,6 +6788,342 @@
       ],
       "depends_on": [
         "rbos-417"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-419",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-apic-ioapic-interrupts",
+      "title": "Local APIC and IOAPIC interrupt routing",
+      "goal": "Local APIC and IOAPIC interrupt routing",
+      "accept": [
+        "ops-core/verify.sh x86-apic-ioapic-interrupts exits 0"
+      ],
+      "depends_on": [
+        "rbos-418"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-420",
+      "tier": 2,
+      "layer": 4,
+      "component": "ext2-filesystem-driver",
+      "title": "Read-write ext2 filesystem driver",
+      "goal": "Read-write ext2 filesystem driver",
+      "accept": [
+        "ops-core/verify.sh ext2-filesystem-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-419"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-421",
+      "tier": 1,
+      "layer": 2,
+      "component": "syscall-futex-wait-wake",
+      "title": "Futex wait/wake syscall support",
+      "goal": "Futex wait/wake syscall support",
+      "accept": [
+        "ops-core/verify.sh syscall-futex-wait-wake exits 0"
+      ],
+      "depends_on": [
+        "rbos-420"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-422",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-init-process-reaper",
+      "title": "Init process, fork/exec, and zombie reaping",
+      "goal": "Init process, fork/exec, and zombie reaping",
+      "accept": [
+        "ops-core/verify.sh userland-init-process-reaper exits 0"
+      ],
+      "depends_on": [
+        "rbos-421"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-423",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-gdb-debug-stub",
+      "title": "QEMU GDB stub and kernel debug workflow",
+      "goal": "QEMU GDB stub and kernel debug workflow",
+      "accept": [
+        "ops-core/verify.sh qemu-gdb-debug-stub exits 0"
+      ],
+      "depends_on": [
+        "rbos-422"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-424",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-iommu-vtd-dma-remap",
+      "title": "Intel VT-d IOMMU DMA Remapping Units and IOVA Translation",
+      "goal": "Intel VT-d IOMMU DMA Remapping Units and IOVA Translation",
+      "accept": [
+        "ops-core/verify.sh mm-iommu-vtd-dma-remap exits 0"
+      ],
+      "depends_on": [
+        "rbos-423"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-425",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-migration",
+      "title": "Physical Page Migration with Reverse Mapping and TLB Shootdown",
+      "goal": "Physical Page Migration with Reverse Mapping and TLB Shootdown",
+      "accept": [
+        "ops-core/verify.sh mm-page-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-424"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-426",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-kexec-crashkernel",
+      "title": "Kexec Image Loading and Crashkernel Reserved Memory",
+      "goal": "Kexec Image Loading and Crashkernel Reserved Memory",
+      "accept": [
+        "ops-core/verify.sh kernel-kexec-crashkernel exits 0"
+      ],
+      "depends_on": [
+        "rbos-425"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-427",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-kprobes",
+      "title": "Dynamic Kernel Probes with Breakpoint Overlays and Handler Dispatch",
+      "goal": "Dynamic Kernel Probes with Breakpoint Overlays and Handler Dispatch",
+      "accept": [
+        "ops-core/verify.sh kernel-kprobes exits 0"
+      ],
+      "depends_on": [
+        "rbos-426"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-428",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-ebpf-verifier",
+      "title": "In-Kernel eBPF Instruction Verifier and Safe Program Loader",
+      "goal": "In-Kernel eBPF Instruction Verifier and Safe Program Loader",
+      "accept": [
+        "ops-core/verify.sh kernel-ebpf-verifier exits 0"
+      ],
+      "depends_on": [
+        "rbos-427"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-429",
+      "tier": 2,
+      "layer": 3,
+      "component": "security-landlock-lsm",
+      "title": "Landlock Unprivileged Filesystem Access-Control LSM",
+      "goal": "Landlock Unprivileged Filesystem Access-Control LSM",
+      "accept": [
+        "ops-core/verify.sh security-landlock-lsm exits 0"
+      ],
+      "depends_on": [
+        "rbos-428"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-430",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-9p",
+      "title": "VirtIO 9P Transport and VFS 9P Client Mount",
+      "goal": "VirtIO 9P Transport and VFS 9P Client Mount",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-9p exits 0"
+      ],
+      "depends_on": [
+        "rbos-429"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-431",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-btrfs-readonly",
+      "title": "Read-Only Btrfs Filesystem with Superblock, Chunk Tree and Extent Mapping",
+      "goal": "Read-Only Btrfs Filesystem with Superblock, Chunk Tree and Extent Mapping",
+      "accept": [
+        "ops-core/verify.sh fs-btrfs-readonly exits 0"
+      ],
+      "depends_on": [
+        "rbos-430"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-432",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-procps-top",
+      "title": "Userland ps, top and free Utilities over procfs",
+      "goal": "Userland ps, top and free Utilities over procfs",
+      "accept": [
+        "ops-core/verify.sh userland-procps-top exits 0"
+      ],
+      "depends_on": [
+        "rbos-431"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-433",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-9p-harness",
+      "title": "Headless QEMU VirtIO-9P Mount and I/O Test Harness",
+      "goal": "Headless QEMU VirtIO-9P Mount and I/O Test Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-9p-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-432"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-434",
+      "tier": 1,
+      "layer": 1,
+      "component": "mm-buddy-allocator",
+      "title": "Buddy physical page allocator with zone tracking",
+      "goal": "Buddy physical page allocator with zone tracking",
+      "accept": [
+        "ops-core/verify.sh mm-buddy-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-433"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-435",
+      "tier": 1,
+      "layer": 1,
+      "component": "mm-slab-allocator",
+      "title": "Slab allocator for kernel objects",
+      "goal": "Slab allocator for kernel objects",
+      "accept": [
+        "ops-core/verify.sh mm-slab-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-434"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-436",
+      "tier": 1,
+      "layer": 2,
+      "component": "sched-round-robin",
+      "title": "Preemptive round-robin scheduler with context switching",
+      "goal": "Preemptive round-robin scheduler with context switching",
+      "accept": [
+        "ops-core/verify.sh sched-round-robin exits 0"
+      ],
+      "depends_on": [
+        "rbos-435"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-437",
+      "tier": 1,
+      "layer": 2,
+      "component": "virtio-console-driver",
+      "title": "Virtio console driver with RX/TX virtqueues",
+      "goal": "Virtio console driver with RX/TX virtqueues",
+      "accept": [
+        "ops-core/verify.sh virtio-console-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-436"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-438",
+      "tier": 2,
+      "layer": 3,
+      "component": "fs-ext4-readonly",
+      "title": "Read-only ext4 filesystem driver",
+      "goal": "Read-only ext4 filesystem driver",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-readonly exits 0"
+      ],
+      "depends_on": [
+        "rbos-437"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-439",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-boot-smoke-harness",
+      "title": "QEMU boot smoke-test harness",
+      "goal": "QEMU boot smoke-test harness",
+      "accept": [
+        "ops-core/verify.sh qemu-boot-smoke-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-438"
       ],
       "status": "pending",
       "timeout_min": 120
