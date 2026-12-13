@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 636,
+  "pending": 661,
   "completed": 29,
   "phases": [
     {
@@ -10758,6 +10758,406 @@
       ],
       "depends_on": [
         "rbos-665"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-667",
+      "tier": 1,
+      "layer": 1,
+      "component": "boot-multiboot2-e820-import",
+      "title": "Multiboot2 E820 Import and Higher-Half Long-Mode Entry",
+      "goal": "Multiboot2 E820 Import and Higher-Half Long-Mode Entry",
+      "accept": [
+        "ops-core/verify.sh boot-multiboot2-e820-import exits 0"
+      ],
+      "depends_on": [
+        "rbos-666"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-668",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-percpu-gs-base",
+      "title": "Per-CPU GS Base and Kernel Stack Switching",
+      "goal": "Per-CPU GS Base and Kernel Stack Switching",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-percpu-gs-base exits 0"
+      ],
+      "depends_on": [
+        "rbos-667"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-669",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-bootmem-reservation-bitmap",
+      "title": "Boot Memory Reservation Bitmap and Frame Handoff",
+      "goal": "Boot Memory Reservation Bitmap and Frame Handoff",
+      "accept": [
+        "ops-core/verify.sh mm-bootmem-reservation-bitmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-668"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-670",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-tlb-shootdown-ipi",
+      "title": "TLB Shootdown IPI and Address-Space Generation Counters",
+      "goal": "TLB Shootdown IPI and Address-Space Generation Counters",
+      "accept": [
+        "ops-core/verify.sh mm-tlb-shootdown-ipi exits 0"
+      ],
+      "depends_on": [
+        "rbos-669"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-671",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-clockevent-deadline-core",
+      "title": "Per-CPU Clockevent Deadlines and One-Shot Tick Programming",
+      "goal": "Per-CPU Clockevent Deadlines and One-Shot Tick Programming",
+      "accept": [
+        "ops-core/verify.sh kernel-clockevent-deadline-core exits 0"
+      ],
+      "depends_on": [
+        "rbos-670"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-672",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-irqsave-spinlock-core",
+      "title": "IRQ-Saving Spinlock Core with Preemption Accounting",
+      "goal": "IRQ-Saving Spinlock Core with Preemption Accounting",
+      "accept": [
+        "ops-core/verify.sh kernel-irqsave-spinlock-core exits 0"
+      ],
+      "depends_on": [
+        "rbos-671"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-673",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-ivshmem-shared-memory",
+      "title": "QEMU IVSHMEM Shared-Memory PCI Driver and Doorbells",
+      "goal": "QEMU IVSHMEM Shared-Memory PCI Driver and Doorbells",
+      "accept": [
+        "ops-core/verify.sh driver-ivshmem-shared-memory exits 0"
+      ],
+      "depends_on": [
+        "rbos-672"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-674",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-kvm-pvclock",
+      "title": "KVM Paravirtual Clock and Steal-Time Accounting",
+      "goal": "KVM Paravirtual Clock and Steal-Time Accounting",
+      "accept": [
+        "ops-core/verify.sh driver-kvm-pvclock exits 0"
+      ],
+      "depends_on": [
+        "rbos-673"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-675",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-atomic-open-create",
+      "title": "Atomic Open/Create with O_EXCL and Dentry Instantiation",
+      "goal": "Atomic Open/Create with O_EXCL and Dentry Instantiation",
+      "accept": [
+        "ops-core/verify.sh vfs-atomic-open-create exits 0"
+      ],
+      "depends_on": [
+        "rbos-674"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-676",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-syscall-conformance-harness",
+      "title": "QEMU Serial Syscall Conformance Harness",
+      "goal": "QEMU Serial Syscall Conformance Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-syscall-conformance-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-675"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-677",
+      "tier": 1,
+      "layer": 1,
+      "component": "mm-virtual-memory-areas",
+      "title": "Per-process VMA tree and mmap/munmap/mprotect",
+      "goal": "Per-process VMA tree and mmap/munmap/mprotect",
+      "accept": [
+        "ops-core/verify.sh mm-virtual-memory-areas exits 0"
+      ],
+      "depends_on": [
+        "rbos-676"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-678",
+      "tier": 1,
+      "layer": 1,
+      "component": "mm-page-fault-cow-handler",
+      "title": "Demand zero-fill and copy-on-write page faults",
+      "goal": "Demand zero-fill and copy-on-write page faults",
+      "accept": [
+        "ops-core/verify.sh mm-page-fault-cow-handler exits 0"
+      ],
+      "depends_on": [
+        "rbos-677"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-679",
+      "tier": 1,
+      "layer": 2,
+      "component": "sched-fair-rbtree-scheduler",
+      "title": "Preemptive fair scheduler with red-black runqueue",
+      "goal": "Preemptive fair scheduler with red-black runqueue",
+      "accept": [
+        "ops-core/verify.sh sched-fair-rbtree-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-678"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-680",
+      "tier": 1,
+      "layer": 4,
+      "component": "fs-initramfs-cpio-unpack",
+      "title": "CPIO initramfs unpacking into VFS",
+      "goal": "CPIO initramfs unpacking into VFS",
+      "accept": [
+        "ops-core/verify.sh fs-initramfs-cpio-unpack exits 0"
+      ],
+      "depends_on": [
+        "rbos-679"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-681",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-path-resolution-dcache",
+      "title": "Path walker with dentry cache and symlink handling",
+      "goal": "Path walker with dentry cache and symlink handling",
+      "accept": [
+        "ops-core/verify.sh vfs-path-resolution-dcache exits 0"
+      ],
+      "depends_on": [
+        "rbos-680"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-682",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-syscall-file-descriptor-table",
+      "title": "File descriptor table with open/close/dup semantics",
+      "goal": "File descriptor table with open/close/dup semantics",
+      "accept": [
+        "ops-core/verify.sh vfs-syscall-file-descriptor-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-681"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-683",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-init-pid1-bringup",
+      "title": "Init process and userland bringup",
+      "goal": "Init process and userland bringup",
+      "accept": [
+        "ops-core/verify.sh userland-init-pid1-bringup exits 0"
+      ],
+      "depends_on": [
+        "rbos-682"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-684",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-serial-uart-16550",
+      "title": "16550 UART serial driver with polling and IRQ modes",
+      "goal": "16550 UART serial driver with polling and IRQ modes",
+      "accept": [
+        "ops-core/verify.sh driver-serial-uart-16550 exits 0"
+      ],
+      "depends_on": [
+        "rbos-683"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-685",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-buddy-physical-allocator",
+      "title": "Buddy physical page allocator over E820 RAM",
+      "goal": "Buddy physical page allocator over E820 RAM",
+      "accept": [
+        "ops-core/verify.sh mm-buddy-physical-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-684"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-686",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-panic-diagnostics",
+      "title": "Kernel panic handler with backtrace and register dump",
+      "goal": "Kernel panic handler with backtrace and register dump",
+      "accept": [
+        "ops-core/verify.sh kernel-panic-diagnostics exits 0"
+      ],
+      "depends_on": [
+        "rbos-685"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-687",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-user-mode-transition",
+      "title": "Ring-3 transition via sysret/iret with per-task TSS stack",
+      "goal": "Ring-3 transition via sysret/iret with per-task TSS stack",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-user-mode-transition exits 0"
+      ],
+      "depends_on": [
+        "rbos-686"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-688",
+      "tier": 2,
+      "layer": 5,
+      "component": "elf64-user-program-loader",
+      "title": "ELF64 executable loader for userland processes",
+      "goal": "ELF64 executable loader for userland processes",
+      "accept": [
+        "ops-core/verify.sh elf64-user-program-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-687"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-689",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-mount-namespace-tree",
+      "title": "VFS mount tree and namespace operations",
+      "goal": "VFS mount tree and namespace operations",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-namespace-tree exits 0"
+      ],
+      "depends_on": [
+        "rbos-688"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-690",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-tmpfs-inmemory",
+      "title": "tmpfs in-memory filesystem with page-backed files",
+      "goal": "tmpfs in-memory filesystem with page-backed files",
+      "accept": [
+        "ops-core/verify.sh fs-tmpfs-inmemory exits 0"
+      ],
+      "depends_on": [
+        "rbos-689"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-691",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-userspace-test-harness",
+      "title": "QEMU harness for userland and syscall regression tests",
+      "goal": "QEMU harness for userland and syscall regression tests",
+      "accept": [
+        "ops-core/verify.sh qemu-userspace-test-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-690"
       ],
       "status": "pending",
       "timeout_min": 120
