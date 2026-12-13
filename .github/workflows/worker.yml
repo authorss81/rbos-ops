@@ -687,7 +687,6 @@ jobs:
               break
             fi
           done
-          rm -f "$OUTCOME_FILE"
           }
 
           while :; do
@@ -845,8 +844,9 @@ jobs:
             else
               DEFER_STREAK=0
             fi
-            if [ "$DEFER_STREAK" -ge 3 ]; then
-              echo "::warning::3 consecutive infra-only turns (rate/quota/provider); stopping this worker instead of spending the whole job budget on retries."
+            if [ "$DEFER_STREAK" -ge 2 ]; then
+              echo "::warning::2 consecutive infra-only turns (rate/quota/provider); stopping this worker instead of spending the whole job budget on retries."
+              rm -f "logs/worker-${MATRIX_WORKER_ID}.outcome.json"
               echo "::endgroup::"
               break
             fi
