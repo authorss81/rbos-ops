@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 662,
+  "pending": 691,
   "completed": 29,
   "phases": [
     {
@@ -11156,6 +11156,470 @@
       ],
       "depends_on": [
         "rbos-690"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-692",
+      "tier": 1,
+      "layer": 2,
+      "component": "vmm-physical-frame-allocator",
+      "title": "Refcounted buddy physical frame allocator",
+      "goal": "Refcounted buddy physical frame allocator",
+      "accept": [
+        "ops-core/verify.sh vmm-physical-frame-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-691"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-693",
+      "tier": 1,
+      "layer": 2,
+      "component": "vmm-slab-allocator",
+      "title": "Slab-backed kernel heap with kmalloc/kfree",
+      "goal": "Slab-backed kernel heap with kmalloc/kfree",
+      "accept": [
+        "ops-core/verify.sh vmm-slab-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-692"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-694",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-64-timer-interrupts",
+      "title": "Monotonic clock and periodic timer interrupt",
+      "goal": "Monotonic clock and periodic timer interrupt",
+      "accept": [
+        "ops-core/verify.sh x86-64-timer-interrupts exits 0"
+      ],
+      "depends_on": [
+        "rbos-693"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-695",
+      "tier": 1,
+      "layer": 3,
+      "component": "scheduler-preemptive-round-robin",
+      "title": "Preemptive round-robin scheduler with per-CPU runqueues",
+      "goal": "Preemptive round-robin scheduler with per-CPU runqueues",
+      "accept": [
+        "ops-core/verify.sh scheduler-preemptive-round-robin exits 0"
+      ],
+      "depends_on": [
+        "rbos-694"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-696",
+      "tier": 2,
+      "layer": 3,
+      "component": "process-lifecycle-fork-exec",
+      "title": "Process objects with fork, exec, wait, and exit",
+      "goal": "Process objects with fork, exec, wait, and exit",
+      "accept": [
+        "ops-core/verify.sh process-lifecycle-fork-exec exits 0"
+      ],
+      "depends_on": [
+        "rbos-695"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-697",
+      "tier": 1,
+      "layer": 4,
+      "component": "pci-bus-enumeration",
+      "title": "PCI configuration-space scanner and device registry",
+      "goal": "PCI configuration-space scanner and device registry",
+      "accept": [
+        "ops-core/verify.sh pci-bus-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-696"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-698",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-core-path-resolution",
+      "title": "VFS object model with dentry, inode, and path walk",
+      "goal": "VFS object model with dentry, inode, and path walk",
+      "accept": [
+        "ops-core/verify.sh vfs-core-path-resolution exits 0"
+      ],
+      "depends_on": [
+        "rbos-697"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-699",
+      "tier": 2,
+      "layer": 5,
+      "component": "tmpfs-filesystem",
+      "title": "In-memory tmpfs with dynamic directory and file nodes",
+      "goal": "In-memory tmpfs with dynamic directory and file nodes",
+      "accept": [
+        "ops-core/verify.sh tmpfs-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-698"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-700",
+      "tier": 2,
+      "layer": 6,
+      "component": "elf64-user-loader",
+      "title": "ELF64 executable loader with user stack and auxv",
+      "goal": "ELF64 executable loader with user stack and auxv",
+      "accept": [
+        "ops-core/verify.sh elf64-user-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-699"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-701",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-64-stack-guard-canary",
+      "title": "Kernel stack guard pages and per-task canary checks",
+      "goal": "Kernel stack guard pages and per-task canary checks",
+      "accept": [
+        "ops-core/verify.sh x86-64-stack-guard-canary exits 0"
+      ],
+      "depends_on": [
+        "rbos-700"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-702",
+      "tier": 2,
+      "layer": 1,
+      "component": "acpi-mcfg-ecam-config",
+      "title": "ACPI MCFG parsing and PCI ECAM configuration access",
+      "goal": "ACPI MCFG parsing and PCI ECAM configuration access",
+      "accept": [
+        "ops-core/verify.sh acpi-mcfg-ecam-config exits 0"
+      ],
+      "depends_on": [
+        "rbos-701"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-703",
+      "tier": 2,
+      "layer": 2,
+      "component": "vmm-mprotect-vma-split",
+      "title": "mprotect with VMA split, merge, and TLB invalidation",
+      "goal": "mprotect with VMA split, merge, and TLB invalidation",
+      "accept": [
+        "ops-core/verify.sh vmm-mprotect-vma-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-702"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-704",
+      "tier": 2,
+      "layer": 2,
+      "component": "pmm-page-owner-map",
+      "title": "Physical frame ownership tags and reference counts",
+      "goal": "Physical frame ownership tags and reference counts",
+      "accept": [
+        "ops-core/verify.sh pmm-page-owner-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-703"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-705",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-softirq-tasklet",
+      "title": "Per-CPU softirq vectors and deferred tasklets",
+      "goal": "Per-CPU softirq vectors and deferred tasklets",
+      "accept": [
+        "ops-core/verify.sh kernel-softirq-tasklet exits 0"
+      ],
+      "depends_on": [
+        "rbos-704"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-706",
+      "tier": 2,
+      "layer": 4,
+      "component": "net-netlink-socket-core",
+      "title": "AF_NETLINK socket core with routing dump support",
+      "goal": "AF_NETLINK socket core with routing dump support",
+      "accept": [
+        "ops-core/verify.sh net-netlink-socket-core exits 0"
+      ],
+      "depends_on": [
+        "rbos-705"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-707",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-usb-hub-port-reset",
+      "title": "USB hub descriptor parsing and downstream port reset",
+      "goal": "USB hub descriptor parsing and downstream port reset",
+      "accept": [
+        "ops-core/verify.sh driver-usb-hub-port-reset exits 0"
+      ],
+      "depends_on": [
+        "rbos-706"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-708",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-devpts-pty-pair",
+      "title": "devpts mount and pseudo-terminal master/slave pairs",
+      "goal": "devpts mount and pseudo-terminal master/slave pairs",
+      "accept": [
+        "ops-core/verify.sh vfs-devpts-pty-pair exits 0"
+      ],
+      "depends_on": [
+        "rbos-707"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-709",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-posix-timers",
+      "title": "POSIX interval timers and clock nanosleep userland support",
+      "goal": "POSIX interval timers and clock nanosleep userland support",
+      "accept": [
+        "ops-core/verify.sh userland-posix-timers exits 0"
+      ],
+      "depends_on": [
+        "rbos-708"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-710",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-syscall-fuzz-harness",
+      "title": "QEMU syscall-sequence fuzzing harness with reproducers",
+      "goal": "QEMU syscall-sequence fuzzing harness with reproducers",
+      "accept": [
+        "ops-core/verify.sh qemu-syscall-fuzz-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-709"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-711",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-early-printk-formatter",
+      "title": "Formatted early kernel printk over serial console",
+      "goal": "Formatted early kernel printk over serial console",
+      "accept": [
+        "ops-core/verify.sh kernel-early-printk-formatter exits 0"
+      ],
+      "depends_on": [
+        "rbos-710"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-712",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-exception-error-code-decode",
+      "title": "Decode x86-64 exception error codes and fault state",
+      "goal": "Decode x86-64 exception error codes and fault state",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-exception-error-code-decode exits 0"
+      ],
+      "depends_on": [
+        "rbos-711"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-713",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-idle-halt-loop",
+      "title": "Kernel idle loop with HLT and interrupt-safe entry",
+      "goal": "Kernel idle loop with HLT and interrupt-safe entry",
+      "accept": [
+        "ops-core/verify.sh kernel-idle-halt-loop exits 0"
+      ],
+      "depends_on": [
+        "rbos-712"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-714",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-pic-eoi-mask",
+      "title": "8259 PIC end-of-interrupt and mask management",
+      "goal": "8259 PIC end-of-interrupt and mask management",
+      "accept": [
+        "ops-core/verify.sh driver-pic-eoi-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-713"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-715",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-pit-channel-programming",
+      "title": "8254 PIT channel programming and calibrated delay",
+      "goal": "8254 PIT channel programming and calibrated delay",
+      "accept": [
+        "ops-core/verify.sh driver-pit-channel-programming exits 0"
+      ],
+      "depends_on": [
+        "rbos-714"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-716",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-cmos-rtc-time",
+      "title": "CMOS RTC wall-clock read with update-in-progress handling",
+      "goal": "CMOS RTC wall-clock read with update-in-progress handling",
+      "accept": [
+        "ops-core/verify.sh driver-cmos-rtc-time exits 0"
+      ],
+      "depends_on": [
+        "rbos-715"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-717",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-fault-error-code-decode",
+      "title": "Page-fault error-code classification for VM fault resolution",
+      "goal": "Page-fault error-code classification for VM fault resolution",
+      "accept": [
+        "ops-core/verify.sh mm-page-fault-error-code-decode exits 0"
+      ],
+      "depends_on": [
+        "rbos-716"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-718",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-file-descriptor-close-range",
+      "title": "close_range file-descriptor range invalidation",
+      "goal": "close_range file-descriptor range invalidation",
+      "accept": [
+        "ops-core/verify.sh vfs-file-descriptor-close-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-717"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-719",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-shell-redirection",
+      "title": "Shell input and output redirection with append mode",
+      "goal": "Shell input and output redirection with append mode",
+      "accept": [
+        "ops-core/verify.sh userland-shell-redirection exits 0"
+      ],
+      "depends_on": [
+        "rbos-718"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-720",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-page-fault-injection-harness",
+      "title": "QEMU harness for deterministic page-fault injection",
+      "goal": "QEMU harness for deterministic page-fault injection",
+      "accept": [
+        "ops-core/verify.sh qemu-page-fault-injection-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-719"
       ],
       "status": "pending",
       "timeout_min": 120
