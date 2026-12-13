@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 791,
+  "pending": 812,
   "completed": 29,
   "phases": [
     {
@@ -13220,6 +13220,342 @@
       ],
       "depends_on": [
         "rbos-819"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-821",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-pic-remap",
+      "title": "8259 PIC remap and mask",
+      "goal": "8259 PIC remap and mask",
+      "accept": [
+        "ops-core/verify.sh x86-pic-remap exits 0"
+      ],
+      "depends_on": [
+        "rbos-820"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-822",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-pit-timer",
+      "title": "PIT channel 0 periodic tick",
+      "goal": "PIT channel 0 periodic tick",
+      "accept": [
+        "ops-core/verify.sh x86-pit-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-821"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-823",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-pic-eoi-irq-dispatch",
+      "title": "IRQ handler table and EOI flow",
+      "goal": "IRQ handler table and EOI flow",
+      "accept": [
+        "ops-core/verify.sh x86-pic-eoi-irq-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-822"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-824",
+      "tier": 1,
+      "layer": 2,
+      "component": "vmm-page-table-walker",
+      "title": "Recursive page table walk utilities",
+      "goal": "Recursive page table walk utilities",
+      "accept": [
+        "ops-core/verify.sh vmm-page-table-walker exits 0"
+      ],
+      "depends_on": [
+        "rbos-823"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-825",
+      "tier": 1,
+      "layer": 2,
+      "component": "vmm-map-unmap-kernel",
+      "title": "Kernel virtual mapping API",
+      "goal": "Kernel virtual mapping API",
+      "accept": [
+        "ops-core/verify.sh vmm-map-unmap-kernel exits 0"
+      ],
+      "depends_on": [
+        "rbos-824"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-826",
+      "tier": 1,
+      "layer": 2,
+      "component": "kheap-slab-allocator",
+      "title": "General-purpose kernel heap",
+      "goal": "General-purpose kernel heap",
+      "accept": [
+        "ops-core/verify.sh kheap-slab-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-825"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-827",
+      "tier": 1,
+      "layer": 4,
+      "component": "ramfs-simple-fs",
+      "title": "RAM-backed filesystem",
+      "goal": "RAM-backed filesystem",
+      "accept": [
+        "ops-core/verify.sh ramfs-simple-fs exits 0"
+      ],
+      "depends_on": [
+        "rbos-826"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-828",
+      "tier": 2,
+      "layer": 5,
+      "component": "init-userland-bringup",
+      "title": "PID 1 init and shell spawn",
+      "goal": "PID 1 init and shell spawn",
+      "accept": [
+        "ops-core/verify.sh init-userland-bringup exits 0"
+      ],
+      "depends_on": [
+        "rbos-827"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-829",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-64-multiboot2-boot-protocol",
+      "title": "Multiboot2 boot handoff and memory map",
+      "goal": "Multiboot2 boot handoff and memory map",
+      "accept": [
+        "ops-core/verify.sh x86-64-multiboot2-boot-protocol exits 0"
+      ],
+      "depends_on": [
+        "rbos-828"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-830",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-64-early-framebuffer-console",
+      "title": "Early framebuffer console and kprintf backend",
+      "goal": "Early framebuffer console and kprintf backend",
+      "accept": [
+        "ops-core/verify.sh x86-64-early-framebuffer-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-829"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-831",
+      "tier": 1,
+      "layer": 2,
+      "component": "vmm-copy-on-write-fork",
+      "title": "Copy-on-write fork for user address spaces",
+      "goal": "Copy-on-write fork for user address spaces",
+      "accept": [
+        "ops-core/verify.sh vmm-copy-on-write-fork exits 0"
+      ],
+      "depends_on": [
+        "rbos-830"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-832",
+      "tier": 1,
+      "layer": 4,
+      "component": "virtio-blk-pci-driver",
+      "title": "VirtIO PCI block device driver",
+      "goal": "VirtIO PCI block device driver",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-pci-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-831"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-833",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-file-descriptor-api",
+      "title": "VFS open/close/read/write/stat API",
+      "goal": "VFS open/close/read/write/stat API",
+      "accept": [
+        "ops-core/verify.sh vfs-file-descriptor-api exits 0"
+      ],
+      "depends_on": [
+        "rbos-832"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-834",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-posix-shell",
+      "title": "Static POSIX shell and minimal coreutils",
+      "goal": "Static POSIX shell and minimal coreutils",
+      "accept": [
+        "ops-core/verify.sh userland-posix-shell exits 0"
+      ],
+      "depends_on": [
+        "rbos-833"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-835",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-multiboot-ci-matrix",
+      "title": "QEMU Multiboot CI matrix harness",
+      "goal": "QEMU Multiboot CI matrix harness",
+      "accept": [
+        "ops-core/verify.sh qemu-multiboot-ci-matrix exits 0"
+      ],
+      "depends_on": [
+        "rbos-834"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-836",
+      "tier": 1,
+      "layer": 1,
+      "component": "acpi-table-discovery",
+      "title": "ACPI RSDP/XSDT/MADT/FADT table discovery",
+      "goal": "ACPI RSDP/XSDT/MADT/FADT table discovery",
+      "accept": [
+        "ops-core/verify.sh acpi-table-discovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-835"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-837",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-64-tlb-shootdown-ipi",
+      "title": "Cross-CPU TLB shootdown via IPI",
+      "goal": "Cross-CPU TLB shootdown via IPI",
+      "accept": [
+        "ops-core/verify.sh x86-64-tlb-shootdown-ipi exits 0"
+      ],
+      "depends_on": [
+        "rbos-836"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-838",
+      "tier": 2,
+      "layer": 3,
+      "component": "virtio-net-pci-driver",
+      "title": "Virtio-net PCI network driver with RX/TX virtqueues",
+      "goal": "Virtio-net PCI network driver with RX/TX virtqueues",
+      "accept": [
+        "ops-core/verify.sh virtio-net-pci-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-837"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-839",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-superblock-mount-api",
+      "title": "VFS superblock and mount/unmount API",
+      "goal": "VFS superblock and mount/unmount API",
+      "accept": [
+        "ops-core/verify.sh vfs-superblock-mount-api exits 0"
+      ],
+      "depends_on": [
+        "rbos-838"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-840",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-pipe-anonymous",
+      "title": "Anonymous pipes with blocking and EOF semantics",
+      "goal": "Anonymous pipes with blocking and EOF semantics",
+      "accept": [
+        "ops-core/verify.sh vfs-pipe-anonymous exits 0"
+      ],
+      "depends_on": [
+        "rbos-839"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-841",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-net-ci-harness",
+      "title": "QEMU virtio-net boot and packet CI harness",
+      "goal": "QEMU virtio-net boot and packet CI harness",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-net-ci-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-840"
       ],
       "status": "pending",
       "timeout_min": 120
