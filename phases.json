@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 557,
+  "pending": 585,
   "completed": 29,
   "phases": [
     {
@@ -9494,6 +9494,454 @@
       ],
       "depends_on": [
         "rbos-586"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-588",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-long-mode-entry",
+      "title": "x86-64 Long Mode Bootstrap & Multiboot2 Handoff",
+      "goal": "x86-64 Long Mode Bootstrap & Multiboot2 Handoff",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-long-mode-entry exits 0"
+      ],
+      "depends_on": [
+        "rbos-587"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-589",
+      "tier": 2,
+      "layer": 1,
+      "component": "kernel-irq-vector-allocator",
+      "title": "IDT Vector Allocator, Exception Stubs & IRQ Chaining",
+      "goal": "IDT Vector Allocator, Exception Stubs & IRQ Chaining",
+      "accept": [
+        "ops-core/verify.sh kernel-irq-vector-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-588"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-590",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-early-memblock-reserve",
+      "title": "Early Memblock Allocator & Boot Memory Reservations",
+      "goal": "Early Memblock Allocator & Boot Memory Reservations",
+      "accept": [
+        "ops-core/verify.sh mm-early-memblock-reserve exits 0"
+      ],
+      "depends_on": [
+        "rbos-589"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-591",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-slab-redzone-hardening",
+      "title": "Slab Allocator Redzones, Quarantine & Double-Free Detection",
+      "goal": "Slab Allocator Redzones, Quarantine & Double-Free Detection",
+      "accept": [
+        "ops-core/verify.sh mm-slab-redzone-hardening exits 0"
+      ],
+      "depends_on": [
+        "rbos-590"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-592",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-priority-inheritance-mutex",
+      "title": "Kernel Mutex with Priority Inheritance & Deadlock Diagnosis",
+      "goal": "Kernel Mutex with Priority Inheritance & Deadlock Diagnosis",
+      "accept": [
+        "ops-core/verify.sh sched-priority-inheritance-mutex exits 0"
+      ],
+      "depends_on": [
+        "rbos-591"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-593",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-8250-uart-console",
+      "title": "8250/16550 UART Console Driver with IRQ RX Ring",
+      "goal": "8250/16550 UART Console Driver with IRQ RX Ring",
+      "accept": [
+        "ops-core/verify.sh driver-8250-uart-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-592"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-594",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-pci-config-space-scan",
+      "title": "PCI Configuration Space Scanner & BAR Resource Registry",
+      "goal": "PCI Configuration Space Scanner & BAR Resource Registry",
+      "accept": [
+        "ops-core/verify.sh driver-pci-config-space-scan exits 0"
+      ],
+      "depends_on": [
+        "rbos-593"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-595",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-inode-lifecycle-core",
+      "title": "VFS Inode Lifecycle, Refcounts & Dentry Binding",
+      "goal": "VFS Inode Lifecycle, Refcounts & Dentry Binding",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-lifecycle-core exits 0"
+      ],
+      "depends_on": [
+        "rbos-594"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-596",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-init-ramfs-shell",
+      "title": "PID 1 Init, RAMFS Root & Minimal Interactive Shell",
+      "goal": "PID 1 Init, RAMFS Root & Minimal Interactive Shell",
+      "accept": [
+        "ops-core/verify.sh userland-init-ramfs-shell exits 0"
+      ],
+      "depends_on": [
+        "rbos-595"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-597",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-boot-trace-harness",
+      "title": "QEMU Boot Trace Harness & Deterministic Exit-Code Checks",
+      "goal": "QEMU Boot Trace Harness & Deterministic Exit-Code Checks",
+      "accept": [
+        "ops-core/verify.sh qemu-boot-trace-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-596"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-598",
+      "tier": 2,
+      "layer": 1,
+      "component": "kernel-early-console-lock",
+      "title": "Early Console Lock and Panic-Safe Serial Handoff",
+      "goal": "Early Console Lock and Panic-Safe Serial Handoff",
+      "accept": [
+        "ops-core/verify.sh kernel-early-console-lock exits 0"
+      ],
+      "depends_on": [
+        "rbos-597"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-599",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-table-free-list",
+      "title": "Page-Table Page Recycling and TLB Shootdown Integration",
+      "goal": "Page-Table Page Recycling and TLB Shootdown Integration",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-free-list exits 0"
+      ],
+      "depends_on": [
+        "rbos-598"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-600",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-idle-governor-core",
+      "title": "Idle Loop Enter/Exit Governor with Tick Suppression",
+      "goal": "Idle Loop Enter/Exit Governor with Tick Suppression",
+      "accept": [
+        "ops-core/verify.sh sched-idle-governor-core exits 0"
+      ],
+      "depends_on": [
+        "rbos-599"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-601",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-uart-dma-rx-ring",
+      "title": "16550 UART DMA Receive Ring with Flow Control",
+      "goal": "16550 UART DMA Receive Ring with Flow Control",
+      "accept": [
+        "ops-core/verify.sh driver-uart-dma-rx-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-600"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-602",
+      "tier": 2,
+      "layer": 4,
+      "component": "block-writeback-flusher",
+      "title": "Dirty-Bio Writeback Flusher and Barrier Ordering",
+      "goal": "Dirty-Bio Writeback Flusher and Barrier Ordering",
+      "accept": [
+        "ops-core/verify.sh block-writeback-flusher exits 0"
+      ],
+      "depends_on": [
+        "rbos-601"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-603",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-atomic-rename-exchange",
+      "title": "Atomic Rename-Exchange and Crash-Ordered Directory Update",
+      "goal": "Atomic Rename-Exchange and Crash-Ordered Directory Update",
+      "accept": [
+        "ops-core/verify.sh vfs-atomic-rename-exchange exits 0"
+      ],
+      "depends_on": [
+        "rbos-602"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-604",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-readdirplus-cursor",
+      "title": "Readdirplus Batched Cursor with Stable Cookies",
+      "goal": "Readdirplus Batched Cursor with Stable Cookies",
+      "accept": [
+        "ops-core/verify.sh vfs-readdirplus-cursor exits 0"
+      ],
+      "depends_on": [
+        "rbos-603"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-605",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-exec-trampoline",
+      "title": "Static-PIE Exec Trampoline and Auxiliary Vector Handoff",
+      "goal": "Static-PIE Exec Trampoline and Auxiliary Vector Handoff",
+      "accept": [
+        "ops-core/verify.sh userland-exec-trampoline exits 0"
+      ],
+      "depends_on": [
+        "rbos-604"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-606",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-init-signal-supervisor",
+      "title": "PID1 Signal Supervisor with Reap and Restart Policy",
+      "goal": "PID1 Signal Supervisor with Reap and Restart Policy",
+      "accept": [
+        "ops-core/verify.sh userland-init-signal-supervisor exits 0"
+      ],
+      "depends_on": [
+        "rbos-605"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-607",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-dirty-ring-diff-harness",
+      "title": "QEMU Dirty-Ring Snapshot Diff Boot Harness",
+      "goal": "QEMU Dirty-Ring Snapshot Diff Boot Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-dirty-ring-diff-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-606"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-608",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-buddy-allocator-core",
+      "title": "Buddy physical page allocator with zone ordering",
+      "goal": "Buddy physical page allocator with zone ordering",
+      "accept": [
+        "ops-core/verify.sh mm-buddy-allocator-core exits 0"
+      ],
+      "depends_on": [
+        "rbos-607"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-609",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-kmalloc-slab-caches",
+      "title": "Slab caches with kmalloc size classes",
+      "goal": "Slab caches with kmalloc size classes",
+      "accept": [
+        "ops-core/verify.sh mm-kmalloc-slab-caches exits 0"
+      ],
+      "depends_on": [
+        "rbos-608"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-610",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-vma-map-unmap",
+      "title": "Virtual memory area map and unmap",
+      "goal": "Virtual memory area map and unmap",
+      "accept": [
+        "ops-core/verify.sh mm-vma-map-unmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-609"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-611",
+      "tier": 1,
+      "layer": 3,
+      "component": "sched-cfs-runqueue-core",
+      "title": "Fair scheduler runqueue and vruntime accounting",
+      "goal": "Fair scheduler runqueue and vruntime accounting",
+      "accept": [
+        "ops-core/verify.sh sched-cfs-runqueue-core exits 0"
+      ],
+      "depends_on": [
+        "rbos-610"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-612",
+      "tier": 1,
+      "layer": 3,
+      "component": "sched-tick-preemption",
+      "title": "Timer-tick preemption and context switching",
+      "goal": "Timer-tick preemption and context switching",
+      "accept": [
+        "ops-core/verify.sh sched-tick-preemption exits 0"
+      ],
+      "depends_on": [
+        "rbos-611"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-613",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-fd-table-core",
+      "title": "Process file-descriptor table with fd allocation",
+      "goal": "Process file-descriptor table with fd allocation",
+      "accept": [
+        "ops-core/verify.sh vfs-fd-table-core exits 0"
+      ],
+      "depends_on": [
+        "rbos-612"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-614",
+      "tier": 2,
+      "layer": 5,
+      "component": "driver-ramdisk-block",
+      "title": "RAM disk block device with request handling",
+      "goal": "RAM disk block device with request handling",
+      "accept": [
+        "ops-core/verify.sh driver-ramdisk-block exits 0"
+      ],
+      "depends_on": [
+        "rbos-613"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-615",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-snapshot-restore-harness",
+      "title": "QEMU snapshot and restore boot harness",
+      "goal": "QEMU snapshot and restore boot harness",
+      "accept": [
+        "ops-core/verify.sh qemu-snapshot-restore-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-614"
       ],
       "status": "pending",
       "timeout_min": 120
