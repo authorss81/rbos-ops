@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 459,
+  "pending": 480,
   "completed": 29,
   "phases": [
     {
@@ -7926,6 +7926,342 @@
       ],
       "depends_on": [
         "rbos-488"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-490",
+      "tier": 1,
+      "layer": 1,
+      "component": "gdt-idt-setup",
+      "title": "Install GDT and IDT descriptors",
+      "goal": "Install GDT and IDT descriptors",
+      "accept": [
+        "ops-core/verify.sh gdt-idt-setup exits 0"
+      ],
+      "depends_on": [
+        "rbos-489"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-491",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-idt-exception-dispatch",
+      "title": "Exception dispatch and fault reporting",
+      "goal": "Exception dispatch and fault reporting",
+      "accept": [
+        "ops-core/verify.sh x86-idt-exception-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-490"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-492",
+      "tier": 1,
+      "layer": 4,
+      "component": "acpi-table-parsing",
+      "title": "ACPI RSDP and table discovery",
+      "goal": "ACPI RSDP and table discovery",
+      "accept": [
+        "ops-core/verify.sh acpi-table-parsing exits 0"
+      ],
+      "depends_on": [
+        "rbos-491"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-493",
+      "tier": 1,
+      "layer": 4,
+      "component": "pit-timer-tick",
+      "title": "Programmable interval timer tick source",
+      "goal": "Programmable interval timer tick source",
+      "accept": [
+        "ops-core/verify.sh pit-timer-tick exits 0"
+      ],
+      "depends_on": [
+        "rbos-492"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-494",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-inode-cache",
+      "title": "VFS inode cache and lookup path",
+      "goal": "VFS inode cache and lookup path",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-493"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-495",
+      "tier": 1,
+      "layer": 2,
+      "component": "serial-uart-16550-driver",
+      "title": "16550 UART serial console driver with polling and IRQ transmit/receive",
+      "goal": "16550 UART serial console driver with polling and IRQ transmit/receive",
+      "accept": [
+        "ops-core/verify.sh serial-uart-16550-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-494"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-496",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-smp-secondary-cpu-bringup",
+      "title": "SMP bring-up of application processors via INIT-SIPI-SIPI",
+      "goal": "SMP bring-up of application processors via INIT-SIPI-SIPI",
+      "accept": [
+        "ops-core/verify.sh x86-smp-secondary-cpu-bringup exits 0"
+      ],
+      "depends_on": [
+        "rbos-495"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-497",
+      "tier": 1,
+      "layer": 2,
+      "component": "ps2-keyboard-controller-driver",
+      "title": "PS/2 i8042 keyboard driver with scancode set 1 translation",
+      "goal": "PS/2 i8042 keyboard driver with scancode set 1 translation",
+      "accept": [
+        "ops-core/verify.sh ps2-keyboard-controller-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-496"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-498",
+      "tier": 1,
+      "layer": 3,
+      "component": "process-control-block-table",
+      "title": "Process control block table with PID allocation and state machine",
+      "goal": "Process control block table with PID allocation and state machine",
+      "accept": [
+        "ops-core/verify.sh process-control-block-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-497"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-499",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-path-walk-resolution",
+      "title": "Component-wise path resolution with . .. and mount crossing",
+      "goal": "Component-wise path resolution with . .. and mount crossing",
+      "accept": [
+        "ops-core/verify.sh vfs-path-walk-resolution exits 0"
+      ],
+      "depends_on": [
+        "rbos-498"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-500",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-read-only-filesystem",
+      "title": "Read-only ext2 filesystem driver with inode and block mapping",
+      "goal": "Read-only ext2 filesystem driver with inode and block mapping",
+      "accept": [
+        "ops-core/verify.sh ext2-read-only-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-499"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-501",
+      "tier": 2,
+      "layer": 1,
+      "component": "boot-command-line",
+      "title": "Boot Command-Line Parsing and Early Parameter Registry",
+      "goal": "Boot Command-Line Parsing and Early Parameter Registry",
+      "accept": [
+        "ops-core/verify.sh boot-command-line exits 0"
+      ],
+      "depends_on": [
+        "rbos-500"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-502",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-cpu-topology",
+      "title": "x86-64 CPU Topology Discovery and Per-CPU Map",
+      "goal": "x86-64 CPU Topology Discovery and Per-CPU Map",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-cpu-topology exits 0"
+      ],
+      "depends_on": [
+        "rbos-501"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-503",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-table-walker",
+      "title": "Four/Five-Level Page-Table Walker and Physical Translation",
+      "goal": "Four/Five-Level Page-Table Walker and Physical Translation",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-walker exits 0"
+      ],
+      "depends_on": [
+        "rbos-502"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-504",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-symbol-table",
+      "title": "Build-Time Kernel Symbol Table and Address Resolver",
+      "goal": "Build-Time Kernel Symbol Table and Address Resolver",
+      "accept": [
+        "ops-core/verify.sh kernel-symbol-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-503"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-505",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-panic-handler",
+      "title": "Kernel Panic, Oops Register Dump and Safe Halt",
+      "goal": "Kernel Panic, Oops Register Dump and Safe Halt",
+      "accept": [
+        "ops-core/verify.sh kernel-panic-handler exits 0"
+      ],
+      "depends_on": [
+        "rbos-504"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-506",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-pci-hotplug-rescan",
+      "title": "PCIe Native Hotplug, Rescan and Driver Rebind",
+      "goal": "PCIe Native Hotplug, Rescan and Driver Rebind",
+      "accept": [
+        "ops-core/verify.sh driver-pci-hotplug-rescan exits 0"
+      ],
+      "depends_on": [
+        "rbos-505"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-507",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-inode-revalidation",
+      "title": "VFS Dentry/Inode Revalidation and Stale Cache Invalidation",
+      "goal": "VFS Dentry/Inode Revalidation and Stale Cache Invalidation",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-revalidation exits 0"
+      ],
+      "depends_on": [
+        "rbos-506"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-508",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-superblock-freeze",
+      "title": "VFS Superblock Freeze/Thaw for Consistent Snapshots",
+      "goal": "VFS Superblock Freeze/Thaw for Consistent Snapshots",
+      "accept": [
+        "ops-core/verify.sh vfs-superblock-freeze exits 0"
+      ],
+      "depends_on": [
+        "rbos-507"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-509",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-strace",
+      "title": "Userland ptrace Syscall Tracer with Symbolized Arguments",
+      "goal": "Userland ptrace Syscall Tracer with Symbolized Arguments",
+      "accept": [
+        "ops-core/verify.sh userland-strace exits 0"
+      ],
+      "depends_on": [
+        "rbos-508"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-510",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-panic-recovery-harness",
+      "title": "QEMU Panic and Oops Capture Harness",
+      "goal": "QEMU Panic and Oops Capture Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-panic-recovery-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-509"
       ],
       "status": "pending",
       "timeout_min": 120
