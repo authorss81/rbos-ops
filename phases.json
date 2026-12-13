@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 532,
+  "pending": 557,
   "completed": 29,
   "phases": [
     {
@@ -9094,6 +9094,406 @@
       ],
       "depends_on": [
         "rbos-561"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-563",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-rdrand-entropy",
+      "title": "Hardware RDRAND/RDSEED entropy seeding for kernel CSPRNG",
+      "goal": "Hardware RDRAND/RDSEED entropy seeding for kernel CSPRNG",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-rdrand-entropy exits 0"
+      ],
+      "depends_on": [
+        "rbos-562"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-564",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-vmx-ept-nested-paging",
+      "title": "Intel EPT (nested paging) for VMX guests",
+      "goal": "Intel EPT (nested paging) for VMX guests",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-vmx-ept-nested-paging exits 0"
+      ],
+      "depends_on": [
+        "rbos-563"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-565",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-mlock-unevictable",
+      "title": "mlock/munlock and unevictable LRU accounting",
+      "goal": "mlock/munlock and unevictable LRU accounting",
+      "accept": [
+        "ops-core/verify.sh mm-mlock-unevictable exits 0"
+      ],
+      "depends_on": [
+        "rbos-564"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-566",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-numa-mempolicy",
+      "title": "NUMA memory policy (set_mempolicy/get_mempolicy/mbind)",
+      "goal": "NUMA memory policy (set_mempolicy/get_mempolicy/mbind)",
+      "accept": [
+        "ops-core/verify.sh mm-numa-mempolicy exits 0"
+      ],
+      "depends_on": [
+        "rbos-565"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-567",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-rlimit-resource-limits",
+      "title": "Task resource limits (getrlimit/setrlimit/prlimit)",
+      "goal": "Task resource limits (getrlimit/setrlimit/prlimit)",
+      "accept": [
+        "ops-core/verify.sh kernel-rlimit-resource-limits exits 0"
+      ],
+      "depends_on": [
+        "rbos-566"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-568",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-keyring-management",
+      "title": "Kernel keyring and key retention service",
+      "goal": "Kernel keyring and key retention service",
+      "accept": [
+        "ops-core/verify.sh kernel-keyring-management exits 0"
+      ],
+      "depends_on": [
+        "rbos-567"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-569",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-ahci-port-multiplier",
+      "title": "AHCI SATA port multiplier enumeration and FIS routing",
+      "goal": "AHCI SATA port multiplier enumeration and FIS routing",
+      "accept": [
+        "ops-core/verify.sh driver-ahci-port-multiplier exits 0"
+      ],
+      "depends_on": [
+        "rbos-568"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-570",
+      "tier": 1,
+      "layer": 4,
+      "component": "fs-minix-readonly",
+      "title": "Minix v1/v2/v3 read-only filesystem driver",
+      "goal": "Minix v1/v2/v3 read-only filesystem driver",
+      "accept": [
+        "ops-core/verify.sh fs-minix-readonly exits 0"
+      ],
+      "depends_on": [
+        "rbos-569"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-571",
+      "tier": 2,
+      "layer": 5,
+      "component": "net-raw-sockets",
+      "title": "AF_INET/AF_INET6 raw sockets with IP_HDRINCL",
+      "goal": "AF_INET/AF_INET6 raw sockets with IP_HDRINCL",
+      "accept": [
+        "ops-core/verify.sh net-raw-sockets exits 0"
+      ],
+      "depends_on": [
+        "rbos-570"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-572",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-pam-authentication",
+      "title": "PAM authentication stack for login services",
+      "goal": "PAM authentication stack for login services",
+      "accept": [
+        "ops-core/verify.sh userland-pam-authentication exits 0"
+      ],
+      "depends_on": [
+        "rbos-571"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-573",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-rename-hardlink",
+      "title": "Atomic rename and hard link semantics",
+      "goal": "Atomic rename and hard link semantics",
+      "accept": [
+        "ops-core/verify.sh vfs-rename-hardlink exits 0"
+      ],
+      "depends_on": [
+        "rbos-572"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-574",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-symlink-resolution",
+      "title": "Symbolic link creation and resolution",
+      "goal": "Symbolic link creation and resolution",
+      "accept": [
+        "ops-core/verify.sh vfs-symlink-resolution exits 0"
+      ],
+      "depends_on": [
+        "rbos-573"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-575",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-e1000-nic",
+      "title": "Intel e1000 NIC driver",
+      "goal": "Intel e1000 NIC driver",
+      "accept": [
+        "ops-core/verify.sh driver-e1000-nic exits 0"
+      ],
+      "depends_on": [
+        "rbos-574"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-576",
+      "tier": 2,
+      "layer": 5,
+      "component": "net-arp-ipv4",
+      "title": "ARP and IPv4 core stack",
+      "goal": "ARP and IPv4 core stack",
+      "accept": [
+        "ops-core/verify.sh net-arp-ipv4 exits 0"
+      ],
+      "depends_on": [
+        "rbos-575"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-577",
+      "tier": 2,
+      "layer": 5,
+      "component": "net-udp-sockets",
+      "title": "UDP socket layer",
+      "goal": "UDP socket layer",
+      "accept": [
+        "ops-core/verify.sh net-udp-sockets exits 0"
+      ],
+      "depends_on": [
+        "rbos-576"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-578",
+      "tier": 2,
+      "layer": 3,
+      "component": "fs-fat32-readwrite",
+      "title": "FAT32 read/write filesystem",
+      "goal": "FAT32 read/write filesystem",
+      "accept": [
+        "ops-core/verify.sh fs-fat32-readwrite exits 0"
+      ],
+      "depends_on": [
+        "rbos-577"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-579",
+      "tier": 1,
+      "layer": 2,
+      "component": "sched-sleep-timeout",
+      "title": "Sleep and timer wait queues",
+      "goal": "Sleep and timer wait queues",
+      "accept": [
+        "ops-core/verify.sh sched-sleep-timeout exits 0"
+      ],
+      "depends_on": [
+        "rbos-578"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-580",
+      "tier": 2,
+      "layer": 6,
+      "component": "posix-signal-raise",
+      "title": "POSIX signal delivery and handlers",
+      "goal": "POSIX signal delivery and handlers",
+      "accept": [
+        "ops-core/verify.sh posix-signal-raise exits 0"
+      ],
+      "depends_on": [
+        "rbos-579"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-581",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-shell-pipeline",
+      "title": "Shell pipelines and redirection",
+      "goal": "Shell pipelines and redirection",
+      "accept": [
+        "ops-core/verify.sh userland-shell-pipeline exits 0"
+      ],
+      "depends_on": [
+        "rbos-580"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-582",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-cpuid-feature-detection",
+      "title": "CPUID feature enumeration",
+      "goal": "CPUID feature enumeration",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-cpuid-feature-detection exits 0"
+      ],
+      "depends_on": [
+        "rbos-581"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-583",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-gdt-tss-segments",
+      "title": "GDT and TSS setup",
+      "goal": "GDT and TSS setup",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-gdt-tss-segments exits 0"
+      ],
+      "depends_on": [
+        "rbos-582"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-584",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-idt-exception-dispatch",
+      "title": "IDT and exception dispatch",
+      "goal": "IDT and exception dispatch",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-idt-exception-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-583"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-585",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-ps2-keyboard",
+      "title": "PS/2 keyboard driver",
+      "goal": "PS/2 keyboard driver",
+      "accept": [
+        "ops-core/verify.sh driver-ps2-keyboard exits 0"
+      ],
+      "depends_on": [
+        "rbos-584"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-586",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-init-process",
+      "title": "PID 1 init process",
+      "goal": "PID 1 init process",
+      "accept": [
+        "ops-core/verify.sh userland-init-process exits 0"
+      ],
+      "depends_on": [
+        "rbos-585"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-587",
+      "tier": 2,
+      "layer": 6,
+      "component": "syscall-futex",
+      "title": "Futex wait/wake syscall",
+      "goal": "Futex wait/wake syscall",
+      "accept": [
+        "ops-core/verify.sh syscall-futex exits 0"
+      ],
+      "depends_on": [
+        "rbos-586"
       ],
       "status": "pending",
       "timeout_min": 120
