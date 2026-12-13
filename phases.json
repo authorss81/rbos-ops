@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 768,
+  "pending": 791,
   "completed": 29,
   "phases": [
     {
@@ -12852,6 +12852,374 @@
       ],
       "depends_on": [
         "rbos-796"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-798",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-serial-16550",
+      "title": "16550 UART early console driver",
+      "goal": "16550 UART early console driver",
+      "accept": [
+        "ops-core/verify.sh x86-serial-16550 exits 0"
+      ],
+      "depends_on": [
+        "rbos-797"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-799",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-buddy-allocator",
+      "title": "Buddy physical page allocator",
+      "goal": "Buddy physical page allocator",
+      "accept": [
+        "ops-core/verify.sh kernel-buddy-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-798"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-800",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-64-higher-half-paging",
+      "title": "Higher-half 4-level paging bring-up",
+      "goal": "Higher-half 4-level paging bring-up",
+      "accept": [
+        "ops-core/verify.sh x86-64-higher-half-paging exits 0"
+      ],
+      "depends_on": [
+        "rbos-799"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-801",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-core-objects",
+      "title": "VFS core objects and path resolution",
+      "goal": "VFS core objects and path resolution",
+      "accept": [
+        "ops-core/verify.sh vfs-core-objects exits 0"
+      ],
+      "depends_on": [
+        "rbos-800"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-802",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-64-elf-userloader",
+      "title": "ELF64 user program loader",
+      "goal": "ELF64 user program loader",
+      "accept": [
+        "ops-core/verify.sh x86-64-elf-userloader exits 0"
+      ],
+      "depends_on": [
+        "rbos-801"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-803",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-x2apic",
+      "title": "x86-64 x2APIC MSR interrupt delivery",
+      "goal": "x86-64 x2APIC MSR interrupt delivery",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-x2apic exits 0"
+      ],
+      "depends_on": [
+        "rbos-802"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-804",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-vma-merge-split",
+      "title": "VMA merge and split invariants",
+      "goal": "VMA merge and split invariants",
+      "accept": [
+        "ops-core/verify.sh mm-vma-merge-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-803"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-805",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-printk-deferred-console",
+      "title": "Deferred printk console handoff",
+      "goal": "Deferred printk console handoff",
+      "accept": [
+        "ops-core/verify.sh kernel-printk-deferred-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-804"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-806",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-ahci-ncq-command-queue",
+      "title": "AHCI NCQ command queue",
+      "goal": "AHCI NCQ command queue",
+      "accept": [
+        "ops-core/verify.sh driver-ahci-ncq-command-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-805"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-807",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-input-absolute-pointer",
+      "title": "Virtio-input absolute pointer device",
+      "goal": "Virtio-input absolute pointer device",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-input-absolute-pointer exits 0"
+      ],
+      "depends_on": [
+        "rbos-806"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-808",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-pivot-root-chroot",
+      "title": "chroot and pivot_root namespace roots",
+      "goal": "chroot and pivot_root namespace roots",
+      "accept": [
+        "ops-core/verify.sh vfs-pivot-root-chroot exits 0"
+      ],
+      "depends_on": [
+        "rbos-807"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-809",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dentry-reclaim-shrinker",
+      "title": "Dentry and inode cache shrinker",
+      "goal": "Dentry and inode cache shrinker",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-reclaim-shrinker exits 0"
+      ],
+      "depends_on": [
+        "rbos-808"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-810",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-init-reexec-recovery",
+      "title": "PID 1 re-exec recovery",
+      "goal": "PID 1 re-exec recovery",
+      "accept": [
+        "ops-core/verify.sh userland-init-reexec-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-809"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-811",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-shutdown-poweroff",
+      "title": "Ordered shutdown and ACPI poweroff",
+      "goal": "Ordered shutdown and ACPI poweroff",
+      "accept": [
+        "ops-core/verify.sh userland-shutdown-poweroff exits 0"
+      ],
+      "depends_on": [
+        "rbos-810"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-812",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-blk-multiqueue-harness",
+      "title": "Virtio-blk multiqueue QEMU harness",
+      "goal": "Virtio-blk multiqueue QEMU harness",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-blk-multiqueue-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-811"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-813",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-rcu-grace-period",
+      "title": "Tier 1 Kernel RCU: Epoch-Based Grace Periods & rcu_read_lock/rcu_read_unlock",
+      "goal": "Tier 1 Kernel RCU: Epoch-Based Grace Periods & rcu_read_lock/rcu_read_unlock",
+      "accept": [
+        "ops-core/verify.sh kernel-rcu-grace-period exits 0"
+      ],
+      "depends_on": [
+        "rbos-812"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-814",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-copy-on-write-fork",
+      "title": "Tier 1 MM: Copy-On-Write Fork with Refcounted Frames & Fault-Driven Break-COW",
+      "goal": "Tier 1 MM: Copy-On-Write Fork with Refcounted Frames & Fault-Driven Break-COW",
+      "accept": [
+        "ops-core/verify.sh mm-copy-on-write-fork exits 0"
+      ],
+      "depends_on": [
+        "rbos-813"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-815",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-timer-wheel-timeout",
+      "title": "Tier 1 Kernel Timer Wheel: Hashed Timeouts, Deferred Callbacks & Monotonic Clocks",
+      "goal": "Tier 1 Kernel Timer Wheel: Hashed Timeouts, Deferred Callbacks & Monotonic Clocks",
+      "accept": [
+        "ops-core/verify.sh kernel-timer-wheel-timeout exits 0"
+      ],
+      "depends_on": [
+        "rbos-814"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-816",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-futex-wait-queue",
+      "title": "Tier 1 Kernel Futex: Hash-Bucketed Wait Queues, Prioritized Wake & Timeout",
+      "goal": "Tier 1 Kernel Futex: Hash-Bucketed Wait Queues, Prioritized Wake & Timeout",
+      "accept": [
+        "ops-core/verify.sh kernel-futex-wait-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-815"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-817",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net",
+      "title": "Tier 2 Virtio-Net Driver: Split Virtqueues, RX/TX Rings & MAC Setup",
+      "goal": "Tier 2 Virtio-Net Driver: Split Virtqueues, RX/TX Rings & MAC Setup",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net exits 0"
+      ],
+      "depends_on": [
+        "rbos-816"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-818",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-page-cache-readahead",
+      "title": "Tier 1 VFS Page Cache: Radix-Indexed Pages, Read-Ahead Window & Dirty Writeback",
+      "goal": "Tier 1 VFS Page Cache: Radix-Indexed Pages, Read-Ahead Window & Dirty Writeback",
+      "accept": [
+        "ops-core/verify.sh vfs-page-cache-readahead exits 0"
+      ],
+      "depends_on": [
+        "rbos-817"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-819",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-dynamic-linker-ldso",
+      "title": "Tier 2 Userland ELF Dynamic Linker: PT_INTERP, Relocations & Symbol Resolution",
+      "goal": "Tier 2 Userland ELF Dynamic Linker: PT_INTERP, Relocations & Symbol Resolution",
+      "accept": [
+        "ops-core/verify.sh userland-dynamic-linker-ldso exits 0"
+      ],
+      "depends_on": [
+        "rbos-818"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-820",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-gdb-snapshot-harness",
+      "title": "Tier 2 QEMU GDB/Snapshot Harness: Scripted Debug Sessions & Deterministic Replay",
+      "goal": "Tier 2 QEMU GDB/Snapshot Harness: Scripted Debug Sessions & Deterministic Replay",
+      "accept": [
+        "ops-core/verify.sh qemu-gdb-snapshot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-819"
       ],
       "status": "pending",
       "timeout_min": 120
