@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 586,
+  "pending": 610,
   "completed": 29,
   "phases": [
     {
@@ -9940,6 +9940,390 @@
       ],
       "depends_on": [
         "rbos-614"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-616",
+      "tier": 2,
+      "layer": 1,
+      "component": "mm-page-table-lock-split",
+      "title": "Per-page-table locking and split lock elision for concurrent faults",
+      "goal": "Per-page-table locking and split lock elision for concurrent faults",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-lock-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-615"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-617",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-percpu-atomic-counters",
+      "title": "Per-CPU counter batching with global atomic spill",
+      "goal": "Per-CPU counter batching with global atomic spill",
+      "accept": [
+        "ops-core/verify.sh kernel-percpu-atomic-counters exits 0"
+      ],
+      "depends_on": [
+        "rbos-616"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-618",
+      "tier": 2,
+      "layer": 2,
+      "component": "sched-work-stealing-migration",
+      "title": "Idle-balance work stealing and task migration",
+      "goal": "Idle-balance work stealing and task migration",
+      "accept": [
+        "ops-core/verify.sh sched-work-stealing-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-617"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-619",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-blk-multiqueue",
+      "title": "Virtio-blk multi-queue request dispatch",
+      "goal": "Virtio-blk multi-queue request dispatch",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-multiqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-618"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-620",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-writeback-dirty-throttle",
+      "title": "Dirty-page writeback throttling and background flusher",
+      "goal": "Dirty-page writeback throttling and background flusher",
+      "accept": [
+        "ops-core/verify.sh vfs-writeback-dirty-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-619"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-621",
+      "tier": 1,
+      "layer": 5,
+      "component": "ipc-futex-requeue",
+      "title": "Futex requeue and priority-inheritance wake ordering",
+      "goal": "Futex requeue and priority-inheritance wake ordering",
+      "accept": [
+        "ops-core/verify.sh ipc-futex-requeue exits 0"
+      ],
+      "depends_on": [
+        "rbos-620"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-622",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-elf-tls-dtv-init",
+      "title": "ELF TLS DTV construction and initial-exec relocation",
+      "goal": "ELF TLS DTV construction and initial-exec relocation",
+      "accept": [
+        "ops-core/verify.sh userland-elf-tls-dtv-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-621"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-623",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-vsyscall-emulation",
+      "title": "x86-64 vsyscall page emulation modes",
+      "goal": "x86-64 vsyscall page emulation modes",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-vsyscall-emulation exits 0"
+      ],
+      "depends_on": [
+        "rbos-622"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-624",
+      "tier": 2,
+      "layer": 5,
+      "component": "net-tcp-zero-copy-send",
+      "title": "TCP zero-copy sendmsg with page pinning",
+      "goal": "TCP zero-copy sendmsg with page pinning",
+      "accept": [
+        "ops-core/verify.sh net-tcp-zero-copy-send exits 0"
+      ],
+      "depends_on": [
+        "rbos-623"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-625",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-fault-injection-harness",
+      "title": "QEMU deterministic fault-injection harness",
+      "goal": "QEMU deterministic fault-injection harness",
+      "accept": [
+        "ops-core/verify.sh qemu-fault-injection-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-624"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-626",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-slub-percpu-cache",
+      "title": "Per-CPU SLUB object caches with partial slabs",
+      "goal": "Per-CPU SLUB object caches with partial slabs",
+      "accept": [
+        "ops-core/verify.sh mm-slub-percpu-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-625"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-627",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-migration-compaction",
+      "title": "Page migration and memory compaction for movable pages",
+      "goal": "Page migration and memory compaction for movable pages",
+      "accept": [
+        "ops-core/verify.sh mm-page-migration-compaction exits 0"
+      ],
+      "depends_on": [
+        "rbos-626"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-628",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-load-balancer-numa",
+      "title": "NUMA-aware periodic and idle load balancing",
+      "goal": "NUMA-aware periodic and idle load balancing",
+      "accept": [
+        "ops-core/verify.sh sched-load-balancer-numa exits 0"
+      ],
+      "depends_on": [
+        "rbos-627"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-629",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-inode-writeback-journal",
+      "title": "VFS dirty-inode writeback with journaled ordering",
+      "goal": "VFS dirty-inode writeback with journaled ordering",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-writeback-journal exits 0"
+      ],
+      "depends_on": [
+        "rbos-628"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-630",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-ext4-dir-index-htree",
+      "title": "ext4 htree directory indexing for lookup and insert",
+      "goal": "ext4 htree directory indexing for lookup and insert",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-dir-index-htree exits 0"
+      ],
+      "depends_on": [
+        "rbos-629"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-631",
+      "tier": 2,
+      "layer": 5,
+      "component": "driver-virtio-9p-transport",
+      "title": "Virtio 9P transport for host filesystem sharing",
+      "goal": "Virtio 9P transport for host filesystem sharing",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-9p-transport exits 0"
+      ],
+      "depends_on": [
+        "rbos-630"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-632",
+      "tier": 2,
+      "layer": 5,
+      "component": "net-ipv6-neighbor-discovery",
+      "title": "IPv6 neighbor discovery and stateless address autoconfiguration",
+      "goal": "IPv6 neighbor discovery and stateless address autoconfiguration",
+      "accept": [
+        "ops-core/verify.sh net-ipv6-neighbor-discovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-631"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-633",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-dynamic-loader-relocations",
+      "title": "ELF dynamic loader relocation and symbol resolution",
+      "goal": "ELF dynamic loader relocation and symbol resolution",
+      "accept": [
+        "ops-core/verify.sh userland-dynamic-loader-relocations exits 0"
+      ],
+      "depends_on": [
+        "rbos-632"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-634",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-kpti-user-copy",
+      "title": "Kernel page-table isolation with user-copy fixups",
+      "goal": "Kernel page-table isolation with user-copy fixups",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-kpti-user-copy exits 0"
+      ],
+      "depends_on": [
+        "rbos-633"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-635",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-latency-tracing-harness",
+      "title": "QEMU IRQ-off and syscall latency tracing harness",
+      "goal": "QEMU IRQ-off and syscall latency tracing harness",
+      "accept": [
+        "ops-core/verify.sh qemu-latency-tracing-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-634"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-636",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-fat32-read-write",
+      "title": "FAT32 read/write filesystem driver",
+      "goal": "FAT32 read/write filesystem driver",
+      "accept": [
+        "ops-core/verify.sh fs-fat32-read-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-635"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-637",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-service-supervisor",
+      "title": "PID 1 service supervisor with dependency ordering",
+      "goal": "PID 1 service supervisor with dependency ordering",
+      "accept": [
+        "ops-core/verify.sh userland-service-supervisor exits 0"
+      ],
+      "depends_on": [
+        "rbos-636"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-638",
+      "tier": 2,
+      "layer": 3,
+      "component": "ipc-pipe-splice",
+      "title": "Zero-copy splice for pipes",
+      "goal": "Zero-copy splice for pipes",
+      "accept": [
+        "ops-core/verify.sh ipc-pipe-splice exits 0"
+      ],
+      "depends_on": [
+        "rbos-637"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-639",
+      "tier": 2,
+      "layer": 1,
+      "component": "kernel-kcov-coverage",
+      "title": "KCOV-style kernel coverage instrumentation",
+      "goal": "KCOV-style kernel coverage instrumentation",
+      "accept": [
+        "ops-core/verify.sh kernel-kcov-coverage exits 0"
+      ],
+      "depends_on": [
+        "rbos-638"
       ],
       "status": "pending",
       "timeout_min": 120
