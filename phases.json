@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 503,
+  "pending": 533,
   "completed": 29,
   "phases": [
     {
@@ -8612,6 +8612,486 @@
       ],
       "depends_on": [
         "rbos-531"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-533",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-vmx-vmexit",
+      "title": "Intel VT-x VMX root-mode entry and VM-exit dispatch",
+      "goal": "Intel VT-x VMX root-mode entry and VM-exit dispatch",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-vmx-vmexit exits 0"
+      ],
+      "depends_on": [
+        "rbos-532"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-534",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-zero-on-alloc",
+      "title": "Zero-on-allocate and free-page poison for physical frames",
+      "goal": "Zero-on-allocate and free-page poison for physical frames",
+      "accept": [
+        "ops-core/verify.sh mm-page-zero-on-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-533"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-535",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-vmalloc-vmap",
+      "title": "Kernel vmalloc/vmap virtual address allocator",
+      "goal": "Kernel vmalloc/vmap virtual address allocator",
+      "accept": [
+        "ops-core/verify.sh mm-vmalloc-vmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-534"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-536",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-pcie-aer-recovery",
+      "title": "PCIe Advanced Error Reporting and endpoint recovery",
+      "goal": "PCIe Advanced Error Reporting and endpoint recovery",
+      "accept": [
+        "ops-core/verify.sh driver-pcie-aer-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-535"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-537",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-nvme-smart-log",
+      "title": "NVMe SMART/Health log page telemetry",
+      "goal": "NVMe SMART/Health log page telemetry",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-smart-log exits 0"
+      ],
+      "depends_on": [
+        "rbos-536"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-538",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-ext4-write-allocator",
+      "title": "ext4 block and inode allocation with journaled metadata",
+      "goal": "ext4 block and inode allocation with journaled metadata",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-write-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-537"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-539",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-truncate-ftruncate",
+      "title": "VFS truncate and ftruncate size mutation",
+      "goal": "VFS truncate and ftruncate size mutation",
+      "accept": [
+        "ops-core/verify.sh vfs-truncate-ftruncate exits 0"
+      ],
+      "depends_on": [
+        "rbos-538"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-540",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-pthread-rwlock-barrier",
+      "title": "POSIX pthread rwlock, barrier, and condvar synchronization",
+      "goal": "POSIX pthread rwlock, barrier, and condvar synchronization",
+      "accept": [
+        "ops-core/verify.sh userland-pthread-rwlock-barrier exits 0"
+      ],
+      "depends_on": [
+        "rbos-539"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-541",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-ldconfig-cache",
+      "title": "ld.so.cache generation and soname resolution",
+      "goal": "ld.so.cache generation and soname resolution",
+      "accept": [
+        "ops-core/verify.sh userland-ldconfig-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-540"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-542",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-vmx-vmexit-harness",
+      "title": "QEMU VMX and VM-exit boot validation harness",
+      "goal": "QEMU VMX and VM-exit boot validation harness",
+      "accept": [
+        "ops-core/verify.sh qemu-vmx-vmexit-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-541"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-543",
+      "tier": 1,
+      "layer": 1,
+      "component": "mm-percpu-page-allocator",
+      "title": "Per-CPU page-frame caches with batched zone refill and drain",
+      "goal": "Per-CPU page-frame caches with batched zone refill and drain",
+      "accept": [
+        "ops-core/verify.sh mm-percpu-page-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-542"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-544",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-fsgsbase-tls",
+      "title": "FSGSBASE-based user TLS and kernel GS base switching",
+      "goal": "FSGSBASE-based user TLS and kernel GS base switching",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-fsgsbase-tls exits 0"
+      ],
+      "depends_on": [
+        "rbos-543"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-545",
+      "tier": 1,
+      "layer": 2,
+      "component": "sched-rt-priority-inheritance",
+      "title": "RT scheduling with priority inheritance and deadline boosting",
+      "goal": "RT scheduling with priority inheritance and deadline boosting",
+      "accept": [
+        "ops-core/verify.sh sched-rt-priority-inheritance exits 0"
+      ],
+      "depends_on": [
+        "rbos-544"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-546",
+      "tier": 1,
+      "layer": 2,
+      "component": "driver-xhci-usb3-host",
+      "title": "xHCI USB 3.x host controller with command/event/transfer rings",
+      "goal": "xHCI USB 3.x host controller with command/event/transfer rings",
+      "accept": [
+        "ops-core/verify.sh driver-xhci-usb3-host exits 0"
+      ],
+      "depends_on": [
+        "rbos-545"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-547",
+      "tier": 2,
+      "layer": 2,
+      "component": "driver-usb-hid-report-descriptor",
+      "title": "USB HID report descriptor parser and input mapping",
+      "goal": "USB HID report descriptor parser and input mapping",
+      "accept": [
+        "ops-core/verify.sh driver-usb-hid-report-descriptor exits 0"
+      ],
+      "depends_on": [
+        "rbos-546"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-548",
+      "tier": 1,
+      "layer": 3,
+      "component": "fs-ext4-extent-tree",
+      "title": "ext4 extent tree read/write mapping and verification",
+      "goal": "ext4 extent tree read/write mapping and verification",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-extent-tree exits 0"
+      ],
+      "depends_on": [
+        "rbos-547"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-549",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-fcntl-file-locks",
+      "title": "POSIX advisory byte-range locks via fcntl F_SETLK/F_SETLKW",
+      "goal": "POSIX advisory byte-range locks via fcntl F_SETLK/F_SETLKW",
+      "accept": [
+        "ops-core/verify.sh vfs-fcntl-file-locks exits 0"
+      ],
+      "depends_on": [
+        "rbos-548"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-550",
+      "tier": 1,
+      "layer": 4,
+      "component": "net-unix-domain-sockets",
+      "title": "AF_UNIX stream and datagram sockets with credential passing",
+      "goal": "AF_UNIX stream and datagram sockets with credential passing",
+      "accept": [
+        "ops-core/verify.sh net-unix-domain-sockets exits 0"
+      ],
+      "depends_on": [
+        "rbos-549"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-551",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-ldso-dynamic-linker",
+      "title": "Userland dynamic linker with RELRO and lazy PLT binding",
+      "goal": "Userland dynamic linker with RELRO and lazy PLT binding",
+      "accept": [
+        "ops-core/verify.sh userland-ldso-dynamic-linker exits 0"
+      ],
+      "depends_on": [
+        "rbos-550"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-552",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-9p-virtfs-harness",
+      "title": "QEMU 9p/virtio-fs host share integration harness",
+      "goal": "QEMU 9p/virtio-fs host share integration harness",
+      "accept": [
+        "ops-core/verify.sh qemu-9p-virtfs-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-551"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-553",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-pcid-tlb-tagging",
+      "title": "PCID-tagged address spaces and selective TLB invalidation",
+      "goal": "PCID-tagged address spaces and selective TLB invalidation",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-pcid-tlb-tagging exits 0"
+      ],
+      "depends_on": [
+        "rbos-552"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-554",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-early-ioremap-fixmap",
+      "title": "Early fixmap window and ioremap_fixmap for boot-time MMIO",
+      "goal": "Early fixmap window and ioremap_fixmap for boot-time MMIO",
+      "accept": [
+        "ops-core/verify.sh mm-early-ioremap-fixmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-553"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-555",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-cpu-hotplug-state-machine",
+      "title": "CPU online/offline state machine with stop_machine rendezvous",
+      "goal": "CPU online/offline state machine with stop_machine rendezvous",
+      "accept": [
+        "ops-core/verify.sh kernel-cpu-hotplug-state-machine exits 0"
+      ],
+      "depends_on": [
+        "rbos-554"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-556",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-i2c-controller-core",
+      "title": "I2C adapter core with SMBus transfers and GPIO bit-bang fallback",
+      "goal": "I2C adapter core with SMBus transfers and GPIO bit-bang fallback",
+      "accept": [
+        "ops-core/verify.sh driver-i2c-controller-core exits 0"
+      ],
+      "depends_on": [
+        "rbos-555"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-557",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-usb-uas",
+      "title": "USB Attached SCSI (UAS) transport over xHCI streams",
+      "goal": "USB Attached SCSI (UAS) transport over xHCI streams",
+      "accept": [
+        "ops-core/verify.sh driver-usb-uas exits 0"
+      ],
+      "depends_on": [
+        "rbos-556"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-558",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-ext4-journal-transaction",
+      "title": "Ext4 journal transaction engine with ordered commit and replay",
+      "goal": "Ext4 journal transaction engine with ordered commit and replay",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-journal-transaction exits 0"
+      ],
+      "depends_on": [
+        "rbos-557"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-559",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-fsync-fdatasync",
+      "title": "Durable fsync, fdatasync, and syncfs semantics in the VFS simulator",
+      "goal": "Durable fsync, fdatasync, and syncfs semantics in the VFS simulator",
+      "accept": [
+        "ops-core/verify.sh vfs-fsync-fdatasync exits 0"
+      ],
+      "depends_on": [
+        "rbos-558"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-560",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-ntfs-readonly",
+      "title": "Read-only NTFS driver with MFT and directory index lookup",
+      "goal": "Read-only NTFS driver with MFT and directory index lookup",
+      "accept": [
+        "ops-core/verify.sh fs-ntfs-readonly exits 0"
+      ],
+      "depends_on": [
+        "rbos-559"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-561",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-sudo-privilege-escalation",
+      "title": "Setuid sudo with shadow authentication and command policy",
+      "goal": "Setuid sudo with shadow authentication and command policy",
+      "accept": [
+        "ops-core/verify.sh userland-sudo-privilege-escalation exits 0"
+      ],
+      "depends_on": [
+        "rbos-560"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-562",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-usb-hotplug-harness",
+      "title": "QEMU USB hot-add and hot-remove reliability harness",
+      "goal": "QEMU USB hot-add and hot-remove reliability harness",
+      "accept": [
+        "ops-core/verify.sh qemu-usb-hotplug-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-561"
       ],
       "status": "pending",
       "timeout_min": 120
