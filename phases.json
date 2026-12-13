@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 691,
+  "pending": 712,
   "completed": 29,
   "phases": [
     {
@@ -11620,6 +11620,342 @@
       ],
       "depends_on": [
         "rbos-719"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-721",
+      "tier": 2,
+      "layer": 4,
+      "component": "block-cache-buffer-heads",
+      "title": "Block device buffer cache with dirty tracking",
+      "goal": "Block device buffer cache with dirty tracking",
+      "accept": [
+        "ops-core/verify.sh block-cache-buffer-heads exits 0"
+      ],
+      "depends_on": [
+        "rbos-720"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-722",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-read-only-driver",
+      "title": "Read-only ext2 filesystem driver",
+      "goal": "Read-only ext2 filesystem driver",
+      "accept": [
+        "ops-core/verify.sh ext2-read-only-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-721"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-723",
+      "tier": 2,
+      "layer": 5,
+      "component": "elf-loader-user-process",
+      "title": "ELF64 user executable loader with segment mapping",
+      "goal": "ELF64 user executable loader with segment mapping",
+      "accept": [
+        "ops-core/verify.sh elf-loader-user-process exits 0"
+      ],
+      "depends_on": [
+        "rbos-722"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-724",
+      "tier": 2,
+      "layer": 3,
+      "component": "round-robin-preemptive-scheduler",
+      "title": "Preemptive round-robin scheduler with context switch",
+      "goal": "Preemptive round-robin scheduler with context switch",
+      "accept": [
+        "ops-core/verify.sh round-robin-preemptive-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-723"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-725",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-cr-registers-msr",
+      "title": "x86-64 control-register and MSR access layer",
+      "goal": "x86-64 control-register and MSR access layer",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-cr-registers-msr exits 0"
+      ],
+      "depends_on": [
+        "rbos-724"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-726",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-printk-serial-sink",
+      "title": "Kernel printk formatter and serial sink",
+      "goal": "Kernel printk formatter and serial sink",
+      "accept": [
+        "ops-core/verify.sh kernel-printk-serial-sink exits 0"
+      ],
+      "depends_on": [
+        "rbos-725"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-727",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-early-page-table-bootstrap",
+      "title": "Early x86-64 page-table bootstrap",
+      "goal": "Early x86-64 page-table bootstrap",
+      "accept": [
+        "ops-core/verify.sh mm-early-page-table-bootstrap exits 0"
+      ],
+      "depends_on": [
+        "rbos-726"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-728",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-table-walk-translate",
+      "title": "Software page-table walker, map and unmap",
+      "goal": "Software page-table walker, map and unmap",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-walk-translate exits 0"
+      ],
+      "depends_on": [
+        "rbos-727"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-729",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-pci-capability-walk",
+      "title": "PCI capability-list parser and BAR decoder",
+      "goal": "PCI capability-list parser and BAR decoder",
+      "accept": [
+        "ops-core/verify.sh driver-pci-capability-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-728"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-730",
+      "tier": 1,
+      "layer": 4,
+      "component": "block-bio-request-queue",
+      "title": "Block I/O request queue and completion path",
+      "goal": "Block I/O request queue and completion path",
+      "accept": [
+        "ops-core/verify.sh block-bio-request-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-729"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-731",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-rootfs-mount-bootstrap",
+      "title": "Root filesystem mount bootstrap",
+      "goal": "Root filesystem mount bootstrap",
+      "accept": [
+        "ops-core/verify.sh vfs-rootfs-mount-bootstrap exits 0"
+      ],
+      "depends_on": [
+        "rbos-730"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-732",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-init-execve-bringup",
+      "title": "PID 1 /init execve bring-up",
+      "goal": "PID 1 /init execve bring-up",
+      "accept": [
+        "ops-core/verify.sh userland-init-execve-bringup exits 0"
+      ],
+      "depends_on": [
+        "rbos-731"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-733",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-ext2-rootfs-image",
+      "title": "Reproducible ext2 rootfs image for QEMU",
+      "goal": "Reproducible ext2 rootfs image for QEMU",
+      "accept": [
+        "ops-core/verify.sh qemu-ext2-rootfs-image exits 0"
+      ],
+      "depends_on": [
+        "rbos-732"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-734",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-console-boot-assert",
+      "title": "QEMU console boot assertion harness",
+      "goal": "QEMU console boot assertion harness",
+      "accept": [
+        "ops-core/verify.sh qemu-console-boot-assert exits 0"
+      ],
+      "depends_on": [
+        "rbos-733"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-735",
+      "tier": 1,
+      "layer": 1,
+      "component": "boot-multiboot2-parsing",
+      "title": "Multiboot2 boot information parsing",
+      "goal": "Multiboot2 boot information parsing",
+      "accept": [
+        "ops-core/verify.sh boot-multiboot2-parsing exits 0"
+      ],
+      "depends_on": [
+        "rbos-734"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-736",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-dma-coherent-allocator",
+      "title": "Coherent DMA buffer allocation",
+      "goal": "Coherent DMA buffer allocation",
+      "accept": [
+        "ops-core/verify.sh mm-dma-coherent-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-735"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-737",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-64-kernel-thread-context-switch",
+      "title": "Kernel thread context switching",
+      "goal": "Kernel thread context switching",
+      "accept": [
+        "ops-core/verify.sh x86-64-kernel-thread-context-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-736"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-738",
+      "tier": 1,
+      "layer": 4,
+      "component": "uart-16550-serial-driver",
+      "title": "16550 UART serial driver",
+      "goal": "16550 UART serial driver",
+      "accept": [
+        "ops-core/verify.sh uart-16550-serial-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-737"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-739",
+      "tier": 2,
+      "layer": 4,
+      "component": "pci-msi-msix-interrupts",
+      "title": "PCI MSI and MSI-X interrupt setup",
+      "goal": "PCI MSI and MSI-X interrupt setup",
+      "accept": [
+        "ops-core/verify.sh pci-msi-msix-interrupts exits 0"
+      ],
+      "depends_on": [
+        "rbos-738"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-740",
+      "tier": 1,
+      "layer": 5,
+      "component": "tmpfs-ramfs-driver",
+      "title": "In-memory tmpfs/ramfs filesystem",
+      "goal": "In-memory tmpfs/ramfs filesystem",
+      "accept": [
+        "ops-core/verify.sh tmpfs-ramfs-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-739"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-741",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-shell-bringup",
+      "title": "Minimal userland shell bringup",
+      "goal": "Minimal userland shell bringup",
+      "accept": [
+        "ops-core/verify.sh userland-shell-bringup exits 0"
+      ],
+      "depends_on": [
+        "rbos-740"
       ],
       "status": "pending",
       "timeout_min": 120
