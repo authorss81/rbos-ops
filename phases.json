@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 609,
+  "pending": 636,
   "completed": 29,
   "phases": [
     {
@@ -10326,6 +10326,438 @@
       ],
       "depends_on": [
         "rbos-638"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-640",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-64-io-permission-bitmap",
+      "title": "x86-64 TSS I/O Permission Bitmap and IOPL Gating",
+      "goal": "x86-64 TSS I/O Permission Bitmap and IOPL Gating",
+      "accept": [
+        "ops-core/verify.sh x86-64-io-permission-bitmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-639"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-641",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-kmem-objpool",
+      "title": "Kernel Object Pool for Fixed-Size Hot Objects",
+      "goal": "Kernel Object Pool for Fixed-Size Hot Objects",
+      "accept": [
+        "ops-core/verify.sh mm-kmem-objpool exits 0"
+      ],
+      "depends_on": [
+        "rbos-640"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-642",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-seqlock",
+      "title": "Seqlock and Seqcount Synchronization Primitives",
+      "goal": "Seqlock and Seqcount Synchronization Primitives",
+      "accept": [
+        "ops-core/verify.sh kernel-seqlock exits 0"
+      ],
+      "depends_on": [
+        "rbos-641"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-643",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-ps2-mouse-aux",
+      "title": "PS/2 AUX Mouse Controller and Input Event Driver",
+      "goal": "PS/2 AUX Mouse Controller and Input Event Driver",
+      "accept": [
+        "ops-core/verify.sh driver-ps2-mouse-aux exits 0"
+      ],
+      "depends_on": [
+        "rbos-642"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-644",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-ata-pio",
+      "title": "Legacy ATA/IDE PIO Block Driver",
+      "goal": "Legacy ATA/IDE PIO Block Driver",
+      "accept": [
+        "ops-core/verify.sh driver-ata-pio exits 0"
+      ],
+      "depends_on": [
+        "rbos-643"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-645",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-lseek",
+      "title": "VFS File Offset Management and lseek Family",
+      "goal": "VFS File Offset Management and lseek Family",
+      "accept": [
+        "ops-core/verify.sh vfs-lseek exits 0"
+      ],
+      "depends_on": [
+        "rbos-644"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-646",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-chmod-chown",
+      "title": "VFS Metadata Mutation: chmod, chown, and utimensat",
+      "goal": "VFS Metadata Mutation: chmod, chown, and utimensat",
+      "accept": [
+        "ops-core/verify.sh vfs-chmod-chown exits 0"
+      ],
+      "depends_on": [
+        "rbos-645"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-647",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-shell-globbing",
+      "title": "Shell Pathname Expansion, Quoting, and Variable Substitution",
+      "goal": "Shell Pathname Expansion, Quoting, and Variable Substitution",
+      "accept": [
+        "ops-core/verify.sh userland-shell-globbing exits 0"
+      ],
+      "depends_on": [
+        "rbos-646"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-648",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-terminal-emulator",
+      "title": "TUI Terminal Emulator with PTY and ANSI Escape Parsing",
+      "goal": "TUI Terminal Emulator with PTY and ANSI Escape Parsing",
+      "accept": [
+        "ops-core/verify.sh userland-terminal-emulator exits 0"
+      ],
+      "depends_on": [
+        "rbos-647"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-649",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-s3-sleep-harness",
+      "title": "QEMU ACPI S3 Sleep/Wake Regression Harness",
+      "goal": "QEMU ACPI S3 Sleep/Wake Regression Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-s3-sleep-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-648"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-650",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-hypervisor-cpuid",
+      "title": "Hypervisor CPUID probe and quirk gating",
+      "goal": "Hypervisor CPUID probe and quirk gating",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-hypervisor-cpuid exits 0"
+      ],
+      "depends_on": [
+        "rbos-649"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-651",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-madvise-advice-hints",
+      "title": "madvise advice hints for anonymous and file VMAs",
+      "goal": "madvise advice hints for anonymous and file VMAs",
+      "accept": [
+        "ops-core/verify.sh mm-madvise-advice-hints exits 0"
+      ],
+      "depends_on": [
+        "rbos-650"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-652",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-waitqueue-hierarchy",
+      "title": "Exclusive/shared wait queues with lockless wake ordering",
+      "goal": "Exclusive/shared wait queues with lockless wake ordering",
+      "accept": [
+        "ops-core/verify.sh kernel-waitqueue-hierarchy exits 0"
+      ],
+      "depends_on": [
+        "rbos-651"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-653",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-platform-bus-probe",
+      "title": "Platform bus with device tree/ACPI enumeration and deferred probe",
+      "goal": "Platform bus with device tree/ACPI enumeration and deferred probe",
+      "accept": [
+        "ops-core/verify.sh driver-platform-bus-probe exits 0"
+      ],
+      "depends_on": [
+        "rbos-652"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-654",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-thermal-zone",
+      "title": "Thermal zones, trip points and cooling device throttling",
+      "goal": "Thermal zones, trip points and cooling device throttling",
+      "accept": [
+        "ops-core/verify.sh driver-thermal-zone exits 0"
+      ],
+      "depends_on": [
+        "rbos-653"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-655",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fsverity-integrity",
+      "title": "fs-verity Merkle tree file integrity",
+      "goal": "fs-verity Merkle tree file integrity",
+      "accept": [
+        "ops-core/verify.sh vfs-fsverity-integrity exits 0"
+      ],
+      "depends_on": [
+        "rbos-654"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-656",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-memfd-file-seals",
+      "title": "memfd_create with file sealing",
+      "goal": "memfd_create with file sealing",
+      "accept": [
+        "ops-core/verify.sh vfs-memfd-file-seals exits 0"
+      ],
+      "depends_on": [
+        "rbos-655"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-657",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dax-mmap",
+      "title": "DAX direct-access mapping for persistent memory files",
+      "goal": "DAX direct-access mapping for persistent memory files",
+      "accept": [
+        "ops-core/verify.sh vfs-dax-mmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-656"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-658",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-ntp-client",
+      "title": "SNTP client with disciplined system clock",
+      "goal": "SNTP client with disciplined system clock",
+      "accept": [
+        "ops-core/verify.sh userland-ntp-client exits 0"
+      ],
+      "depends_on": [
+        "rbos-657"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-659",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-vhost-user-net-harness",
+      "title": "QEMU vhost-user-net backend harness",
+      "goal": "QEMU vhost-user-net backend harness",
+      "accept": [
+        "ops-core/verify.sh qemu-vhost-user-net-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-658"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-660",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-64-cpuid-feature-detection",
+      "title": "CPUID feature enumeration and capability gating",
+      "goal": "CPUID feature enumeration and capability gating",
+      "accept": [
+        "ops-core/verify.sh x86-64-cpuid-feature-detection exits 0"
+      ],
+      "depends_on": [
+        "rbos-659"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-661",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-spinlock-debug",
+      "title": "Spinlock with lockdep and preemption tracking",
+      "goal": "Spinlock with lockdep and preemption tracking",
+      "accept": [
+        "ops-core/verify.sh kernel-spinlock-debug exits 0"
+      ],
+      "depends_on": [
+        "rbos-660"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-662",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-inode-cache-lru",
+      "title": "LRU inode/dentry cache with shrinker",
+      "goal": "LRU inode/dentry cache with shrinker",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-cache-lru exits 0"
+      ],
+      "depends_on": [
+        "rbos-661"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-663",
+      "tier": 2,
+      "layer": 3,
+      "component": "vfs-pipe-ring-buffer",
+      "title": "Pipe and FIFO ring buffer with blocking I/O",
+      "goal": "Pipe and FIFO ring buffer with blocking I/O",
+      "accept": [
+        "ops-core/verify.sh vfs-pipe-ring-buffer exits 0"
+      ],
+      "depends_on": [
+        "rbos-662"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-664",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-usb-xhci-controller",
+      "title": "xHCI host controller enumeration and bulk transfer",
+      "goal": "xHCI host controller enumeration and bulk transfer",
+      "accept": [
+        "ops-core/verify.sh driver-usb-xhci-controller exits 0"
+      ],
+      "depends_on": [
+        "rbos-663"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-665",
+      "tier": 2,
+      "layer": 5,
+      "component": "syscall-io-uring-submit",
+      "title": "io_uring submission and completion rings",
+      "goal": "io_uring submission and completion rings",
+      "accept": [
+        "ops-core/verify.sh syscall-io-uring-submit exits 0"
+      ],
+      "depends_on": [
+        "rbos-664"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-666",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-coreutils-basic",
+      "title": "Core userland utilities (cat, ls, cp, rm, echo)",
+      "goal": "Core userland utilities (cat, ls, cp, rm, echo)",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-basic exits 0"
+      ],
+      "depends_on": [
+        "rbos-665"
       ],
       "status": "pending",
       "timeout_min": 120
