@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 733,
+  "pending": 750,
   "completed": 29,
   "phases": [
     {
@@ -12310,6 +12310,278 @@
       ],
       "depends_on": [
         "rbos-762"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-764",
+      "tier": 1,
+      "layer": 2,
+      "component": "virtio-block-driver",
+      "title": "Virtio-blk block device driver",
+      "goal": "Virtio-blk block device driver",
+      "accept": [
+        "ops-core/verify.sh virtio-block-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-763"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-765",
+      "tier": 1,
+      "layer": 4,
+      "component": "elf-executable-loader",
+      "title": "ELF64 userland executable loader",
+      "goal": "ELF64 userland executable loader",
+      "accept": [
+        "ops-core/verify.sh elf-executable-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-764"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-766",
+      "tier": 1,
+      "layer": 4,
+      "component": "syscall-open-read-write",
+      "title": "File I/O syscalls open/read/write/close",
+      "goal": "File I/O syscalls open/read/write/close",
+      "accept": [
+        "ops-core/verify.sh syscall-open-read-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-765"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-767",
+      "tier": 1,
+      "layer": 3,
+      "component": "ps2-keyboard-mouse-driver",
+      "title": "PS/2 keyboard and mouse input drivers",
+      "goal": "PS/2 keyboard and mouse input drivers",
+      "accept": [
+        "ops-core/verify.sh ps2-keyboard-mouse-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-766"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-768",
+      "tier": 1,
+      "layer": 4,
+      "component": "page-cache-writeback",
+      "title": "Unified page cache with dirty tracking and writeback",
+      "goal": "Unified page cache with dirty tracking and writeback",
+      "accept": [
+        "ops-core/verify.sh page-cache-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-767"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-769",
+      "tier": 1,
+      "layer": 5,
+      "component": "ramfs-tmpfs-filesystem",
+      "title": "RAM-backed tmpfs filesystem with dynamic sizing",
+      "goal": "RAM-backed tmpfs filesystem with dynamic sizing",
+      "accept": [
+        "ops-core/verify.sh ramfs-tmpfs-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-768"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-770",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-fork-exec-wait",
+      "title": "Process creation, exec, and wait semantics for userland",
+      "goal": "Process creation, exec, and wait semantics for userland",
+      "accept": [
+        "ops-core/verify.sh userland-fork-exec-wait exits 0"
+      ],
+      "depends_on": [
+        "rbos-769"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-771",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-ubsan-runtime",
+      "title": "Kernel undefined-behavior sanitizer runtime",
+      "goal": "Kernel undefined-behavior sanitizer runtime",
+      "accept": [
+        "ops-core/verify.sh kernel-ubsan-runtime exits 0"
+      ],
+      "depends_on": [
+        "rbos-770"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-772",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-sysrq-magic-keys",
+      "title": "Magic SysRq emergency command dispatch",
+      "goal": "Magic SysRq emergency command dispatch",
+      "accept": [
+        "ops-core/verify.sh kernel-sysrq-magic-keys exits 0"
+      ],
+      "depends_on": [
+        "rbos-771"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-773",
+      "tier": 1,
+      "layer": 3,
+      "component": "net-socket-options-core",
+      "title": "Uniform socket option get/set infrastructure",
+      "goal": "Uniform socket option get/set infrastructure",
+      "accept": [
+        "ops-core/verify.sh net-socket-options-core exits 0"
+      ],
+      "depends_on": [
+        "rbos-772"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-774",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-sched-load-balancing",
+      "title": "SMP runqueue load balancing and task migration",
+      "goal": "SMP runqueue load balancing and task migration",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-load-balancing exits 0"
+      ],
+      "depends_on": [
+        "rbos-773"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-775",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-intel-hda-audio",
+      "title": "Intel HDA PCI audio controller and PCM playback",
+      "goal": "Intel HDA PCI audio controller and PCM playback",
+      "accept": [
+        "ops-core/verify.sh driver-intel-hda-audio exits 0"
+      ],
+      "depends_on": [
+        "rbos-774"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-776",
+      "tier": 1,
+      "layer": 4,
+      "component": "ipc-unix-socket-credentials",
+      "title": "AF_UNIX peer credentials and file-descriptor passing",
+      "goal": "AF_UNIX peer credentials and file-descriptor passing",
+      "accept": [
+        "ops-core/verify.sh ipc-unix-socket-credentials exits 0"
+      ],
+      "depends_on": [
+        "rbos-775"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-777",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-fuse-userspace-server",
+      "title": "FUSE protocol userspace server and /dev/fuse bridge",
+      "goal": "FUSE protocol userspace server and /dev/fuse bridge",
+      "accept": [
+        "ops-core/verify.sh vfs-fuse-userspace-server exits 0"
+      ],
+      "depends_on": [
+        "rbos-776"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-778",
+      "tier": 1,
+      "layer": 5,
+      "component": "kernel-seccomp-bpf-filter",
+      "title": "Seccomp BPF syscall filtering with action policies",
+      "goal": "Seccomp BPF syscall filtering with action policies",
+      "accept": [
+        "ops-core/verify.sh kernel-seccomp-bpf-filter exits 0"
+      ],
+      "depends_on": [
+        "rbos-777"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-779",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-syslog-remote",
+      "title": "Remote syslog forwarding daemon",
+      "goal": "Remote syslog forwarding daemon",
+      "accept": [
+        "ops-core/verify.sh userland-syslog-remote exits 0"
+      ],
+      "depends_on": [
+        "rbos-778"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-780",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-kselftest-runner",
+      "title": "QEMU in-guest kselftest execution harness",
+      "goal": "QEMU in-guest kselftest execution harness",
+      "accept": [
+        "ops-core/verify.sh qemu-kselftest-runner exits 0"
+      ],
+      "depends_on": [
+        "rbos-779"
       ],
       "status": "pending",
       "timeout_min": 120
