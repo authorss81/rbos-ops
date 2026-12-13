@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 751,
+  "pending": 768,
   "completed": 29,
   "phases": [
     {
@@ -12580,6 +12580,278 @@
       ],
       "depends_on": [
         "rbos-779"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-781",
+      "tier": 1,
+      "layer": 1,
+      "component": "boot-multiboot2-info-parser",
+      "title": "Parse Multiboot2 boot information into a typed kernel descriptor",
+      "goal": "Parse Multiboot2 boot information into a typed kernel descriptor",
+      "accept": [
+        "ops-core/verify.sh boot-multiboot2-info-parser exits 0"
+      ],
+      "depends_on": [
+        "rbos-780"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-782",
+      "tier": 1,
+      "layer": 1,
+      "component": "serial-early-console",
+      "title": "16550 UART early console for panic and boot diagnostics",
+      "goal": "16550 UART early console for panic and boot diagnostics",
+      "accept": [
+        "ops-core/verify.sh serial-early-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-781"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-783",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-heap-buddy-allocator",
+      "title": "Page-granular buddy heap backing kernel allocations",
+      "goal": "Page-granular buddy heap backing kernel allocations",
+      "accept": [
+        "ops-core/verify.sh kernel-heap-buddy-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-782"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-784",
+      "tier": 1,
+      "layer": 4,
+      "component": "pci-config-space-enumeration",
+      "title": "Enumerate PCI/PCIe buses and decode BARs and capabilities",
+      "goal": "Enumerate PCI/PCIe buses and decode BARs and capabilities",
+      "accept": [
+        "ops-core/verify.sh pci-config-space-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-783"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-785",
+      "tier": 1,
+      "layer": 4,
+      "component": "virtio-pci-transport",
+      "title": "Modern and legacy virtio-pci transport with virtqueues",
+      "goal": "Modern and legacy virtio-pci transport with virtqueues",
+      "accept": [
+        "ops-core/verify.sh virtio-pci-transport exits 0"
+      ],
+      "depends_on": [
+        "rbos-784"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-786",
+      "tier": 1,
+      "layer": 4,
+      "component": "virtio-blk-driver",
+      "title": "Virtio block device read/write driver",
+      "goal": "Virtio block device read/write driver",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-785"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-787",
+      "tier": 1,
+      "layer": 5,
+      "component": "ramfs-vfs-mount",
+      "title": "In-memory filesystem registered with a minimal VFS",
+      "goal": "In-memory filesystem registered with a minimal VFS",
+      "accept": [
+        "ops-core/verify.sh ramfs-vfs-mount exits 0"
+      ],
+      "depends_on": [
+        "rbos-786"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-788",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-spinlock-mutex",
+      "title": "Spinlock and sleeping mutex primitives",
+      "goal": "Spinlock and sleeping mutex primitives",
+      "accept": [
+        "ops-core/verify.sh kernel-spinlock-mutex exits 0"
+      ],
+      "depends_on": [
+        "rbos-787"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-789",
+      "tier": 1,
+      "layer": 6,
+      "component": "process-lifecycle-fork-exec-wait",
+      "title": "Process fork, exec, and wait lifecycle",
+      "goal": "Process fork, exec, and wait lifecycle",
+      "accept": [
+        "ops-core/verify.sh process-lifecycle-fork-exec-wait exits 0"
+      ],
+      "depends_on": [
+        "rbos-788"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-790",
+      "tier": 1,
+      "layer": 6,
+      "component": "syscall-file-io-abi",
+      "title": "POSIX-style file I/O syscall ABI",
+      "goal": "POSIX-style file I/O syscall ABI",
+      "accept": [
+        "ops-core/verify.sh syscall-file-io-abi exits 0"
+      ],
+      "depends_on": [
+        "rbos-789"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-791",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-integration-test-harness",
+      "title": "QEMU multi-device integration harness",
+      "goal": "QEMU multi-device integration harness",
+      "accept": [
+        "ops-core/verify.sh qemu-integration-test-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-790"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-792",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-hpet-timer",
+      "title": "HPET discovery and monotonic clocksource",
+      "goal": "HPET discovery and monotonic clocksource",
+      "accept": [
+        "ops-core/verify.sh x86-hpet-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-791"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-793",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-rtc-cmos-driver",
+      "title": "CMOS RTC wall-clock and alarm driver",
+      "goal": "CMOS RTC wall-clock and alarm driver",
+      "accept": [
+        "ops-core/verify.sh x86-rtc-cmos-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-792"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-794",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-pipe-fifo",
+      "title": "VFS pipe and FIFO with blocking semantics",
+      "goal": "VFS pipe and FIFO with blocking semantics",
+      "accept": [
+        "ops-core/verify.sh vfs-pipe-fifo exits 0"
+      ],
+      "depends_on": [
+        "rbos-793"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-795",
+      "tier": 2,
+      "layer": 4,
+      "component": "devtmpfs-device-nodes",
+      "title": "devtmpfs automatic device node filesystem",
+      "goal": "devtmpfs automatic device node filesystem",
+      "accept": [
+        "ops-core/verify.sh devtmpfs-device-nodes exits 0"
+      ],
+      "depends_on": [
+        "rbos-794"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-796",
+      "tier": 1,
+      "layer": 5,
+      "component": "syscall-brk-sbrk-heap",
+      "title": "brk/sbrk user heap syscall ABI",
+      "goal": "brk/sbrk user heap syscall ABI",
+      "accept": [
+        "ops-core/verify.sh syscall-brk-sbrk-heap exits 0"
+      ],
+      "depends_on": [
+        "rbos-795"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-797",
+      "tier": 2,
+      "layer": 6,
+      "component": "rbos-init-pid1",
+      "title": "Userland init as PID 1 with service supervision",
+      "goal": "Userland init as PID 1 with service supervision",
+      "accept": [
+        "ops-core/verify.sh rbos-init-pid1 exits 0"
+      ],
+      "depends_on": [
+        "rbos-796"
       ],
       "status": "pending",
       "timeout_min": 120
