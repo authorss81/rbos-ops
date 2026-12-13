@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 481,
+  "pending": 503,
   "completed": 29,
   "phases": [
     {
@@ -8260,6 +8260,358 @@
       ],
       "depends_on": [
         "rbos-509"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-511",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-mce-recovery",
+      "title": "Tier 2 Layer 1: x86-64 Machine Check Bank Dispatch and Poison Page Isolation",
+      "goal": "Tier 2 Layer 1: x86-64 Machine Check Bank Dispatch and Poison Page Isolation",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-mce-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-510"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-512",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-nmi-watchdog",
+      "title": "Tier 2 Layer 1: NMI Hard-Lockup Watchdog with Per-CPU Heartbeats",
+      "goal": "Tier 2 Layer 1: NMI Hard-Lockup Watchdog with Per-CPU Heartbeats",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-nmi-watchdog exits 0"
+      ],
+      "depends_on": [
+        "rbos-511"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-513",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-oom-killer",
+      "title": "Tier 2 Layer 2: OOM Scoring, Victim Selection and Reclaim-Then-Kill Policy",
+      "goal": "Tier 2 Layer 2: OOM Scoring, Victim Selection and Reclaim-Then-Kill Policy",
+      "accept": [
+        "ops-core/verify.sh mm-oom-killer exits 0"
+      ],
+      "depends_on": [
+        "rbos-512"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-514",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-memory-cgroup",
+      "title": "Tier 2 Layer 2: cgroup v2 Memory Controller Accounting, Limits and Reclaim",
+      "goal": "Tier 2 Layer 2: cgroup v2 Memory Controller Accounting, Limits and Reclaim",
+      "accept": [
+        "ops-core/verify.sh mm-memory-cgroup exits 0"
+      ],
+      "depends_on": [
+        "rbos-513"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-515",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-gpio-controller",
+      "title": "Tier 2 Layer 4: GPIO Chip Registration, Line Request API and IRQ Mapping",
+      "goal": "Tier 2 Layer 4: GPIO Chip Registration, Line Request API and IRQ Mapping",
+      "accept": [
+        "ops-core/verify.sh driver-gpio-controller exits 0"
+      ],
+      "depends_on": [
+        "rbos-514"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-516",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-acpi-ec-battery",
+      "title": "Tier 2 Layer 4: ACPI Embedded Controller Transactions and Battery Power-Supply Class",
+      "goal": "Tier 2 Layer 4: ACPI Embedded Controller Transactions and Battery Power-Supply Class",
+      "accept": [
+        "ops-core/verify.sh driver-acpi-ec-battery exits 0"
+      ],
+      "depends_on": [
+        "rbos-515"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-517",
+      "tier": 2,
+      "layer": 4,
+      "component": "net-tcp-retransmit-rto",
+      "title": "Tier 2 Layer 4: TCP RTO Estimation, Fast Retransmit and SACK Recovery",
+      "goal": "Tier 2 Layer 4: TCP RTO Estimation, Fast Retransmit and SACK Recovery",
+      "accept": [
+        "ops-core/verify.sh net-tcp-retransmit-rto exits 0"
+      ],
+      "depends_on": [
+        "rbos-516"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-518",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-open-by-handle",
+      "title": "Tier 2 Layer 5: exportfs File Handles, name_to_handle_at and open_by_handle_at",
+      "goal": "Tier 2 Layer 5: exportfs File Handles, name_to_handle_at and open_by_handle_at",
+      "accept": [
+        "ops-core/verify.sh vfs-open-by-handle exits 0"
+      ],
+      "depends_on": [
+        "rbos-517"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-519",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-file-lease",
+      "title": "Tier 2 Layer 5: POSIX File Leases, Break Notifications and SIGIO Delivery",
+      "goal": "Tier 2 Layer 5: POSIX File Leases, Break Notifications and SIGIO Delivery",
+      "accept": [
+        "ops-core/verify.sh vfs-file-lease exits 0"
+      ],
+      "depends_on": [
+        "rbos-518"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-520",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-nmi-watchdog-harness",
+      "title": "Tier 2 Layer 6: QEMU NMI Injection Harness for Hard-Lockup Watchdog Validation",
+      "goal": "Tier 2 Layer 6: QEMU NMI Injection Harness for Hard-Lockup Watchdog Validation",
+      "accept": [
+        "ops-core/verify.sh qemu-nmi-watchdog-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-519"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-521",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-gdt-tss-segments",
+      "title": "GDT, segment descriptors, and TSS setup",
+      "goal": "GDT, segment descriptors, and TSS setup",
+      "accept": [
+        "ops-core/verify.sh x86-gdt-tss-segments exits 0"
+      ],
+      "depends_on": [
+        "rbos-520"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-522",
+      "tier": 1,
+      "layer": 2,
+      "component": "interrupt-msi-msix-allocator",
+      "title": "MSI/MSI-X vector allocation and delivery",
+      "goal": "MSI/MSI-X vector allocation and delivery",
+      "accept": [
+        "ops-core/verify.sh interrupt-msi-msix-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-521"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-523",
+      "tier": 1,
+      "layer": 3,
+      "component": "block-page-cache-buffer",
+      "title": "Block device page cache and buffer heads",
+      "goal": "Block device page cache and buffer heads",
+      "accept": [
+        "ops-core/verify.sh block-page-cache-buffer exits 0"
+      ],
+      "depends_on": [
+        "rbos-522"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-524",
+      "tier": 1,
+      "layer": 4,
+      "component": "ext2-readonly-filesystem",
+      "title": "Read-only ext2 filesystem driver",
+      "goal": "Read-only ext2 filesystem driver",
+      "accept": [
+        "ops-core/verify.sh ext2-readonly-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-523"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-525",
+      "tier": 1,
+      "layer": 5,
+      "component": "elf64-user-exec-loader",
+      "title": "ELF64 executable loader for userland",
+      "goal": "ELF64 executable loader for userland",
+      "accept": [
+        "ops-core/verify.sh elf64-user-exec-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-524"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-526",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-boot-integration-harness",
+      "title": "QEMU boot and integration test harness",
+      "goal": "QEMU boot and integration test harness",
+      "accept": [
+        "ops-core/verify.sh qemu-boot-integration-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-525"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-527",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-64-syscall-entry",
+      "title": "SYSCALL/SYSRET entry path with per-CPU scratch and stack switch",
+      "goal": "SYSCALL/SYSRET entry path with per-CPU scratch and stack switch",
+      "accept": [
+        "ops-core/verify.sh x86-64-syscall-entry exits 0"
+      ],
+      "depends_on": [
+        "rbos-526"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-528",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-dentry-inode-lifecycle",
+      "title": "Dentry/inode refcounting, LRU reclaim, and RCU-safe lookup",
+      "goal": "Dentry/inode refcounting, LRU reclaim, and RCU-safe lookup",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-inode-lifecycle exits 0"
+      ],
+      "depends_on": [
+        "rbos-527"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-529",
+      "tier": 2,
+      "layer": 4,
+      "component": "ext2-write-support",
+      "title": "Writable ext2 with block/inode allocation and journaled-safe metadata updates",
+      "goal": "Writable ext2 with block/inode allocation and journaled-safe metadata updates",
+      "accept": [
+        "ops-core/verify.sh ext2-write-support exits 0"
+      ],
+      "depends_on": [
+        "rbos-528"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-530",
+      "tier": 1,
+      "layer": 4,
+      "component": "procfs-pseudo-filesystem",
+      "title": "procfs exposing per-process and kernel status files",
+      "goal": "procfs exposing per-process and kernel status files",
+      "accept": [
+        "ops-core/verify.sh procfs-pseudo-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-529"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-531",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-64-signal-delivery",
+      "title": "Signal frame setup, delivery, and sigreturn restore path",
+      "goal": "Signal frame setup, delivery, and sigreturn restore path",
+      "accept": [
+        "ops-core/verify.sh x86-64-signal-delivery exits 0"
+      ],
+      "depends_on": [
+        "rbos-530"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-532",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-fs-stress-harness",
+      "title": "QEMU-driven filesystem stress and crash-consistency harness",
+      "goal": "QEMU-driven filesystem stress and crash-consistency harness",
+      "accept": [
+        "ops-core/verify.sh qemu-fs-stress-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-531"
       ],
       "status": "pending",
       "timeout_min": 120
