@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 712,
+  "pending": 734,
   "completed": 29,
   "phases": [
     {
@@ -11956,6 +11956,358 @@
       ],
       "depends_on": [
         "rbos-740"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-742",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-64-cpu-local-storage",
+      "title": "Per-CPU storage via GS base",
+      "goal": "Per-CPU storage via GS base",
+      "accept": [
+        "ops-core/verify.sh x86-64-cpu-local-storage exits 0"
+      ],
+      "depends_on": [
+        "rbos-741"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-743",
+      "tier": 1,
+      "layer": 2,
+      "component": "vmm-page-fault-handler",
+      "title": "Unified x86-64 page-fault dispatch",
+      "goal": "Unified x86-64 page-fault dispatch",
+      "accept": [
+        "ops-core/verify.sh vmm-page-fault-handler exits 0"
+      ],
+      "depends_on": [
+        "rbos-742"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-744",
+      "tier": 1,
+      "layer": 2,
+      "component": "vmm-anonymous-mmap",
+      "title": "MAP_ANONYMOUS demand-zero mappings",
+      "goal": "MAP_ANONYMOUS demand-zero mappings",
+      "accept": [
+        "ops-core/verify.sh vmm-anonymous-mmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-743"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-745",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-64-usermode-transition",
+      "title": "Ring-3 entry and return path",
+      "goal": "Ring-3 entry and return path",
+      "accept": [
+        "ops-core/verify.sh x86-64-usermode-transition exits 0"
+      ],
+      "depends_on": [
+        "rbos-744"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-746",
+      "tier": 2,
+      "layer": 4,
+      "component": "tty-16550-uart-console",
+      "title": "16550 UART console and tty layer",
+      "goal": "16550 UART console and tty layer",
+      "accept": [
+        "ops-core/verify.sh tty-16550-uart-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-745"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-747",
+      "tier": 2,
+      "layer": 6,
+      "component": "posix-fork-exec",
+      "title": "fork/exec process creation path",
+      "goal": "fork/exec process creation path",
+      "accept": [
+        "ops-core/verify.sh posix-fork-exec exits 0"
+      ],
+      "depends_on": [
+        "rbos-746"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-748",
+      "tier": 2,
+      "layer": 2,
+      "component": "arch-x86-64-nx-execute-disable",
+      "title": "x86-64 NX/XD execute-disable page permissions",
+      "goal": "x86-64 NX/XD execute-disable page permissions",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-nx-execute-disable exits 0"
+      ],
+      "depends_on": [
+        "rbos-747"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-749",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-table-user-copy",
+      "title": "Fault-safe user/kernel pointer copy primitives",
+      "goal": "Fault-safe user/kernel pointer copy primitives",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-user-copy exits 0"
+      ],
+      "depends_on": [
+        "rbos-748"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-750",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-vga-text-console",
+      "title": "80x25 VGA text-mode early console driver",
+      "goal": "80x25 VGA text-mode early console driver",
+      "accept": [
+        "ops-core/verify.sh driver-vga-text-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-749"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-751",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-pc-speaker-beep",
+      "title": "PIT channel 2 PC speaker tone driver",
+      "goal": "PIT channel 2 PC speaker tone driver",
+      "accept": [
+        "ops-core/verify.sh driver-pc-speaker-beep exits 0"
+      ],
+      "depends_on": [
+        "rbos-750"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-752",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-iovec-readv-writev",
+      "title": "VFS iovec scatter/gather readv and writev",
+      "goal": "VFS iovec scatter/gather readv and writev",
+      "accept": [
+        "ops-core/verify.sh vfs-iovec-readv-writev exits 0"
+      ],
+      "depends_on": [
+        "rbos-751"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-753",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-statfs-fstatfs",
+      "title": "Filesystem statistics via statfs and fstatfs",
+      "goal": "Filesystem statistics via statfs and fstatfs",
+      "accept": [
+        "ops-core/verify.sh vfs-statfs-fstatfs exits 0"
+      ],
+      "depends_on": [
+        "rbos-752"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-754",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-access-permission-check",
+      "title": "POSIX permission and access(2) enforcement",
+      "goal": "POSIX permission and access(2) enforcement",
+      "accept": [
+        "ops-core/verify.sh vfs-access-permission-check exits 0"
+      ],
+      "depends_on": [
+        "rbos-753"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-755",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-utimensat-timestamps",
+      "title": "atime/mtime/ctime update semantics",
+      "goal": "atime/mtime/ctime update semantics",
+      "accept": [
+        "ops-core/verify.sh vfs-utimensat-timestamps exits 0"
+      ],
+      "depends_on": [
+        "rbos-754"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-756",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-shell-readline-history",
+      "title": "Interactive shell readline, history, and line editing",
+      "goal": "Interactive shell readline, history, and line editing",
+      "accept": [
+        "ops-core/verify.sh userland-shell-readline-history exits 0"
+      ],
+      "depends_on": [
+        "rbos-755"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-757",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-fw-cfg-varstore-harness",
+      "title": "QEMU fw_cfg and varstore boot harness",
+      "goal": "QEMU fw_cfg and varstore boot harness",
+      "accept": [
+        "ops-core/verify.sh qemu-fw-cfg-varstore-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-756"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-758",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-hardlink-unlink",
+      "title": "Hard link creation and unlink with link counts",
+      "goal": "Hard link creation and unlink with link counts",
+      "accept": [
+        "ops-core/verify.sh vfs-hardlink-unlink exits 0"
+      ],
+      "depends_on": [
+        "rbos-757"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-759",
+      "tier": 2,
+      "layer": 2,
+      "component": "vmm-file-backed-mmap",
+      "title": "File-backed mmap with page-cache integration",
+      "goal": "File-backed mmap with page-cache integration",
+      "accept": [
+        "ops-core/verify.sh vmm-file-backed-mmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-758"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-760",
+      "tier": 1,
+      "layer": 4,
+      "component": "block-partition-table",
+      "title": "MBR and GPT partition table parser",
+      "goal": "MBR and GPT partition table parser",
+      "accept": [
+        "ops-core/verify.sh block-partition-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-759"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-761",
+      "tier": 2,
+      "layer": 4,
+      "component": "net-loopback-socket",
+      "title": "IPv4 loopback interface and socket path",
+      "goal": "IPv4 loopback interface and socket path",
+      "accept": [
+        "ops-core/verify.sh net-loopback-socket exits 0"
+      ],
+      "depends_on": [
+        "rbos-760"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-762",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-64-syscall-restart",
+      "title": "Syscall restart and interruption semantics",
+      "goal": "Syscall restart and interruption semantics",
+      "accept": [
+        "ops-core/verify.sh x86-64-syscall-restart exits 0"
+      ],
+      "depends_on": [
+        "rbos-761"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-763",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-multiboot2-boot-harness",
+      "title": "QEMU Multiboot2 boot harness",
+      "goal": "QEMU Multiboot2 boot harness",
+      "accept": [
+        "ops-core/verify.sh qemu-multiboot2-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-762"
       ],
       "status": "pending",
       "timeout_min": 120
