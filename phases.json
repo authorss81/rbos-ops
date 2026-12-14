@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 811,
+  "pending": 831,
   "completed": 29,
   "phases": [
     {
@@ -13558,6 +13558,326 @@
       ],
       "depends_on": [
         "rbos-840"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-842",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-64-physical-frame-allocator",
+      "title": "Buddy bitmap physical frame allocator over Multiboot2 memory map",
+      "goal": "Buddy bitmap physical frame allocator over Multiboot2 memory map",
+      "accept": [
+        "ops-core/verify.sh x86-64-physical-frame-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-841"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-843",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-64-kernel-slab-allocator",
+      "title": "Slab/kmalloc heap with size classes and guard checks",
+      "goal": "Slab/kmalloc heap with size classes and guard checks",
+      "accept": [
+        "ops-core/verify.sh x86-64-kernel-slab-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-842"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-844",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-64-page-fault-handler",
+      "title": "Demand paging, copy-on-write, and stack growth handler",
+      "goal": "Demand paging, copy-on-write, and stack growth handler",
+      "accept": [
+        "ops-core/verify.sh x86-64-page-fault-handler exits 0"
+      ],
+      "depends_on": [
+        "rbos-843"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-845",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-64-pci-bus-enumeration",
+      "title": "PCI configuration-space enumeration and BAR sizing",
+      "goal": "PCI configuration-space enumeration and BAR sizing",
+      "accept": [
+        "ops-core/verify.sh x86-64-pci-bus-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-844"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-846",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-blk-block-driver",
+      "title": "VirtIO block device driver with virtqueue I/O",
+      "goal": "VirtIO block device driver with virtqueue I/O",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-block-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-845"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-847",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-readonly-driver",
+      "title": "Read-only ext2 filesystem driver over the block layer",
+      "goal": "Read-only ext2 filesystem driver over the block layer",
+      "accept": [
+        "ops-core/verify.sh ext2-readonly-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-846"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-848",
+      "tier": 1,
+      "layer": 6,
+      "component": "posix-fork-exec-wait",
+      "title": "POSIX process creation, exec, and wait semantics",
+      "goal": "POSIX process creation, exec, and wait semantics",
+      "accept": [
+        "ops-core/verify.sh posix-fork-exec-wait exits 0"
+      ],
+      "depends_on": [
+        "rbos-847"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-849",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-mmap-file-backed",
+      "title": "File-backed mmap with demand paging and dirty writeback",
+      "goal": "File-backed mmap with demand paging and dirty writeback",
+      "accept": [
+        "ops-core/verify.sh vfs-mmap-file-backed exits 0"
+      ],
+      "depends_on": [
+        "rbos-848"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-850",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-kasan-shadow-memory",
+      "title": "Kernel AddressSanitizer shadow memory and redzone checks",
+      "goal": "Kernel AddressSanitizer shadow memory and redzone checks",
+      "accept": [
+        "ops-core/verify.sh kernel-kasan-shadow-memory exits 0"
+      ],
+      "depends_on": [
+        "rbos-849"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-851",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-ftrace-ring-buffer",
+      "title": "Function tracing with per-CPU lockless ring buffers",
+      "goal": "Function tracing with per-CPU lockless ring buffers",
+      "accept": [
+        "ops-core/verify.sh kernel-ftrace-ring-buffer exits 0"
+      ],
+      "depends_on": [
+        "rbos-850"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-852",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-e1000-pci-network",
+      "title": "Intel e1000 PCI NIC transmit and receive rings",
+      "goal": "Intel e1000 PCI NIC transmit and receive rings",
+      "accept": [
+        "ops-core/verify.sh driver-e1000-pci-network exits 0"
+      ],
+      "depends_on": [
+        "rbos-851"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-853",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-inotify-watch-queue",
+      "title": "inotify watch descriptors and event delivery",
+      "goal": "inotify watch descriptors and event delivery",
+      "accept": [
+        "ops-core/verify.sh vfs-inotify-watch-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-852"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-854",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-9p-virtio-share",
+      "title": "9P2000.L client over QEMU virtio-9p transport",
+      "goal": "9P2000.L client over QEMU virtio-9p transport",
+      "accept": [
+        "ops-core/verify.sh vfs-9p-virtio-share exits 0"
+      ],
+      "depends_on": [
+        "rbos-853"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-855",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-dhcp-client",
+      "title": "DHCPv4 client with lease renewal for userland networking",
+      "goal": "DHCPv4 client with lease renewal for userland networking",
+      "accept": [
+        "ops-core/verify.sh userland-dhcp-client exits 0"
+      ],
+      "depends_on": [
+        "rbos-854"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-856",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-smp-race-stress-harness",
+      "title": "QEMU SMP race and lockdep stress harness",
+      "goal": "QEMU SMP race and lockdep stress harness",
+      "accept": [
+        "ops-core/verify.sh qemu-smp-race-stress-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-855"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-857",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-64-copy-on-write-fork",
+      "title": "Copy-on-write anonymous fork with PTE refcounting",
+      "goal": "Copy-on-write anonymous fork with PTE refcounting",
+      "accept": [
+        "ops-core/verify.sh x86-64-copy-on-write-fork exits 0"
+      ],
+      "depends_on": [
+        "rbos-856"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-858",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-64-demand-paging-anon",
+      "title": "Lazy anonymous demand paging and zero-fill faults",
+      "goal": "Lazy anonymous demand paging and zero-fill faults",
+      "accept": [
+        "ops-core/verify.sh x86-64-demand-paging-anon exits 0"
+      ],
+      "depends_on": [
+        "rbos-857"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-859",
+      "tier": 1,
+      "layer": 3,
+      "component": "block-request-queue",
+      "title": "Generic block request queue and I/O scheduler",
+      "goal": "Generic block request queue and I/O scheduler",
+      "accept": [
+        "ops-core/verify.sh block-request-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-858"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-860",
+      "tier": 2,
+      "layer": 3,
+      "component": "partition-table-gpt-mbr",
+      "title": "MBR and GPT partition discovery",
+      "goal": "MBR and GPT partition discovery",
+      "accept": [
+        "ops-core/verify.sh partition-table-gpt-mbr exits 0"
+      ],
+      "depends_on": [
+        "rbos-859"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-861",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-initramfs-cpio-loader",
+      "title": "QEMU initramfs cpio loading and boot harness",
+      "goal": "QEMU initramfs cpio loading and boot harness",
+      "accept": [
+        "ops-core/verify.sh qemu-initramfs-cpio-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-860"
       ],
       "status": "pending",
       "timeout_min": 120
