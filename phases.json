@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 853,
+  "pending": 881,
   "completed": 29,
   "phases": [
     {
@@ -14230,6 +14230,454 @@
       ],
       "depends_on": [
         "rbos-882"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-884",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-64-syscall-entry-lstar",
+      "title": "SYSCALL/SYSRET fast path via IA32_STAR, IA32_LSTAR and IA32_FMASK",
+      "goal": "SYSCALL/SYSRET fast path via IA32_STAR, IA32_LSTAR and IA32_FMASK",
+      "accept": [
+        "ops-core/verify.sh x86-64-syscall-entry-lstar exits 0"
+      ],
+      "depends_on": [
+        "rbos-883"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-885",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-64-fsgsbase-tls",
+      "title": "FSGSBASE per-thread TLS and user GS base switching",
+      "goal": "FSGSBASE per-thread TLS and user GS base switching",
+      "accept": [
+        "ops-core/verify.sh x86-64-fsgsbase-tls exits 0"
+      ],
+      "depends_on": [
+        "rbos-884"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-886",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-memfd-shared-anonymous",
+      "title": "memfd_create shared anonymous file objects with sealing",
+      "goal": "memfd_create shared anonymous file objects with sealing",
+      "accept": [
+        "ops-core/verify.sh mm-memfd-shared-anonymous exits 0"
+      ],
+      "depends_on": [
+        "rbos-885"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-887",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-futex-wait-wake",
+      "title": "Futex wait, wake, requeue and robust-list core",
+      "goal": "Futex wait, wake, requeue and robust-list core",
+      "accept": [
+        "ops-core/verify.sh kernel-futex-wait-wake exits 0"
+      ],
+      "depends_on": [
+        "rbos-886"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-888",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-io-uring-submit",
+      "title": "io_uring submission and completion queues with read/write ops",
+      "goal": "io_uring submission and completion queues with read/write ops",
+      "accept": [
+        "ops-core/verify.sh kernel-io-uring-submit exits 0"
+      ],
+      "depends_on": [
+        "rbos-887"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-889",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-drm-framebuffer",
+      "title": "DRM/KMS simple framebuffer, dumb buffers and page flip",
+      "goal": "DRM/KMS simple framebuffer, dumb buffers and page flip",
+      "accept": [
+        "ops-core/verify.sh driver-drm-framebuffer exits 0"
+      ],
+      "depends_on": [
+        "rbos-888"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-890",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-xattr-extended-attributes",
+      "title": "Extended attributes with user and security namespaces",
+      "goal": "Extended attributes with user and security namespaces",
+      "accept": [
+        "ops-core/verify.sh vfs-xattr-extended-attributes exits 0"
+      ],
+      "depends_on": [
+        "rbos-889"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-891",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-overlayfs-lower-upper",
+      "title": "OverlayFS lower, upper and merged directory layering",
+      "goal": "OverlayFS lower, upper and merged directory layering",
+      "accept": [
+        "ops-core/verify.sh vfs-overlayfs-lower-upper exits 0"
+      ],
+      "depends_on": [
+        "rbos-890"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-892",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-coreutils-busybox",
+      "title": "BusyBox-based userland coreutils and initramfs shell",
+      "goal": "BusyBox-based userland coreutils and initramfs shell",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-busybox exits 0"
+      ],
+      "depends_on": [
+        "rbos-891"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-893",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-uefi-ovmf-boot",
+      "title": "UEFI OVMF boot path with GOP framebuffer handoff",
+      "goal": "UEFI OVMF boot path with GOP framebuffer handoff",
+      "accept": [
+        "ops-core/verify.sh qemu-uefi-ovmf-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-892"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-894",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-64-kernel-heap-allocator",
+      "title": "Kernel heap: buddy + slab allocator over paged virtual memory",
+      "goal": "Kernel heap: buddy + slab allocator over paged virtual memory",
+      "accept": [
+        "ops-core/verify.sh x86-64-kernel-heap-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-893"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-895",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-64-virtio-blk-driver",
+      "title": "Virtio-blk split-virtqueue block driver",
+      "goal": "Virtio-blk split-virtqueue block driver",
+      "accept": [
+        "ops-core/verify.sh x86-64-virtio-blk-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-894"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-896",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-vnode-inode-core",
+      "title": "VFS core: vnode/inode, dentry cache, path resolution",
+      "goal": "VFS core: vnode/inode, dentry cache, path resolution",
+      "accept": [
+        "ops-core/verify.sh vfs-vnode-inode-core exits 0"
+      ],
+      "depends_on": [
+        "rbos-895"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-897",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-ext2-readonly-driver",
+      "title": "Read-only ext2 filesystem driver on the block layer",
+      "goal": "Read-only ext2 filesystem driver on the block layer",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-readonly-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-896"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-898",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-64-preemptive-scheduler",
+      "title": "Round-robin preemptive scheduler with timer preemption",
+      "goal": "Round-robin preemptive scheduler with timer preemption",
+      "accept": [
+        "ops-core/verify.sh x86-64-preemptive-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-897"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-899",
+      "tier": 1,
+      "layer": 4,
+      "component": "kernel-unix-pipe-ipc",
+      "title": "Unix pipe and FIFO IPC on the VFS layer",
+      "goal": "Unix pipe and FIFO IPC on the VFS layer",
+      "accept": [
+        "ops-core/verify.sh kernel-unix-pipe-ipc exits 0"
+      ],
+      "depends_on": [
+        "rbos-898"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-900",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-minimal-libc",
+      "title": "Minimal freestanding userland C library",
+      "goal": "Minimal freestanding userland C library",
+      "accept": [
+        "ops-core/verify.sh userland-minimal-libc exits 0"
+      ],
+      "depends_on": [
+        "rbos-899"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-901",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-9p-host-share",
+      "title": "Virtio-9p host directory sharing integration",
+      "goal": "Virtio-9p host directory sharing integration",
+      "accept": [
+        "ops-core/verify.sh qemu-9p-host-share exits 0"
+      ],
+      "depends_on": [
+        "rbos-900"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-902",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-double-fault-ist",
+      "title": "x86-64 Double-Fault IST Stack and Panic Path",
+      "goal": "x86-64 Double-Fault IST Stack and Panic Path",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-double-fault-ist exits 0"
+      ],
+      "depends_on": [
+        "rbos-901"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-903",
+      "tier": 1,
+      "layer": 2,
+      "component": "sim-timer",
+      "title": "Tier 1 Simulator: Programmable Interval Timer and Tick Source",
+      "goal": "Tier 1 Simulator: Programmable Interval Timer and Tick Source",
+      "accept": [
+        "ops-core/verify.sh sim-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-902"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-904",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-table-self-map",
+      "title": "Recursive Page-Table Self-Map for Kernel Virtual Access",
+      "goal": "Recursive Page-Table Self-Map for Kernel Virtual Access",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-self-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-903"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-905",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-timer-slack",
+      "title": "Timer Slack and Coalescing for Tickless Scheduling",
+      "goal": "Timer Slack and Coalescing for Tickless Scheduling",
+      "accept": [
+        "ops-core/verify.sh kernel-timer-slack exits 0"
+      ],
+      "depends_on": [
+        "rbos-904"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-906",
+      "tier": 1,
+      "layer": 4,
+      "component": "sim-block",
+      "title": "Tier 1 Simulator: Sector-Addressed Block Device with Fault Injection",
+      "goal": "Tier 1 Simulator: Sector-Addressed Block Device with Fault Injection",
+      "accept": [
+        "ops-core/verify.sh sim-block exits 0"
+      ],
+      "depends_on": [
+        "rbos-905"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-907",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-pci-rom-bar",
+      "title": "PCI Expansion ROM BAR Discovery and Mapping",
+      "goal": "PCI Expansion ROM BAR Discovery and Mapping",
+      "accept": [
+        "ops-core/verify.sh driver-pci-rom-bar exits 0"
+      ],
+      "depends_on": [
+        "rbos-906"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-908",
+      "tier": 2,
+      "layer": 4,
+      "component": "block-discard-trim",
+      "title": "Block Layer DISCARD/TRIM Request Passthrough",
+      "goal": "Block Layer DISCARD/TRIM Request Passthrough",
+      "accept": [
+        "ops-core/verify.sh block-discard-trim exits 0"
+      ],
+      "depends_on": [
+        "rbos-907"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-909",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-inode-version",
+      "title": "VFS Inode Change Version and statx Change Attribute",
+      "goal": "VFS Inode Change Version and statx Change Attribute",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-version exits 0"
+      ],
+      "depends_on": [
+        "rbos-908"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-910",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-mount-helper",
+      "title": "Userland mount/umount Utility with fstab Parsing",
+      "goal": "Userland mount/umount Utility with fstab Parsing",
+      "accept": [
+        "ops-core/verify.sh userland-mount-helper exits 0"
+      ],
+      "depends_on": [
+        "rbos-909"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-911",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-ci-boot-selftest",
+      "title": "QEMU Boot Self-Test Harness with Machine-Readable Results",
+      "goal": "QEMU Boot Self-Test Harness with Machine-Readable Results",
+      "accept": [
+        "ops-core/verify.sh qemu-ci-boot-selftest exits 0"
+      ],
+      "depends_on": [
+        "rbos-910"
       ],
       "status": "pending",
       "timeout_min": 120
