@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 831,
+  "pending": 853,
   "completed": 29,
   "phases": [
     {
@@ -13878,6 +13878,358 @@
       ],
       "depends_on": [
         "rbos-860"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-862",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-virtual-memory-paging",
+      "title": "4-level paging with higher-half kernel mapping",
+      "goal": "4-level paging with higher-half kernel mapping",
+      "accept": [
+        "ops-core/verify.sh x86-virtual-memory-paging exits 0"
+      ],
+      "depends_on": [
+        "rbos-861"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-863",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-virtual-address-space",
+      "title": "Per-address-space VMAs and mmap/munmap",
+      "goal": "Per-address-space VMAs and mmap/munmap",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-virtual-address-space exits 0"
+      ],
+      "depends_on": [
+        "rbos-862"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-864",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vga-framebuffer-console",
+      "title": "Framebuffer text console with scrolling",
+      "goal": "Framebuffer text console with scrolling",
+      "accept": [
+        "ops-core/verify.sh x86-vga-framebuffer-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-863"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-865",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-ps2-keyboard-driver",
+      "title": "PS/2 keyboard with scancode translation",
+      "goal": "PS/2 keyboard with scancode translation",
+      "accept": [
+        "ops-core/verify.sh x86-ps2-keyboard-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-864"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-866",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-ata-pio-block-driver",
+      "title": "ATA PIO block device driver",
+      "goal": "ATA PIO block device driver",
+      "accept": [
+        "ops-core/verify.sh x86-ata-pio-block-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-865"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-867",
+      "tier": 1,
+      "layer": 5,
+      "component": "ramfs-initramfs-mount",
+      "title": "RAM filesystem with initramfs unpacking",
+      "goal": "RAM filesystem with initramfs unpacking",
+      "accept": [
+        "ops-core/verify.sh ramfs-initramfs-mount exits 0"
+      ],
+      "depends_on": [
+        "rbos-866"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-868",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-acpi-table-parsing",
+      "title": "Parse ACPI RSDP/RSDT/XSDT and core tables",
+      "goal": "Parse ACPI RSDP/RSDT/XSDT and core tables",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-table-parsing exits 0"
+      ],
+      "depends_on": [
+        "rbos-867"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-869",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-cpuid-feature-detection",
+      "title": "CPU feature and topology detection via CPUID",
+      "goal": "CPU feature and topology detection via CPUID",
+      "accept": [
+        "ops-core/verify.sh x86-cpuid-feature-detection exits 0"
+      ],
+      "depends_on": [
+        "rbos-868"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-870",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-tsc-calibration",
+      "title": "Calibrate invariant TSC to monotonic nanoseconds",
+      "goal": "Calibrate invariant TSC to monotonic nanoseconds",
+      "accept": [
+        "ops-core/verify.sh x86-tsc-calibration exits 0"
+      ],
+      "depends_on": [
+        "rbos-869"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-871",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-demand-paging",
+      "title": "Lazy anonymous page allocation on fault",
+      "goal": "Lazy anonymous page allocation on fault",
+      "accept": [
+        "ops-core/verify.sh x86-demand-paging exits 0"
+      ],
+      "depends_on": [
+        "rbos-870"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-872",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-copy-on-write-fork",
+      "title": "Copy-on-write address space fork",
+      "goal": "Copy-on-write address space fork",
+      "accept": [
+        "ops-core/verify.sh x86-copy-on-write-fork exits 0"
+      ],
+      "depends_on": [
+        "rbos-871"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-873",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-elf-loader",
+      "title": "Static ELF64 user program loader",
+      "goal": "Static ELF64 user program loader",
+      "accept": [
+        "ops-core/verify.sh x86-elf-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-872"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-874",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-64-interrupt-stack-switch",
+      "title": "Per-CPU IST Interrupt Stack Switching",
+      "goal": "Per-CPU IST Interrupt Stack Switching",
+      "accept": [
+        "ops-core/verify.sh x86-64-interrupt-stack-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-873"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-875",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-64-iret-frame-validation",
+      "title": "IRETQ Frame Validation and Safe User Return",
+      "goal": "IRETQ Frame Validation and Safe User Return",
+      "accept": [
+        "ops-core/verify.sh x86-64-iret-frame-validation exits 0"
+      ],
+      "depends_on": [
+        "rbos-874"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-876",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-64-kernel-stack-guard-pages",
+      "title": "Kernel Stack Guard Pages and Overflow Detection",
+      "goal": "Kernel Stack Guard Pages and Overflow Detection",
+      "accept": [
+        "ops-core/verify.sh x86-64-kernel-stack-guard-pages exits 0"
+      ],
+      "depends_on": [
+        "rbos-875"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-877",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-64-kernel-page-table-isolation",
+      "title": "Kernel/User Page Table Isolation",
+      "goal": "Kernel/User Page Table Isolation",
+      "accept": [
+        "ops-core/verify.sh x86-64-kernel-page-table-isolation exits 0"
+      ],
+      "depends_on": [
+        "rbos-876"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-878",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-64-syscall-argument-validation",
+      "title": "Syscall User Pointer and Argument Validation",
+      "goal": "Syscall User Pointer and Argument Validation",
+      "accept": [
+        "ops-core/verify.sh x86-64-syscall-argument-validation exits 0"
+      ],
+      "depends_on": [
+        "rbos-877"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-879",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-64-ipi-reschedule",
+      "title": "Reschedule IPI Delivery and Handling",
+      "goal": "Reschedule IPI Delivery and Handling",
+      "accept": [
+        "ops-core/verify.sh x86-64-ipi-reschedule exits 0"
+      ],
+      "depends_on": [
+        "rbos-878"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-880",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-64-serial-irq-rx-ring",
+      "title": "Interrupt-Driven 16550 UART RX Ring Buffer",
+      "goal": "Interrupt-Driven 16550 UART RX Ring Buffer",
+      "accept": [
+        "ops-core/verify.sh x86-64-serial-irq-rx-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-879"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-881",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-open-file-description",
+      "title": "VFS Open File Description and Shared Offsets",
+      "goal": "VFS Open File Description and Shared Offsets",
+      "accept": [
+        "ops-core/verify.sh vfs-open-file-description exits 0"
+      ],
+      "depends_on": [
+        "rbos-880"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-882",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-close-on-exec",
+      "title": "FD_CLOEXEC Semantics Across Exec",
+      "goal": "FD_CLOEXEC Semantics Across Exec",
+      "accept": [
+        "ops-core/verify.sh vfs-close-on-exec exits 0"
+      ],
+      "depends_on": [
+        "rbos-881"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-883",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-blk-rootfs",
+      "title": "QEMU Virtio-BLK Root Filesystem Boot Harness",
+      "goal": "QEMU Virtio-BLK Root Filesystem Boot Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-blk-rootfs exits 0"
+      ],
+      "depends_on": [
+        "rbos-882"
       ],
       "status": "pending",
       "timeout_min": 120
