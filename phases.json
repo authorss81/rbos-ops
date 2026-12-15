@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 881,
+  "pending": 907,
   "completed": 29,
   "phases": [
     {
@@ -14678,6 +14678,422 @@
       ],
       "depends_on": [
         "rbos-910"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-912",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-physical-frame-allocator",
+      "title": "Bitmap-based physical frame allocator",
+      "goal": "Bitmap-based physical frame allocator",
+      "accept": [
+        "ops-core/verify.sh x86-physical-frame-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-911"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-913",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-heap-allocator",
+      "title": "Slab and page-backed kernel heap",
+      "goal": "Slab and page-backed kernel heap",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-heap-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-912"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-914",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-kernel-thread-context-switch",
+      "title": "Kernel thread context switch and run queue",
+      "goal": "Kernel thread context switch and run queue",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-thread-context-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-913"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-915",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-pci-bus-enumeration",
+      "title": "PCI configuration space enumeration",
+      "goal": "PCI configuration space enumeration",
+      "accept": [
+        "ops-core/verify.sh x86-pci-bus-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-914"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-916",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-virtio-net-driver",
+      "title": "Virtio-net split virtqueue driver",
+      "goal": "Virtio-net split virtqueue driver",
+      "accept": [
+        "ops-core/verify.sh x86-virtio-net-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-915"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-917",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-syscall-msr-entry",
+      "title": "SYSCALL/SYSRET fast system call entry",
+      "goal": "SYSCALL/SYSRET fast system call entry",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-msr-entry exits 0"
+      ],
+      "depends_on": [
+        "rbos-916"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-918",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-vnode-dentry-cache",
+      "title": "VFS inode, dentry, and path resolution cache",
+      "goal": "VFS inode, dentry, and path resolution cache",
+      "accept": [
+        "ops-core/verify.sh vfs-vnode-dentry-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-917"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-919",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-initramfs-cpio-mount",
+      "title": "CPIO initramfs filesystem and early mount",
+      "goal": "CPIO initramfs filesystem and early mount",
+      "accept": [
+        "ops-core/verify.sh x86-initramfs-cpio-mount exits 0"
+      ],
+      "depends_on": [
+        "rbos-918"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-920",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-init-and-shell",
+      "title": "Userland init process and minimal shell",
+      "goal": "Userland init process and minimal shell",
+      "accept": [
+        "ops-core/verify.sh userland-init-and-shell exits 0"
+      ],
+      "depends_on": [
+        "rbos-919"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-921",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-preemptive-scheduler",
+      "title": "Preemptive round-robin scheduler with per-CPU runqueues",
+      "goal": "Preemptive round-robin scheduler with per-CPU runqueues",
+      "accept": [
+        "ops-core/verify.sh x86-preemptive-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-920"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-922",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-process-wait-exit",
+      "title": "Process exit, zombie reaping, and waitpid semantics",
+      "goal": "Process exit, zombie reaping, and waitpid semantics",
+      "accept": [
+        "ops-core/verify.sh x86-process-wait-exit exits 0"
+      ],
+      "depends_on": [
+        "rbos-921"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-923",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-mmap-vma-manager",
+      "title": "Anonymous mmap, munmap, and mprotect over VMAs",
+      "goal": "Anonymous mmap, munmap, and mprotect over VMAs",
+      "accept": [
+        "ops-core/verify.sh x86-mmap-vma-manager exits 0"
+      ],
+      "depends_on": [
+        "rbos-922"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-924",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-signal-delivery",
+      "title": "POSIX signal delivery, handlers, and sigreturn",
+      "goal": "POSIX signal delivery, handlers, and sigreturn",
+      "accept": [
+        "ops-core/verify.sh x86-signal-delivery exits 0"
+      ],
+      "depends_on": [
+        "rbos-923"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-925",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-path-resolution-mounts",
+      "title": "Mount table and canonical path resolution",
+      "goal": "Mount table and canonical path resolution",
+      "accept": [
+        "ops-core/verify.sh vfs-path-resolution-mounts exits 0"
+      ],
+      "depends_on": [
+        "rbos-924"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-926",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-ramfs-tmpfs-driver",
+      "title": "In-memory ramfs/tmpfs with create, read, write, unlink",
+      "goal": "In-memory ramfs/tmpfs with create, read, write, unlink",
+      "accept": [
+        "ops-core/verify.sh x86-ramfs-tmpfs-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-925"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-927",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-block-buffer-cache",
+      "title": "Block device buffer cache with write-back",
+      "goal": "Block device buffer cache with write-back",
+      "accept": [
+        "ops-core/verify.sh vfs-block-buffer-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-926"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-928",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-pipe-pty",
+      "title": "Anonymous pipes and pseudo-terminals",
+      "goal": "Anonymous pipes and pseudo-terminals",
+      "accept": [
+        "ops-core/verify.sh vfs-pipe-pty exits 0"
+      ],
+      "depends_on": [
+        "rbos-927"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-929",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-multiboot2-memory-map",
+      "title": "Parse Multiboot2 boot info and memory map at kernel entry",
+      "goal": "Parse Multiboot2 boot info and memory map at kernel entry",
+      "accept": [
+        "ops-core/verify.sh x86-multiboot2-memory-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-928"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-930",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-double-fault-ist-stack",
+      "title": "Dedicated IST stacks for double fault and NMI handling",
+      "goal": "Dedicated IST stacks for double fault and NMI handling",
+      "accept": [
+        "ops-core/verify.sh x86-double-fault-ist-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-929"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-931",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-slab-allocator",
+      "title": "Slab/slub-style object cache atop the kernel heap",
+      "goal": "Slab/slub-style object cache atop the kernel heap",
+      "accept": [
+        "ops-core/verify.sh x86-slab-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-930"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-932",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-huge-page-mapping",
+      "title": "2 MiB and 1 GiB large-page mappings in the paging layer",
+      "goal": "2 MiB and 1 GiB large-page mappings in the paging layer",
+      "accept": [
+        "ops-core/verify.sh x86-huge-page-mapping exits 0"
+      ],
+      "depends_on": [
+        "rbos-931"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-933",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-pci-msi-msix-interrupts",
+      "title": "MSI and MSI-X interrupt programming for PCI devices",
+      "goal": "MSI and MSI-X interrupt programming for PCI devices",
+      "accept": [
+        "ops-core/verify.sh x86-pci-msi-msix-interrupts exits 0"
+      ],
+      "depends_on": [
+        "rbos-932"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-934",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-ahci-sata-driver",
+      "title": "AHCI SATA controller driver with DMA command issue",
+      "goal": "AHCI SATA controller driver with DMA command issue",
+      "accept": [
+        "ops-core/verify.sh x86-ahci-sata-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-933"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-935",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-superblock-inode-layer",
+      "title": "Superblock and inode abstraction unifying mounted filesystems",
+      "goal": "Superblock and inode abstraction unifying mounted filesystems",
+      "accept": [
+        "ops-core/verify.sh vfs-superblock-inode-layer exits 0"
+      ],
+      "depends_on": [
+        "rbos-934"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-936",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-ext2-readonly-driver",
+      "title": "Read-only ext2 filesystem driver on the block layer",
+      "goal": "Read-only ext2 filesystem driver on the block layer",
+      "accept": [
+        "ops-core/verify.sh x86-ext2-readonly-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-935"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-937",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-posix-libc-runtime",
+      "title": "Minimal POSIX libc runtime for userland programs",
+      "goal": "Minimal POSIX libc runtime for userland programs",
+      "accept": [
+        "ops-core/verify.sh userland-posix-libc-runtime exits 0"
+      ],
+      "depends_on": [
+        "rbos-936"
       ],
       "status": "pending",
       "timeout_min": 120
