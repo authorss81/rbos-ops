@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 1994,
+  "pending": 2020,
   "completed": 29,
   "phases": [
     {
@@ -32468,6 +32468,422 @@
       ],
       "depends_on": [
         "rbos-2022"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2024",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-slab-reclaim-accounting",
+      "title": "Add slab cache reclaim and per-cache memory accounting",
+      "goal": "Add slab cache reclaim and per-cache memory accounting",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-slab-reclaim-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-2023"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2025",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-preempt-tick-scheduler",
+      "title": "Implement preemptive tick scheduling with runqueue quotas",
+      "goal": "Implement preemptive tick scheduling with runqueue quotas",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-preempt-tick-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-2024"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2026",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-vfs-dcache-inode-cache",
+      "title": "Introduce VFS dentry and inode caching",
+      "goal": "Introduce VFS dentry and inode caching",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-dcache-inode-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-2025"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2027",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-vfs-open-file-description",
+      "title": "Implement open file descriptions and descriptor tables",
+      "goal": "Implement open file descriptions and descriptor tables",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-open-file-description exits 0"
+      ],
+      "depends_on": [
+        "rbos-2026"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2028",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-userland-posix-spawn-exec",
+      "title": "Provide POSIX process spawn and execve loading",
+      "goal": "Provide POSIX process spawn and execve loading",
+      "accept": [
+        "ops-core/verify.sh x86-userland-posix-spawn-exec exits 0"
+      ],
+      "depends_on": [
+        "rbos-2027"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2029",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-userland-pipe-fifo",
+      "title": "Implement anonymous pipes with blocking and EOF semantics",
+      "goal": "Implement anonymous pipes with blocking and EOF semantics",
+      "accept": [
+        "ops-core/verify.sh x86-userland-pipe-fifo exits 0"
+      ],
+      "depends_on": [
+        "rbos-2028"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2030",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-qemu-serial-console-login",
+      "title": "Boot Redblue OS to a serial console login prompt in QEMU",
+      "goal": "Boot Redblue OS to a serial console login prompt in QEMU",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-serial-console-login exits 0"
+      ],
+      "depends_on": [
+        "rbos-2029"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2031",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-slab-percpu-cache",
+      "title": "Per-CPU Slab Magazine Cache and Cross-CPU Drain Path",
+      "goal": "Per-CPU Slab Magazine Cache and Cross-CPU Drain Path",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-slab-percpu-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-2030"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2032",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-preempt-rt-mutex",
+      "title": "Preemptible Kernel: RT-Mutex Priority Inheritance and Sleeping Spinlocks",
+      "goal": "Preemptible Kernel: RT-Mutex Priority Inheritance and Sleeping Spinlocks",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-preempt-rt-mutex exits 0"
+      ],
+      "depends_on": [
+        "rbos-2031"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2033",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-net-rx-tx",
+      "title": "Virtio-Net Split Virtqueue RX/TX Driver with Interrupt Coalescing",
+      "goal": "Virtio-Net Split Virtqueue RX/TX Driver with Interrupt Coalescing",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-net-rx-tx exits 0"
+      ],
+      "depends_on": [
+        "rbos-2032"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2034",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-pci-msi-vector-allocator",
+      "title": "PCI MSI/MSI-X Vector Allocator and IRQ Domain Mapping",
+      "goal": "PCI MSI/MSI-X Vector Allocator and IRQ Domain Mapping",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-msi-vector-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-2033"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2035",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-inode-writeback-flush",
+      "title": "Dirty Inode Writeback Thread and Sync/Syncfs Flush Paths",
+      "goal": "Dirty Inode Writeback Thread and Sync/Syncfs Flush Paths",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-inode-writeback-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-2034"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2036",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-inode-block-bitmap-alloc",
+      "title": "Ext2-Style Block and Inode Bitmap Allocator with Orlov Directory Placement",
+      "goal": "Ext2-Style Block and Inode Bitmap Allocator with Orlov Directory Placement",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-inode-block-bitmap-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-2035"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2037",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-signal-delivery",
+      "title": "POSIX Signal Delivery, sigreturn Trampoline and Signal Frames",
+      "goal": "POSIX Signal Delivery, sigreturn Trampoline and Signal Frames",
+      "accept": [
+        "ops-core/verify.sh x86-userland-signal-delivery exits 0"
+      ],
+      "depends_on": [
+        "rbos-2036"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2038",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-mmap-anon-brk",
+      "title": "Anonymous mmap/brk Heap Growth with Demand Paging and COW Fork",
+      "goal": "Anonymous mmap/brk Heap Growth with Demand Paging and COW Fork",
+      "accept": [
+        "ops-core/verify.sh x86-userland-mmap-anon-brk exits 0"
+      ],
+      "depends_on": [
+        "rbos-2037"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2039",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-qemu-acpi-madt-parse",
+      "title": "ACPI Table Walk, MADT Parsing and APIC/LAPIC Topology Discovery",
+      "goal": "ACPI Table Walk, MADT Parsing and APIC/LAPIC Topology Discovery",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-acpi-madt-parse exits 0"
+      ],
+      "depends_on": [
+        "rbos-2038"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2040",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-qemu-virtio-console-device",
+      "title": "Virtio-Console Driver with Multiport and TTY Backend",
+      "goal": "Virtio-Console Driver with Multiport and TTY Backend",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-virtio-console-device exits 0"
+      ],
+      "depends_on": [
+        "rbos-2039"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2041",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-page-table-batched-clear-range",
+      "title": "Batched Page-Table Range Clear with INVLPG/INVPCID Coalescing",
+      "goal": "Batched Page-Table Range Clear with INVLPG/INVPCID Coalescing",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-batched-clear-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-2040"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2042",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-pid-generation-recycle",
+      "title": "PID Allocator Wrap Delay and Generation-Tagged Handle Validation",
+      "goal": "PID Allocator Wrap Delay and Generation-Tagged Handle Validation",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-pid-generation-recycle exits 0"
+      ],
+      "depends_on": [
+        "rbos-2041"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2043",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-pci-msix-table-mask-unmask",
+      "title": "PCI MSI-X Per-Vector Mask/Unmask with Table Synchronization",
+      "goal": "PCI MSI-X Per-Vector Mask/Unmask with Table Synchronization",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-msix-table-mask-unmask exits 0"
+      ],
+      "depends_on": [
+        "rbos-2042"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2044",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-blk-queue-reset-recover",
+      "title": "VirtIO-Block Virtqueue Reset and In-Flight Request Recovery",
+      "goal": "VirtIO-Block Virtqueue Reset and In-Flight Request Recovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-queue-reset-recover exits 0"
+      ],
+      "depends_on": [
+        "rbos-2043"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2045",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-dcache-rename-revalidate-chain",
+      "title": "Atomic Rename Dentry Invalidation and Ancestor Negative-Cache Revalidation",
+      "goal": "Atomic Rename Dentry Invalidation and Ancestor Negative-Cache Revalidation",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-dcache-rename-revalidate-chain exits 0"
+      ],
+      "depends_on": [
+        "rbos-2044"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2046",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-pipe-poll-edge-wakeup",
+      "title": "Pipe Poll Readiness Edge-Wakeup Coalescing Across Read/Write/Resize",
+      "goal": "Pipe Poll Readiness Edge-Wakeup Coalescing Across Read/Write/Resize",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-pipe-poll-edge-wakeup exits 0"
+      ],
+      "depends_on": [
+        "rbos-2045"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2047",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-tty-job-control-pgrp",
+      "title": "Controlling TTY Foreground Process-Group Job Control",
+      "goal": "Controlling TTY Foreground Process-Group Job Control",
+      "accept": [
+        "ops-core/verify.sh x86-userland-tty-job-control-pgrp exits 0"
+      ],
+      "depends_on": [
+        "rbos-2046"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2048",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-sigchld-waitpid-reap",
+      "title": "SIGCHLD Coalescing and waitpid WUNTRACED/WCONTINUED Reaping",
+      "goal": "SIGCHLD Coalescing and waitpid WUNTRACED/WCONTINUED Reaping",
+      "accept": [
+        "ops-core/verify.sh x86-userland-sigchld-waitpid-reap exits 0"
+      ],
+      "depends_on": [
+        "rbos-2047"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2049",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-initramfs-boot-smoke-assert",
+      "title": "Deterministic QEMU Initramfs Boot Smoke Harness with Serial Assertions",
+      "goal": "Deterministic QEMU Initramfs Boot Smoke Harness with Serial Assertions",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-initramfs-boot-smoke-assert exits 0"
+      ],
+      "depends_on": [
+        "rbos-2048"
       ],
       "status": "pending",
       "timeout_min": 120
