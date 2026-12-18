@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 2434,
+  "pending": 2461,
   "completed": 29,
   "phases": [
     {
@@ -39508,6 +39508,438 @@
       ],
       "depends_on": [
         "rbos-2462"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2464",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-hpet-clocksource-calibration",
+      "title": "Calibrate HPET clocksource and early delay loop",
+      "goal": "Calibrate HPET clocksource and early delay loop",
+      "accept": [
+        "ops-core/verify.sh x86-hpet-clocksource-calibration exits 0"
+      ],
+      "depends_on": [
+        "rbos-2463"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2465",
+      "tier": 1,
+      "layer": 2,
+      "component": "pci-msix-vector-affinity",
+      "title": "Allocate MSI-X vectors and route interrupts to target CPUs",
+      "goal": "Allocate MSI-X vectors and route interrupts to target CPUs",
+      "accept": [
+        "ops-core/verify.sh pci-msix-vector-affinity exits 0"
+      ],
+      "depends_on": [
+        "rbos-2464"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2466",
+      "tier": 1,
+      "layer": 2,
+      "component": "virtio-blk-multiqueue-dispatch",
+      "title": "Add virtio-blk multiqueue virtqueue dispatch",
+      "goal": "Add virtio-blk multiqueue virtqueue dispatch",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-multiqueue-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-2465"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2467",
+      "tier": 2,
+      "layer": 3,
+      "component": "block-deadline-io-scheduler",
+      "title": "Implement deadline block I/O scheduler with request merging",
+      "goal": "Implement deadline block I/O scheduler with request merging",
+      "accept": [
+        "ops-core/verify.sh block-deadline-io-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-2466"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2468",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-dcache-lru-reclaim",
+      "title": "Add VFS dentry cache LRU and shrinker reclaim",
+      "goal": "Add VFS dentry cache LRU and shrinker reclaim",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-lru-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-2467"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2469",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-dirty-inode-writeback",
+      "title": "Implement background dirty inode writeback flusher",
+      "goal": "Implement background dirty inode writeback flusher",
+      "accept": [
+        "ops-core/verify.sh vfs-dirty-inode-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-2468"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2470",
+      "tier": 2,
+      "layer": 4,
+      "component": "ext2-htree-directory-index",
+      "title": "Support ext2 htree indexed directory lookup",
+      "goal": "Support ext2 htree indexed directory lookup",
+      "accept": [
+        "ops-core/verify.sh ext2-htree-directory-index exits 0"
+      ],
+      "depends_on": [
+        "rbos-2469"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2471",
+      "tier": 1,
+      "layer": 5,
+      "component": "proc-self-exe-fdinfo",
+      "title": "Expose /proc/self/exe and /proc/self/fdinfo",
+      "goal": "Expose /proc/self/exe and /proc/self/fdinfo",
+      "accept": [
+        "ops-core/verify.sh proc-self-exe-fdinfo exits 0"
+      ],
+      "depends_on": [
+        "rbos-2470"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2472",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-smp-boot-selftest-harness",
+      "title": "Add QEMU SMP boot and subsystem self-test harness",
+      "goal": "Add QEMU SMP boot and subsystem self-test harness",
+      "accept": [
+        "ops-core/verify.sh qemu-smp-boot-selftest-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2471"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2473",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-apic-timer-periodic-tick",
+      "title": "Program x86 local APIC timer for periodic kernel ticks",
+      "goal": "Program x86 local APIC timer for periodic kernel ticks",
+      "accept": [
+        "ops-core/verify.sh x86-apic-timer-periodic-tick exits 0"
+      ],
+      "depends_on": [
+        "rbos-2472"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2474",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-idt-exception-diagnostics",
+      "title": "Add structured exception frame diagnostics and panic reporting",
+      "goal": "Add structured exception frame diagnostics and panic reporting",
+      "accept": [
+        "ops-core/verify.sh x86-idt-exception-diagnostics exits 0"
+      ],
+      "depends_on": [
+        "rbos-2473"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2475",
+      "tier": 1,
+      "layer": 2,
+      "component": "slab-kmem-cache-reclaim",
+      "title": "Implement slab caches with reclaimable and shrinker hooks",
+      "goal": "Implement slab caches with reclaimable and shrinker hooks",
+      "accept": [
+        "ops-core/verify.sh slab-kmem-cache-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-2474"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2476",
+      "tier": 1,
+      "layer": 3,
+      "component": "virtio-net-queue-setup",
+      "title": "Bring up virtio-net control and transmit/receive queues",
+      "goal": "Bring up virtio-net control and transmit/receive queues",
+      "accept": [
+        "ops-core/verify.sh virtio-net-queue-setup exits 0"
+      ],
+      "depends_on": [
+        "rbos-2475"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2477",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-path-lookup-symlink-resolution",
+      "title": "Add component-wise VFS path walk with symlink and dot-dot handling",
+      "goal": "Add component-wise VFS path walk with symlink and dot-dot handling",
+      "accept": [
+        "ops-core/verify.sh vfs-path-lookup-symlink-resolution exits 0"
+      ],
+      "depends_on": [
+        "rbos-2476"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2478",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-fcntl-record-locks",
+      "title": "Implement POSIX advisory record locks with conflict wakeups",
+      "goal": "Implement POSIX advisory record locks with conflict wakeups",
+      "accept": [
+        "ops-core/verify.sh vfs-fcntl-record-locks exits 0"
+      ],
+      "depends_on": [
+        "rbos-2477"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2479",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-init-process-lifecycle",
+      "title": "Run PID 1 init with spawn, wait, and orphan reaping",
+      "goal": "Run PID 1 init with spawn, wait, and orphan reaping",
+      "accept": [
+        "ops-core/verify.sh userland-init-process-lifecycle exits 0"
+      ],
+      "depends_on": [
+        "rbos-2478"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2480",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-boot-trace-assertion-runner",
+      "title": "Add QEMU serial trace assertions for boot milestone verification",
+      "goal": "Add QEMU serial trace assertions for boot milestone verification",
+      "accept": [
+        "ops-core/verify.sh qemu-boot-trace-assertion-runner exits 0"
+      ],
+      "depends_on": [
+        "rbos-2479"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2481",
+      "tier": 2,
+      "layer": 2,
+      "component": "mem-zone-watermark-reclaim-pressure",
+      "title": "Per-zone watermarks (min/low/high) with kswapd pressure-driven reclaim",
+      "goal": "Per-zone watermarks (min/low/high) with kswapd pressure-driven reclaim",
+      "accept": [
+        "ops-core/verify.sh mem-zone-watermark-reclaim-pressure exits 0"
+      ],
+      "depends_on": [
+        "rbos-2480"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2482",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-page-fault-cow-anon-split",
+      "title": "Anonymous COW fault path with page-table-preserving fork and refcount split",
+      "goal": "Anonymous COW fault path with page-table-preserving fork and refcount split",
+      "accept": [
+        "ops-core/verify.sh kernel-page-fault-cow-anon-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-2481"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2483",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-vma-anon-hugepage-collapse",
+      "title": "Anonymous THP collapse, split and khugepaged scan policy",
+      "goal": "Anonymous THP collapse, split and khugepaged scan policy",
+      "accept": [
+        "ops-core/verify.sh kernel-vma-anon-hugepage-collapse exits 0"
+      ],
+      "depends_on": [
+        "rbos-2482"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2484",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-sched-cfs-vruntime-balance",
+      "title": "Fair-class vruntime accounting with weighted load balancing across runqueues",
+      "goal": "Fair-class vruntime accounting with weighted load balancing across runqueues",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-cfs-vruntime-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-2483"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2485",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-queue-pair-sq-cq",
+      "title": "NVMe admin/IO queue pairs with submission and completion ring doorbells",
+      "goal": "NVMe admin/IO queue pairs with submission and completion ring doorbells",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-queue-pair-sq-cq exits 0"
+      ],
+      "depends_on": [
+        "rbos-2484"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2486",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-ahci-ncq-command-fis",
+      "title": "AHCI native command queuing with command list, FIS and port interrupt handling",
+      "goal": "AHCI native command queuing with command list, FIS and port interrupt handling",
+      "accept": [
+        "ops-core/verify.sh driver-ahci-ncq-command-fis exits 0"
+      ],
+      "depends_on": [
+        "rbos-2485"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2487",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-rename-exchange-rwexchange",
+      "title": "Atomic RENAME_EXCHANGE and RENAME_NOREPLACE semantics across VFS and simplefs",
+      "goal": "Atomic RENAME_EXCHANGE and RENAME_NOREPLACE semantics across VFS and simplefs",
+      "accept": [
+        "ops-core/verify.sh vfs-rename-exchange-rwexchange exits 0"
+      ],
+      "depends_on": [
+        "rbos-2486"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2488",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fiemap-extent-query",
+      "title": "FS_IOC_FIEMAP extent mapping ioctl with hole and shared-extent reporting",
+      "goal": "FS_IOC_FIEMAP extent mapping ioctl with hole and shared-extent reporting",
+      "accept": [
+        "ops-core/verify.sh vfs-fiemap-extent-query exits 0"
+      ],
+      "depends_on": [
+        "rbos-2487"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2489",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-dynamic-loader-tls-tprel",
+      "title": "ELF dynamic loader TLS block allocation with DTPMOD/DTPOFF/TPOFF relocations",
+      "goal": "ELF dynamic loader TLS block allocation with DTPMOD/DTPOFF/TPOFF relocations",
+      "accept": [
+        "ops-core/verify.sh userland-dynamic-loader-tls-tprel exits 0"
+      ],
+      "depends_on": [
+        "rbos-2488"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2490",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-snapshot-savevm-harness",
+      "title": "QEMU savevm/loadvm snapshot round-trip boot harness",
+      "goal": "QEMU savevm/loadvm snapshot round-trip boot harness",
+      "accept": [
+        "ops-core/verify.sh qemu-snapshot-savevm-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2489"
       ],
       "status": "pending",
       "timeout_min": 120
