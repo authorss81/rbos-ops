@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 1825,
+  "pending": 1852,
   "completed": 29,
   "phases": [
     {
@@ -29764,6 +29764,438 @@
       ],
       "depends_on": [
         "rbos-1853"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1855",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-vmm-uffdio-zeropage",
+      "title": "Userfaultfd UFFDIO_ZEROPAGE Missing-Page Resolution",
+      "goal": "Userfaultfd UFFDIO_ZEROPAGE Missing-Page Resolution",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-uffdio-zeropage exits 0"
+      ],
+      "depends_on": [
+        "rbos-1854"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1856",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-vmm-uffdio-writeprotect",
+      "title": "Userfaultfd UFFDIO_WRITEPROTECT Range Toggle",
+      "goal": "Userfaultfd UFFDIO_WRITEPROTECT Range Toggle",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-uffdio-writeprotect exits 0"
+      ],
+      "depends_on": [
+        "rbos-1855"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1857",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-vmm-uffdio-wake",
+      "title": "Userfaultfd UFFDIO_WAKE Blocked Fault Queue",
+      "goal": "Userfaultfd UFFDIO_WAKE Blocked Fault Queue",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-uffdio-wake exits 0"
+      ],
+      "depends_on": [
+        "rbos-1856"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1858",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-vmm-uffdio-unregister",
+      "title": "Userfaultfd UFFDIO_UNREGISTER Range Teardown",
+      "goal": "Userfaultfd UFFDIO_UNREGISTER Range Teardown",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-uffdio-unregister exits 0"
+      ],
+      "depends_on": [
+        "rbos-1857"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1859",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-vmm-uffd-feature-ioctls",
+      "title": "Userfaultfd API and Feature Negotiation",
+      "goal": "Userfaultfd API and Feature Negotiation",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-uffd-feature-ioctls exits 0"
+      ],
+      "depends_on": [
+        "rbos-1858"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1860",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-vmm-mremap-fixed",
+      "title": "MREMAP_FIXED Destination and Unmap Ordering",
+      "goal": "MREMAP_FIXED Destination and Unmap Ordering",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mremap-fixed exits 0"
+      ],
+      "depends_on": [
+        "rbos-1859"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1861",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-vmm-vma-merge-anon",
+      "title": "Anonymous VMA Merge Coalescing",
+      "goal": "Anonymous VMA Merge Coalescing",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-merge-anon exits 0"
+      ],
+      "depends_on": [
+        "rbos-1860"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1862",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-vmm-oom-reap",
+      "title": "OOM Killer Process Selection and Reaping",
+      "goal": "OOM Killer Process Selection and Reaping",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-oom-reap exits 0"
+      ],
+      "depends_on": [
+        "rbos-1861"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1863",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-vmm-ksm-smart-scan",
+      "title": "KSM Smart-Scan Page Deduplication",
+      "goal": "KSM Smart-Scan Page Deduplication",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-ksm-smart-scan exits 0"
+      ],
+      "depends_on": [
+        "rbos-1862"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1864",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-vtd-dmar-iommu-context",
+      "title": "Tier 1 Layer 1: x86 VT-d DMAR Parsing & IOMMU Context Tables",
+      "goal": "Tier 1 Layer 1: x86 VT-d DMAR Parsing & IOMMU Context Tables",
+      "accept": [
+        "ops-core/verify.sh x86-vtd-dmar-iommu-context exits 0"
+      ],
+      "depends_on": [
+        "rbos-1863"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1865",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-pcid-cr3-tag-isolation",
+      "title": "Tier 2 Layer 2: PCID/INVPCID Address-Space Tag Isolation",
+      "goal": "Tier 2 Layer 2: PCID/INVPCID Address-Space Tag Isolation",
+      "accept": [
+        "ops-core/verify.sh x86-pcid-cr3-tag-isolation exits 0"
+      ],
+      "depends_on": [
+        "rbos-1864"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1866",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-percpu-rseq-registration",
+      "title": "Tier 2 Layer 3: Per-CPU rseq Registration & Abort Handling",
+      "goal": "Tier 2 Layer 3: Per-CPU rseq Registration & Abort Handling",
+      "accept": [
+        "ops-core/verify.sh kernel-percpu-rseq-registration exits 0"
+      ],
+      "depends_on": [
+        "rbos-1865"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1867",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-nvme-prp-sgl-dma",
+      "title": "Tier 1 Layer 4: NVMe PRP/SGL Scatter-Gather DMA Mapping",
+      "goal": "Tier 1 Layer 4: NVMe PRP/SGL Scatter-Gather DMA Mapping",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-prp-sgl-dma exits 0"
+      ],
+      "depends_on": [
+        "rbos-1866"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1868",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-rcu-path-walk-seqlock",
+      "title": "Tier 1 Layer 5: RCU Path Walk with Rename Seqlock Validation",
+      "goal": "Tier 1 Layer 5: RCU Path Walk with Rename Seqlock Validation",
+      "accept": [
+        "ops-core/verify.sh vfs-rcu-path-walk-seqlock exits 0"
+      ],
+      "depends_on": [
+        "rbos-1867"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1869",
+      "tier": 1,
+      "layer": 5,
+      "component": "fs-ext4-extent-tree-write",
+      "title": "Tier 1 Layer 5: ext4 Extent Tree Block Allocation & Split/Merge",
+      "goal": "Tier 1 Layer 5: ext4 Extent Tree Block Allocation & Split/Merge",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-extent-tree-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-1868"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1870",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-posix-spawn-file-actions",
+      "title": "Tier 2 Layer 6: posix_spawn File Actions & Error Pipe Protocol",
+      "goal": "Tier 2 Layer 6: posix_spawn File Actions & Error Pipe Protocol",
+      "accept": [
+        "ops-core/verify.sh userland-posix-spawn-file-actions exits 0"
+      ],
+      "depends_on": [
+        "rbos-1869"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1871",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-pvclock-kvm-clock-selftest",
+      "title": "Tier 2 Layer 6: QEMU KVM pvclock Clocksource Calibration & Harness",
+      "goal": "Tier 2 Layer 6: QEMU KVM pvclock Clocksource Calibration & Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-pvclock-kvm-clock-selftest exits 0"
+      ],
+      "depends_on": [
+        "rbos-1870"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1872",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-cpuhp-state-machine",
+      "title": "x86 Kernel: CPU Hotplug State Machine with Callback Ordering and Online/Offline Transitions",
+      "goal": "x86 Kernel: CPU Hotplug State Machine with Callback Ordering and Online/Offline Transitions",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-cpuhp-state-machine exits 0"
+      ],
+      "depends_on": [
+        "rbos-1871"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1873",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-hwpoison-page-offline",
+      "title": "x86 MM: Hardware Poison Page Isolation, Memory Failure Classification and Offline Handling",
+      "goal": "x86 MM: Hardware Poison Page Isolation, Memory Failure Classification and Offline Handling",
+      "accept": [
+        "ops-core/verify.sh x86-mm-hwpoison-page-offline exits 0"
+      ],
+      "depends_on": [
+        "rbos-1872"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1874",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-huge-zero-page-fault",
+      "title": "x86 MM: Shared Huge Zero Page for Read-Only Anonymous Faults and COW Breakup",
+      "goal": "x86 MM: Shared Huge Zero Page for Read-Only Anonymous Faults and COW Breakup",
+      "accept": [
+        "ops-core/verify.sh x86-mm-huge-zero-page-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-1873"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1875",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-net-ctrl-vq",
+      "title": "x86 Driver: VirtIO-Net Control Virtqueue for MAC Filters, VLAN and MQ Steering",
+      "goal": "x86 Driver: VirtIO-Net Control Virtqueue for MAC Filters, VLAN and MQ Steering",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-net-ctrl-vq exits 0"
+      ],
+      "depends_on": [
+        "rbos-1874"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1876",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-nvme-zns-zoned-queues",
+      "title": "x86 Driver: NVMe Zoned Namespace Command Support and Zone State Management",
+      "goal": "x86 Driver: NVMe Zoned Namespace Command Support and Zone State Management",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-zns-zoned-queues exits 0"
+      ],
+      "depends_on": [
+        "rbos-1875"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1877",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-rename-exchange-atomic",
+      "title": "x86 VFS: Atomic RENAME_EXCHANGE Cross-Name Swap with Rollback Safety",
+      "goal": "x86 VFS: Atomic RENAME_EXCHANGE Cross-Name Swap with Rollback Safety",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-rename-exchange-atomic exits 0"
+      ],
+      "depends_on": [
+        "rbos-1876"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1878",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-statx-attributes",
+      "title": "x86 VFS: statx(2) Extended Metadata with Masked Fields and Synchronization Flags",
+      "goal": "x86 VFS: statx(2) Extended Metadata with Masked Fields and Synchronization Flags",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-statx-attributes exits 0"
+      ],
+      "depends_on": [
+        "rbos-1877"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1879",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-blkid-fs-probe",
+      "title": "x86 Userland: blkid Filesystem and Partition Signature Probing Utility",
+      "goal": "x86 Userland: blkid Filesystem and Partition Signature Probing Utility",
+      "accept": [
+        "ops-core/verify.sh x86-userland-blkid-fs-probe exits 0"
+      ],
+      "depends_on": [
+        "rbos-1878"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1880",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-tar-ustar-archive",
+      "title": "x86 Userland: Streaming tar Utility with USTAR/PAX Headers, Links and Extract Safety",
+      "goal": "x86 Userland: Streaming tar Utility with USTAR/PAX Headers, Links and Extract Safety",
+      "accept": [
+        "ops-core/verify.sh x86-userland-tar-ustar-archive exits 0"
+      ],
+      "depends_on": [
+        "rbos-1879"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1881",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-qtest-device-harness",
+      "title": "x86 QEMU Harness: QTest Device Protocol Driver and Deterministic MMIO/IRQ Assertions",
+      "goal": "x86 QEMU Harness: QTest Device Protocol Driver and Deterministic MMIO/IRQ Assertions",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-qtest-device-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1880"
       ],
       "status": "pending",
       "timeout_min": 120
