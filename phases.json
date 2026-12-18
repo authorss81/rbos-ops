@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 1601,
+  "pending": 1628,
   "completed": 29,
   "phases": [
     {
@@ -26180,6 +26180,438 @@
       ],
       "depends_on": [
         "rbos-1629"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1631",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-pic-pit-timer",
+      "title": "Initialize PIC remapping and PIT for monotonic tick interrupts",
+      "goal": "Initialize PIC remapping and PIT for monotonic tick interrupts",
+      "accept": [
+        "ops-core/verify.sh x86-pic-pit-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-1630"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1632",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-gdt-tss-syscall-gate",
+      "title": "Configure GDT, TSS, and SYSCALL/SYSRET entry path",
+      "goal": "Configure GDT, TSS, and SYSCALL/SYSRET entry path",
+      "accept": [
+        "ops-core/verify.sh x86-gdt-tss-syscall-gate exits 0"
+      ],
+      "depends_on": [
+        "rbos-1631"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1633",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-virtio-blk-driver",
+      "title": "Implement legacy/modern virtio-blk request queue over PCI",
+      "goal": "Implement legacy/modern virtio-blk request queue over PCI",
+      "accept": [
+        "ops-core/verify.sh x86-virtio-blk-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-1632"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1634",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-ps2-keyboard-serial-console",
+      "title": "Add PS/2 keyboard and serial console character devices",
+      "goal": "Add PS/2 keyboard and serial console character devices",
+      "accept": [
+        "ops-core/verify.sh x86-ps2-keyboard-serial-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-1633"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1635",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-initramfs-wrapper",
+      "title": "Mount initramfs and expose a read-only ramfs VFS tree",
+      "goal": "Mount initramfs and expose a read-only ramfs VFS tree",
+      "accept": [
+        "ops-core/verify.sh vfs-initramfs-wrapper exits 0"
+      ],
+      "depends_on": [
+        "rbos-1634"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1636",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-devfs-procfs-minimal",
+      "title": "Add minimal devfs and procfs nodes for drivers and kernel state",
+      "goal": "Add minimal devfs and procfs nodes for drivers and kernel state",
+      "accept": [
+        "ops-core/verify.sh vfs-devfs-procfs-minimal exits 0"
+      ],
+      "depends_on": [
+        "rbos-1635"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1637",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-init-pid1-shell",
+      "title": "Start PID 1 init and minimal shell from the ramfs userland",
+      "goal": "Start PID 1 init and minimal shell from the ramfs userland",
+      "accept": [
+        "ops-core/verify.sh userland-init-pid1-shell exits 0"
+      ],
+      "depends_on": [
+        "rbos-1636"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1638",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-smoke-boot-harness",
+      "title": "Add QEMU automated boot and syscall smoke-test harness",
+      "goal": "Add QEMU automated boot and syscall smoke-test harness",
+      "accept": [
+        "ops-core/verify.sh qemu-smoke-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1637"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1639",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-boot-e820-sanitizer",
+      "title": "x86 Boot: E820 Memory Map Sanitizer and Reserved-Range Framer",
+      "goal": "x86 Boot: E820 Memory Map Sanitizer and Reserved-Range Framer",
+      "accept": [
+        "ops-core/verify.sh x86-boot-e820-sanitizer exits 0"
+      ],
+      "depends_on": [
+        "rbos-1638"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1640",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-early-fixmap-allocator",
+      "title": "x86 VMM: Early Fixmap Slot Allocator for MMIO and ACPI Mapping",
+      "goal": "x86 VMM: Early Fixmap Slot Allocator for MMIO and ACPI Mapping",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-early-fixmap-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-1639"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1641",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-kthread-pool-dynamic",
+      "title": "x86 Kernel: Dynamic Kthread Worker Pool for Deferred Work",
+      "goal": "x86 Kernel: Dynamic Kthread Worker Pool for Deferred Work",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-kthread-pool-dynamic exits 0"
+      ],
+      "depends_on": [
+        "rbos-1640"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1642",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-virtio-gpu-framebuffer-console",
+      "title": "x86 Virtio-GPU: Linear Framebuffer Console Rendering Path",
+      "goal": "x86 Virtio-GPU: Linear Framebuffer Console Rendering Path",
+      "accept": [
+        "ops-core/verify.sh x86-virtio-gpu-framebuffer-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-1641"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1643",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-console-tty-bridge",
+      "title": "x86 Driver: Virtio Console TTY Bridge and Multiport Dispatch",
+      "goal": "x86 Driver: Virtio Console TTY Bridge and Multiport Dispatch",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-console-tty-bridge exits 0"
+      ],
+      "depends_on": [
+        "rbos-1642"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1644",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-page-cache-reclaim-shrinker",
+      "title": "x86 VFS: Page-Cache Reclaim Shrinker and Clean-Page Eviction",
+      "goal": "x86 VFS: Page-Cache Reclaim Shrinker and Clean-Page Eviction",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-page-cache-reclaim-shrinker exits 0"
+      ],
+      "depends_on": [
+        "rbos-1643"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1645",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-initramfs-overlay-mount",
+      "title": "x86 VFS: Initramfs Lower Layer with Writable tmpfs Overlay Mount",
+      "goal": "x86 VFS: Initramfs Lower Layer with Writable tmpfs Overlay Mount",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-initramfs-overlay-mount exits 0"
+      ],
+      "depends_on": [
+        "rbos-1644"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1646",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-init-fstab-mount-supervisor",
+      "title": "x86 Userland: PID 1 fstab-Driven Mount and Reap Supervisor",
+      "goal": "x86 Userland: PID 1 fstab-Driven Mount and Reap Supervisor",
+      "accept": [
+        "ops-core/verify.sh x86-userland-init-fstab-mount-supervisor exits 0"
+      ],
+      "depends_on": [
+        "rbos-1645"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1647",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-shell-script-executor",
+      "title": "x86 Userland: POSIX Shell Script Executor with Variables and Exit Status",
+      "goal": "x86 Userland: POSIX Shell Script Executor with Variables and Exit Status",
+      "accept": [
+        "ops-core/verify.sh x86-userland-shell-script-executor exits 0"
+      ],
+      "depends_on": [
+        "rbos-1646"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1648",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-virtio-rootfs-boot-harness",
+      "title": "x86 QEMU Harness: Virtio-Block Rootfs Boot and Interactive Shell Smoke Test",
+      "goal": "x86 QEMU Harness: Virtio-Block Rootfs Boot and Interactive Shell Smoke Test",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-virtio-rootfs-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1647"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1649",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-acpi-madt-ioapic-enumeration",
+      "title": "ACPI RSDP/XSDT/MADT parsing with IOAPIC and GSI override routing",
+      "goal": "ACPI RSDP/XSDT/MADT parsing with IOAPIC and GSI override routing",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-madt-ioapic-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-1648"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1650",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-apic-local-timer-preemption",
+      "title": "LAPIC timer calibration with preemptive tick and scheduler hook",
+      "goal": "LAPIC timer calibration with preemptive tick and scheduler hook",
+      "accept": [
+        "ops-core/verify.sh x86-apic-local-timer-preemption exits 0"
+      ],
+      "depends_on": [
+        "rbos-1649"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1651",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-smp-ap-bootstrap-startup",
+      "title": "SMP application processor bring-up with per-CPU state",
+      "goal": "SMP application processor bring-up with per-CPU state",
+      "accept": [
+        "ops-core/verify.sh x86-smp-ap-bootstrap-startup exits 0"
+      ],
+      "depends_on": [
+        "rbos-1650"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1652",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-kernel-vmalloc-kasan-guard",
+      "title": "Kernel vmalloc region with guard pages and KASAN shadow checks",
+      "goal": "Kernel vmalloc region with guard pages and KASAN shadow checks",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-vmalloc-kasan-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-1651"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1653",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-syscall-dispatch-table-abi",
+      "title": "SYSCALL/SYSRET fast path with table dispatch and errno ABI",
+      "goal": "SYSCALL/SYSRET fast path with table dispatch and errno ABI",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-dispatch-table-abi exits 0"
+      ],
+      "depends_on": [
+        "rbos-1652"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1654",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-vmm-elf-loader-user-process",
+      "title": "ELF64 program loader with PT_LOAD mapping, auxv, and initial stack",
+      "goal": "ELF64 program loader with PT_LOAD mapping, auxv, and initial stack",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-elf-loader-user-process exits 0"
+      ],
+      "depends_on": [
+        "rbos-1653"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1655",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-virtio-balloon-driver",
+      "title": "Virtio balloon driver with inflate/deflate and free page reporting",
+      "goal": "Virtio balloon driver with inflate/deflate and free page reporting",
+      "accept": [
+        "ops-core/verify.sh x86-virtio-balloon-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-1654"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1656",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ext2-readonly-filesystem",
+      "title": "Read-only ext2 filesystem driver with inode and block mapping",
+      "goal": "Read-only ext2 filesystem driver with inode and block mapping",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-readonly-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-1655"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1657",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-busybox-coreutils-applets",
+      "title": "Static busybox-style userland with core applets and init scripts",
+      "goal": "Static busybox-style userland with core applets and init scripts",
+      "accept": [
+        "ops-core/verify.sh userland-busybox-coreutils-applets exits 0"
+      ],
+      "depends_on": [
+        "rbos-1656"
       ],
       "status": "pending",
       "timeout_min": 120
