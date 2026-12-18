@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 1571,
+  "pending": 1601,
   "completed": 29,
   "phases": [
     {
@@ -25700,6 +25700,486 @@
       ],
       "depends_on": [
         "rbos-1599"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1601",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-capability-bounding-set",
+      "title": "x86 Kernel: Capability Bounding, Inheritable & Ambient Sets",
+      "goal": "x86 Kernel: Capability Bounding, Inheritable & Ambient Sets",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-capability-bounding-set exits 0"
+      ],
+      "depends_on": [
+        "rbos-1600"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1602",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-virtio-serial-console",
+      "title": "x86 Driver: VirtIO Console Multiport Serial Device",
+      "goal": "x86 Driver: VirtIO Console Multiport Serial Device",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-serial-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-1601"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1603",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-ehci-usb2-host",
+      "title": "x86 Driver: EHCI USB 2.0 Host Controller with Periodic Schedule",
+      "goal": "x86 Driver: EHCI USB 2.0 Host Controller with Periodic Schedule",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ehci-usb2-host exits 0"
+      ],
+      "depends_on": [
+        "rbos-1602"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1604",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-fscrypt-file-encryption",
+      "title": "x86 VFS: fscrypt Per-File Encryption Key Management",
+      "goal": "x86 VFS: fscrypt Per-File Encryption Key Management",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fscrypt-file-encryption exits 0"
+      ],
+      "depends_on": [
+        "rbos-1603"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1605",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-quota-usage-limits",
+      "title": "x86 VFS: Per-User and Per-Group Disk Quota Enforcement",
+      "goal": "x86 VFS: Per-User and Per-Group Disk Quota Enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-quota-usage-limits exits 0"
+      ],
+      "depends_on": [
+        "rbos-1604"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1606",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-cryptsetup-luks",
+      "title": "x86 Userland: LUKS2 Volume Header & Key-Slot Management Tool",
+      "goal": "x86 Userland: LUKS2 Volume Header & Key-Slot Management Tool",
+      "accept": [
+        "ops-core/verify.sh x86-userland-cryptsetup-luks exits 0"
+      ],
+      "depends_on": [
+        "rbos-1605"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1607",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-ssh-dropbear-client",
+      "title": "x86 Userland: Minimal SSH Client with Key Exchange & Auth",
+      "goal": "x86 Userland: Minimal SSH Client with Key Exchange & Auth",
+      "accept": [
+        "ops-core/verify.sh x86-userland-ssh-dropbear-client exits 0"
+      ],
+      "depends_on": [
+        "rbos-1606"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1608",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-fscrypt-quota-boot-harness",
+      "title": "QEMU Harness: Encrypted ext4 with Quota Enforcement Smoke Test",
+      "goal": "QEMU Harness: Encrypted ext4 with Quota Enforcement Smoke Test",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-fscrypt-quota-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1607"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1609",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-ehci-virtio-serial-harness",
+      "title": "QEMU Harness: EHCI USB 2.0 & VirtIO Serial Multiport Boot Test",
+      "goal": "QEMU Harness: EHCI USB 2.0 & VirtIO Serial Multiport Boot Test",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-ehci-virtio-serial-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1608"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1610",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-ssh-dropbear-smoke-harness",
+      "title": "QEMU Harness: SSH Client End-to-End Network Smoke Test",
+      "goal": "QEMU Harness: SSH Client End-to-End Network Smoke Test",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-ssh-dropbear-smoke-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1609"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1611",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-ioprio-io-priority",
+      "title": "Per-task I/O priority syscalls and block-layer priority propagation",
+      "goal": "Per-task I/O priority syscalls and block-layer priority propagation",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-ioprio-io-priority exits 0"
+      ],
+      "depends_on": [
+        "rbos-1610"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1612",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-lockdown-lsm",
+      "title": "Kernel lockdown LSM with integrity and confidentiality policy enforcement",
+      "goal": "Kernel lockdown LSM with integrity and confidentiality policy enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-lockdown-lsm exits 0"
+      ],
+      "depends_on": [
+        "rbos-1611"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1613",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-zswap-writeback-reclaim",
+      "title": "Zswap writeback to swap-backed storage and memory-pressure reclaim",
+      "goal": "Zswap writeback to swap-backed storage and memory-pressure reclaim",
+      "accept": [
+        "ops-core/verify.sh x86-mm-zswap-writeback-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-1612"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1614",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-efifb-uefi-framebuffer",
+      "title": "EFI simple framebuffer driver with GOP handoff and framebuffer console",
+      "goal": "EFI simple framebuffer driver with GOP handoff and framebuffer console",
+      "accept": [
+        "ops-core/verify.sh x86-driver-efifb-uefi-framebuffer exits 0"
+      ],
+      "depends_on": [
+        "rbos-1613"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1615",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-usb-hub-port-power",
+      "title": "USB hub port power switching, over-current handling, and topology removal",
+      "goal": "USB hub port power switching, over-current handling, and topology removal",
+      "accept": [
+        "ops-core/verify.sh x86-driver-usb-hub-port-power exits 0"
+      ],
+      "depends_on": [
+        "rbos-1614"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1616",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-posix-acl-xattr",
+      "title": "POSIX ACL storage, evaluation, inheritance, and xattr integration",
+      "goal": "POSIX ACL storage, evaluation, inheritance, and xattr integration",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-posix-acl-xattr exits 0"
+      ],
+      "depends_on": [
+        "rbos-1615"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1617",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-dm-integrity-target",
+      "title": "Device-mapper dm-integrity target with per-sector authentication tags",
+      "goal": "Device-mapper dm-integrity target with per-sector authentication tags",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-dm-integrity-target exits 0"
+      ],
+      "depends_on": [
+        "rbos-1616"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1618",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-tls-x509-client",
+      "title": "Userland TLS 1.3 client with X.509 certificate path validation",
+      "goal": "Userland TLS 1.3 client with X.509 certificate path validation",
+      "accept": [
+        "ops-core/verify.sh x86-userland-tls-x509-client exits 0"
+      ],
+      "depends_on": [
+        "rbos-1617"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1619",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-xz-lzma-compression",
+      "title": "Userland XZ/LZMA2 compression and decompression utility",
+      "goal": "Userland XZ/LZMA2 compression and decompression utility",
+      "accept": [
+        "ops-core/verify.sh x86-userland-xz-lzma-compression exits 0"
+      ],
+      "depends_on": [
+        "rbos-1618"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1620",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-qemu-efifb-gop-console-harness",
+      "title": "QEMU OVMF GOP efifb console and framebuffer boot harness",
+      "goal": "QEMU OVMF GOP efifb console and framebuffer boot harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-efifb-gop-console-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1619"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1621",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-smp-ap-bootstrap",
+      "title": "SMP Application-Processor Bootstrap and Per-CPU State",
+      "goal": "SMP Application-Processor Bootstrap and Per-CPU State",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-smp-ap-bootstrap exits 0"
+      ],
+      "depends_on": [
+        "rbos-1620"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1622",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-cpuidle-governor",
+      "title": "ACPI C-State Discovery and Menu Idle Governor",
+      "goal": "ACPI C-State Discovery and Menu Idle Governor",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-cpuidle-governor exits 0"
+      ],
+      "depends_on": [
+        "rbos-1621"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1623",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-sysv-message-queues",
+      "title": "System V Message Queue IPC",
+      "goal": "System V Message Queue IPC",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-sysv-message-queues exits 0"
+      ],
+      "depends_on": [
+        "rbos-1622"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1624",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-posix-timers-clock",
+      "title": "POSIX Per-Process Timers and Clock Syscalls",
+      "goal": "POSIX Per-Process Timers and Clock Syscalls",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-posix-timers-clock exits 0"
+      ],
+      "depends_on": [
+        "rbos-1623"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1625",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-snd-pcm",
+      "title": "Virtio Sound PCM Playback and Capture Driver",
+      "goal": "Virtio Sound PCM Playback and Capture Driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-snd-pcm exits 0"
+      ],
+      "depends_on": [
+        "rbos-1624"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1626",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-cramfs-readonly-filesystem",
+      "title": "Cramfs Read-Only Compressed Filesystem",
+      "goal": "Cramfs Read-Only Compressed Filesystem",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-cramfs-readonly-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-1625"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1627",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-fiemap-extent-map",
+      "title": "FIEMAP Extent Mapping and SEEK_HOLE/SEEK_DATA",
+      "goal": "FIEMAP Extent Mapping and SEEK_HOLE/SEEK_DATA",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fiemap-extent-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-1626"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1628",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-unicode-casefold",
+      "title": "UTF-8 Validation and Casefolded VFS Lookup",
+      "goal": "UTF-8 Validation and Casefolded VFS Lookup",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-unicode-casefold exits 0"
+      ],
+      "depends_on": [
+        "rbos-1627"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1629",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-systemd-notify",
+      "title": "Service Readiness and Watchdog Notification Client",
+      "goal": "Service Readiness and Watchdog Notification Client",
+      "accept": [
+        "ops-core/verify.sh x86-userland-systemd-notify exits 0"
+      ],
+      "depends_on": [
+        "rbos-1628"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1630",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-smp-ap-boot-harness",
+      "title": "QEMU SMP AP Bootstrap CI Harness",
+      "goal": "QEMU SMP AP Bootstrap CI Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-smp-ap-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1629"
       ],
       "status": "pending",
       "timeout_min": 120
