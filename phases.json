@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 2878,
+  "pending": 2906,
   "completed": 29,
   "phases": [
     {
@@ -46612,6 +46612,454 @@
       ],
       "depends_on": [
         "rbos-2906"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2908",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-uffd-fork-event",
+      "title": "Userfaultfd fork/dup context inheritance and event queue wakeup",
+      "goal": "Userfaultfd fork/dup context inheritance and event queue wakeup",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-uffd-fork-event exits 0"
+      ],
+      "depends_on": [
+        "rbos-2907"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2909",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-vma-file-mremap-grow",
+      "title": "File-backed VMA mremap growth with page-cache synchronization",
+      "goal": "File-backed VMA mremap growth with page-cache synchronization",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-file-mremap-grow exits 0"
+      ],
+      "depends_on": [
+        "rbos-2908"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2910",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-page-table-thp-split",
+      "title": "Transparent huge page PMD split for mprotect and partial unmap",
+      "goal": "Transparent huge page PMD split for mprotect and partial unmap",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-table-thp-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-2909"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2911",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vtd-dmar-qi-submit",
+      "title": "Intel VT-d DMAR queue interface descriptor submission and completion wait",
+      "goal": "Intel VT-d DMAR queue interface descriptor submission and completion wait",
+      "accept": [
+        "ops-core/verify.sh x86-vtd-dmar-qi-submit exits 0"
+      ],
+      "depends_on": [
+        "rbos-2910"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2912",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vtd-dmar-fault-report",
+      "title": "Intel VT-d DMAR fault recording and event queue reporting",
+      "goal": "Intel VT-d DMAR fault recording and event queue reporting",
+      "accept": [
+        "ops-core/verify.sh x86-vtd-dmar-fault-report exits 0"
+      ],
+      "depends_on": [
+        "rbos-2911"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2913",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-virtio-scsi-queue",
+      "title": "VirtIO-SCSI request queue driver with command descriptor chaining",
+      "goal": "VirtIO-SCSI request queue driver with command descriptor chaining",
+      "accept": [
+        "ops-core/verify.sh x86-virtio-scsi-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-2912"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2914",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-fuse-protocol",
+      "title": "FUSE VFS bridge with request queue and userspace daemon transport",
+      "goal": "FUSE VFS bridge with request queue and userspace daemon transport",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fuse-protocol exits 0"
+      ],
+      "depends_on": [
+        "rbos-2913"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2915",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-nfs-readonly",
+      "title": "Read-only NFSv3 client over UDP with attribute and page caching",
+      "goal": "Read-only NFSv3 client over UDP with attribute and page caching",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-nfs-readonly exits 0"
+      ],
+      "depends_on": [
+        "rbos-2914"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2916",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-pku-protection-keys",
+      "title": "x86 PKU Protection Keys, PKRU Context Switch and pkey_mprotect Enforcement",
+      "goal": "x86 PKU Protection Keys, PKRU Context Switch and pkey_mprotect Enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-pku-protection-keys exits 0"
+      ],
+      "depends_on": [
+        "rbos-2915"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2917",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-soft-dirty-pte-tracking",
+      "title": "x86 Soft-Dirty PTE Tracking, clear_refs and Pagemap Write-Protect",
+      "goal": "x86 Soft-Dirty PTE Tracking, clear_refs and Pagemap Write-Protect",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-soft-dirty-pte-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-2916"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2918",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-mmu-notifier-range-register",
+      "title": "MMU Notifier Range Registration with Blockable Invalidation",
+      "goal": "MMU Notifier Range Registration with Blockable Invalidation",
+      "accept": [
+        "ops-core/verify.sh x86-mm-mmu-notifier-range-register exits 0"
+      ],
+      "depends_on": [
+        "rbos-2917"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2919",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-thp-madvise-collapse",
+      "title": "MADV_COLLAPSE Synchronous Anonymous THP Collapse",
+      "goal": "MADV_COLLAPSE Synchronous Anonymous THP Collapse",
+      "accept": [
+        "ops-core/verify.sh x86-mm-thp-madvise-collapse exits 0"
+      ],
+      "depends_on": [
+        "rbos-2918"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2920",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-vsock",
+      "title": "VirtIO-Vsock Transport with Credit Flow Control and Seqpacket",
+      "goal": "VirtIO-Vsock Transport with Credit Flow Control and Seqpacket",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-vsock exits 0"
+      ],
+      "depends_on": [
+        "rbos-2919"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2921",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-snd-pcm-playback",
+      "title": "VirtIO-Sound PCM Playback with Period Elapsed and XRUN Recovery",
+      "goal": "VirtIO-Sound PCM Playback with Period Elapsed and XRUN Recovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-snd-pcm-playback exits 0"
+      ],
+      "depends_on": [
+        "rbos-2920"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2922",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-quota-project-id",
+      "title": "VFS Project Quota IDs with Dquot Transfer and Q_XSETPQLIM",
+      "goal": "VFS Project Quota IDs with Dquot Transfer and Q_XSETPQLIM",
+      "accept": [
+        "ops-core/verify.sh vfs-quota-project-id exits 0"
+      ],
+      "depends_on": [
+        "rbos-2921"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2923",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fsnotify-mount-mark",
+      "title": "fsnotify Mount Marks with Subtree Event Delivery",
+      "goal": "fsnotify Mount Marks with Subtree Event Delivery",
+      "accept": [
+        "ops-core/verify.sh vfs-fsnotify-mount-mark exits 0"
+      ],
+      "depends_on": [
+        "rbos-2922"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2924",
+      "tier": 1,
+      "layer": 6,
+      "component": "ul-libc-nss-passwd-group",
+      "title": "Userland NSS passwd/group Resolution with nsswitch.conf and Caching",
+      "goal": "Userland NSS passwd/group Resolution with nsswitch.conf and Caching",
+      "accept": [
+        "ops-core/verify.sh ul-libc-nss-passwd-group exits 0"
+      ],
+      "depends_on": [
+        "rbos-2923"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2925",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-virtio-vsock-harness",
+      "title": "QEMU x86-64 VirtIO-Vsock Guest-Host Connectivity Harness",
+      "goal": "QEMU x86-64 VirtIO-Vsock Guest-Host Connectivity Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-virtio-vsock-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2924"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2926",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-proactive-compaction",
+      "title": "x86 MM: Proactive Buddy Compaction and Migration Scanner",
+      "goal": "x86 MM: Proactive Buddy Compaction and Migration Scanner",
+      "accept": [
+        "ops-core/verify.sh x86-mm-proactive-compaction exits 0"
+      ],
+      "depends_on": [
+        "rbos-2925"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2927",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-folio-migration-pte",
+      "title": "x86 MM: Folio Migration with PTE Remap and TLB Flush",
+      "goal": "x86 MM: Folio Migration with PTE Remap and TLB Flush",
+      "accept": [
+        "ops-core/verify.sh x86-mm-folio-migration-pte exits 0"
+      ],
+      "depends_on": [
+        "rbos-2926"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2928",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-irq-msix-masking",
+      "title": "x86 IRQ: PCI MSI-X Vector Masking and Unmasking",
+      "goal": "x86 IRQ: PCI MSI-X Vector Masking and Unmasking",
+      "accept": [
+        "ops-core/verify.sh x86-irq-msix-masking exits 0"
+      ],
+      "depends_on": [
+        "rbos-2927"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2929",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-blk-write-zeroes",
+      "title": "Virtio-blk: Write Zeroes and Discard Request Support",
+      "goal": "Virtio-blk: Write Zeroes and Discard Request Support",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-write-zeroes exits 0"
+      ],
+      "depends_on": [
+        "rbos-2928"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2930",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-e1000-link-watchdog",
+      "title": "e1000: Link State Watchdog and Autonegotiation Recovery",
+      "goal": "e1000: Link State Watchdog and Autonegotiation Recovery",
+      "accept": [
+        "ops-core/verify.sh driver-e1000-link-watchdog exits 0"
+      ],
+      "depends_on": [
+        "rbos-2929"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2931",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-io-uring-cancel-op",
+      "title": "io_uring: Async Cancel (IORING_OP_ASYNC_CANCEL)",
+      "goal": "io_uring: Async Cancel (IORING_OP_ASYNC_CANCEL)",
+      "accept": [
+        "ops-core/verify.sh vfs-io-uring-cancel-op exits 0"
+      ],
+      "depends_on": [
+        "rbos-2930"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2932",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-path-lookup-rcu-walk",
+      "title": "VFS: RCU Path Walk with Dentry Seqlock Revalidation",
+      "goal": "VFS: RCU Path Walk with Dentry Seqlock Revalidation",
+      "accept": [
+        "ops-core/verify.sh vfs-path-lookup-rcu-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-2931"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2933",
+      "tier": 1,
+      "layer": 6,
+      "component": "ul-libc-pthread-cond-clock",
+      "title": "Userland libc: pthread_cond_clockwait and Monotonic Timeouts",
+      "goal": "Userland libc: pthread_cond_clockwait and Monotonic Timeouts",
+      "accept": [
+        "ops-core/verify.sh ul-libc-pthread-cond-clock exits 0"
+      ],
+      "depends_on": [
+        "rbos-2932"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2934",
+      "tier": 1,
+      "layer": 6,
+      "component": "ul-libc-getrandom-chacha20",
+      "title": "Userland libc: getrandom with ChaCha20 CSPRNG and Seeding",
+      "goal": "Userland libc: getrandom with ChaCha20 CSPRNG and Seeding",
+      "accept": [
+        "ops-core/verify.sh ul-libc-getrandom-chacha20 exits 0"
+      ],
+      "depends_on": [
+        "rbos-2933"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2935",
+      "tier": 2,
+      "layer": 1,
+      "component": "qemu-x86-64-pvpanic-harness",
+      "title": "QEMU x86-64 PV Panic Boot and Crash Report Harness",
+      "goal": "QEMU x86-64 PV Panic Boot and Crash Report Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-pvpanic-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2934"
       ],
       "status": "pending",
       "timeout_min": 120
