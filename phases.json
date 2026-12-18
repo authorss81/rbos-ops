@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 2238,
+  "pending": 2264,
   "completed": 29,
   "phases": [
     {
@@ -36372,6 +36372,422 @@
       ],
       "depends_on": [
         "rbos-2266"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2268",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-evdev-input-event-node",
+      "title": "Tier 2 Driver: evdev Input Event Nodes and Event Queue Delivery",
+      "goal": "Tier 2 Driver: evdev Input Event Nodes and Event Queue Delivery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-evdev-input-event-node exits 0"
+      ],
+      "depends_on": [
+        "rbos-2267"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2269",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-hda-pcm-ring-buffer",
+      "title": "Tier 2 Driver: Intel HDA PCM Stream Ring Buffer and Period Interrupts",
+      "goal": "Tier 2 Driver: Intel HDA PCM Stream Ring Buffer and Period Interrupts",
+      "accept": [
+        "ops-core/verify.sh x86-driver-hda-pcm-ring-buffer exits 0"
+      ],
+      "depends_on": [
+        "rbos-2268"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2270",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-epoll-nested-wakeup",
+      "title": "Epoll Nested Wakeup Ordering and Ready-List Reentrancy",
+      "goal": "Epoll Nested Wakeup Ordering and Ready-List Reentrancy",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-epoll-nested-wakeup exits 0"
+      ],
+      "depends_on": [
+        "rbos-2269"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2271",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-madvise-populate-willneed",
+      "title": "MADV_POPULATE_READ and MADV_WILLNEED Fault-In Prefetch",
+      "goal": "MADV_POPULATE_READ and MADV_WILLNEED Fault-In Prefetch",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-madvise-populate-willneed exits 0"
+      ],
+      "depends_on": [
+        "rbos-2270"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2272",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-procfs-smaps-anon-mapping",
+      "title": "Tier 2 VFS: /proc/pid/smaps Anonymous Mapping Accounting",
+      "goal": "Tier 2 VFS: /proc/pid/smaps Anonymous Mapping Accounting",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-procfs-smaps-anon-mapping exits 0"
+      ],
+      "depends_on": [
+        "rbos-2271"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2273",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-procfs-fdinfo-flags",
+      "title": "/proc/pid/fdinfo Flags, Position and Epoll Target Lists",
+      "goal": "/proc/pid/fdinfo Flags, Position and Epoll Target Lists",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-procfs-fdinfo-flags exits 0"
+      ],
+      "depends_on": [
+        "rbos-2272"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2274",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-coreutils-realpath-readlink",
+      "title": "Userland Coreutils: realpath and readlink Utilities",
+      "goal": "Userland Coreutils: realpath and readlink Utilities",
+      "accept": [
+        "ops-core/verify.sh x86-userland-coreutils-realpath-readlink exits 0"
+      ],
+      "depends_on": [
+        "rbos-2273"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2275",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-base64-encode-decode",
+      "title": "Userland base64 Encoder and Decoder with Wrap Control",
+      "goal": "Userland base64 Encoder and Decoder with Wrap Control",
+      "accept": [
+        "ops-core/verify.sh x86-userland-base64-encode-decode exits 0"
+      ],
+      "depends_on": [
+        "rbos-2274"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2276",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-evdev-hda-audio-harness",
+      "title": "QEMU Harness for evdev Input Nodes and HDA PCM Playback",
+      "goal": "QEMU Harness for evdev Input Nodes and HDA PCM Playback",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-evdev-hda-audio-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2275"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2277",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-signalfd-sigprocmask-update",
+      "title": "Signalfd Mask Update and Signal Consumption Consistency",
+      "goal": "Signalfd Mask Update and Signal Consumption Consistency",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-signalfd-sigprocmask-update exits 0"
+      ],
+      "depends_on": [
+        "rbos-2276"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2278",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-mremap-move-shrink",
+      "title": "mremap(2) for anonymous mapping move, shrink, and expand-in-place",
+      "goal": "mremap(2) for anonymous mapping move, shrink, and expand-in-place",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mremap-move-shrink exits 0"
+      ],
+      "depends_on": [
+        "rbos-2277"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2279",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-ext2-htree-lookup",
+      "title": "ext2 htree directory indexing for readdir and lookup",
+      "goal": "ext2 htree directory indexing for readdir and lookup",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext2-htree-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-2278"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2280",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-tmpfs-truncate-punch",
+      "title": "tmpfs truncate and hole-punch with page-cache invalidation",
+      "goal": "tmpfs truncate and hole-punch with page-cache invalidation",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-tmpfs-truncate-punch exits 0"
+      ],
+      "depends_on": [
+        "rbos-2279"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2281",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-net-queue",
+      "title": "virtio-net PCI driver with TX/RX virtqueues and MAC filtering",
+      "goal": "virtio-net PCI driver with TX/RX virtqueues and MAC filtering",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-net-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-2280"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2282",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-timerfd-interval-timer",
+      "title": "timerfd_create/timerfd_settime/timerfd_gettime with readable intervals",
+      "goal": "timerfd_create/timerfd_settime/timerfd_gettime with readable intervals",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-timerfd-interval-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-2281"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2283",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-posix-timer-signal",
+      "title": "POSIX per-process timers with sigevent delivery and overrun accounting",
+      "goal": "POSIX per-process timers with sigevent delivery and overrun accounting",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-posix-timer-signal exits 0"
+      ],
+      "depends_on": [
+        "rbos-2282"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2284",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-tar-archive-tool",
+      "title": "Userland tar utility supporting create, extract, list, and gzip streams",
+      "goal": "Userland tar utility supporting create, extract, list, and gzip streams",
+      "accept": [
+        "ops-core/verify.sh x86-userland-tar-archive-tool exits 0"
+      ],
+      "depends_on": [
+        "rbos-2283"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2285",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-smp-ap-init-harness",
+      "title": "QEMU SMP harness booting secondary CPUs through AP startup",
+      "goal": "QEMU SMP harness booting secondary CPUs through AP startup",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-smp-ap-init-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2284"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2286",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-idt-trap-gate",
+      "title": "x86-64 IDT, Trap Gates & #PF/#GP Fault Decoder",
+      "goal": "x86-64 IDT, Trap Gates & #PF/#GP Fault Decoder",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-idt-trap-gate exits 0"
+      ],
+      "depends_on": [
+        "rbos-2285"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2287",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-pic-apic-irq-routing",
+      "title": "8259 PIC Remap, Local APIC Enable & EOI Dispatch",
+      "goal": "8259 PIC Remap, Local APIC Enable & EOI Dispatch",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-pic-apic-irq-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-2286"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2288",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-driver-pit-apic-timer-calibration",
+      "title": "PIT Channel 0 Calibration Against Local APIC Timer",
+      "goal": "PIT Channel 0 Calibration Against Local APIC Timer",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pit-apic-timer-calibration exits 0"
+      ],
+      "depends_on": [
+        "rbos-2287"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2289",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-driver-ata-pio-block-read",
+      "title": "ATA PIO Block Driver with IDENTIFY & LBA28 Sector Reads",
+      "goal": "ATA PIO Block Driver with IDENTIFY & LBA28 Sector Reads",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ata-pio-block-read exits 0"
+      ],
+      "depends_on": [
+        "rbos-2288"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2290",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-buddy-frame-allocator",
+      "title": "Buddy Physical Frame Allocator over Multiboot2 Memory Map",
+      "goal": "Buddy Physical Frame Allocator over Multiboot2 Memory Map",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-buddy-frame-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-2289"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2291",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-path-resolution-mount-walk",
+      "title": "VFS Path Walk, Mount Crossing & dentry Cache",
+      "goal": "VFS Path Walk, Mount Crossing & dentry Cache",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-path-resolution-mount-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-2290"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2292",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-initramfs-cpio-unpack",
+      "title": "Initramfs CPIO newc Parser Mounted as Root tmpfs",
+      "goal": "Initramfs CPIO newc Parser Mounted as Root tmpfs",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-initramfs-cpio-unpack exits 0"
+      ],
+      "depends_on": [
+        "rbos-2291"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2293",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-init-shell-repl",
+      "title": "PID 1 init plus Interactive Shell REPL on Serial TTY",
+      "goal": "PID 1 init plus Interactive Shell REPL on Serial TTY",
+      "accept": [
+        "ops-core/verify.sh x86-userland-init-shell-repl exits 0"
+      ],
+      "depends_on": [
+        "rbos-2292"
       ],
       "status": "pending",
       "timeout_min": 120
