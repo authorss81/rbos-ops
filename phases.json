@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 1740,
+  "pending": 1768,
   "completed": 29,
   "phases": [
     {
@@ -28404,6 +28404,454 @@
       ],
       "depends_on": [
         "rbos-1768"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1770",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-hung-task-detector",
+      "title": "Hung Task Detector: Uninterruptible Sleep Watchdog, Stack Dump & Panic Policy",
+      "goal": "Hung Task Detector: Uninterruptible Sleep Watchdog, Stack Dump & Panic Policy",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-hung-task-detector exits 0"
+      ],
+      "depends_on": [
+        "rbos-1769"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1771",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-init-on-alloc-free-scrubbing",
+      "title": "Init-On-Alloc/Free Memory Scrubbing: Page Allocator and Slab Zeroing Controls",
+      "goal": "Init-On-Alloc/Free Memory Scrubbing: Page Allocator and Slab Zeroing Controls",
+      "accept": [
+        "ops-core/verify.sh x86-mm-init-on-alloc-free-scrubbing exits 0"
+      ],
+      "depends_on": [
+        "rbos-1770"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1772",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-spi-nor-flash-mtd",
+      "title": "SPI NOR Flash Driver: JEDEC Probe, 4-Byte Addressing, Erase/Program & MTD Partitions",
+      "goal": "SPI NOR Flash Driver: JEDEC Probe, 4-Byte Addressing, Erase/Program & MTD Partitions",
+      "accept": [
+        "ops-core/verify.sh x86-driver-spi-nor-flash-mtd exits 0"
+      ],
+      "depends_on": [
+        "rbos-1771"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1773",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-i2c-at24-nvmem-eeprom",
+      "title": "AT24 I2C EEPROM Driver: Page Writes, Write-Protect GPIO & NVMEM Cells",
+      "goal": "AT24 I2C EEPROM Driver: Page Writes, Write-Protect GPIO & NVMEM Cells",
+      "accept": [
+        "ops-core/verify.sh x86-driver-i2c-at24-nvmem-eeprom exits 0"
+      ],
+      "depends_on": [
+        "rbos-1772"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1774",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-pwm-backlight-panel",
+      "title": "PWM Backlight Class Driver: Duty-Cycle Mapping, Blanking & Suspend Restore",
+      "goal": "PWM Backlight Class Driver: Duty-Cycle Mapping, Blanking & Suspend Restore",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pwm-backlight-panel exits 0"
+      ],
+      "depends_on": [
+        "rbos-1773"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1775",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-jffs2-flash-filesystem",
+      "title": "JFFS2 Read-Write Flash Filesystem: Node Scanning, Compression, GC & Wear Leveling",
+      "goal": "JFFS2 Read-Write Flash Filesystem: Node Scanning, Compression, GC & Wear Leveling",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-jffs2-flash-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-1774"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1776",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-net-vlan-8021q-tagging",
+      "title": "802.1Q VLAN Stacking: Tag Push/Pop, VID Filtering, PVID & Netlink Configuration",
+      "goal": "802.1Q VLAN Stacking: Tag Push/Pop, VID Filtering, PVID & Netlink Configuration",
+      "accept": [
+        "ops-core/verify.sh x86-net-vlan-8021q-tagging exits 0"
+      ],
+      "depends_on": [
+        "rbos-1775"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1777",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-netcat-tcp-relay",
+      "title": "Userland netcat: TCP/UDP Client-Server, Half-Close, Poll Relay & Timeouts",
+      "goal": "Userland netcat: TCP/UDP Client-Server, Half-Close, Poll Relay & Timeouts",
+      "accept": [
+        "ops-core/verify.sh x86-userland-netcat-tcp-relay exits 0"
+      ],
+      "depends_on": [
+        "rbos-1776"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1778",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-zstd-frame-compressor",
+      "title": "Userland Zstandard Frame Codec: Blocks, Checksums, Streaming & CLI Utility",
+      "goal": "Userland Zstandard Frame Codec: Blocks, Checksums, Streaming & CLI Utility",
+      "accept": [
+        "ops-core/verify.sh x86-userland-zstd-frame-compressor exits 0"
+      ],
+      "depends_on": [
+        "rbos-1777"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1779",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-spi-nor-jffs2-boot-harness",
+      "title": "QEMU Harness: SPI NOR MTD + JFFS2 Rootfs Boot, Persistence & Flash Fault Injection",
+      "goal": "QEMU Harness: SPI NOR MTD + JFFS2 Rootfs Boot, Persistence & Flash Fault Injection",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-spi-nor-jffs2-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1778"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1780",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-idt-exception-dispatch",
+      "title": "x86 IDT, exception stubs, and panic diagnostics",
+      "goal": "x86 IDT, exception stubs, and panic diagnostics",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-idt-exception-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-1779"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1781",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-apic-ioapic-timer",
+      "title": "Local APIC, IOAPIC routing, and periodic timer tick",
+      "goal": "Local APIC, IOAPIC routing, and periodic timer tick",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-apic-ioapic-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-1780"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1782",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-preemptive-scheduler",
+      "title": "Preemptive round-robin kernel task scheduler",
+      "goal": "Preemptive round-robin kernel task scheduler",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-preemptive-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-1781"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1783",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-syscall-abi-dispatch",
+      "title": "x86-64 syscall entry ABI and dispatch table",
+      "goal": "x86-64 syscall entry ABI and dispatch table",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-abi-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-1782"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1784",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-ata-pio-block",
+      "title": "ATA PIO block device driver",
+      "goal": "ATA PIO block device driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ata-pio-block exits 0"
+      ],
+      "depends_on": [
+        "rbos-1783"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1785",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-ps2-input",
+      "title": "PS/2 keyboard and mouse input driver",
+      "goal": "PS/2 keyboard and mouse input driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ps2-input exits 0"
+      ],
+      "depends_on": [
+        "rbos-1784"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1786",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-init-shell",
+      "title": "Userland init process and minimal shell",
+      "goal": "Userland init process and minimal shell",
+      "accept": [
+        "ops-core/verify.sh x86-userland-init-shell exits 0"
+      ],
+      "depends_on": [
+        "rbos-1785"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1787",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-qemu-boot-selftest-harness",
+      "title": "QEMU boot and kernel/userland self-test harness",
+      "goal": "QEMU boot and kernel/userland self-test harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-boot-selftest-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1786"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1788",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-kprobes-dynamic-events",
+      "title": "Kernel kprobes and Dynamic Tracepoint Events",
+      "goal": "Kernel kprobes and Dynamic Tracepoint Events",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-kprobes-dynamic-events exits 0"
+      ],
+      "depends_on": [
+        "rbos-1787"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1789",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-ftrace-function-tracer",
+      "title": "Kernel ftrace Function Tracer and Ring Buffer",
+      "goal": "Kernel ftrace Function Tracer and Ring Buffer",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-ftrace-function-tracer exits 0"
+      ],
+      "depends_on": [
+        "rbos-1788"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1790",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-zswap-compressed-swap",
+      "title": "Zswap Compressed In-Memory Swap Cache",
+      "goal": "Zswap Compressed In-Memory Swap Cache",
+      "accept": [
+        "ops-core/verify.sh x86-mm-zswap-compressed-swap exits 0"
+      ],
+      "depends_on": [
+        "rbos-1789"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1791",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-fs-shared-fs",
+      "title": "Virtio-fs Shared Filesystem Transport Driver",
+      "goal": "Virtio-fs Shared Filesystem Transport Driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-fs-shared-fs exits 0"
+      ],
+      "depends_on": [
+        "rbos-1790"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1792",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-iio-accel-framework",
+      "title": "IIO Accelerometer Sensor Framework",
+      "goal": "IIO Accelerometer Sensor Framework",
+      "accept": [
+        "ops-core/verify.sh x86-driver-iio-accel-framework exits 0"
+      ],
+      "depends_on": [
+        "rbos-1791"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1793",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-overlayfs-copy-up",
+      "title": "OverlayFS Layered Union Mount with Copy-Up",
+      "goal": "OverlayFS Layered Union Mount with Copy-Up",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-overlayfs-copy-up exits 0"
+      ],
+      "depends_on": [
+        "rbos-1792"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1794",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-btrfs-snapshot-send-recv",
+      "title": "Btrfs Subvolume Snapshots and Send/Receive Streams",
+      "goal": "Btrfs Subvolume Snapshots and Send/Receive Streams",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-btrfs-snapshot-send-recv exits 0"
+      ],
+      "depends_on": [
+        "rbos-1793"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1795",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-net-wireguard-noise-handshake",
+      "title": "WireGuard Noise Handshake and Encapsulated Tunnel",
+      "goal": "WireGuard Noise Handshake and Encapsulated Tunnel",
+      "accept": [
+        "ops-core/verify.sh x86-net-wireguard-noise-handshake exits 0"
+      ],
+      "depends_on": [
+        "rbos-1794"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1796",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-coreutils-bringup",
+      "title": "POSIX Coreutils Userland Bring-Up",
+      "goal": "POSIX Coreutils Userland Bring-Up",
+      "accept": [
+        "ops-core/verify.sh x86-userland-coreutils-bringup exits 0"
+      ],
+      "depends_on": [
+        "rbos-1795"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1797",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-swap-zram-harness",
+      "title": "QEMU Swap and zram Boot Validation Harness",
+      "goal": "QEMU Swap and zram Boot Validation Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-swap-zram-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1796"
       ],
       "status": "pending",
       "timeout_min": 120
