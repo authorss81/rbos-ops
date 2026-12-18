@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 2656,
+  "pending": 2685,
   "completed": 29,
   "phases": [
     {
@@ -43060,6 +43060,470 @@
       ],
       "depends_on": [
         "rbos-2684"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2686",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-idt-exception-frame-unwind",
+      "title": "x86 IDT Exception Entry: Interrupt Frame Capture, Error-Code Pushing & Return Unwind",
+      "goal": "x86 IDT Exception Entry: Interrupt Frame Capture, Error-Code Pushing & Return Unwind",
+      "accept": [
+        "ops-core/verify.sh x86-idt-exception-frame-unwind exits 0"
+      ],
+      "depends_on": [
+        "rbos-2685"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2687",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-apic-ioapic-msi-route",
+      "title": "Local APIC Timer & IOAPIC/PIC Routing with MSI Address/Vector Decode",
+      "goal": "Local APIC Timer & IOAPIC/PIC Routing with MSI Address/Vector Decode",
+      "accept": [
+        "ops-core/verify.sh x86-apic-ioapic-msi-route exits 0"
+      ],
+      "depends_on": [
+        "rbos-2686"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2688",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-acpi-madt-parser",
+      "title": "ACPI RSDP/XSDT/MADT Parser: BSP, LAPIC Base & IOAPIC Enumeration",
+      "goal": "ACPI RSDP/XSDT/MADT Parser: BSP, LAPIC Base & IOAPIC Enumeration",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-madt-parser exits 0"
+      ],
+      "depends_on": [
+        "rbos-2687"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2689",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-pci-ecam-enum-bars",
+      "title": "PCIe ECAM Enumeration: Bus/Device/Function Walk, BAR Sizing & Capability Scan",
+      "goal": "PCIe ECAM Enumeration: Bus/Device/Function Walk, BAR Sizing & Capability Scan",
+      "accept": [
+        "ops-core/verify.sh x86-pci-ecam-enum-bars exits 0"
+      ],
+      "depends_on": [
+        "rbos-2688"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2690",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-virtio-blk-request-queue",
+      "title": "VirtIO Block Driver: Virtqueue Setup, Request Descriptor Chain & Completion Polling",
+      "goal": "VirtIO Block Driver: Virtqueue Setup, Request Descriptor Chain & Completion Polling",
+      "accept": [
+        "ops-core/verify.sh x86-virtio-blk-request-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-2689"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2691",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-nvme-io-queue-pair",
+      "title": "NVMe Driver: Admin Queue Creation, I/O Submission/Completion Queues & Doorbells",
+      "goal": "NVMe Driver: Admin Queue Creation, I/O Submission/Completion Queues & Doorbells",
+      "accept": [
+        "ops-core/verify.sh x86-nvme-io-queue-pair exits 0"
+      ],
+      "depends_on": [
+        "rbos-2690"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2692",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-dentry-lru-shrink",
+      "title": "VFS Dentry LRU Shrink: Reference Counts, Disposal Queue & Reclaim Pass",
+      "goal": "VFS Dentry LRU Shrink: Reference Counts, Disposal Queue & Reclaim Pass",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-lru-shrink exits 0"
+      ],
+      "depends_on": [
+        "rbos-2691"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2693",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-ext2-inode-bmap-write",
+      "title": "ext2 Inode Block-Map Writer: Indirect Block Allocation & Sparse File Holes",
+      "goal": "ext2 Inode Block-Map Writer: Indirect Block Allocation & Sparse File Holes",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-inode-bmap-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-2692"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2694",
+      "tier": 1,
+      "layer": 6,
+      "component": "ul-libc-posix-spawn-exec",
+      "title": "Userland POSIX Spawn/Exec: Arg/Env Vector Marshaling & Exit Status Propagation",
+      "goal": "Userland POSIX Spawn/Exec: Arg/Env Vector Marshaling & Exit Status Propagation",
+      "accept": [
+        "ops-core/verify.sh ul-libc-posix-spawn-exec exits 0"
+      ],
+      "depends_on": [
+        "rbos-2693"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2695",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-9p-mount-share",
+      "title": "QEMU Virtio-9P Host Share Mount & VFS Bridge Integration",
+      "goal": "QEMU Virtio-9P Host Share Mount & VFS Bridge Integration",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-9p-mount-share exits 0"
+      ],
+      "depends_on": [
+        "rbos-2694"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2696",
+      "tier": 1,
+      "layer": 1,
+      "component": "sim-net-loopback-socket",
+      "title": "Tier 1 OS Simulator: Deterministic Loopback Socket & TCP-like Flow Control",
+      "goal": "Tier 1 OS Simulator: Deterministic Loopback Socket & TCP-like Flow Control",
+      "accept": [
+        "ops-core/verify.sh sim-net-loopback-socket exits 0"
+      ],
+      "depends_on": [
+        "rbos-2695"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2697",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-pcid-asid-tagging",
+      "title": "PCID/ASID Tagging & TLB Invalidation Optimization",
+      "goal": "PCID/ASID Tagging & TLB Invalidation Optimization",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-pcid-asid-tagging exits 0"
+      ],
+      "depends_on": [
+        "rbos-2696"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2698",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-numa-pgdat-zone",
+      "title": "NUMA PGDAT Zones & Distance-Aware Frame Allocation",
+      "goal": "NUMA PGDAT Zones & Distance-Aware Frame Allocation",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-numa-pgdat-zone exits 0"
+      ],
+      "depends_on": [
+        "rbos-2697"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2699",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vtd-qi-descriptor-ring",
+      "title": "Intel VT-d Queued Invalidation Descriptor Ring",
+      "goal": "Intel VT-d Queued Invalidation Descriptor Ring",
+      "accept": [
+        "ops-core/verify.sh x86-vtd-qi-descriptor-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-2698"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2700",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-virtio-net-mergeable-rx",
+      "title": "Virtio-Net Mergeable RX Buffers & GRO Coalescing",
+      "goal": "Virtio-Net Mergeable RX Buffers & GRO Coalescing",
+      "accept": [
+        "ops-core/verify.sh x86-virtio-net-mergeable-rx exits 0"
+      ],
+      "depends_on": [
+        "rbos-2699"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2701",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-nvme-msix-completion",
+      "title": "NVMe MSI-X I/O Completion Vectors & Doorbell Coalescing",
+      "goal": "NVMe MSI-X I/O Completion Vectors & Doorbell Coalescing",
+      "accept": [
+        "ops-core/verify.sh x86-nvme-msix-completion exits 0"
+      ],
+      "depends_on": [
+        "rbos-2700"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2702",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-path-walk-rcu",
+      "title": "RCU Path Walk & Dentry Sequence Validation",
+      "goal": "RCU Path Walk & Dentry Sequence Validation",
+      "accept": [
+        "ops-core/verify.sh vfs-path-walk-rcu exits 0"
+      ],
+      "depends_on": [
+        "rbos-2701"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2703",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-inode-dirty-writeback",
+      "title": "Inode Dirty Tracking & Deferred Writeback Flusher",
+      "goal": "Inode Dirty Tracking & Deferred Writeback Flusher",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-dirty-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-2702"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2704",
+      "tier": 2,
+      "layer": 5,
+      "component": "ul-libc-dlopen-resolver",
+      "title": "Userland libc dlopen/dlsym Dynamic Linker",
+      "goal": "Userland libc dlopen/dlsym Dynamic Linker",
+      "accept": [
+        "ops-core/verify.sh ul-libc-dlopen-resolver exits 0"
+      ],
+      "depends_on": [
+        "rbos-2703"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2705",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-gpu-virgl-3d",
+      "title": "QEMU Virtio-GPU Virglrenderer 3D Command Submission",
+      "goal": "QEMU Virtio-GPU Virglrenderer 3D Command Submission",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-gpu-virgl-3d exits 0"
+      ],
+      "depends_on": [
+        "rbos-2704"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2706",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-gdt-percpu-tss-rsp0",
+      "title": "Per-CPU GDT with IST stacks and TSS rsp0 reload on context switch",
+      "goal": "Per-CPU GDT with IST stacks and TSS rsp0 reload on context switch",
+      "accept": [
+        "ops-core/verify.sh x86-gdt-percpu-tss-rsp0 exits 0"
+      ],
+      "depends_on": [
+        "rbos-2705"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2707",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-slab-buddy-cache-merge",
+      "title": "Buddy allocator + kmalloc slab caches with mergeable size classes",
+      "goal": "Buddy allocator + kmalloc slab caches with mergeable size classes",
+      "accept": [
+        "ops-core/verify.sh x86-slab-buddy-cache-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-2706"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2708",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-rcu-synchronize-grace-period",
+      "title": "Sleepable RCU grace periods with per-CPU quiescent-state tracking",
+      "goal": "Sleepable RCU grace periods with per-CPU quiescent-state tracking",
+      "accept": [
+        "ops-core/verify.sh x86-rcu-synchronize-grace-period exits 0"
+      ],
+      "depends_on": [
+        "rbos-2707"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2709",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-ahci-sata-port-dma",
+      "title": "AHCI HBA init, port command lists, and SATA READ/WRITE DMA EXT",
+      "goal": "AHCI HBA init, port command lists, and SATA READ/WRITE DMA EXT",
+      "accept": [
+        "ops-core/verify.sh x86-ahci-sata-port-dma exits 0"
+      ],
+      "depends_on": [
+        "rbos-2708"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2710",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-mount-namespace-bind-remount",
+      "title": "Mount namespaces, bind mounts, and MS_REMOUNT flag transitions",
+      "goal": "Mount namespaces, bind mounts, and MS_REMOUNT flag transitions",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-namespace-bind-remount exits 0"
+      ],
+      "depends_on": [
+        "rbos-2709"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2711",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-ext2-htree-dir-index",
+      "title": "ext2 htree indexed directory lookup and insertion",
+      "goal": "ext2 htree indexed directory lookup and insertion",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-htree-dir-index exits 0"
+      ],
+      "depends_on": [
+        "rbos-2710"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2712",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-flock-lease-locks",
+      "title": "BSD flock and POSIX record locks with deadlock detection",
+      "goal": "BSD flock and POSIX record locks with deadlock detection",
+      "accept": [
+        "ops-core/verify.sh vfs-flock-lease-locks exits 0"
+      ],
+      "depends_on": [
+        "rbos-2711"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2713",
+      "tier": 1,
+      "layer": 5,
+      "component": "ul-libc-signal-trampoline-sigreturn",
+      "title": "libc signal trampoline, sigaction, and rt_sigreturn restore",
+      "goal": "libc signal trampoline, sigaction, and rt_sigreturn restore",
+      "accept": [
+        "ops-core/verify.sh ul-libc-signal-trampoline-sigreturn exits 0"
+      ],
+      "depends_on": [
+        "rbos-2712"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2714",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-multiarch-runner-gdbstub-snapshot",
+      "title": "QEMU runner with multi-arch matrix, gdbstub, and snapshot boot checks",
+      "goal": "QEMU runner with multi-arch matrix, gdbstub, and snapshot boot checks",
+      "accept": [
+        "ops-core/verify.sh qemu-multiarch-runner-gdbstub-snapshot exits 0"
+      ],
+      "depends_on": [
+        "rbos-2713"
       ],
       "status": "pending",
       "timeout_min": 120
