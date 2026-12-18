@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 2461,
+  "pending": 2486,
   "completed": 29,
   "phases": [
     {
@@ -39940,6 +39940,406 @@
       ],
       "depends_on": [
         "rbos-2489"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2491",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-gdt-tss-ist-stacks",
+      "title": "Install per-CPU GDT/TSS with interrupt IST stacks",
+      "goal": "Install per-CPU GDT/TSS with interrupt IST stacks",
+      "accept": [
+        "ops-core/verify.sh x86-gdt-tss-ist-stacks exits 0"
+      ],
+      "depends_on": [
+        "rbos-2490"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2492",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-lapic-timer-scheduler-tick",
+      "title": "Drive preemptive scheduler ticks from the local APIC timer",
+      "goal": "Drive preemptive scheduler ticks from the local APIC timer",
+      "accept": [
+        "ops-core/verify.sh x86-lapic-timer-scheduler-tick exits 0"
+      ],
+      "depends_on": [
+        "rbos-2491"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2493",
+      "tier": 1,
+      "layer": 3,
+      "component": "pci-config-space-device-enumeration",
+      "title": "Enumerate PCI devices and decode BAR resources",
+      "goal": "Enumerate PCI devices and decode BAR resources",
+      "accept": [
+        "ops-core/verify.sh pci-config-space-device-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-2492"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2494",
+      "tier": 1,
+      "layer": 3,
+      "component": "virtio-blk-read-write-requests",
+      "title": "Serve block reads and writes through virtio-blk",
+      "goal": "Serve block reads and writes through virtio-blk",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-read-write-requests exits 0"
+      ],
+      "depends_on": [
+        "rbos-2493"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2495",
+      "tier": 1,
+      "layer": 4,
+      "component": "tmpfs-ramfs-basic-file-io",
+      "title": "Implement temporary in-memory filesystem I/O",
+      "goal": "Implement temporary in-memory filesystem I/O",
+      "accept": [
+        "ops-core/verify.sh tmpfs-ramfs-basic-file-io exits 0"
+      ],
+      "depends_on": [
+        "rbos-2494"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2496",
+      "tier": 1,
+      "layer": 5,
+      "component": "posix-fd-table-and-pipes",
+      "title": "Provide process file tables and anonymous pipes",
+      "goal": "Provide process file tables and anonymous pipes",
+      "accept": [
+        "ops-core/verify.sh posix-fd-table-and-pipes exits 0"
+      ],
+      "depends_on": [
+        "rbos-2495"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2497",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-serial-boot-init-smoke-gate",
+      "title": "Gate QEMU boot through serial init smoke tests",
+      "goal": "Gate QEMU boot through serial init smoke tests",
+      "accept": [
+        "ops-core/verify.sh qemu-serial-boot-init-smoke-gate exits 0"
+      ],
+      "depends_on": [
+        "rbos-2496"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2498",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-hpet-acpi-timer-calibration",
+      "title": "ACPI HPET discovery and TSC/LAPIC calibration",
+      "goal": "ACPI HPET discovery and TSC/LAPIC calibration",
+      "accept": [
+        "ops-core/verify.sh x86-hpet-acpi-timer-calibration exits 0"
+      ],
+      "depends_on": [
+        "rbos-2497"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2499",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-smp-cpu-bringup-sipi",
+      "title": "SMP bring-up via INIT-SIPI-SIPI trampoline",
+      "goal": "SMP bring-up via INIT-SIPI-SIPI trampoline",
+      "accept": [
+        "ops-core/verify.sh x86-smp-cpu-bringup-sipi exits 0"
+      ],
+      "depends_on": [
+        "rbos-2498"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2500",
+      "tier": 2,
+      "layer": 4,
+      "component": "mm-physical-frame-allocator-buddy",
+      "title": "Buddy physical frame allocator over E820 memory map",
+      "goal": "Buddy physical frame allocator over E820 memory map",
+      "accept": [
+        "ops-core/verify.sh mm-physical-frame-allocator-buddy exits 0"
+      ],
+      "depends_on": [
+        "rbos-2499"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2501",
+      "tier": 2,
+      "layer": 4,
+      "component": "mm-kernel-heap-slab-allocator",
+      "title": "Slab allocator with size classes and per-CPU caches",
+      "goal": "Slab allocator with size classes and per-CPU caches",
+      "accept": [
+        "ops-core/verify.sh mm-kernel-heap-slab-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-2500"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2502",
+      "tier": 2,
+      "layer": 4,
+      "component": "mm-demand-paging-cow-anonymous",
+      "title": "Anonymous demand paging with copy-on-write fault handling",
+      "goal": "Anonymous demand paging with copy-on-write fault handling",
+      "accept": [
+        "ops-core/verify.sh mm-demand-paging-cow-anonymous exits 0"
+      ],
+      "depends_on": [
+        "rbos-2501"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2503",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-superblock-mount-namespace",
+      "title": "VFS superblock, mount tree, and path resolution",
+      "goal": "VFS superblock, mount tree, and path resolution",
+      "accept": [
+        "ops-core/verify.sh vfs-superblock-mount-namespace exits 0"
+      ],
+      "depends_on": [
+        "rbos-2502"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2504",
+      "tier": 1,
+      "layer": 5,
+      "component": "virtio-net-virtqueue-packet-io",
+      "title": "Virtio-net driver with split virtqueue RX/TX",
+      "goal": "Virtio-net driver with split virtqueue RX/TX",
+      "accept": [
+        "ops-core/verify.sh virtio-net-virtqueue-packet-io exits 0"
+      ],
+      "depends_on": [
+        "rbos-2503"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2505",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-read-only-inode-block-io",
+      "title": "Read-only ext2 filesystem driver over virtio-blk",
+      "goal": "Read-only ext2 filesystem driver over virtio-blk",
+      "accept": [
+        "ops-core/verify.sh ext2-read-only-inode-block-io exits 0"
+      ],
+      "depends_on": [
+        "rbos-2504"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2506",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-init-shell-exec-wait",
+      "title": "Minimal init, shell, and fork/exec/wait syscall set",
+      "goal": "Minimal init, shell, and fork/exec/wait syscall set",
+      "accept": [
+        "ops-core/verify.sh userland-init-shell-exec-wait exits 0"
+      ],
+      "depends_on": [
+        "rbos-2505"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2507",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-pat-mtrr-cache-types",
+      "title": "x86 PAT/MTRR Memory-Type Programming and Cache-Attribute Enforcement",
+      "goal": "x86 PAT/MTRR Memory-Type Programming and Cache-Attribute Enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-pat-mtrr-cache-types exits 0"
+      ],
+      "depends_on": [
+        "rbos-2506"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2508",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-tsc-hypervisor-scaling",
+      "title": "x86 TSC Frequency Calibration Under KVM/QEMU Hypervisors",
+      "goal": "x86 TSC Frequency Calibration Under KVM/QEMU Hypervisors",
+      "accept": [
+        "ops-core/verify.sh x86-tsc-hypervisor-scaling exits 0"
+      ],
+      "depends_on": [
+        "rbos-2507"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2509",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-kernel-stack-guard-page",
+      "title": "Kernel Stack Guard Pages and Overflow Trap Diagnostics",
+      "goal": "Kernel Stack Guard Pages and Overflow Trap Diagnostics",
+      "accept": [
+        "ops-core/verify.sh mm-kernel-stack-guard-page exits 0"
+      ],
+      "depends_on": [
+        "rbos-2508"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2510",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-khugepaged-background-collapse",
+      "title": "khugepaged Background Anonymous Hugepage Collapse",
+      "goal": "khugepaged Background Anonymous Hugepage Collapse",
+      "accept": [
+        "ops-core/verify.sh mm-khugepaged-background-collapse exits 0"
+      ],
+      "depends_on": [
+        "rbos-2509"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2511",
+      "tier": 1,
+      "layer": 3,
+      "component": "ipc-posix-mqueue-priority-notify",
+      "title": "POSIX Message Queues with Priority Ordering and SIGEV Notification",
+      "goal": "POSIX Message Queues with Priority Ordering and SIGEV Notification",
+      "accept": [
+        "ops-core/verify.sh ipc-posix-mqueue-priority-notify exits 0"
+      ],
+      "depends_on": [
+        "rbos-2510"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2512",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-virtio-rng-entropy-pool",
+      "title": "VirtIO RNG Driver Feeding the Kernel Entropy Pool",
+      "goal": "VirtIO RNG Driver Feeding the Kernel Entropy Pool",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-rng-entropy-pool exits 0"
+      ],
+      "depends_on": [
+        "rbos-2511"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2513",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-9p-shared-fs",
+      "title": "VirtIO 9P Shared-Filesystem Transport and Request Multiplexer",
+      "goal": "VirtIO 9P Shared-Filesystem Transport and Request Multiplexer",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-9p-shared-fs exits 0"
+      ],
+      "depends_on": [
+        "rbos-2512"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2514",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-overlayfs-upper-lower-merge",
+      "title": "VFS Overlay Filesystem with Lower/Upper Layer Merge and Copy-Up",
+      "goal": "VFS Overlay Filesystem with Lower/Upper Layer Merge and Copy-Up",
+      "accept": [
+        "ops-core/verify.sh vfs-overlayfs-upper-lower-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-2513"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2515",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-virtio-gpu-framebuffer-console",
+      "title": "QEMU VirtIO-GPU Framebuffer Console and Boot Verification Harness",
+      "goal": "QEMU VirtIO-GPU Framebuffer Console and Boot Verification Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-gpu-framebuffer-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-2514"
       ],
       "status": "pending",
       "timeout_min": 120
