@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 1797,
+  "pending": 1825,
   "completed": 29,
   "phases": [
     {
@@ -29316,6 +29316,454 @@
       ],
       "depends_on": [
         "rbos-1825"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1827",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-kgdb-remote-stub",
+      "title": "KGDB Remote Serial Debug Stub: GDB RSP, Breakpoints & Memory Access",
+      "goal": "KGDB Remote Serial Debug Stub: GDB RSP, Breakpoints & Memory Access",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-kgdb-remote-stub exits 0"
+      ],
+      "depends_on": [
+        "rbos-1826"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1828",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-workingset-refault-tracking",
+      "title": "Workingset Refault Tracking: Shadow Entries, Refault Distance & Active/Inactive Balancing",
+      "goal": "Workingset Refault Tracking: Shadow Entries, Refault Distance & Active/Inactive Balancing",
+      "accept": [
+        "ops-core/verify.sh x86-mm-workingset-refault-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-1827"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1829",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-secretmem-memfd",
+      "title": "secretmem Anonymous Private Memory: memfd_create Secretmem, Page Isolation & mlock",
+      "goal": "secretmem Anonymous Private Memory: memfd_create Secretmem, Page Isolation & mlock",
+      "accept": [
+        "ops-core/verify.sh x86-mm-secretmem-memfd exits 0"
+      ],
+      "depends_on": [
+        "rbos-1828"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1830",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-ptp-kvm-clock",
+      "title": "PTP Hardware Clock Subsystem & KVM Paravirtualized Clock Device",
+      "goal": "PTP Hardware Clock Subsystem & KVM Paravirtualized Clock Device",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ptp-kvm-clock exits 0"
+      ],
+      "depends_on": [
+        "rbos-1829"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1831",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-bluetooth-hci-uart",
+      "title": "Bluetooth HCI UART Transport Driver: Line Discipline, Firmware Download & HCI Core",
+      "goal": "Bluetooth HCI UART Transport Driver: Line Discipline, Firmware Download & HCI Core",
+      "accept": [
+        "ops-core/verify.sh x86-driver-bluetooth-hci-uart exits 0"
+      ],
+      "depends_on": [
+        "rbos-1830"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1832",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-net-vxlan-udp-tunnel",
+      "title": "VXLAN Overlay Tunnel Device: UDP Encap, VNI FDB & Neighbor Learning",
+      "goal": "VXLAN Overlay Tunnel Device: UDP Encap, VNI FDB & Neighbor Learning",
+      "accept": [
+        "ops-core/verify.sh x86-net-vxlan-udp-tunnel exits 0"
+      ],
+      "depends_on": [
+        "rbos-1831"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1833",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-net-conntrack-stateful-nat",
+      "title": "Netfilter Connection Tracking & Stateful NAT: Tuple Tables, Timeouts & Masquerade",
+      "goal": "Netfilter Connection Tracking & Stateful NAT: Tuple Tables, Timeouts & Masquerade",
+      "accept": [
+        "ops-core/verify.sh x86-net-conntrack-stateful-nat exits 0"
+      ],
+      "depends_on": [
+        "rbos-1832"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1834",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-cifs-smb2-client",
+      "title": "CIFS/SMB2 Network Filesystem Client: Negotiate, Session & Read/Write",
+      "goal": "CIFS/SMB2 Network Filesystem Client: Negotiate, Session & Read/Write",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-cifs-smb2-client exits 0"
+      ],
+      "depends_on": [
+        "rbos-1833"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1835",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-iperf3-throughput-bench",
+      "title": "Userland iperf3-Compatible Throughput Benchmark Tool",
+      "goal": "Userland iperf3-Compatible Throughput Benchmark Tool",
+      "accept": [
+        "ops-core/verify.sh x86-userland-iperf3-throughput-bench exits 0"
+      ],
+      "depends_on": [
+        "rbos-1834"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1836",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-vxlan-conntrack-net-harness",
+      "title": "QEMU Two-Guest VXLAN, Conntrack/NAT & iperf3 Harness",
+      "goal": "QEMU Two-Guest VXLAN, Conntrack/NAT & iperf3 Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-vxlan-conntrack-net-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1835"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1837",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vmm-membarrier-syscall",
+      "title": "Linux membarrier(2) command dispatch and expedited IPI barriers",
+      "goal": "Linux membarrier(2) command dispatch and expedited IPI barriers",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-membarrier-syscall exits 0"
+      ],
+      "depends_on": [
+        "rbos-1836"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1838",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vmm-process-madvise",
+      "title": "Process-wide process_madvise(2) batched advice via pidfd",
+      "goal": "Process-wide process_madvise(2) batched advice via pidfd",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-process-madvise exits 0"
+      ],
+      "depends_on": [
+        "rbos-1837"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1839",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vmm-mprotect-merge-split",
+      "title": "mprotect permission changes with VMA split/merge and TLB flush",
+      "goal": "mprotect permission changes with VMA split/merge and TLB flush",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mprotect-merge-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-1838"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1840",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vmm-madvise-mergeable-khugepaged",
+      "title": "MADV_MERGEABLE KSM candidate registration and scanner hook",
+      "goal": "MADV_MERGEABLE KSM candidate registration and scanner hook",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-madvise-mergeable-khugepaged exits 0"
+      ],
+      "depends_on": [
+        "rbos-1839"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1841",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vmm-pagemap-write-protect",
+      "title": "Dirty/soft-dirty page tracking and clear_refs write-protect cycle",
+      "goal": "Dirty/soft-dirty page tracking and clear_refs write-protect cycle",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-pagemap-write-protect exits 0"
+      ],
+      "depends_on": [
+        "rbos-1840"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1842",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vmm-migrate-pages-syscall",
+      "title": "move_pages(2) NUMA page migration with status array reporting",
+      "goal": "move_pages(2) NUMA page migration with status array reporting",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-migrate-pages-syscall exits 0"
+      ],
+      "depends_on": [
+        "rbos-1841"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1843",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vmm-mremap-dontunmap",
+      "title": "mremap MREMAP_DONTUNMAP for non-destructive VMA duplication",
+      "goal": "mremap MREMAP_DONTUNMAP for non-destructive VMA duplication",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mremap-dontunmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-1842"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1844",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vmm-shmem-fallocate-punch-hole",
+      "title": "shmem fallocate punch-hole, collapse, and zero-range operations",
+      "goal": "shmem fallocate punch-hole, collapse, and zero-range operations",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-shmem-fallocate-punch-hole exits 0"
+      ],
+      "depends_on": [
+        "rbos-1843"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1845",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-fanotify-group-marks",
+      "title": "fanotify group marks, permission events, and response handling",
+      "goal": "fanotify group marks, permission events, and response handling",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fanotify-group-marks exits 0"
+      ],
+      "depends_on": [
+        "rbos-1844"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1846",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-sched-eevdf-latency-nice",
+      "title": "EEVDF scheduler latency-nice tuning and slice granularity",
+      "goal": "EEVDF scheduler latency-nice tuning and slice granularity",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-sched-eevdf-latency-nice exits 0"
+      ],
+      "depends_on": [
+        "rbos-1845"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1847",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-percpu-pageset-batch-refill",
+      "title": "Per-CPU pageset batch refill and drain watermark accounting",
+      "goal": "Per-CPU pageset batch refill and drain watermark accounting",
+      "accept": [
+        "ops-core/verify.sh x86-mm-percpu-pageset-batch-refill exits 0"
+      ],
+      "depends_on": [
+        "rbos-1846"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1848",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-slab-freelist-randomization",
+      "title": "SLUB freelist randomization and hardened freelist pointer",
+      "goal": "SLUB freelist randomization and hardened freelist pointer",
+      "accept": [
+        "ops-core/verify.sh x86-mm-slab-freelist-randomization exits 0"
+      ],
+      "depends_on": [
+        "rbos-1847"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1849",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-i2c-designware-controller",
+      "title": "DesignWare I2C host controller driver with interrupt-driven transfers",
+      "goal": "DesignWare I2C host controller driver with interrupt-driven transfers",
+      "accept": [
+        "ops-core/verify.sh x86-driver-i2c-designware-controller exits 0"
+      ],
+      "depends_on": [
+        "rbos-1848"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1850",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-nvme-admin-queue-passthrough",
+      "title": "NVMe admin queue setup and passthrough ioctl",
+      "goal": "NVMe admin queue setup and passthrough ioctl",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-admin-queue-passthrough exits 0"
+      ],
+      "depends_on": [
+        "rbos-1849"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1851",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-dcache-shrinker-lru",
+      "title": "Dentry and inode LRU shrinkers with reclaim pressure feedback",
+      "goal": "Dentry and inode LRU shrinkers with reclaim pressure feedback",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-dcache-shrinker-lru exits 0"
+      ],
+      "depends_on": [
+        "rbos-1850"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1852",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-usb-xhci-transfer-ring",
+      "title": "xHCI transfer ring and endpoint state machine",
+      "goal": "xHCI transfer ring and endpoint state machine",
+      "accept": [
+        "ops-core/verify.sh x86-driver-usb-xhci-transfer-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-1851"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1853",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-procfs-sysctl-writer",
+      "title": "procfs and sysctl writer utility with type-safe setters",
+      "goal": "procfs and sysctl writer utility with type-safe setters",
+      "accept": [
+        "ops-core/verify.sh x86-userland-procfs-sysctl-writer exits 0"
+      ],
+      "depends_on": [
+        "rbos-1852"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1854",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-virtio-multiqueue-net-harness",
+      "title": "QEMU harness for virtio-net multiqueue and MQ steering",
+      "goal": "QEMU harness for virtio-net multiqueue and MQ steering",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-virtio-multiqueue-net-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1853"
       ],
       "status": "pending",
       "timeout_min": 120
