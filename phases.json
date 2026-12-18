@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 1240,
+  "pending": 1269,
   "completed": 29,
   "phases": [
     {
@@ -20404,6 +20404,470 @@
       ],
       "depends_on": [
         "rbos-1268"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1270",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-serial-console-early-log",
+      "title": "COM1 serial console with leveled kernel logging",
+      "goal": "COM1 serial console with leveled kernel logging",
+      "accept": [
+        "ops-core/verify.sh x86-serial-console-early-log exits 0"
+      ],
+      "depends_on": [
+        "rbos-1269"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1271",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-gdt-idt-descriptor-tables",
+      "title": "GDT/TSS and IDT with exception stubs",
+      "goal": "GDT/TSS and IDT with exception stubs",
+      "accept": [
+        "ops-core/verify.sh x86-gdt-idt-descriptor-tables exits 0"
+      ],
+      "depends_on": [
+        "rbos-1270"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1272",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-apic-timer-interrupts",
+      "title": "Local APIC, IOAPIC, and periodic tick timer",
+      "goal": "Local APIC, IOAPIC, and periodic tick timer",
+      "accept": [
+        "ops-core/verify.sh x86-apic-timer-interrupts exits 0"
+      ],
+      "depends_on": [
+        "rbos-1271"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1273",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-physical-frame-buddy-allocator",
+      "title": "Buddy physical frame allocator over the E820 map",
+      "goal": "Buddy physical frame allocator over the E820 map",
+      "accept": [
+        "ops-core/verify.sh x86-physical-frame-buddy-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-1272"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1274",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-syscall-msr-entry-dispatch",
+      "title": "SYSCALL/SYSRET fast path with table dispatch",
+      "goal": "SYSCALL/SYSRET fast path with table dispatch",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-msr-entry-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-1273"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1275",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-preemptive-scheduler-context-switch",
+      "title": "Preemptive round-robin scheduler with context switching",
+      "goal": "Preemptive round-robin scheduler with context switching",
+      "accept": [
+        "ops-core/verify.sh x86-preemptive-scheduler-context-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-1274"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1276",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-elf64-user-program-loader",
+      "title": "ELF64 loader mapping user segments into ring 3",
+      "goal": "ELF64 loader mapping user segments into ring 3",
+      "accept": [
+        "ops-core/verify.sh x86-elf64-user-program-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-1275"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1277",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-init-userland-shell",
+      "title": "Init process and minimal interactive shell",
+      "goal": "Init process and minimal interactive shell",
+      "accept": [
+        "ops-core/verify.sh x86-init-userland-shell exits 0"
+      ],
+      "depends_on": [
+        "rbos-1276"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1278",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-boot-smoke-harness",
+      "title": "Automated QEMU boot and regression smoke harness",
+      "goal": "Automated QEMU boot and regression smoke harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-boot-smoke-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1277"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1279",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-microcode-early-update",
+      "title": "Tier 2 Layer 1: Early x86-64 CPU Microcode Parsing and Per-CPU Update",
+      "goal": "Tier 2 Layer 1: Early x86-64 CPU Microcode Parsing and Per-CPU Update",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-microcode-early-update exits 0"
+      ],
+      "depends_on": [
+        "rbos-1278"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1280",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-vmcore-crash-dump",
+      "title": "Tier 2 Layer 3: Crashkernel ELF vmcore Capture and /proc/vmcore Export",
+      "goal": "Tier 2 Layer 3: Crashkernel ELF vmcore Capture and /proc/vmcore Export",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-vmcore-crash-dump exits 0"
+      ],
+      "depends_on": [
+        "rbos-1279"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1281",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-binfmt-misc-registry",
+      "title": "Tier 1 Layer 4: binfmt_misc Binary Format Registration and Interpreter Dispatch",
+      "goal": "Tier 1 Layer 4: binfmt_misc Binary Format Registration and Interpreter Dispatch",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-binfmt-misc-registry exits 0"
+      ],
+      "depends_on": [
+        "rbos-1280"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1282",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-net-nftables-inet-filter",
+      "title": "Tier 2 Layer 3: Netfilter Hook Framework and nftables Rule Evaluation",
+      "goal": "Tier 2 Layer 3: Netfilter Hook Framework and nftables Rule Evaluation",
+      "accept": [
+        "ops-core/verify.sh x86-net-nftables-inet-filter exits 0"
+      ],
+      "depends_on": [
+        "rbos-1281"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1283",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-net-netns-isolation",
+      "title": "Tier 2 Layer 3: Network Namespace Isolation for Devices, Routes and Sockets",
+      "goal": "Tier 2 Layer 3: Network Namespace Isolation for Devices, Routes and Sockets",
+      "accept": [
+        "ops-core/verify.sh x86-net-netns-isolation exits 0"
+      ],
+      "depends_on": [
+        "rbos-1282"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1284",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-nbd-block-client",
+      "title": "Tier 2 Layer 4: NBD Network Block Device Client with Multi-Connection I/O",
+      "goal": "Tier 2 Layer 4: NBD Network Block Device Client with Multi-Connection I/O",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nbd-block-client exits 0"
+      ],
+      "depends_on": [
+        "rbos-1283"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1285",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-dm-crypt-target",
+      "title": "Tier 2 Layer 4: Device-Mapper Linear/Crypt Targets with AES-XTS Sector Remapping",
+      "goal": "Tier 2 Layer 4: Device-Mapper Linear/Crypt Targets with AES-XTS Sector Remapping",
+      "accept": [
+        "ops-core/verify.sh x86-driver-dm-crypt-target exits 0"
+      ],
+      "depends_on": [
+        "rbos-1284"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1286",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-exfat-writable",
+      "title": "Tier 2 Layer 5: Writable exFAT Filesystem Driver with Allocation Bitmap",
+      "goal": "Tier 2 Layer 5: Writable exFAT Filesystem Driver with Allocation Bitmap",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-exfat-writable exits 0"
+      ],
+      "depends_on": [
+        "rbos-1285"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1287",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-udf-readonly",
+      "title": "Tier 2 Layer 5: Read-Only UDF Filesystem Driver for Optical and Disk Images",
+      "goal": "Tier 2 Layer 5: Read-Only UDF Filesystem Driver for Optical and Disk Images",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-udf-readonly exits 0"
+      ],
+      "depends_on": [
+        "rbos-1286"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1288",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-netns-nftables-nbd-harness",
+      "title": "Tier 2 Layer 6: QEMU Integration Harness for Network Namespaces, nftables and NBD",
+      "goal": "Tier 2 Layer 6: QEMU Integration Harness for Network Namespaces, nftables and NBD",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-netns-nftables-nbd-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1287"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1289",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-futex-waitv",
+      "title": "Futex Waitv Multi-Futex Wait Syscall",
+      "goal": "Futex Waitv Multi-Futex Wait Syscall",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-futex-waitv exits 0"
+      ],
+      "depends_on": [
+        "rbos-1288"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1290",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-vmm-shmem-hugepage-fault",
+      "title": "Shmem Transparent Hugepage Fault Path",
+      "goal": "Shmem Transparent Hugepage Fault Path",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-shmem-hugepage-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-1289"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1291",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-driver-virtio-crypto-aead-cipher",
+      "title": "Virtio Crypto AEAD and Cipher Request Driver",
+      "goal": "Virtio Crypto AEAD and Cipher Request Driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-crypto-aead-cipher exits 0"
+      ],
+      "depends_on": [
+        "rbos-1290"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1292",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-driver-nvme-tcp-fabrics-controller",
+      "title": "NVMe/TCP Fabrics Host Controller",
+      "goal": "NVMe/TCP Fabrics Host Controller",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-tcp-fabrics-controller exits 0"
+      ],
+      "depends_on": [
+        "rbos-1291"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1293",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vfs-xfs-readonly-filesystem",
+      "title": "XFS V5 Read-Only Filesystem Driver",
+      "goal": "XFS V5 Read-Only Filesystem Driver",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-xfs-readonly-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-1292"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1294",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vfs-ntfs3-writable-filesystem",
+      "title": "NTFS3 Read-Write Filesystem Driver",
+      "goal": "NTFS3 Read-Write Filesystem Driver",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ntfs3-writable-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-1293"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1295",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-net-mptcp-multipath-socket",
+      "title": "MPTCP v1 Multipath TCP Socket Support",
+      "goal": "MPTCP v1 Multipath TCP Socket Support",
+      "accept": [
+        "ops-core/verify.sh x86-net-mptcp-multipath-socket exits 0"
+      ],
+      "depends_on": [
+        "rbos-1294"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1296",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-net-tcp-bbr-congestion",
+      "title": "BBR TCP Congestion Control Algorithm",
+      "goal": "BBR TCP Congestion Control Algorithm",
+      "accept": [
+        "ops-core/verify.sh x86-net-tcp-bbr-congestion exits 0"
+      ],
+      "depends_on": [
+        "rbos-1295"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1297",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-userland-wireguard-tunnel",
+      "title": "Userland WireGuard Tunnel Manager and Handshake",
+      "goal": "Userland WireGuard Tunnel Manager and Handshake",
+      "accept": [
+        "ops-core/verify.sh x86-userland-wireguard-tunnel exits 0"
+      ],
+      "depends_on": [
+        "rbos-1296"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1298",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-qemu-nvme-tcp-xfs-boot-harness",
+      "title": "QEMU NVMe/TCP and XFS Read-Only Boot Harness",
+      "goal": "QEMU NVMe/TCP and XFS Read-Only Boot Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-nvme-tcp-xfs-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1297"
       ],
       "status": "pending",
       "timeout_min": 120
