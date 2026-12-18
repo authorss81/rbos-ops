@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 2544,
+  "pending": 2570,
   "completed": 29,
   "phases": [
     {
@@ -41268,6 +41268,422 @@
       ],
       "depends_on": [
         "rbos-2572"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2574",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-cow-anon-refcount-fault",
+      "title": "Copy-on-write anonymous page fault with per-frame refcounts",
+      "goal": "Copy-on-write anonymous page fault with per-frame refcounts",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-cow-anon-refcount-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-2573"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2575",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-vma-permission-fault-check",
+      "title": "Validate VMA permissions against page-fault access type",
+      "goal": "Validate VMA permissions against page-fault access type",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-permission-fault-check exits 0"
+      ],
+      "depends_on": [
+        "rbos-2574"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2576",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-thp-collapse-anon-page",
+      "title": "Collapse contiguous anonymous pages into a transparent huge page",
+      "goal": "Collapse contiguous anonymous pages into a transparent huge page",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-thp-collapse-anon-page exits 0"
+      ],
+      "depends_on": [
+        "rbos-2575"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2577",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-virtio-queue-indirect-descriptor",
+      "title": "Virtio queue indirect descriptor table support",
+      "goal": "Virtio queue indirect descriptor table support",
+      "accept": [
+        "ops-core/verify.sh x86-virtio-queue-indirect-descriptor exits 0"
+      ],
+      "depends_on": [
+        "rbos-2576"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2578",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-dentry-negative-lookup-cache",
+      "title": "Negative dentry cache for failed path lookups",
+      "goal": "Negative dentry cache for failed path lookups",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-negative-lookup-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-2577"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2579",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-ext2-extent-tree-read",
+      "title": "Read ext2/ext4 extent-tree extent mappings",
+      "goal": "Read ext2/ext4 extent-tree extent mappings",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-extent-tree-read exits 0"
+      ],
+      "depends_on": [
+        "rbos-2578"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2580",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-fsync-writeback-barrier",
+      "title": "Flush dirty page cache and device write barriers on fsync",
+      "goal": "Flush dirty page cache and device write barriers on fsync",
+      "accept": [
+        "ops-core/verify.sh vfs-fsync-writeback-barrier exits 0"
+      ],
+      "depends_on": [
+        "rbos-2579"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2581",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-posix-mmap-file-private",
+      "title": "Userland support for POSIX private file-backed mmap",
+      "goal": "Userland support for POSIX private file-backed mmap",
+      "accept": [
+        "ops-core/verify.sh userland-posix-mmap-file-private exits 0"
+      ],
+      "depends_on": [
+        "rbos-2580"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2582",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-acpi-apic-topology-probe",
+      "title": "QEMU ACPI MADT topology discovery for APIC bring-up",
+      "goal": "QEMU ACPI MADT topology discovery for APIC bring-up",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-acpi-apic-topology-probe exits 0"
+      ],
+      "depends_on": [
+        "rbos-2581"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2583",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-idt-vector-table-dispatch",
+      "title": "x86-64 IDT installation with vector stubs and C-level exception dispatcher",
+      "goal": "x86-64 IDT installation with vector stubs and C-level exception dispatcher",
+      "accept": [
+        "ops-core/verify.sh x86-idt-vector-table-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-2582"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2584",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-pic-8259-remap-ioapic-routing",
+      "title": "8259 PIC remap, mask and IOAPIC/APIC interrupt routing handoff",
+      "goal": "8259 PIC remap, mask and IOAPIC/APIC interrupt routing handoff",
+      "accept": [
+        "ops-core/verify.sh x86-pic-8259-remap-ioapic-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-2583"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2585",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-pit-hpet-tick-clockevent",
+      "title": "PIT/HPET monotonic clocksource and periodic tick clockevent",
+      "goal": "PIT/HPET monotonic clocksource and periodic tick clockevent",
+      "accept": [
+        "ops-core/verify.sh x86-pit-hpet-tick-clockevent exits 0"
+      ],
+      "depends_on": [
+        "rbos-2584"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2586",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-slab-kmalloc-kfree",
+      "title": "Slab allocator with size classes, per-CPU magazines and guard pages",
+      "goal": "Slab allocator with size classes, per-CPU magazines and guard pages",
+      "accept": [
+        "ops-core/verify.sh x86-slab-kmalloc-kfree exits 0"
+      ],
+      "depends_on": [
+        "rbos-2585"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2587",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-blk-vring-request-queue",
+      "title": "Virtio-blk split virtqueue with descriptor chaining and completion IRQ",
+      "goal": "Virtio-blk split virtqueue with descriptor chaining and completion IRQ",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-vring-request-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-2586"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2588",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-inode-page-cache-readahead",
+      "title": "VFS inode page cache with sequential readahead window",
+      "goal": "VFS inode page cache with sequential readahead window",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-page-cache-readahead exits 0"
+      ],
+      "depends_on": [
+        "rbos-2587"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2589",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-posix-fork-execve-wait",
+      "title": "Userland fork/execve/wait4 process lifecycle",
+      "goal": "Userland fork/execve/wait4 process lifecycle",
+      "accept": [
+        "ops-core/verify.sh userland-posix-fork-execve-wait exits 0"
+      ],
+      "depends_on": [
+        "rbos-2588"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2590",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-virtio-console-pty-bridge",
+      "title": "QEMU harness: virtio-console backed by host PTY for guest tty I/O",
+      "goal": "QEMU harness: virtio-console backed by host PTY for guest tty I/O",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-virtio-console-pty-bridge exits 0"
+      ],
+      "depends_on": [
+        "rbos-2589"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2591",
+      "tier": 1,
+      "layer": 1,
+      "component": "qemu-x86-64-machine-reset-rom-load",
+      "title": "QEMU reset vector and ROM image loading",
+      "goal": "QEMU reset vector and ROM image loading",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-machine-reset-rom-load exits 0"
+      ],
+      "depends_on": [
+        "rbos-2590"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2592",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-long-mode-paging-bootstrap",
+      "title": "x86-64 long-mode paging bootstrap",
+      "goal": "x86-64 long-mode paging bootstrap",
+      "accept": [
+        "ops-core/verify.sh x86-long-mode-paging-bootstrap exits 0"
+      ],
+      "depends_on": [
+        "rbos-2591"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2593",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-interrupt-gate-stub-dispatch",
+      "title": "Interrupt gate stubs and exception dispatch",
+      "goal": "Interrupt gate stubs and exception dispatch",
+      "accept": [
+        "ops-core/verify.sh x86-interrupt-gate-stub-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-2592"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2594",
+      "tier": 1,
+      "layer": 4,
+      "component": "virtio-pci-modern-device-probe",
+      "title": "Virtio PCI modern capability probe",
+      "goal": "Virtio PCI modern capability probe",
+      "accept": [
+        "ops-core/verify.sh virtio-pci-modern-device-probe exits 0"
+      ],
+      "depends_on": [
+        "rbos-2593"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2595",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-net-rx-tx-virtqueue",
+      "title": "Virtio-net receive and transmit virtqueues",
+      "goal": "Virtio-net receive and transmit virtqueues",
+      "accept": [
+        "ops-core/verify.sh virtio-net-rx-tx-virtqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-2594"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2596",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-superblock-root-mount",
+      "title": "VFS superblock and root filesystem mount",
+      "goal": "VFS superblock and root filesystem mount",
+      "accept": [
+        "ops-core/verify.sh vfs-superblock-root-mount exits 0"
+      ],
+      "depends_on": [
+        "rbos-2595"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2597",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ext2-directory-entry-lookup",
+      "title": "Ext2 directory entry lookup",
+      "goal": "Ext2 directory entry lookup",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-directory-entry-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-2596"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2598",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-posix-open-read-write-close",
+      "title": "Userland POSIX open, read, write, and close",
+      "goal": "Userland POSIX open, read, write, and close",
+      "accept": [
+        "ops-core/verify.sh userland-posix-open-read-write-close exits 0"
+      ],
+      "depends_on": [
+        "rbos-2597"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2599",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-posix-pipe-fd-dup2",
+      "title": "POSIX pipe and descriptor duplication",
+      "goal": "POSIX pipe and descriptor duplication",
+      "accept": [
+        "ops-core/verify.sh userland-posix-pipe-fd-dup2 exits 0"
+      ],
+      "depends_on": [
+        "rbos-2598"
       ],
       "status": "pending",
       "timeout_min": 120
