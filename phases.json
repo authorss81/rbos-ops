@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 1879,
+  "pending": 1909,
   "completed": 29,
   "phases": [
     {
@@ -30628,6 +30628,486 @@
       ],
       "depends_on": [
         "rbos-1907"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1909",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-vma-anon-name",
+      "title": "Anonymous VMA naming via prctl",
+      "goal": "Anonymous VMA naming via prctl",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-anon-name exits 0"
+      ],
+      "depends_on": [
+        "rbos-1908"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1910",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-mlock-accounting",
+      "title": "mlock/munlock VMA accounting",
+      "goal": "mlock/munlock VMA accounting",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mlock-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-1909"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1911",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-mremap-move",
+      "title": "mremap VMA move and resize",
+      "goal": "mremap VMA move and resize",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mremap-move exits 0"
+      ],
+      "depends_on": [
+        "rbos-1910"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1912",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-mprotect-split-merge",
+      "title": "mprotect VMA split and merge",
+      "goal": "mprotect VMA split and merge",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mprotect-split-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-1911"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1913",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-mincore-residency",
+      "title": "mincore page residency reporting",
+      "goal": "mincore page residency reporting",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mincore-residency exits 0"
+      ],
+      "depends_on": [
+        "rbos-1912"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1914",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-pagemap-scan",
+      "title": "pagemap PFN and flags scan",
+      "goal": "pagemap PFN and flags scan",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-pagemap-scan exits 0"
+      ],
+      "depends_on": [
+        "rbos-1913"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1915",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-kpageflags-idle",
+      "title": "kpageflags and kpagecount reporting",
+      "goal": "kpageflags and kpagecount reporting",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-kpageflags-idle exits 0"
+      ],
+      "depends_on": [
+        "rbos-1914"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1916",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-virtio-balloon-free-page",
+      "title": "Virtio balloon free page reporting",
+      "goal": "Virtio balloon free page reporting",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-balloon-free-page exits 0"
+      ],
+      "depends_on": [
+        "rbos-1915"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1917",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-dcache-shrink",
+      "title": "VFS dentry cache shrinker",
+      "goal": "VFS dentry cache shrinker",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-shrink exits 0"
+      ],
+      "depends_on": [
+        "rbos-1916"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1918",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-mem-plug",
+      "title": "QEMU virtio-mem memory plugging",
+      "goal": "QEMU virtio-mem memory plugging",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-mem-plug exits 0"
+      ],
+      "depends_on": [
+        "rbos-1917"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1919",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-kfence-buddy-guard",
+      "title": "x86 Kernel: Buddy Allocator Redzone Guard Pages",
+      "goal": "x86 Kernel: Buddy Allocator Redzone Guard Pages",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-kfence-buddy-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-1918"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1920",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-driver-ioapic-irq-routing-config",
+      "title": "x86 Driver: IOAPIC IRQ Routing Table Configuration",
+      "goal": "x86 Driver: IOAPIC IRQ Routing Table Configuration",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ioapic-irq-routing-config exits 0"
+      ],
+      "depends_on": [
+        "rbos-1919"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1921",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-driver-virtio-console-rx-interrupt",
+      "title": "x86 Driver: VirtIO Console Receive Interrupt Handling",
+      "goal": "x86 Driver: VirtIO Console Receive Interrupt Handling",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-console-rx-interrupt exits 0"
+      ],
+      "depends_on": [
+        "rbos-1920"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1922",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-epoll-edge-trigger-wakeup",
+      "title": "x86 VFS: Epoll Edge-Triggered Wakeup Semantics",
+      "goal": "x86 VFS: Epoll Edge-Triggered Wakeup Semantics",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-epoll-edge-trigger-wakeup exits 0"
+      ],
+      "depends_on": [
+        "rbos-1921"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1923",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-fallocate-keep-size-alloc",
+      "title": "x86 VFS: Fallocate Keep-Size Block Allocation",
+      "goal": "x86 VFS: Fallocate Keep-Size Block Allocation",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fallocate-keep-size-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-1922"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1924",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-ldd-shared-deps-print",
+      "title": "x86 Userland: Shared Library Dependency Resolver (ldd)",
+      "goal": "x86 Userland: Shared Library Dependency Resolver (ldd)",
+      "accept": [
+        "ops-core/verify.sh x86-userland-ldd-shared-deps-print exits 0"
+      ],
+      "depends_on": [
+        "rbos-1923"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1925",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-uname-sysinfo-query",
+      "title": "x86 Userland: uname and sysinfo Query Utility",
+      "goal": "x86 Userland: uname and sysinfo Query Utility",
+      "accept": [
+        "ops-core/verify.sh x86-userland-uname-sysinfo-query exits 0"
+      ],
+      "depends_on": [
+        "rbos-1924"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1926",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-seccomp-bpf-filter-eval",
+      "title": "x86 Kernel: Seccomp BPF Filter Evaluation",
+      "goal": "x86 Kernel: Seccomp BPF Filter Evaluation",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-seccomp-bpf-filter-eval exits 0"
+      ],
+      "depends_on": [
+        "rbos-1925"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1927",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-driver-pci-resource-bar-assign",
+      "title": "x86 Driver: PCI BAR Resource Assignment",
+      "goal": "x86 Driver: PCI BAR Resource Assignment",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-resource-bar-assign exits 0"
+      ],
+      "depends_on": [
+        "rbos-1926"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1928",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-virtio-rng-seed-harness",
+      "title": "x86 QEMU: VirtIO RNG Entropy Seeding Harness",
+      "goal": "x86 QEMU: VirtIO RNG Entropy Seeding Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-virtio-rng-seed-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1927"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1929",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-vmm-vma-merge-file",
+      "title": "File-Backed VMA Adjacent Merge with Offset and Flag Validation",
+      "goal": "File-Backed VMA Adjacent Merge with Offset and Flag Validation",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-merge-file exits 0"
+      ],
+      "depends_on": [
+        "rbos-1928"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1930",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-early-ioremap",
+      "title": "Early Boot ioremap Fixmap Window for MMIO Probing",
+      "goal": "Early Boot ioremap Fixmap Window for MMIO Probing",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-early-ioremap exits 0"
+      ],
+      "depends_on": [
+        "rbos-1929"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1931",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-rt-bandwidth-throttle",
+      "title": "SCHED_FIFO/SCHED_RR Bandwidth Throttling",
+      "goal": "SCHED_FIFO/SCHED_RR Bandwidth Throttling",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-rt-bandwidth-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-1930"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1932",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-virtio-blk-discard-trim",
+      "title": "VirtIO-Blk DISCARD/TRIM Request Submission",
+      "goal": "VirtIO-Blk DISCARD/TRIM Request Submission",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-discard-trim exits 0"
+      ],
+      "depends_on": [
+        "rbos-1931"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1933",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-statfs-fsid",
+      "title": "statfs/fstatfs Superblock FSID and Stable Filesystem Identity",
+      "goal": "statfs/fstatfs Superblock FSID and Stable Filesystem Identity",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-statfs-fsid exits 0"
+      ],
+      "depends_on": [
+        "rbos-1932"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1934",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-fstrim-discard",
+      "title": "FITRIM Range Discard with Alignment and Progress Accounting",
+      "goal": "FITRIM Range Discard with Alignment and Progress Accounting",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fstrim-discard exits 0"
+      ],
+      "depends_on": [
+        "rbos-1933"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1935",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-fanotify-permission-response",
+      "title": "fanotify Permission Events and Response Verification",
+      "goal": "fanotify Permission Events and Response Verification",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fanotify-permission-response exits 0"
+      ],
+      "depends_on": [
+        "rbos-1934"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1936",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-vmm-page-table-soft-dirty",
+      "title": "Page-Table SOFT_DIRTY Clearing and Write Fault Tracking",
+      "goal": "Page-Table SOFT_DIRTY Clearing and Write Fault Tracking",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-table-soft-dirty exits 0"
+      ],
+      "depends_on": [
+        "rbos-1935"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1937",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-readelf-elf-inspect",
+      "title": "readelf ELF64 Header, Section, Program and Symbol Inspector",
+      "goal": "readelf ELF64 Header, Section, Program and Symbol Inspector",
+      "accept": [
+        "ops-core/verify.sh x86-userland-readelf-elf-inspect exits 0"
+      ],
+      "depends_on": [
+        "rbos-1936"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1938",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-virtio-scsi-hotplug-harness",
+      "title": "QEMU VirtIO-SCSI Disk Hotplug and Removal Harness",
+      "goal": "QEMU VirtIO-SCSI Disk Hotplug and Removal Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-virtio-scsi-hotplug-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1937"
       ],
       "status": "pending",
       "timeout_min": 120
