@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 1628,
+  "pending": 1657,
   "completed": 29,
   "phases": [
     {
@@ -26612,6 +26612,470 @@
       ],
       "depends_on": [
         "rbos-1656"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1658",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-double-fault-ist-guard",
+      "title": "Guard double-fault and NMI handlers with dedicated IST stacks",
+      "goal": "Guard double-fault and NMI handlers with dedicated IST stacks",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-double-fault-ist-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-1657"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1659",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-slab-cache-merge-randomization",
+      "title": "Harden slab cache merging with deterministic random aliasing",
+      "goal": "Harden slab cache merging with deterministic random aliasing",
+      "accept": [
+        "ops-core/verify.sh x86-mm-slab-cache-merge-randomization exits 0"
+      ],
+      "depends_on": [
+        "rbos-1658"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1660",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-dma-bounce-pool-quarantine",
+      "title": "Quarantine and recycle DMA bounce buffers safely",
+      "goal": "Quarantine and recycle DMA bounce buffers safely",
+      "accept": [
+        "ops-core/verify.sh x86-mm-dma-bounce-pool-quarantine exits 0"
+      ],
+      "depends_on": [
+        "rbos-1659"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1661",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-pid-namespace-translation",
+      "title": "Translate task and PID references across nested PID namespaces",
+      "goal": "Translate task and PID references across nested PID namespaces",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-pid-namespace-translation exits 0"
+      ],
+      "depends_on": [
+        "rbos-1660"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1662",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-driver-ps2-mouse-wheel-scroll",
+      "title": "Decode PS/2 mouse wheel and horizontal scroll packets",
+      "goal": "Decode PS/2 mouse wheel and horizontal scroll packets",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ps2-mouse-wheel-scroll exits 0"
+      ],
+      "depends_on": [
+        "rbos-1661"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1663",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-ext4-inline-data-files",
+      "title": "Read and write ext4 inline-data small files",
+      "goal": "Read and write ext4 inline-data small files",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext4-inline-data-files exits 0"
+      ],
+      "depends_on": [
+        "rbos-1662"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1664",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-procfs-mountinfo-namespace-view",
+      "title": "Render namespace-filtered procfs mountinfo and mountstats",
+      "goal": "Render namespace-filtered procfs mountinfo and mountstats",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-procfs-mountinfo-namespace-view exits 0"
+      ],
+      "depends_on": [
+        "rbos-1663"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1665",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-coreutils-sha256sum",
+      "title": "Implement sha256sum checksum utility with streaming input",
+      "goal": "Implement sha256sum checksum utility with streaming input",
+      "accept": [
+        "ops-core/verify.sh x86-userland-coreutils-sha256sum exits 0"
+      ],
+      "depends_on": [
+        "rbos-1664"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1666",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-s3-suspend-resume-harness",
+      "title": "Boot QEMU and validate ACPI S3 suspend-resume flow",
+      "goal": "Boot QEMU and validate ACPI S3 suspend-resume flow",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-s3-suspend-resume-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1665"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1667",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-rwsem-adaptive-spin",
+      "title": "Kernel rwsem with optimistic spinning, owner tracking, and reader fairness",
+      "goal": "Kernel rwsem with optimistic spinning, owner tracking, and reader fairness",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-rwsem-adaptive-spin exits 0"
+      ],
+      "depends_on": [
+        "rbos-1666"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1668",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-vmstat-percpu-counters",
+      "title": "Per-CPU VM statistic counters with periodic folding and /proc/vmstat export",
+      "goal": "Per-CPU VM statistic counters with periodic folding and /proc/vmstat export",
+      "accept": [
+        "ops-core/verify.sh x86-mm-vmstat-percpu-counters exits 0"
+      ],
+      "depends_on": [
+        "rbos-1667"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1669",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-vmm-mmap-rss-accounting",
+      "title": "Per-mm RSS and VM_ACCOUNT overcommit accounting for anonymous and file mappings",
+      "goal": "Per-mm RSS and VM_ACCOUNT overcommit accounting for anonymous and file mappings",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mmap-rss-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-1668"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1670",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-fs-dax-window",
+      "title": "Virtio-fs DAX window mapping with shared cache and invalidation handling",
+      "goal": "Virtio-fs DAX window mapping with shared cache and invalidation handling",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-fs-dax-window exits 0"
+      ],
+      "depends_on": [
+        "rbos-1669"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1671",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-ext2-fsync-write-ordering",
+      "title": "Ext2 fsync write ordering for data, inode metadata, and directory entries",
+      "goal": "Ext2 fsync write ordering for data, inode metadata, and directory entries",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext2-fsync-write-ordering exits 0"
+      ],
+      "depends_on": [
+        "rbos-1670"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1672",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-ext4-unwritten-extent-conversion",
+      "title": "Ext4 fallocate unwritten extent allocation and write-time conversion",
+      "goal": "Ext4 fallocate unwritten extent allocation and write-time conversion",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext4-unwritten-extent-conversion exits 0"
+      ],
+      "depends_on": [
+        "rbos-1671"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1673",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-coreutils-sort-uniq",
+      "title": "Sort and uniq userland utilities with stable merge sort and streaming deduplication",
+      "goal": "Sort and uniq userland utilities with stable merge sort and streaming deduplication",
+      "accept": [
+        "ops-core/verify.sh x86-userland-coreutils-sort-uniq exits 0"
+      ],
+      "depends_on": [
+        "rbos-1672"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1674",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-coreutils-wc-cut-tr",
+      "title": "wc, cut, and tr userland utilities with byte, field, and character transforms",
+      "goal": "wc, cut, and tr userland utilities with byte, field, and character transforms",
+      "accept": [
+        "ops-core/verify.sh x86-userland-coreutils-wc-cut-tr exits 0"
+      ],
+      "depends_on": [
+        "rbos-1673"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1675",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-ext2-writable-rootfs-harness",
+      "title": "QEMU writable ext2 virtio rootfs persistence and crash-recovery harness",
+      "goal": "QEMU writable ext2 virtio rootfs persistence and crash-recovery harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-ext2-writable-rootfs-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1674"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1676",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-virtiofs-dax-harness",
+      "title": "QEMU virtio-fs DAX shared-directory coherency and fallback harness",
+      "goal": "QEMU virtio-fs DAX shared-directory coherency and fallback harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-virtiofs-dax-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1675"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1677",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-futex-pi-requeue",
+      "title": "Priority-Inheriting Futex Requeue & Robust List Wakeup",
+      "goal": "Priority-Inheriting Futex Requeue & Robust List Wakeup",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-futex-pi-requeue exits 0"
+      ],
+      "depends_on": [
+        "rbos-1676"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1678",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-transparent-hugepage-khugepaged",
+      "title": "Transparent Huge Pages, khugepaged Collapse & THP Fault Path",
+      "goal": "Transparent Huge Pages, khugepaged Collapse & THP Fault Path",
+      "accept": [
+        "ops-core/verify.sh x86-mm-transparent-hugepage-khugepaged exits 0"
+      ],
+      "depends_on": [
+        "rbos-1677"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1679",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-seccomp-bpf-syscall-filter",
+      "title": "Seccomp-BPF Filter Chains & Syscall Argument Masking",
+      "goal": "Seccomp-BPF Filter Chains & Syscall Argument Masking",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-seccomp-bpf-syscall-filter exits 0"
+      ],
+      "depends_on": [
+        "rbos-1678"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1680",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-blk-multiqueue",
+      "title": "Virtio-Blk Multi-Queue Request Queues & CPU-Affine Dispatch",
+      "goal": "Virtio-Blk Multi-Queue Request Queues & CPU-Affine Dispatch",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-multiqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-1679"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1681",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-xhci-usb-transfer-ring",
+      "title": "xHCI Host Controller Rings, TRBs & Port Enumeration",
+      "goal": "xHCI Host Controller Rings, TRBs & Port Enumeration",
+      "accept": [
+        "ops-core/verify.sh x86-driver-xhci-usb-transfer-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-1680"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1682",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-overlayfs-merge-directory",
+      "title": "OverlayFS Lower/Upper Merge, Whiteouts & Copy-Up",
+      "goal": "OverlayFS Lower/Upper Merge, Whiteouts & Copy-Up",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-overlayfs-merge-directory exits 0"
+      ],
+      "depends_on": [
+        "rbos-1681"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1683",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-fuse-userspace-filesystem",
+      "title": "FUSE Character Device, Request Queue & Daemon Round-Trip",
+      "goal": "FUSE Character Device, Request Queue & Daemon Round-Trip",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fuse-userspace-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-1682"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1684",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-tmpfs-shrinker-reclaim",
+      "title": "Tmpfs Shrinker, Swap-Backed Pages & Memory Pressure Reclaim",
+      "goal": "Tmpfs Shrinker, Swap-Backed Pages & Memory Pressure Reclaim",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-tmpfs-shrinker-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-1683"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1685",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-coreutils-find-xargs",
+      "title": "Userland find(1) and xargs(1) with Expression Parser",
+      "goal": "Userland find(1) and xargs(1) with Expression Parser",
+      "accept": [
+        "ops-core/verify.sh x86-userland-coreutils-find-xargs exits 0"
+      ],
+      "depends_on": [
+        "rbos-1684"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1686",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-qemu-virtio-blk-mq-harness",
+      "title": "QEMU Multi-Queue Virtio-Blk Boot & Throughput Harness",
+      "goal": "QEMU Multi-Queue Virtio-Blk Boot & Throughput Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-virtio-blk-mq-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1685"
       ],
       "status": "pending",
       "timeout_min": 120
