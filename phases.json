@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 1967,
+  "pending": 1994,
   "completed": 29,
   "phases": [
     {
@@ -32036,6 +32036,438 @@
       ],
       "depends_on": [
         "rbos-1995"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1997",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-mprotect-range-split",
+      "title": "VMM mprotect Range Splitting & Page Permission Update",
+      "goal": "VMM mprotect Range Splitting & Page Permission Update",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mprotect-range-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-1996"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1998",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-mm-buddy-coalesce-merge",
+      "title": "Buddy Allocator Coalescing & Order Statistics",
+      "goal": "Buddy Allocator Coalescing & Order Statistics",
+      "accept": [
+        "ops-core/verify.sh x86-mm-buddy-coalesce-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-1997"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1999",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-rng-entropy-pool",
+      "title": "VirtIO RNG Driver & Kernel Entropy Pool Feeding",
+      "goal": "VirtIO RNG Driver & Kernel Entropy Pool Feeding",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-rng-entropy-pool exits 0"
+      ],
+      "depends_on": [
+        "rbos-1998"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2000",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-vfs-tmpfs-fallocate-hole-punch",
+      "title": "tmpfs fallocate Hole Punch & Keep-Size Allocation",
+      "goal": "tmpfs fallocate Hole Punch & Keep-Size Allocation",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-tmpfs-fallocate-hole-punch exits 0"
+      ],
+      "depends_on": [
+        "rbos-1999"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2001",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-ext2-inode-block-prealloc",
+      "title": "ext2 Inode Block Preallocation & Delayed Free",
+      "goal": "ext2 Inode Block Preallocation & Delayed Free",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext2-inode-block-prealloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-2000"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2002",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-shell-pipeline-job-control",
+      "title": "Userland Shell Pipeline Execution & Job Control",
+      "goal": "Userland Shell Pipeline Execution & Job Control",
+      "accept": [
+        "ops-core/verify.sh x86-userland-shell-pipeline-job-control exits 0"
+      ],
+      "depends_on": [
+        "rbos-2001"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2003",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-syscall-musl-abiversion",
+      "title": "Userland Syscall ABI Version & Feature Negotiation",
+      "goal": "Userland Syscall ABI Version & Feature Negotiation",
+      "accept": [
+        "ops-core/verify.sh x86-userland-syscall-musl-abiversion exits 0"
+      ],
+      "depends_on": [
+        "rbos-2002"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2004",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-virtio-net-packet-harness",
+      "title": "QEMU VirtIO Net Packet Round-Trip Harness",
+      "goal": "QEMU VirtIO Net Packet Round-Trip Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-virtio-net-packet-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2003"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2005",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-sched-smp-affinity-migration",
+      "title": "SMP CPU Affinity Mask & Task Migration",
+      "goal": "SMP CPU Affinity Mask & Task Migration",
+      "accept": [
+        "ops-core/verify.sh x86-sched-smp-affinity-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-2004"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2006",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-io-uring-sqe-submit",
+      "title": "io_uring Submission Queue Entry Dispatcher",
+      "goal": "io_uring Submission Queue Entry Dispatcher",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-io-uring-sqe-submit exits 0"
+      ],
+      "depends_on": [
+        "rbos-2005"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2007",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-syscall-user-dispatch",
+      "title": "Syscall User Dispatch Selector Region and SIGSYS Trap Routing",
+      "goal": "Syscall User Dispatch Selector Region and SIGSYS Trap Routing",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-syscall-user-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-2006"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2008",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-mlock2-onfault-locking",
+      "title": "mlock2 MLOCK_ONFAULT VMA Locking and Fault-Time Population",
+      "goal": "mlock2 MLOCK_ONFAULT VMA Locking and Fault-Time Population",
+      "accept": [
+        "ops-core/verify.sh x86-mm-mlock2-onfault-locking exits 0"
+      ],
+      "depends_on": [
+        "rbos-2007"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2009",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-gpu-blob-resource",
+      "title": "VirtIO-GPU Blob Resources, UUID Mapping and Host-Visible Memory",
+      "goal": "VirtIO-GPU Blob Resources, UUID Mapping and Host-Visible Memory",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-gpu-blob-resource exits 0"
+      ],
+      "depends_on": [
+        "rbos-2008"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2010",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-nvme-zns-zone-append",
+      "title": "NVMe ZNS Zone Append and Zone State Machine Integration",
+      "goal": "NVMe ZNS Zone Append and Zone State Machine Integration",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-zns-zone-append exits 0"
+      ],
+      "depends_on": [
+        "rbos-2009"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2011",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-io-uring-poll-multishot",
+      "title": "io_uring Multishot Poll with Event Mask Updates",
+      "goal": "io_uring Multishot Poll with Event Mask Updates",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-io-uring-poll-multishot exits 0"
+      ],
+      "depends_on": [
+        "rbos-2010"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2012",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-ext4-orphan-list-recovery",
+      "title": "ext4 Orphan Inode List Persistence and Mount-Time Cleanup",
+      "goal": "ext4 Orphan Inode List Persistence and Mount-Time Cleanup",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext4-orphan-list-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-2011"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2013",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-coreutils-comm-join",
+      "title": "Coreutils comm and join Sorted Text Processing Utilities",
+      "goal": "Coreutils comm and join Sorted Text Processing Utilities",
+      "accept": [
+        "ops-core/verify.sh x86-userland-coreutils-comm-join exits 0"
+      ],
+      "depends_on": [
+        "rbos-2012"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2014",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-cron-at-scheduler",
+      "title": "Userland cron and at Job Scheduling Daemon",
+      "goal": "Userland cron and at Job Scheduling Daemon",
+      "accept": [
+        "ops-core/verify.sh x86-userland-cron-at-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-2013"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2015",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-syscall-user-dispatch-harness",
+      "title": "QEMU Boot Harness for Syscall User Dispatch Isolation",
+      "goal": "QEMU Boot Harness for Syscall User Dispatch Isolation",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-syscall-user-dispatch-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2014"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2016",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-virtio-gpu-blob-harness",
+      "title": "QEMU VirtIO-GPU Blob Resource Scanout Harness",
+      "goal": "QEMU VirtIO-GPU Blob Resource Scanout Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-virtio-gpu-blob-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2015"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2017",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-buddy-pcp-batch-drain",
+      "title": "Batch drain per-CPU page lists into buddy allocator orders",
+      "goal": "Batch drain per-CPU page lists into buddy allocator orders",
+      "accept": [
+        "ops-core/verify.sh x86-mm-buddy-pcp-batch-drain exits 0"
+      ],
+      "depends_on": [
+        "rbos-2016"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2018",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-virtio-balloon-page-reporting",
+      "title": "Virtio balloon free-page reporting and deflate queue",
+      "goal": "Virtio balloon free-page reporting and deflate queue",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-balloon-page-reporting exits 0"
+      ],
+      "depends_on": [
+        "rbos-2017"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2019",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-inotify-watch-descriptor",
+      "title": "Inotify watch descriptors with event masking and queues",
+      "goal": "Inotify watch descriptors with event masking and queues",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-inotify-watch-descriptor exits 0"
+      ],
+      "depends_on": [
+        "rbos-2018"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2020",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-coreutils-sort-merge",
+      "title": "Coreutils sort external merge and key field support",
+      "goal": "Coreutils sort external merge and key field support",
+      "accept": [
+        "ops-core/verify.sh x86-userland-coreutils-sort-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-2019"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2021",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-dynamic-linker-relro",
+      "title": "Dynamic linker RELRO and lazy binding hardening",
+      "goal": "Dynamic linker RELRO and lazy binding hardening",
+      "accept": [
+        "ops-core/verify.sh x86-userland-dynamic-linker-relro exits 0"
+      ],
+      "depends_on": [
+        "rbos-2020"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2022",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-signal-altstack-delivery",
+      "title": "Signal delivery on alternate stacks with sigaltstack state",
+      "goal": "Signal delivery on alternate stacks with sigaltstack state",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-signal-altstack-delivery exits 0"
+      ],
+      "depends_on": [
+        "rbos-2021"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2023",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-pci-msix-interrupt-routing",
+      "title": "PCI MSI-X table programming and interrupt affinity routing",
+      "goal": "PCI MSI-X table programming and interrupt affinity routing",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-msix-interrupt-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-2022"
       ],
       "status": "pending",
       "timeout_min": 120
