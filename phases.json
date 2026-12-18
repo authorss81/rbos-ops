@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 2157,
+  "pending": 2187,
   "completed": 29,
   "phases": [
     {
@@ -35076,6 +35076,486 @@
       ],
       "depends_on": [
         "rbos-2185"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2187",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-driver-virtio-net-tx-checksum-offload",
+      "title": "VirtIO-Net TX Checksum Offload Negotiation and Header Emulation",
+      "goal": "VirtIO-Net TX Checksum Offload Negotiation and Header Emulation",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-net-tx-checksum-offload exits 0"
+      ],
+      "depends_on": [
+        "rbos-2186"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2188",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-driver-virtio-iommu-passthrough",
+      "title": "VirtIO-IOMMU Passthrough Domain Attachment for DMA Devices",
+      "goal": "VirtIO-IOMMU Passthrough Domain Attachment for DMA Devices",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-iommu-passthrough exits 0"
+      ],
+      "depends_on": [
+        "rbos-2187"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2189",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-io-uring-buffer-select",
+      "title": "io_uring Buffer Selection Groups and Automatic Buffer Recycling",
+      "goal": "io_uring Buffer Selection Groups and Automatic Buffer Recycling",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-io-uring-buffer-select exits 0"
+      ],
+      "depends_on": [
+        "rbos-2188"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2190",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-sched-uclamp-frequency-request",
+      "title": "Scheduler Utilization Clamping and CPU Frequency Request Aggregation",
+      "goal": "Scheduler Utilization Clamping and CPU Frequency Request Aggregation",
+      "accept": [
+        "ops-core/verify.sh x86-sched-uclamp-frequency-request exits 0"
+      ],
+      "depends_on": [
+        "rbos-2189"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2191",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-fanotify-mark-filesystem",
+      "title": "fanotify FAN_MARK_FILESYSTEM Marks and Mount-Wide Event Delivery",
+      "goal": "fanotify FAN_MARK_FILESYSTEM Marks and Mount-Wide Event Delivery",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fanotify-mark-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-2190"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2192",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-lease-dnotify-break",
+      "title": "File Lease Break Notification and Blocking Open/Truncate Coordination",
+      "goal": "File Lease Break Notification and Blocking Open/Truncate Coordination",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-lease-dnotify-break exits 0"
+      ],
+      "depends_on": [
+        "rbos-2191"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2193",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-ip-route-link-utility",
+      "title": "Minimal ip Utility for Link, Address, and Route Netlink Management",
+      "goal": "Minimal ip Utility for Link, Address, and Route Netlink Management",
+      "accept": [
+        "ops-core/verify.sh x86-userland-ip-route-link-utility exits 0"
+      ],
+      "depends_on": [
+        "rbos-2192"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2194",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-sysctl-utility",
+      "title": "sysctl Utility for Dotted procfs/sysfs Key Read and Write",
+      "goal": "sysctl Utility for Dotted procfs/sysfs Key Read and Write",
+      "accept": [
+        "ops-core/verify.sh x86-userland-sysctl-utility exits 0"
+      ],
+      "depends_on": [
+        "rbos-2193"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2195",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-virtio-net-rx-checksum-harness",
+      "title": "QEMU VirtIO-Net RX Checksum Offload End-to-End Harness",
+      "goal": "QEMU VirtIO-Net RX Checksum Offload End-to-End Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-virtio-net-rx-checksum-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2194"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2196",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-sysctl-ip-route-harness",
+      "title": "QEMU Combined sysctl and ip Route Configuration Harness",
+      "goal": "QEMU Combined sysctl and ip Route Configuration Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-sysctl-ip-route-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2195"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2197",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-reboot-syscall",
+      "title": "x86 Kernel: reboot(2) Command Dispatch and ACPI Reset/Shutdown",
+      "goal": "x86 Kernel: reboot(2) Command Dispatch and ACPI Reset/Shutdown",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-reboot-syscall exits 0"
+      ],
+      "depends_on": [
+        "rbos-2196"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2198",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-page-table-deferred-free",
+      "title": "x86 MM: Epoch-Deferred Page-Table Page Reclamation",
+      "goal": "x86 MM: Epoch-Deferred Page-Table Page Reclamation",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-deferred-free exits 0"
+      ],
+      "depends_on": [
+        "rbos-2197"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2199",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-kcmp-syscall",
+      "title": "x86 Kernel: kcmp(2) Kernel Object Comparison",
+      "goal": "x86 Kernel: kcmp(2) Kernel Object Comparison",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-kcmp-syscall exits 0"
+      ],
+      "depends_on": [
+        "rbos-2198"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2200",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-process-vm-access",
+      "title": "x86 Kernel: process_vm_readv/process_vm_writev Cross-Process Transfers",
+      "goal": "x86 Kernel: process_vm_readv/process_vm_writev Cross-Process Transfers",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-process-vm-access exits 0"
+      ],
+      "depends_on": [
+        "rbos-2199"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2201",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-driver-acpi-power-button-lid",
+      "title": "x86 Driver: ACPI Power Button and Lid Switch Event Handling",
+      "goal": "x86 Driver: ACPI Power Button and Lid Switch Event Handling",
+      "accept": [
+        "ops-core/verify.sh x86-driver-acpi-power-button-lid exits 0"
+      ],
+      "depends_on": [
+        "rbos-2200"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2202",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-net-gso-offload",
+      "title": "x86 Driver: VirtIO-Net GSO/TSO Transmit Offload",
+      "goal": "x86 Driver: VirtIO-Net GSO/TSO Transmit Offload",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-net-gso-offload exits 0"
+      ],
+      "depends_on": [
+        "rbos-2201"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2203",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-fsnotify-event-coalesce",
+      "title": "x86 VFS: Generic fsnotify Event Coalescing and Overflow Accounting",
+      "goal": "x86 VFS: Generic fsnotify Event Coalescing and Overflow Accounting",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fsnotify-event-coalesce exits 0"
+      ],
+      "depends_on": [
+        "rbos-2202"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2204",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-fallocate-collapse-insert-range",
+      "title": "x86 VFS: fallocate FALLOC_FL_COLLAPSE_RANGE and INSERT_RANGE",
+      "goal": "x86 VFS: fallocate FALLOC_FL_COLLAPSE_RANGE and INSERT_RANGE",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fallocate-collapse-insert-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-2203"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2205",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-fincore-page-cache-utility",
+      "title": "x86 Userland: fincore Page-Cache Residency Utility",
+      "goal": "x86 Userland: fincore Page-Cache Residency Utility",
+      "accept": [
+        "ops-core/verify.sh x86-userland-fincore-page-cache-utility exits 0"
+      ],
+      "depends_on": [
+        "rbos-2204"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2206",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-kcmp-process-vm-harness",
+      "title": "x86 QEMU: kcmp and process_vm_readv/writev Integration Harness",
+      "goal": "x86 QEMU: kcmp and process_vm_readv/writev Integration Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-kcmp-process-vm-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2205"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2207",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-driver-virtio-net-rx-dispatch",
+      "title": "Poll virtio-net RX queue and dispatch frames into kernel network stack",
+      "goal": "Poll virtio-net RX queue and dispatch frames into kernel network stack",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-net-rx-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-2206"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2208",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vfs-socket-file-descriptor",
+      "title": "Expose kernel TCP and UDP sockets through VFS file descriptors",
+      "goal": "Expose kernel TCP and UDP sockets through VFS file descriptors",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-socket-file-descriptor exits 0"
+      ],
+      "depends_on": [
+        "rbos-2207"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2209",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vfs-proc-net-socket-table",
+      "title": "Add /proc/net endpoint tables for active network sockets",
+      "goal": "Add /proc/net endpoint tables for active network sockets",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-proc-net-socket-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-2208"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2210",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-driver-ps2-mouse-input-node",
+      "title": "Publish PS/2 mouse events through /dev/input/mice with blocking reads",
+      "goal": "Publish PS/2 mouse events through /dev/input/mice with blocking reads",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ps2-mouse-input-node exits 0"
+      ],
+      "depends_on": [
+        "rbos-2209"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2211",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vfs-eventfd-poll-edge-wakeups",
+      "title": "Add edge-triggered and semaphore-aware poll wakeups for eventfd",
+      "goal": "Add edge-triggered and semaphore-aware poll wakeups for eventfd",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-eventfd-poll-edge-wakeups exits 0"
+      ],
+      "depends_on": [
+        "rbos-2210"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2212",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-netcat-udp-relay",
+      "title": "Add UDP relay and listening modes to the userland netcat utility",
+      "goal": "Add UDP relay and listening modes to the userland netcat utility",
+      "accept": [
+        "ops-core/verify.sh x86-userland-netcat-udp-relay exits 0"
+      ],
+      "depends_on": [
+        "rbos-2211"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2213",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-wget-http-get",
+      "title": "Add a minimal HTTP/1.0 GET client for userland",
+      "goal": "Add a minimal HTTP/1.0 GET client for userland",
+      "accept": [
+        "ops-core/verify.sh x86-userland-wget-http-get exits 0"
+      ],
+      "depends_on": [
+        "rbos-2212"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2214",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-netstat-socket-listing",
+      "title": "Add a netstat-compatible utility that reads /proc/net socket tables",
+      "goal": "Add a netstat-compatible utility that reads /proc/net socket tables",
+      "accept": [
+        "ops-core/verify.sh x86-userland-netstat-socket-listing exits 0"
+      ],
+      "depends_on": [
+        "rbos-2213"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2215",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-virtio-net-rx-dispatch-harness",
+      "title": "Add QEMU harness validating virtio-net RX dispatch and socket delivery",
+      "goal": "Add QEMU harness validating virtio-net RX dispatch and socket delivery",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-virtio-net-rx-dispatch-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2214"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2216",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-ps2-mouse-input-harness",
+      "title": "Add QEMU harness exercising PS/2 mouse events and /dev/input reads",
+      "goal": "Add QEMU harness exercising PS/2 mouse events and /dev/input reads",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-ps2-mouse-input-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2215"
       ],
       "status": "pending",
       "timeout_min": 120
