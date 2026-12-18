@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 2852,
+  "pending": 2878,
   "completed": 29,
   "phases": [
     {
@@ -46196,6 +46196,422 @@
       ],
       "depends_on": [
         "rbos-2880"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2882",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-apic-iocr-mask",
+      "title": "APIC IO-APIC redirection entry masking and EOI routing",
+      "goal": "APIC IO-APIC redirection entry masking and EOI routing",
+      "accept": [
+        "ops-core/verify.sh x86-apic-iocr-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-2881"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2883",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-page-table-batch-free",
+      "title": "MM: batched page-table teardown and deferred TLB-safe freeing",
+      "goal": "MM: batched page-table teardown and deferred TLB-safe freeing",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-batch-free exits 0"
+      ],
+      "depends_on": [
+        "rbos-2882"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2884",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-sched-idle-governor",
+      "title": "Scheduler idle loop with tickless idle and governor hooks",
+      "goal": "Scheduler idle loop with tickless idle and governor hooks",
+      "accept": [
+        "ops-core/verify.sh x86-sched-idle-governor exits 0"
+      ],
+      "depends_on": [
+        "rbos-2883"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2885",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-virtio-blk-writeback-cache",
+      "title": "Virtio-blk writeback cache flush and FUA barrier support",
+      "goal": "Virtio-blk writeback cache flush and FUA barrier support",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-writeback-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-2884"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2886",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-openat2-resolve-flags",
+      "title": "VFS: openat2 RESOLVE_BENEATH/IN_ROOT/NO_SYMLINKS enforcement",
+      "goal": "VFS: openat2 RESOLVE_BENEATH/IN_ROOT/NO_SYMLINKS enforcement",
+      "accept": [
+        "ops-core/verify.sh vfs-openat2-resolve-flags exits 0"
+      ],
+      "depends_on": [
+        "rbos-2885"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2887",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-irq-threaded-handlers",
+      "title": "IRQ: threaded interrupt handlers and primary/secondary split",
+      "goal": "IRQ: threaded interrupt handlers and primary/secondary split",
+      "accept": [
+        "ops-core/verify.sh x86-irq-threaded-handlers exits 0"
+      ],
+      "depends_on": [
+        "rbos-2886"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2888",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-shmem-swapout",
+      "title": "MM: shmem page swap-out and swap-in with swap cache",
+      "goal": "MM: shmem page swap-out and swap-in with swap cache",
+      "accept": [
+        "ops-core/verify.sh x86-mm-shmem-swapout exits 0"
+      ],
+      "depends_on": [
+        "rbos-2887"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2889",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-virtio-blk-io-uring-harness",
+      "title": "QEMU x86-64 harness with virtio-blk and io_uring smoke workload",
+      "goal": "QEMU x86-64 harness with virtio-blk and io_uring smoke workload",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-virtio-blk-io-uring-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2888"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2890",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-smp-ipi-call-function",
+      "title": "SMP Generic IPI Call-Function Broadcast and Completion Wait",
+      "goal": "SMP Generic IPI Call-Function Broadcast and Completion Wait",
+      "accept": [
+        "ops-core/verify.sh x86-smp-ipi-call-function exits 0"
+      ],
+      "depends_on": [
+        "rbos-2889"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2891",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-schedstat-run-delay",
+      "title": "Scheduler Run-Delay and Run-Time Accounting with /proc/schedstat",
+      "goal": "Scheduler Run-Delay and Run-Time Accounting with /proc/schedstat",
+      "accept": [
+        "ops-core/verify.sh x86-sched-schedstat-run-delay exits 0"
+      ],
+      "depends_on": [
+        "rbos-2890"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2892",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-blk-poll-queues",
+      "title": "VirtIO-Blk Polled Queue Mode with Busy-Poll Completion",
+      "goal": "VirtIO-Blk Polled Queue Mode with Busy-Poll Completion",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-poll-queues exits 0"
+      ],
+      "depends_on": [
+        "rbos-2891"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2893",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-input-mt-touch",
+      "title": "VirtIO-Input Multitouch Slot Tracking and EV_ABS Event Delivery",
+      "goal": "VirtIO-Input Multitouch Slot Tracking and EV_ABS Event Delivery",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-input-mt-touch exits 0"
+      ],
+      "depends_on": [
+        "rbos-2892"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2894",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-statmount-mountinfo",
+      "title": "statmount and listmount Syscalls with Mount Namespace Enumeration",
+      "goal": "statmount and listmount Syscalls with Mount Namespace Enumeration",
+      "accept": [
+        "ops-core/verify.sh vfs-statmount-mountinfo exits 0"
+      ],
+      "depends_on": [
+        "rbos-2893"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2895",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-io-uring-fsync-fallocate",
+      "title": "io_uring FSYNC, FALLOCATE, and FADVISE Request Operations",
+      "goal": "io_uring FSYNC, FALLOCATE, and FADVISE Request Operations",
+      "accept": [
+        "ops-core/verify.sh vfs-io-uring-fsync-fallocate exits 0"
+      ],
+      "depends_on": [
+        "rbos-2894"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2896",
+      "tier": 2,
+      "layer": 6,
+      "component": "ul-libc-pthread-spin-adaptive",
+      "title": "Adaptive Pthread Spinlocks with Backoff and Futex Fallback",
+      "goal": "Adaptive Pthread Spinlocks with Backoff and Futex Fallback",
+      "accept": [
+        "ops-core/verify.sh ul-libc-pthread-spin-adaptive exits 0"
+      ],
+      "depends_on": [
+        "rbos-2895"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2897",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-mm-syscall-conformance",
+      "title": "QEMU x86-64 Memory-Syscall Conformance Harness",
+      "goal": "QEMU x86-64 Memory-Syscall Conformance Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-mm-syscall-conformance exits 0"
+      ],
+      "depends_on": [
+        "rbos-2896"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2898",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-thp-deferred-split",
+      "title": "MM: Deferred Split of Anonymous THP Under mprotect/munmap",
+      "goal": "MM: Deferred Split of Anonymous THP Under mprotect/munmap",
+      "accept": [
+        "ops-core/verify.sh x86-mm-thp-deferred-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-2897"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2899",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-irq-ioapic-vector-alloc",
+      "title": "IRQ: IO-APIC RTE Programming with Dynamic Vector Allocation",
+      "goal": "IRQ: IO-APIC RTE Programming with Dynamic Vector Allocation",
+      "accept": [
+        "ops-core/verify.sh x86-irq-ioapic-vector-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-2898"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2900",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-page-owner-stack-trace",
+      "title": "MM: Page Owner Tracking with Stack Depot Backtraces",
+      "goal": "MM: Page Owner Tracking with Stack Depot Backtraces",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-owner-stack-trace exits 0"
+      ],
+      "depends_on": [
+        "rbos-2899"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2901",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-nvme-admin-identify-namespace",
+      "title": "NVMe: Admin Identify Namespace and Controller Queue Setup",
+      "goal": "NVMe: Admin Identify Namespace and Controller Queue Setup",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-admin-identify-namespace exits 0"
+      ],
+      "depends_on": [
+        "rbos-2900"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2902",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-fs-dax-window",
+      "title": "Virtio-FS: DAX Window Mapping and Cache Mode Negotiation",
+      "goal": "Virtio-FS: DAX Window Mapping and Cache Mode Negotiation",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-fs-dax-window exits 0"
+      ],
+      "depends_on": [
+        "rbos-2901"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2903",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fsverity-merkle-tree",
+      "title": "VFS: fs-verity Merkle Tree Build and Verification",
+      "goal": "VFS: fs-verity Merkle Tree Build and Verification",
+      "accept": [
+        "ops-core/verify.sh vfs-fsverity-merkle-tree exits 0"
+      ],
+      "depends_on": [
+        "rbos-2902"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2904",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-open-by-handle-exportfs",
+      "title": "VFS: exportfs File Handles with open_by_handle_at",
+      "goal": "VFS: exportfs File Handles with open_by_handle_at",
+      "accept": [
+        "ops-core/verify.sh vfs-open-by-handle-exportfs exits 0"
+      ],
+      "depends_on": [
+        "rbos-2903"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2905",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-io-uring-provide-buffers",
+      "title": "io_uring: Provided Buffer Ring Selection and Recycling",
+      "goal": "io_uring: Provided Buffer Ring Selection and Recycling",
+      "accept": [
+        "ops-core/verify.sh vfs-io-uring-provide-buffers exits 0"
+      ],
+      "depends_on": [
+        "rbos-2904"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2906",
+      "tier": 1,
+      "layer": 6,
+      "component": "ul-libc-aio-io-submit",
+      "title": "Userland: POSIX AIO Submit/Complete with SIGEV Notification",
+      "goal": "Userland: POSIX AIO Submit/Complete with SIGEV Notification",
+      "accept": [
+        "ops-core/verify.sh ul-libc-aio-io-submit exits 0"
+      ],
+      "depends_on": [
+        "rbos-2905"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2907",
+      "tier": 2,
+      "layer": 1,
+      "component": "qemu-x86-64-virtio-9p-share-harness",
+      "title": "QEMU x86-64 virtio-9p Host Share Boot Harness",
+      "goal": "QEMU x86-64 virtio-9p Host Share Boot Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-virtio-9p-share-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2906"
       ],
       "status": "pending",
       "timeout_min": 120
