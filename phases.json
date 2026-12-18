@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 1323,
+  "pending": 1353,
   "completed": 29,
   "phases": [
     {
@@ -21732,6 +21732,486 @@
       ],
       "depends_on": [
         "rbos-1351"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1353",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-kallsyms-symbol-table",
+      "title": "Kallsyms Symbol Table and Runtime Address Lookup",
+      "goal": "Kallsyms Symbol Table and Runtime Address Lookup",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-kallsyms-symbol-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-1352"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1354",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-scatterlist-dma-mapping",
+      "title": "Scatterlist DMA Mapping and Unmapping API",
+      "goal": "Scatterlist DMA Mapping and Unmapping API",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-scatterlist-dma-mapping exits 0"
+      ],
+      "depends_on": [
+        "rbos-1353"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1355",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-kernel-clone3-extended-args",
+      "title": "clone3 Syscall with Extensible clone_args",
+      "goal": "clone3 Syscall with Extensible clone_args",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-clone3-extended-args exits 0"
+      ],
+      "depends_on": [
+        "rbos-1354"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1356",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-driver-pci-sriov-vf-assignment",
+      "title": "PCIe SR-IOV Virtual Function Enablement and Assignment",
+      "goal": "PCIe SR-IOV Virtual Function Enablement and Assignment",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-sriov-vf-assignment exits 0"
+      ],
+      "depends_on": [
+        "rbos-1355"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1357",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-driver-pci-aer-error-recovery",
+      "title": "PCIe AER Detection and Function-Level Recovery",
+      "goal": "PCIe AER Detection and Function-Level Recovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-aer-error-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-1356"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1358",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-dm-verity-integrity-target",
+      "title": "Device-Mapper dm-verity Read-Only Integrity Target",
+      "goal": "Device-Mapper dm-verity Read-Only Integrity Target",
+      "accept": [
+        "ops-core/verify.sh x86-driver-dm-verity-integrity-target exits 0"
+      ],
+      "depends_on": [
+        "rbos-1357"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1359",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-ufs2-readonly-filesystem",
+      "title": "Read-Only UFS2 Filesystem Driver",
+      "goal": "Read-Only UFS2 Filesystem Driver",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ufs2-readonly-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-1358"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1360",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-project-quota-accounting",
+      "title": "VFS Project Quota Accounting and Enforcement",
+      "goal": "VFS Project Quota Accounting and Enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-project-quota-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-1359"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1361",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-dbus-broker-activation",
+      "title": "Userspace D-Bus Broker and Service Activation",
+      "goal": "Userspace D-Bus Broker and Service Activation",
+      "accept": [
+        "ops-core/verify.sh x86-userland-dbus-broker-activation exits 0"
+      ],
+      "depends_on": [
+        "rbos-1360"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1362",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-verity-ufs2-boot-harness",
+      "title": "QEMU dm-verity and UFS2 Boot Integration Harness",
+      "goal": "QEMU dm-verity and UFS2 Boot Integration Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-verity-ufs2-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1361"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1363",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-preempt-rt-priority-ceiling",
+      "title": "PREEMPT_RT priority ceiling protocol for kernel mutexes",
+      "goal": "PREEMPT_RT priority ceiling protocol for kernel mutexes",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-preempt-rt-priority-ceiling exits 0"
+      ],
+      "depends_on": [
+        "rbos-1362"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1364",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-buddy-percpu-pcp-lists",
+      "title": "Per-CPU page allocator fast-path lists over buddy allocator",
+      "goal": "Per-CPU page allocator fast-path lists over buddy allocator",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-buddy-percpu-pcp-lists exits 0"
+      ],
+      "depends_on": [
+        "rbos-1363"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1365",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-pci-pm-d3hot-transition",
+      "title": "PCIe D3hot power-state transition and wake recovery",
+      "goal": "PCIe D3hot power-state transition and wake recovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-pm-d3hot-transition exits 0"
+      ],
+      "depends_on": [
+        "rbos-1364"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1366",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-driver-nvme-flush-write-cache",
+      "title": "NVMe flush and volatile write-cache control",
+      "goal": "NVMe flush and volatile write-cache control",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-flush-write-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-1365"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1367",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-tmpfs-security-labels",
+      "title": "Security labels and LSM xattrs on tmpfs inodes",
+      "goal": "Security labels and LSM xattrs on tmpfs inodes",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-tmpfs-security-labels exits 0"
+      ],
+      "depends_on": [
+        "rbos-1366"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1368",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-vfs-procfs-writable-sysctl",
+      "title": "Writable procfs sysctl handlers with permissions",
+      "goal": "Writable procfs sysctl handlers with permissions",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-procfs-writable-sysctl exits 0"
+      ],
+      "depends_on": [
+        "rbos-1367"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1369",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-posix-shell-builtin-math",
+      "title": "POSIX shell arithmetic expansion and builtin math",
+      "goal": "POSIX shell arithmetic expansion and builtin math",
+      "accept": [
+        "ops-core/verify.sh x86-userland-posix-shell-builtin-math exits 0"
+      ],
+      "depends_on": [
+        "rbos-1368"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1370",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-getent-nss-hosts",
+      "title": "NSS hosts lookup and getent utility",
+      "goal": "NSS hosts lookup and getent utility",
+      "accept": [
+        "ops-core/verify.sh x86-userland-getent-nss-hosts exits 0"
+      ],
+      "depends_on": [
+        "rbos-1369"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1371",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-qemu-seabios-pxe-netboot-harness",
+      "title": "QEMU SeaBIOS PXE network boot harness",
+      "goal": "QEMU SeaBIOS PXE network boot harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-seabios-pxe-netboot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1370"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1372",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-time-namespace-offset",
+      "title": "Time namespace monotonic and boottime offsets",
+      "goal": "Time namespace monotonic and boottime offsets",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-time-namespace-offset exits 0"
+      ],
+      "depends_on": [
+        "rbos-1371"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1373",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-pci-pm-d3hot-harness",
+      "title": "QEMU PCI D3hot power-management harness",
+      "goal": "QEMU PCI D3hot power-management harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-pci-pm-d3hot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1372"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1374",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-ldt-segment-emulation",
+      "title": "LDT Segment Descriptor Emulation and Ring-3 TLS Support",
+      "goal": "LDT Segment Descriptor Emulation and Ring-3 TLS Support",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-ldt-segment-emulation exits 0"
+      ],
+      "depends_on": [
+        "rbos-1373"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1375",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-rmap-reverse-mapping",
+      "title": "Reverse Mapping for Anonymous, File, and Shared VMAs",
+      "goal": "Reverse Mapping for Anonymous, File, and Shared VMAs",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-rmap-reverse-mapping exits 0"
+      ],
+      "depends_on": [
+        "rbos-1374"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1376",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-memory-compaction-migration",
+      "title": "Page Migration and Memory Compaction for Contiguous Allocations",
+      "goal": "Page Migration and Memory Compaction for Contiguous Allocations",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-memory-compaction-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-1375"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1377",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-kernel-threaded-irq-affinity",
+      "title": "Threaded IRQ Handlers with Per-IRQ CPU Affinity",
+      "goal": "Threaded IRQ Handlers with Per-IRQ CPU Affinity",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-threaded-irq-affinity exits 0"
+      ],
+      "depends_on": [
+        "rbos-1376"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1378",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-driver-pvpanic-event-device",
+      "title": "QEMU pvpanic Event Device and Crash Notification Driver",
+      "goal": "QEMU pvpanic Event Device and Crash Notification Driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pvpanic-event-device exits 0"
+      ],
+      "depends_on": [
+        "rbos-1377"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1379",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-vfs-minix3-filesystem",
+      "title": "Read-Write Minix3 Filesystem Driver",
+      "goal": "Read-Write Minix3 Filesystem Driver",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-minix3-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-1378"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1380",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-dnotify-directory-events",
+      "title": "Legacy dnotify Directory Change Watchers",
+      "goal": "Legacy dnotify Directory Change Watchers",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-dnotify-directory-events exits 0"
+      ],
+      "depends_on": [
+        "rbos-1379"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1381",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-ntp-client-daemon",
+      "title": "SNTP/NTP Client Daemon with Clock Discipline",
+      "goal": "SNTP/NTP Client Daemon with Clock Discipline",
+      "accept": [
+        "ops-core/verify.sh x86-userland-ntp-client-daemon exits 0"
+      ],
+      "depends_on": [
+        "rbos-1380"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1382",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-pvpanic-crash-harness",
+      "title": "QEMU pvpanic Crash Notification and Recovery Test Harness",
+      "goal": "QEMU pvpanic Crash Notification and Recovery Test Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-pvpanic-crash-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1381"
       ],
       "status": "pending",
       "timeout_min": 120
