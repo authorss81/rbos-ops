@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 2570,
+  "pending": 2599,
   "completed": 29,
   "phases": [
     {
@@ -41684,6 +41684,470 @@
       ],
       "depends_on": [
         "rbos-2598"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2600",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-buddy-allocator-zone-split",
+      "title": "Buddy Allocator: Zone Split/Merge and Order-N Free Lists",
+      "goal": "Buddy Allocator: Zone Split/Merge and Order-N Free Lists",
+      "accept": [
+        "ops-core/verify.sh x86-mm-buddy-allocator-zone-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-2599"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2601",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-smp-ap-bootstrap-startup-ipi",
+      "title": "SMP AP Bootstrap: INIT-SIPI Sequence and Per-CPU GDT/IDT Bringup",
+      "goal": "SMP AP Bootstrap: INIT-SIPI Sequence and Per-CPU GDT/IDT Bringup",
+      "accept": [
+        "ops-core/verify.sh x86-smp-ap-bootstrap-startup-ipi exits 0"
+      ],
+      "depends_on": [
+        "rbos-2600"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2602",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-msi-x-vector-table-alloc",
+      "title": "MSI-X Vector Table Allocation and Per-Vector Masking",
+      "goal": "MSI-X Vector Table Allocation and Per-Vector Masking",
+      "accept": [
+        "ops-core/verify.sh x86-msi-x-vector-table-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-2601"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2603",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-scsi-request-queue-tag",
+      "title": "Virtio-SCSI Request Queue with Command Tagging and Sense Handling",
+      "goal": "Virtio-SCSI Request Queue with Command Tagging and Sense Handling",
+      "accept": [
+        "ops-core/verify.sh virtio-scsi-request-queue-tag exits 0"
+      ],
+      "depends_on": [
+        "rbos-2602"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2604",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-ext2-block-bitmap-alloc",
+      "title": "Ext2 Block Bitmap Allocation and Free with Group Prefetch",
+      "goal": "Ext2 Block Bitmap Allocation and Free with Group Prefetch",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-block-bitmap-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-2603"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2605",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-dcache-shrinker-lru-reclaim",
+      "title": "Dentry/Inode LRU Shrinker with Reference-Aware Reclaim",
+      "goal": "Dentry/Inode LRU Shrinker with Reference-Aware Reclaim",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-shrinker-lru-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-2604"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2606",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-io-uring-fixed-file-register",
+      "title": "io_uring Fixed File Table Registration and IOSQE_FIXED_FILE",
+      "goal": "io_uring Fixed File Table Registration and IOSQE_FIXED_FILE",
+      "accept": [
+        "ops-core/verify.sh vfs-io-uring-fixed-file-register exits 0"
+      ],
+      "depends_on": [
+        "rbos-2605"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2607",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-posix-signal-delivery-ucontext",
+      "title": "POSIX Signal Delivery with sigaction, sigaltstack and ucontext",
+      "goal": "POSIX Signal Delivery with sigaction, sigaltstack and ucontext",
+      "accept": [
+        "ops-core/verify.sh userland-posix-signal-delivery-ucontext exits 0"
+      ],
+      "depends_on": [
+        "rbos-2606"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2608",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-dynamic-linker-reloc-got-plt",
+      "title": "ELF Dynamic Linker: GOT/PLT Relocations and Lazy Binding",
+      "goal": "ELF Dynamic Linker: GOT/PLT Relocations and Lazy Binding",
+      "accept": [
+        "ops-core/verify.sh userland-dynamic-linker-reloc-got-plt exits 0"
+      ],
+      "depends_on": [
+        "rbos-2607"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2609",
+      "tier": 2,
+      "layer": 1,
+      "component": "qemu-x86-64-ovmf-uefi-boot-shim",
+      "title": "OVMF/UEFI Boot Path: PE Entry, Boot Services Handoff to Kernel",
+      "goal": "OVMF/UEFI Boot Path: PE Entry, Boot Services Handoff to Kernel",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-ovmf-uefi-boot-shim exits 0"
+      ],
+      "depends_on": [
+        "rbos-2608"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2610",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-apic-ioapic-route-table",
+      "title": "IOAPIC redirection table programming with IRQ affinity",
+      "goal": "IOAPIC redirection table programming with IRQ affinity",
+      "accept": [
+        "ops-core/verify.sh x86-apic-ioapic-route-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-2609"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2611",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-hpet-timer-clocksource",
+      "title": "HPET clocksource and oneshot timer backend",
+      "goal": "HPET clocksource and oneshot timer backend",
+      "accept": [
+        "ops-core/verify.sh x86-hpet-timer-clocksource exits 0"
+      ],
+      "depends_on": [
+        "rbos-2610"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2612",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-pci-msi-capability-parse",
+      "title": "PCI MSI capability parsing and message programming",
+      "goal": "PCI MSI capability parsing and message programming",
+      "accept": [
+        "ops-core/verify.sh x86-pci-msi-capability-parse exits 0"
+      ],
+      "depends_on": [
+        "rbos-2611"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2613",
+      "tier": 1,
+      "layer": 3,
+      "component": "virtio-blk-request-descriptor-chain",
+      "title": "Virtio-blk multi-descriptor request chains",
+      "goal": "Virtio-blk multi-descriptor request chains",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-request-descriptor-chain exits 0"
+      ],
+      "depends_on": [
+        "rbos-2612"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2614",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-path-lookup-cache-negative",
+      "title": "VFS dentry cache with negative entry support",
+      "goal": "VFS dentry cache with negative entry support",
+      "accept": [
+        "ops-core/verify.sh vfs-path-lookup-cache-negative exits 0"
+      ],
+      "depends_on": [
+        "rbos-2613"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2615",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-ext2-inode-block-map-indirect",
+      "title": "ext2 triple-indirect block mapping and sparse files",
+      "goal": "ext2 triple-indirect block mapping and sparse files",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-inode-block-map-indirect exits 0"
+      ],
+      "depends_on": [
+        "rbos-2614"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2616",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-file-locking-flock",
+      "title": "Advisory flock and POSIX record locks",
+      "goal": "Advisory flock and POSIX record locks",
+      "accept": [
+        "ops-core/verify.sh vfs-file-locking-flock exits 0"
+      ],
+      "depends_on": [
+        "rbos-2615"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2617",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-posix-mmap-file-shared",
+      "title": "MAP_SHARED file-backed mmap with writeback",
+      "goal": "MAP_SHARED file-backed mmap with writeback",
+      "accept": [
+        "ops-core/verify.sh userland-posix-mmap-file-shared exits 0"
+      ],
+      "depends_on": [
+        "rbos-2616"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2618",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-x86-64-multiboot2-boot-path",
+      "title": "QEMU multiboot2 boot smoke-test harness",
+      "goal": "QEMU multiboot2 boot smoke-test harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-multiboot2-boot-path exits 0"
+      ],
+      "depends_on": [
+        "rbos-2617"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2619",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-zsmalloc-compaction",
+      "title": "Kernel zsmalloc slab compaction for compressed pages",
+      "goal": "Kernel zsmalloc slab compaction for compressed pages",
+      "accept": [
+        "ops-core/verify.sh x86-mm-zsmalloc-compaction exits 0"
+      ],
+      "depends_on": [
+        "rbos-2618"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2620",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-ksm-page-sharing",
+      "title": "Kernel same-page merging with stable and unstable trees",
+      "goal": "Kernel same-page merging with stable and unstable trees",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-ksm-page-sharing exits 0"
+      ],
+      "depends_on": [
+        "rbos-2619"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2621",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-smp-load-balance",
+      "title": "Symmetric multiprocessing scheduler load balancing",
+      "goal": "Symmetric multiprocessing scheduler load balancing",
+      "accept": [
+        "ops-core/verify.sh x86-sched-smp-load-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-2620"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2622",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-blk-mq-multiqueue",
+      "title": "Virtio-blk multi-queue request dispatch",
+      "goal": "Virtio-blk multi-queue request dispatch",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-mq-multiqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-2621"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2623",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-net-gso-tso-offload",
+      "title": "Virtio-net GSO/TSO segmentation offload",
+      "goal": "Virtio-net GSO/TSO segmentation offload",
+      "accept": [
+        "ops-core/verify.sh virtio-net-gso-tso-offload exits 0"
+      ],
+      "depends_on": [
+        "rbos-2622"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2624",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ext4-htree-dir-index",
+      "title": "Ext4 htree indexed directory lookup",
+      "goal": "Ext4 htree indexed directory lookup",
+      "accept": [
+        "ops-core/verify.sh vfs-ext4-htree-dir-index exits 0"
+      ],
+      "depends_on": [
+        "rbos-2623"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2625",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dax-direct-access",
+      "title": "DAX direct-access mappings for persistent memory",
+      "goal": "DAX direct-access mappings for persistent memory",
+      "accept": [
+        "ops-core/verify.sh vfs-dax-direct-access exits 0"
+      ],
+      "depends_on": [
+        "rbos-2624"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2626",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-elf-vdso-syscall",
+      "title": "vDSO fast syscall and clock access",
+      "goal": "vDSO fast syscall and clock access",
+      "accept": [
+        "ops-core/verify.sh userland-elf-vdso-syscall exits 0"
+      ],
+      "depends_on": [
+        "rbos-2625"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2627",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-posix-epoll-event-loop",
+      "title": "POSIX epoll scalable I/O event loop",
+      "goal": "POSIX epoll scalable I/O event loop",
+      "accept": [
+        "ops-core/verify.sh userland-posix-epoll-event-loop exits 0"
+      ],
+      "depends_on": [
+        "rbos-2626"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2628",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-virtio-blk-boot-disk",
+      "title": "QEMU harness: virtio-blk boot disk image and root mount",
+      "goal": "QEMU harness: virtio-blk boot disk image and root mount",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-virtio-blk-boot-disk exits 0"
+      ],
+      "depends_on": [
+        "rbos-2627"
       ],
       "status": "pending",
       "timeout_min": 120
