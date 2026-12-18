@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 1463,
+  "pending": 1490,
   "completed": 29,
   "phases": [
     {
@@ -23972,6 +23972,438 @@
       ],
       "depends_on": [
         "rbos-1491"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1493",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-hw-breakpoint-debugregs",
+      "title": "x86-64 Hardware Breakpoints and Per-Task Debug Registers",
+      "goal": "x86-64 Hardware Breakpoints and Per-Task Debug Registers",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-hw-breakpoint-debugregs exits 0"
+      ],
+      "depends_on": [
+        "rbos-1492"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1494",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-driver-intel-iommu-dmar",
+      "title": "Intel VT-d IOMMU DMAR Parsing and DMA Remapping",
+      "goal": "Intel VT-d IOMMU DMAR Parsing and DMA Remapping",
+      "accept": [
+        "ops-core/verify.sh x86-driver-intel-iommu-dmar exits 0"
+      ],
+      "depends_on": [
+        "rbos-1493"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1495",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-kfence-sampled-guard",
+      "title": "KFENCE-Style Sampled Allocation Guard Pool",
+      "goal": "KFENCE-Style Sampled Allocation Guard Pool",
+      "accept": [
+        "ops-core/verify.sh x86-mm-kfence-sampled-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-1494"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1496",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-sched-deadline-edf",
+      "title": "SCHED_DEADLINE EDF Scheduler Class with CBS Admission",
+      "goal": "SCHED_DEADLINE EDF Scheduler Class with CBS Admission",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-sched-deadline-edf exits 0"
+      ],
+      "depends_on": [
+        "rbos-1495"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1497",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-futex-waitv-syscall",
+      "title": "futex_waitv Multi-Waiter Syscall and Wake Semantics",
+      "goal": "futex_waitv Multi-Waiter Syscall and Wake Semantics",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-futex-waitv-syscall exits 0"
+      ],
+      "depends_on": [
+        "rbos-1496"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1498",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-usb-audio-iso-pcm",
+      "title": "USB Audio Class Isochronous PCM Streaming Driver",
+      "goal": "USB Audio Class Isochronous PCM Streaming Driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-usb-audio-iso-pcm exits 0"
+      ],
+      "depends_on": [
+        "rbos-1497"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1499",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-pcie-sriov-vf",
+      "title": "PCIe SR-IOV Virtual Function Enumeration and Control",
+      "goal": "PCIe SR-IOV Virtual Function Enumeration and Control",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pcie-sriov-vf exits 0"
+      ],
+      "depends_on": [
+        "rbos-1498"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1500",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-efivarfs-uefi-vars",
+      "title": "efivarfs Filesystem for UEFI Runtime Variables",
+      "goal": "efivarfs Filesystem for UEFI Runtime Variables",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-efivarfs-uefi-vars exits 0"
+      ],
+      "depends_on": [
+        "rbos-1499"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1501",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-gzip-deflate-utility",
+      "title": "Userland gzip/DEFLATE Compression and Decompression Utility",
+      "goal": "Userland gzip/DEFLATE Compression and Decompression Utility",
+      "accept": [
+        "ops-core/verify.sh x86-userland-gzip-deflate-utility exits 0"
+      ],
+      "depends_on": [
+        "rbos-1500"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1502",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-efivarfs-nvram-harness",
+      "title": "QEMU OVMF NVRAM and efivarfs End-to-End Boot Harness",
+      "goal": "QEMU OVMF NVRAM and efivarfs End-to-End Boot Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-efivarfs-nvram-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1501"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1503",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-preempt-rt-latency",
+      "title": "Bounded-latency kernel preemption with IRQ threading",
+      "goal": "Bounded-latency kernel preemption with IRQ threading",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-preempt-rt-latency exits 0"
+      ],
+      "depends_on": [
+        "rbos-1502"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1504",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-numa-aware-allocator",
+      "title": "NUMA-aware buddy and slab placement with fake ACPI SRAT",
+      "goal": "NUMA-aware buddy and slab placement with fake ACPI SRAT",
+      "accept": [
+        "ops-core/verify.sh x86-mm-numa-aware-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-1503"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1505",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-nvme-queue-pairs",
+      "title": "NVMe driver with multi-queue submission and completion",
+      "goal": "NVMe driver with multi-queue submission and completion",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-queue-pairs exits 0"
+      ],
+      "depends_on": [
+        "rbos-1504"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1506",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-overlayfs-lower-upper",
+      "title": "Overlay filesystem with copy-up and whiteouts",
+      "goal": "Overlay filesystem with copy-up and whiteouts",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-overlayfs-lower-upper exits 0"
+      ],
+      "depends_on": [
+        "rbos-1505"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1507",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-fuse-userspace-server",
+      "title": "FUSE protocol with userspace daemon and passthrough FS",
+      "goal": "FUSE protocol with userspace daemon and passthrough FS",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fuse-userspace-server exits 0"
+      ],
+      "depends_on": [
+        "rbos-1506"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1508",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-coreutils-busybox-subset",
+      "title": "POSIX userland subset: sh, coreutils and pkg tooling",
+      "goal": "POSIX userland subset: sh, coreutils and pkg tooling",
+      "accept": [
+        "ops-core/verify.sh x86-userland-coreutils-busybox-subset exits 0"
+      ],
+      "depends_on": [
+        "rbos-1507"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1509",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-qemu-uefi-secure-boot-harness",
+      "title": "QEMU OVMF harness with measured boot and Secure Boot",
+      "goal": "QEMU OVMF harness with measured boot and Secure Boot",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-uefi-secure-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1508"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1510",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-rseq-syscall-acceleration",
+      "title": "Per-CPU rseq Syscall Acceleration with Restartable Critical Sections",
+      "goal": "Per-CPU rseq Syscall Acceleration with Restartable Critical Sections",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-rseq-syscall-acceleration exits 0"
+      ],
+      "depends_on": [
+        "rbos-1509"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1511",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-nmi-watchdog-hardlockup",
+      "title": "NMI Watchdog and Hard Lockup Detection with Panic/Dump Policy",
+      "goal": "NMI Watchdog and Hard Lockup Detection with Panic/Dump Policy",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-nmi-watchdog-hardlockup exits 0"
+      ],
+      "depends_on": [
+        "rbos-1510"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1512",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-pci-msix-vector-allocator",
+      "title": "PCI MSI-X Table Management and Per-CPU Vector Allocation",
+      "goal": "PCI MSI-X Table Management and Per-CPU Vector Allocation",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-msix-vector-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-1511"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1513",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-xhci-usb3-host-controller",
+      "title": "xHCI USB 3.x Host Controller with Command Ring and Device Slots",
+      "goal": "xHCI USB 3.x Host Controller with Command Ring and Device Slots",
+      "accept": [
+        "ops-core/verify.sh x86-driver-xhci-usb3-host-controller exits 0"
+      ],
+      "depends_on": [
+        "rbos-1512"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1514",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-vfs-procfs-task-introspection",
+      "title": "procfs Task, Memory and Scheduler Introspection Trees",
+      "goal": "procfs Task, Memory and Scheduler Introspection Trees",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-procfs-task-introspection exits 0"
+      ],
+      "depends_on": [
+        "rbos-1513"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1515",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-ext4-journal-checkpoint-recovery",
+      "title": "EXT4 Journal Checkpointing and Crash Recovery Replay",
+      "goal": "EXT4 Journal Checkpointing and Crash Recovery Replay",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext4-journal-checkpoint-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-1514"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1516",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-cpio-initramfs-tool",
+      "title": "cpio Newc Archive Utility for Initramfs Construction and Extraction",
+      "goal": "cpio Newc Archive Utility for Initramfs Construction and Extraction",
+      "accept": [
+        "ops-core/verify.sh x86-userland-cpio-initramfs-tool exits 0"
+      ],
+      "depends_on": [
+        "rbos-1515"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1517",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-strace-syscall-tracer",
+      "title": "strace-compatible Syscall Tracer with ptrace and Filtering",
+      "goal": "strace-compatible Syscall Tracer with ptrace and Filtering",
+      "accept": [
+        "ops-core/verify.sh x86-userland-strace-syscall-tracer exits 0"
+      ],
+      "depends_on": [
+        "rbos-1516"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1518",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-qemu-smp-scheduler-preemption-harness",
+      "title": "QEMU SMP Scheduler Preemption and Migration Test Harness",
+      "goal": "QEMU SMP Scheduler Preemption and Migration Test Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-smp-scheduler-preemption-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1517"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1519",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-ext4-journal-replay-harness",
+      "title": "QEMU EXT4 Crash-Journal Replay and Recovery Boot Harness",
+      "goal": "QEMU EXT4 Crash-Journal Replay and Recovery Boot Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-ext4-journal-replay-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1518"
       ],
       "status": "pending",
       "timeout_min": 120
