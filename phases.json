@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 935,
+  "pending": 959,
   "completed": 29,
   "phases": [
     {
@@ -15524,6 +15524,390 @@
       ],
       "depends_on": [
         "rbos-963"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-965",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-heap-kmalloc",
+      "title": "Kernel heap with kmalloc, kfree, and vmalloc",
+      "goal": "Kernel heap with kmalloc, kfree, and vmalloc",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-heap-kmalloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-964"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-966",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-local-apic-ioapic",
+      "title": "Local APIC and IOAPIC interrupt routing",
+      "goal": "Local APIC and IOAPIC interrupt routing",
+      "accept": [
+        "ops-core/verify.sh x86-local-apic-ioapic exits 0"
+      ],
+      "depends_on": [
+        "rbos-965"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-967",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-block-page-cache",
+      "title": "Block device layer with page cache and readahead",
+      "goal": "Block device layer with page cache and readahead",
+      "accept": [
+        "ops-core/verify.sh x86-block-page-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-966"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-968",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-ext2-filesystem",
+      "title": "Read-write ext2 filesystem driver",
+      "goal": "Read-write ext2 filesystem driver",
+      "accept": [
+        "ops-core/verify.sh x86-ext2-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-967"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-969",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-minimal-userland-libc",
+      "title": "Minimal freestanding userland libc and crt startup",
+      "goal": "Minimal freestanding userland libc and crt startup",
+      "accept": [
+        "ops-core/verify.sh x86-minimal-userland-libc exits 0"
+      ],
+      "depends_on": [
+        "rbos-968"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-970",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-boot-params",
+      "title": "Multiboot2 boot information and command-line handoff",
+      "goal": "Multiboot2 boot information and command-line handoff",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-boot-params exits 0"
+      ],
+      "depends_on": [
+        "rbos-969"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-971",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-fpu-sse-context-switch",
+      "title": "FPU and SSE per-thread context switching",
+      "goal": "FPU and SSE per-thread context switching",
+      "accept": [
+        "ops-core/verify.sh x86-fpu-sse-context-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-970"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-972",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-acpi-table-discovery",
+      "title": "ACPI RSDP, RSDT/XSDT, MADT and HPET discovery",
+      "goal": "ACPI RSDP, RSDT/XSDT, MADT and HPET discovery",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-table-discovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-971"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-973",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-qemu-fw-cfg-driver",
+      "title": "QEMU fw_cfg MMIO/IO-port discovery driver",
+      "goal": "QEMU fw_cfg MMIO/IO-port discovery driver",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-fw-cfg-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-972"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-974",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-kernel-log-ring",
+      "title": "Kernel log ring buffer and dmesg/syslog interface",
+      "goal": "Kernel log ring buffer and dmesg/syslog interface",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-log-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-973"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-975",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-fd-table",
+      "title": "Per-process file descriptor table and open-file descriptions",
+      "goal": "Per-process file descriptor table and open-file descriptions",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fd-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-974"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-976",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-poll-select-epoll",
+      "title": "poll/select readiness framework and epoll subset",
+      "goal": "poll/select readiness framework and epoll subset",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-poll-select-epoll exits 0"
+      ],
+      "depends_on": [
+        "rbos-975"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-977",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-unix-domain-sockets",
+      "title": "AF_UNIX stream sockets and socketpair",
+      "goal": "AF_UNIX stream sockets and socketpair",
+      "accept": [
+        "ops-core/verify.sh x86-unix-domain-sockets exits 0"
+      ],
+      "depends_on": [
+        "rbos-976"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-978",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-procfs-filesystem",
+      "title": "procfs synthetic process and kernel information filesystem",
+      "goal": "procfs synthetic process and kernel information filesystem",
+      "accept": [
+        "ops-core/verify.sh x86-procfs-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-977"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-979",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-shell",
+      "title": "Userland shell with pipelines, redirection and job control",
+      "goal": "Userland shell with pipelines, redirection and job control",
+      "accept": [
+        "ops-core/verify.sh x86-userland-shell exits 0"
+      ],
+      "depends_on": [
+        "rbos-978"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-980",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-hpet-highres-timer",
+      "title": "HPET high-resolution timer and clockevents",
+      "goal": "HPET high-resolution timer and clockevents",
+      "accept": [
+        "ops-core/verify.sh x86-hpet-highres-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-979"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-981",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-msi-msix-interrupt-routing",
+      "title": "MSI and MSI-X interrupt routing",
+      "goal": "MSI and MSI-X interrupt routing",
+      "accept": [
+        "ops-core/verify.sh x86-msi-msix-interrupt-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-980"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-982",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-futex-thread-synchronization",
+      "title": "Futex wait/wake and kernel thread synchronization",
+      "goal": "Futex wait/wake and kernel thread synchronization",
+      "accept": [
+        "ops-core/verify.sh x86-futex-thread-synchronization exits 0"
+      ],
+      "depends_on": [
+        "rbos-981"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-983",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-sysfs-device-model",
+      "title": "sysfs device model and uevent interface",
+      "goal": "sysfs device model and uevent interface",
+      "accept": [
+        "ops-core/verify.sh x86-sysfs-device-model exits 0"
+      ],
+      "depends_on": [
+        "rbos-982"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-984",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-virtio-gpu-2d-driver",
+      "title": "Virtio GPU 2D framebuffer driver",
+      "goal": "Virtio GPU 2D framebuffer driver",
+      "accept": [
+        "ops-core/verify.sh x86-virtio-gpu-2d-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-983"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-985",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-virtio-input-driver",
+      "title": "Virtio input keyboard and pointer driver",
+      "goal": "Virtio input keyboard and pointer driver",
+      "accept": [
+        "ops-core/verify.sh x86-virtio-input-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-984"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-986",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-network-socket-layer",
+      "title": "IPv4 UDP/TCP socket layer",
+      "goal": "IPv4 UDP/TCP socket layer",
+      "accept": [
+        "ops-core/verify.sh x86-network-socket-layer exits 0"
+      ],
+      "depends_on": [
+        "rbos-985"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-987",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-pthreads-userland-runtime",
+      "title": "POSIX pthread userland runtime",
+      "goal": "POSIX pthread userland runtime",
+      "accept": [
+        "ops-core/verify.sh x86-pthreads-userland-runtime exits 0"
+      ],
+      "depends_on": [
+        "rbos-986"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-988",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-device-hotplug-suite",
+      "title": "QEMU device hotplug and regression suite",
+      "goal": "QEMU device hotplug and regression suite",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-device-hotplug-suite exits 0"
+      ],
+      "depends_on": [
+        "rbos-987"
       ],
       "status": "pending",
       "timeout_min": 120
