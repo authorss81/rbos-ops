@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 2404,
+  "pending": 2434,
   "completed": 29,
   "phases": [
     {
@@ -39028,6 +39028,486 @@
       ],
       "depends_on": [
         "rbos-2432"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2434",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-percpu-rcu-grace-period",
+      "title": "Per-CPU RCU read-side tracking with grace-period quiescent states",
+      "goal": "Per-CPU RCU read-side tracking with grace-period quiescent states",
+      "accept": [
+        "ops-core/verify.sh kernel-percpu-rcu-grace-period exits 0"
+      ],
+      "depends_on": [
+        "rbos-2433"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2435",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-kfence-allocation-guard",
+      "title": "Kernel kfence sampling allocator with guard pages and out-of-bounds reporting",
+      "goal": "Kernel kfence sampling allocator with guard pages and out-of-bounds reporting",
+      "accept": [
+        "ops-core/verify.sh x86-mm-kfence-allocation-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-2434"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2436",
+      "tier": 2,
+      "layer": 1,
+      "component": "kernel-futex-pi-priority-inheritance",
+      "title": "Futex priority-inheritance mutexes with waiter chain boosting",
+      "goal": "Futex priority-inheritance mutexes with waiter chain boosting",
+      "accept": [
+        "ops-core/verify.sh kernel-futex-pi-priority-inheritance exits 0"
+      ],
+      "depends_on": [
+        "rbos-2435"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2437",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-msix-x2apic-vector-alloc",
+      "title": "MSI-X vector allocation through x2apic with per-CPU affinity",
+      "goal": "MSI-X vector allocation through x2apic with per-CPU affinity",
+      "accept": [
+        "ops-core/verify.sh driver-msix-x2apic-vector-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-2436"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2438",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-admin-queue-identify",
+      "title": "NVMe controller bring-up with admin queue and identify namespace discovery",
+      "goal": "NVMe controller bring-up with admin queue and identify namespace discovery",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-admin-queue-identify exits 0"
+      ],
+      "depends_on": [
+        "rbos-2437"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2439",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-gpu-resource-blob",
+      "title": "VirtIO-GPU resource blob creation with host-visible backing and transfer",
+      "goal": "VirtIO-GPU resource blob creation with host-visible backing and transfer",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-resource-blob exits 0"
+      ],
+      "depends_on": [
+        "rbos-2438"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2440",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fiemap-extent-mapping",
+      "title": "VFS FIEMAP extent reporting with hole, delayed and shared extents",
+      "goal": "VFS FIEMAP extent reporting with hole, delayed and shared extents",
+      "accept": [
+        "ops-core/verify.sh vfs-fiemap-extent-mapping exits 0"
+      ],
+      "depends_on": [
+        "rbos-2439"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2441",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-pipe-splice-zerocopy",
+      "title": "Splice and tee between pipes and files with page-cache zero-copy transfer",
+      "goal": "Splice and tee between pipes and files with page-cache zero-copy transfer",
+      "accept": [
+        "ops-core/verify.sh vfs-pipe-splice-zerocopy exits 0"
+      ],
+      "depends_on": [
+        "rbos-2440"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2442",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-posix-mq-sigev-notify",
+      "title": "POSIX message queues with SIGEV_THREAD and SIGEV_SIGNAL notification",
+      "goal": "POSIX message queues with SIGEV_THREAD and SIGEV_SIGNAL notification",
+      "accept": [
+        "ops-core/verify.sh userland-posix-mq-sigev-notify exits 0"
+      ],
+      "depends_on": [
+        "rbos-2441"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2443",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-virtio-9p-conformance-harness",
+      "title": "QEMU virtio-9p shared-filesystem conformance harness",
+      "goal": "QEMU virtio-9p shared-filesystem conformance harness",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-9p-conformance-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2442"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2444",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-x86-lapic-timer-oneshot",
+      "title": "x86 LAPIC timer oneshot calibration",
+      "goal": "x86 LAPIC timer oneshot calibration",
+      "accept": [
+        "ops-core/verify.sh kernel-x86-lapic-timer-oneshot exits 0"
+      ],
+      "depends_on": [
+        "rbos-2443"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2445",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-smp-ap-startup-trampoline",
+      "title": "SMP AP startup trampoline",
+      "goal": "SMP AP startup trampoline",
+      "accept": [
+        "ops-core/verify.sh kernel-smp-ap-startup-trampoline exits 0"
+      ],
+      "depends_on": [
+        "rbos-2444"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2446",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-pci-msi-capability-enable",
+      "title": "PCI MSI capability enable and mask",
+      "goal": "PCI MSI capability enable and mask",
+      "accept": [
+        "ops-core/verify.sh driver-pci-msi-capability-enable exits 0"
+      ],
+      "depends_on": [
+        "rbos-2445"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2447",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-ahci-dma-read-write",
+      "title": "AHCI DMA read/write path",
+      "goal": "AHCI DMA read/write path",
+      "accept": [
+        "ops-core/verify.sh driver-ahci-dma-read-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-2446"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2448",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-ext2-inode-block-resolve",
+      "title": "ext2 inode block resolution",
+      "goal": "ext2 inode block resolution",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-inode-block-resolve exits 0"
+      ],
+      "depends_on": [
+        "rbos-2447"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2449",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-dentry-cache-lookup",
+      "title": "Dentry cache path lookup",
+      "goal": "Dentry cache path lookup",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-cache-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-2448"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2450",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-signal-frame-sigreturn",
+      "title": "Signal frame delivery and sigreturn",
+      "goal": "Signal frame delivery and sigreturn",
+      "accept": [
+        "ops-core/verify.sh kernel-signal-frame-sigreturn exits 0"
+      ],
+      "depends_on": [
+        "rbos-2449"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2451",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-elf-dynamic-interpreter-load",
+      "title": "ELF dynamic interpreter loading",
+      "goal": "ELF dynamic interpreter loading",
+      "accept": [
+        "ops-core/verify.sh userland-elf-dynamic-interpreter-load exits 0"
+      ],
+      "depends_on": [
+        "rbos-2450"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2452",
+      "tier": 2,
+      "layer": 4,
+      "component": "kernel-unix-domain-stream-socket",
+      "title": "AF_UNIX SOCK_STREAM sockets",
+      "goal": "AF_UNIX SOCK_STREAM sockets",
+      "accept": [
+        "ops-core/verify.sh kernel-unix-domain-stream-socket exits 0"
+      ],
+      "depends_on": [
+        "rbos-2451"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2453",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-smp-boot-serial-harness",
+      "title": "QEMU SMP boot serial harness",
+      "goal": "QEMU SMP boot serial harness",
+      "accept": [
+        "ops-core/verify.sh qemu-smp-boot-serial-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2452"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2454",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-x86-identity-map-teardown",
+      "title": "Tear down lower-half identity mappings after higher-half boot",
+      "goal": "Tear down lower-half identity mappings after higher-half boot",
+      "accept": [
+        "ops-core/verify.sh kernel-x86-identity-map-teardown exits 0"
+      ],
+      "depends_on": [
+        "rbos-2453"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2455",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-x86-wx-strict-page-permissions",
+      "title": "Enforce strict W^X permissions on kernel and user page tables",
+      "goal": "Enforce strict W^X permissions on kernel and user page tables",
+      "accept": [
+        "ops-core/verify.sh kernel-x86-wx-strict-page-permissions exits 0"
+      ],
+      "depends_on": [
+        "rbos-2454"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2456",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-sched-timed-waitqueue",
+      "title": "Add timed waitqueues with wake, timeout, and signal interruption",
+      "goal": "Add timed waitqueues with wake, timeout, and signal interruption",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-timed-waitqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-2455"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2457",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-pci-ecam-mcfg-enumeration",
+      "title": "Enumerate PCIe devices through ACPI MCFG ECAM",
+      "goal": "Enumerate PCIe devices through ACPI MCFG ECAM",
+      "accept": [
+        "ops-core/verify.sh driver-pci-ecam-mcfg-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-2456"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2458",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-rx-checksum-validation",
+      "title": "Validate and offload RX checksums in the virtio-net driver",
+      "goal": "Validate and offload RX checksums in the virtio-net driver",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rx-checksum-validation exits 0"
+      ],
+      "depends_on": [
+        "rbos-2457"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2459",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-simplefs-crash-consistent-journal",
+      "title": "Add crash-consistent intent journaling to SimpleFS",
+      "goal": "Add crash-consistent intent journaling to SimpleFS",
+      "accept": [
+        "ops-core/verify.sh vfs-simplefs-crash-consistent-journal exits 0"
+      ],
+      "depends_on": [
+        "rbos-2458"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2460",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-tmpfile-linkat-atomic",
+      "title": "Implement O_TMPFILE and linkat AT_EMPTY_PATH atomic publish",
+      "goal": "Implement O_TMPFILE and linkat AT_EMPTY_PATH atomic publish",
+      "accept": [
+        "ops-core/verify.sh vfs-tmpfile-linkat-atomic exits 0"
+      ],
+      "depends_on": [
+        "rbos-2459"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2461",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-posix-socket-net-bridge",
+      "title": "Bridge POSIX socket descriptors to the kernel TCP/IP stack",
+      "goal": "Bridge POSIX socket descriptors to the kernel TCP/IP stack",
+      "accept": [
+        "ops-core/verify.sh userland-posix-socket-net-bridge exits 0"
+      ],
+      "depends_on": [
+        "rbos-2460"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2462",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-elf-init-fini-array",
+      "title": "Run ELF constructors and destructors during dynamic loading",
+      "goal": "Run ELF constructors and destructors during dynamic loading",
+      "accept": [
+        "ops-core/verify.sh userland-elf-init-fini-array exits 0"
+      ],
+      "depends_on": [
+        "rbos-2461"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2463",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-power-loss-fsck-recovery-harness",
+      "title": "Add QEMU power-loss and fsck recovery harness",
+      "goal": "Add QEMU power-loss and fsck recovery harness",
+      "accept": [
+        "ops-core/verify.sh qemu-power-loss-fsck-recovery-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2462"
       ],
       "status": "pending",
       "timeout_min": 120
