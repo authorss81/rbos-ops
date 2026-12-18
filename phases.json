@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 1490,
+  "pending": 1515,
   "completed": 29,
   "phases": [
     {
@@ -24404,6 +24404,406 @@
       ],
       "depends_on": [
         "rbos-1518"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1520",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-futex-pi-mutex",
+      "title": "Futex and Priority-Inheritance Mutex Support",
+      "goal": "Futex and Priority-Inheritance Mutex Support",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-futex-pi-mutex exits 0"
+      ],
+      "depends_on": [
+        "rbos-1519"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1521",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-preempt-rt-lockdep",
+      "title": "Preemption Modes, Spinlock Depgraph and Lockdep Validation",
+      "goal": "Preemption Modes, Spinlock Depgraph and Lockdep Validation",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-preempt-rt-lockdep exits 0"
+      ],
+      "depends_on": [
+        "rbos-1520"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1522",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-ebpf-verifier-jit",
+      "title": "eBPF Bytecode Verifier and x86-64 JIT",
+      "goal": "eBPF Bytecode Verifier and x86-64 JIT",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-ebpf-verifier-jit exits 0"
+      ],
+      "depends_on": [
+        "rbos-1521"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1523",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-nvme-queue-pair-io",
+      "title": "NVMe Controller with Multi-Queue Submission/Completion Rings",
+      "goal": "NVMe Controller with Multi-Queue Submission/Completion Rings",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-queue-pair-io exits 0"
+      ],
+      "depends_on": [
+        "rbos-1522"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1524",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-acpi-ec-battery-thermal",
+      "title": "ACPI Embedded Controller, Battery and Thermal Zone Driver",
+      "goal": "ACPI Embedded Controller, Battery and Thermal Zone Driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-acpi-ec-battery-thermal exits 0"
+      ],
+      "depends_on": [
+        "rbos-1523"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1525",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-systemd-lite-service-manager",
+      "title": "PID 1 Service Manager with Unit Dependencies and Socket Activation",
+      "goal": "PID 1 Service Manager with Unit Dependencies and Socket Activation",
+      "accept": [
+        "ops-core/verify.sh x86-userland-systemd-lite-service-manager exits 0"
+      ],
+      "depends_on": [
+        "rbos-1524"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1526",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-nested-virt-vmx-harness",
+      "title": "QEMU Nested Virtualization VMX Harness",
+      "goal": "QEMU Nested Virtualization VMX Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-nested-virt-vmx-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1525"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1527",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-boot-multiboot2-info-parser",
+      "title": "Multiboot2 info and boot-module parser",
+      "goal": "Multiboot2 info and boot-module parser",
+      "accept": [
+        "ops-core/verify.sh x86-boot-multiboot2-info-parser exits 0"
+      ],
+      "depends_on": [
+        "rbos-1526"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1528",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-pmm-buddy-allocator",
+      "title": "Physical memory manager with buddy allocator",
+      "goal": "Physical memory manager with buddy allocator",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-pmm-buddy-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-1527"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1529",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-vmm-kernel-page-tables",
+      "title": "Kernel page-table construction and higher-half mapping",
+      "goal": "Kernel page-table construction and higher-half mapping",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-vmm-kernel-page-tables exits 0"
+      ],
+      "depends_on": [
+        "rbos-1528"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1530",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-idt-exception-diagnostics",
+      "title": "IDT setup and exception diagnostics",
+      "goal": "IDT setup and exception diagnostics",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-idt-exception-diagnostics exits 0"
+      ],
+      "depends_on": [
+        "rbos-1529"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1531",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-apic-ioapic-interrupt-routing",
+      "title": "Local APIC and IOAPIC interrupt routing",
+      "goal": "Local APIC and IOAPIC interrupt routing",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-apic-ioapic-interrupt-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-1530"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1532",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-ps2-keyboard-serial-console",
+      "title": "PS/2 keyboard and serial console input",
+      "goal": "PS/2 keyboard and serial console input",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ps2-keyboard-serial-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-1531"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1533",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-inode-dentry-path-resolution",
+      "title": "VFS inode, dentry, and path resolution core",
+      "goal": "VFS inode, dentry, and path resolution core",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-inode-dentry-path-resolution exits 0"
+      ],
+      "depends_on": [
+        "rbos-1532"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1534",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-fat32-read-write-driver",
+      "title": "FAT32 read/write filesystem driver",
+      "goal": "FAT32 read/write filesystem driver",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fat32-read-write-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-1533"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1535",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-boot-early-serial-heartbeat",
+      "title": "Early 16550 port-I/O boot heartbeat before heap init",
+      "goal": "Early 16550 port-I/O boot heartbeat before heap init",
+      "accept": [
+        "ops-core/verify.sh x86-boot-early-serial-heartbeat exits 0"
+      ],
+      "depends_on": [
+        "rbos-1534"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1536",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-page-table-stats-snapshot",
+      "title": "Kernel page-table and frame accounting snapshot",
+      "goal": "Kernel page-table and frame accounting snapshot",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-stats-snapshot exits 0"
+      ],
+      "depends_on": [
+        "rbos-1535"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1537",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-irq-softirq-deferred-dispatch",
+      "title": "Deferred softirq and bottom-half dispatch",
+      "goal": "Deferred softirq and bottom-half dispatch",
+      "accept": [
+        "ops-core/verify.sh x86-irq-softirq-deferred-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-1536"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1538",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-driver-8250-dma-console-tx",
+      "title": "8250 UART console transmit path with PIO fallback",
+      "goal": "8250 UART console transmit path with PIO fallback",
+      "accept": [
+        "ops-core/verify.sh x86-driver-8250-dma-console-tx exits 0"
+      ],
+      "depends_on": [
+        "rbos-1537"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1539",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-blk-flush-barrier",
+      "title": "Virtio-blk cache flush and write barrier requests",
+      "goal": "Virtio-blk cache flush and write barrier requests",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-flush-barrier exits 0"
+      ],
+      "depends_on": [
+        "rbos-1538"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1540",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-journaled-rename-durable",
+      "title": "Crash-durable atomic rename over journaled filesystems",
+      "goal": "Crash-durable atomic rename over journaled filesystems",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-journaled-rename-durable exits 0"
+      ],
+      "depends_on": [
+        "rbos-1539"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1541",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-vfs-path-lookup-negative-cache",
+      "title": "Negative dentry caching with invalidation on create",
+      "goal": "Negative dentry caching with invalidation on create",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-path-lookup-negative-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-1540"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1542",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-init-reap-supervisor",
+      "title": "PID 1 orphan reaping and service restart supervisor",
+      "goal": "PID 1 orphan reaping and service restart supervisor",
+      "accept": [
+        "ops-core/verify.sh x86-userland-init-reap-supervisor exits 0"
+      ],
+      "depends_on": [
+        "rbos-1541"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1543",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-mini-coreutils-fs-tools",
+      "title": "Minimal ls, mkdir, rm, cp and mv utilities",
+      "goal": "Minimal ls, mkdir, rm, cp and mv utilities",
+      "accept": [
+        "ops-core/verify.sh x86-userland-mini-coreutils-fs-tools exits 0"
+      ],
+      "depends_on": [
+        "rbos-1542"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1544",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-qemu-serial-boot-assert-harness",
+      "title": "QEMU serial-log boot assertion CI harness",
+      "goal": "QEMU serial-log boot assertion CI harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-serial-boot-assert-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1543"
       ],
       "status": "pending",
       "timeout_min": 120
