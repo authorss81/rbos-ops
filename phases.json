@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 2685,
+  "pending": 2715,
   "completed": 29,
   "phases": [
     {
@@ -43524,6 +43524,486 @@
       ],
       "depends_on": [
         "rbos-2713"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2715",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-mlock-unevictable-lru",
+      "title": "mlock/mlockall unevictable LRU pinning with VMA flags",
+      "goal": "mlock/mlockall unevictable LRU pinning with VMA flags",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mlock-unevictable-lru exits 0"
+      ],
+      "depends_on": [
+        "rbos-2714"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2716",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-khugepaged-defrag-compact",
+      "title": "khugepaged background collapse with memory compaction",
+      "goal": "khugepaged background collapse with memory compaction",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-khugepaged-defrag-compact exits 0"
+      ],
+      "depends_on": [
+        "rbos-2715"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2717",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-numa-auto-balancing",
+      "title": "NUMA hinting faults and automatic page migration balancing",
+      "goal": "NUMA hinting faults and automatic page migration balancing",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-numa-auto-balancing exits 0"
+      ],
+      "depends_on": [
+        "rbos-2716"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2718",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-iommu-sva-pasid-bind",
+      "title": "Shared virtual addressing PASID bind and fault queue delivery",
+      "goal": "Shared virtual addressing PASID bind and fault queue delivery",
+      "accept": [
+        "ops-core/verify.sh x86-iommu-sva-pasid-bind exits 0"
+      ],
+      "depends_on": [
+        "rbos-2717"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2719",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-nvme-zns-zone-append",
+      "title": "NVMe Zoned Namespace zone append and zone management",
+      "goal": "NVMe Zoned Namespace zone append and zone management",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-zns-zone-append exits 0"
+      ],
+      "depends_on": [
+        "rbos-2718"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2720",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-overlayfs-whiteout-copyup",
+      "title": "Overlayfs lower/upper stacking with whiteouts and copy-up",
+      "goal": "Overlayfs lower/upper stacking with whiteouts and copy-up",
+      "accept": [
+        "ops-core/verify.sh vfs-overlayfs-whiteout-copyup exits 0"
+      ],
+      "depends_on": [
+        "rbos-2719"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2721",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-nfsv4-rpc-mount-client",
+      "title": "NFSv4 client with RPC transport and mount protocol",
+      "goal": "NFSv4 client with RPC transport and mount protocol",
+      "accept": [
+        "ops-core/verify.sh vfs-nfsv4-rpc-mount-client exits 0"
+      ],
+      "depends_on": [
+        "rbos-2720"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2722",
+      "tier": 1,
+      "layer": 5,
+      "component": "syscall-io-uring-sqpoll-kthread",
+      "title": "io_uring SQPOLL kernel thread and registered buffers",
+      "goal": "io_uring SQPOLL kernel thread and registered buffers",
+      "accept": [
+        "ops-core/verify.sh syscall-io-uring-sqpoll-kthread exits 0"
+      ],
+      "depends_on": [
+        "rbos-2721"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2723",
+      "tier": 1,
+      "layer": 5,
+      "component": "ul-libc-pthread-rwlock-pi",
+      "title": "pthread rwlock and priority-inheritance mutexes in libc",
+      "goal": "pthread rwlock and priority-inheritance mutexes in libc",
+      "accept": [
+        "ops-core/verify.sh ul-libc-pthread-rwlock-pi exits 0"
+      ],
+      "depends_on": [
+        "rbos-2722"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2724",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-linux-boot-conformance-tap",
+      "title": "QEMU boot conformance harness with TAP output and kernel selftests",
+      "goal": "QEMU boot conformance harness with TAP output and kernel selftests",
+      "accept": [
+        "ops-core/verify.sh qemu-linux-boot-conformance-tap exits 0"
+      ],
+      "depends_on": [
+        "rbos-2723"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2725",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-rmap-anon-reverse-map-walk",
+      "title": "Anon rmap reverse mapping with per-VMA interval walk",
+      "goal": "Anon rmap reverse mapping with per-VMA interval walk",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-rmap-anon-reverse-map-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-2724"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2726",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-vma-anon-mremap-grow",
+      "title": "mremap anon grow/shrink with VMA relocation fallback",
+      "goal": "mremap anon grow/shrink with VMA relocation fallback",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-anon-mremap-grow exits 0"
+      ],
+      "depends_on": [
+        "rbos-2725"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2727",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-page-cache-adaptive-readahead",
+      "title": "Adaptive file readahead with per-file ractl state",
+      "goal": "Adaptive file readahead with per-file ractl state",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-cache-adaptive-readahead exits 0"
+      ],
+      "depends_on": [
+        "rbos-2726"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2728",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-iommu-msi-remap-posted-interrupt",
+      "title": "Interrupt remapping with posted-interrupt descriptor delivery",
+      "goal": "Interrupt remapping with posted-interrupt descriptor delivery",
+      "accept": [
+        "ops-core/verify.sh x86-iommu-msi-remap-posted-interrupt exits 0"
+      ],
+      "depends_on": [
+        "rbos-2727"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2729",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-usb-xhci-trbs-scatter-gather",
+      "title": "xHCI transfer ring scatter-gather with TRB chaining",
+      "goal": "xHCI transfer ring scatter-gather with TRB chaining",
+      "accept": [
+        "ops-core/verify.sh driver-usb-xhci-trbs-scatter-gather exits 0"
+      ],
+      "depends_on": [
+        "rbos-2728"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2730",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-nvme-tcp-transport-connect",
+      "title": "NVMe/TCP host transport with queue connect and PDU framing",
+      "goal": "NVMe/TCP host transport with queue connect and PDU framing",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-tcp-transport-connect exits 0"
+      ],
+      "depends_on": [
+        "rbos-2729"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2731",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-ext4-journal-checksum-recovery",
+      "title": "ext4 journal checksum v3 and crash replay recovery",
+      "goal": "ext4 journal checksum v3 and crash replay recovery",
+      "accept": [
+        "ops-core/verify.sh vfs-ext4-journal-checksum-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-2730"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2732",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-fuse-passthrough-daemon",
+      "title": "FUSE passthrough for backing-file direct I/O",
+      "goal": "FUSE passthrough for backing-file direct I/O",
+      "accept": [
+        "ops-core/verify.sh vfs-fuse-passthrough-daemon exits 0"
+      ],
+      "depends_on": [
+        "rbos-2731"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2733",
+      "tier": 2,
+      "layer": 5,
+      "component": "ul-libc-dlopen-symbol-versioning",
+      "title": "dlopen with ELF symbol versioning and lazy binding",
+      "goal": "dlopen with ELF symbol versioning and lazy binding",
+      "accept": [
+        "ops-core/verify.sh ul-libc-dlopen-symbol-versioning exits 0"
+      ],
+      "depends_on": [
+        "rbos-2732"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2734",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-9p-share-conformance-tap",
+      "title": "QEMU virtio-9p shared-directory conformance tap",
+      "goal": "QEMU virtio-9p shared-directory conformance tap",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-9p-share-conformance-tap exits 0"
+      ],
+      "depends_on": [
+        "rbos-2733"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2735",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-page-alloc-zeroing",
+      "title": "Zero-On-Allocate Free Page Lists and Poison Auditing",
+      "goal": "Zero-On-Allocate Free Page Lists and Poison Auditing",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-alloc-zeroing exits 0"
+      ],
+      "depends_on": [
+        "rbos-2734"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2736",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-vma-stack-guard-growdown",
+      "title": "Expand-Down Stack VMA with Guard Gap and RLIMIT_STACK",
+      "goal": "Expand-Down Stack VMA with Guard Gap and RLIMIT_STACK",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-stack-guard-growdown exits 0"
+      ],
+      "depends_on": [
+        "rbos-2735"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2737",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-nvme-zns-zone-reset",
+      "title": "NVMe ZNS Zone Management Receive and Reset State Machine",
+      "goal": "NVMe ZNS Zone Management Receive and Reset State Machine",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-zns-zone-reset exits 0"
+      ],
+      "depends_on": [
+        "rbos-2736"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2738",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-pcie-sriov-vf-enable",
+      "title": "PCIe SR-IOV Virtual Function Enablement and BAR Setup",
+      "goal": "PCIe SR-IOV Virtual Function Enablement and BAR Setup",
+      "accept": [
+        "ops-core/verify.sh driver-pcie-sriov-vf-enable exits 0"
+      ],
+      "depends_on": [
+        "rbos-2737"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2739",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-ext4-delalloc-punch-hole",
+      "title": "ext4 Punch-Hole, Zero-Range and Collapse-Range Block Mapping",
+      "goal": "ext4 Punch-Hole, Zero-Range and Collapse-Range Block Mapping",
+      "accept": [
+        "ops-core/verify.sh vfs-ext4-delalloc-punch-hole exits 0"
+      ],
+      "depends_on": [
+        "rbos-2738"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2740",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-fscrypt-data-keyring",
+      "title": "fscrypt Content Encryption with Per-Inode Keys and Keyring Lookup",
+      "goal": "fscrypt Content Encryption with Per-Inode Keys and Keyring Lookup",
+      "accept": [
+        "ops-core/verify.sh vfs-fscrypt-data-keyring exits 0"
+      ],
+      "depends_on": [
+        "rbos-2739"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2741",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-posix-acl-inherit-default",
+      "title": "POSIX ACL Inheritance, Default ACLs and Access Checks",
+      "goal": "POSIX ACL Inheritance, Default ACLs and Access Checks",
+      "accept": [
+        "ops-core/verify.sh vfs-posix-acl-inherit-default exits 0"
+      ],
+      "depends_on": [
+        "rbos-2740"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2742",
+      "tier": 2,
+      "layer": 5,
+      "component": "ul-libc-malloc-arena-tcache",
+      "title": "libc Allocator with Per-Thread Tcache, Arenas and mmap Fallback",
+      "goal": "libc Allocator with Per-Thread Tcache, Arenas and mmap Fallback",
+      "accept": [
+        "ops-core/verify.sh ul-libc-malloc-arena-tcache exits 0"
+      ],
+      "depends_on": [
+        "rbos-2741"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2743",
+      "tier": 2,
+      "layer": 5,
+      "component": "ul-libc-pthread-cond-clockwait",
+      "title": "pthread_cond_timedwait with Clock Selection and Cancellation",
+      "goal": "pthread_cond_timedwait with Clock Selection and Cancellation",
+      "accept": [
+        "ops-core/verify.sh ul-libc-pthread-cond-clockwait exits 0"
+      ],
+      "depends_on": [
+        "rbos-2742"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2744",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-icount-record-replay",
+      "title": "QEMU x86-64 Deterministic icount Record/Replay Boot Harness",
+      "goal": "QEMU x86-64 Deterministic icount Record/Replay Boot Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-icount-record-replay exits 0"
+      ],
+      "depends_on": [
+        "rbos-2743"
       ],
       "status": "pending",
       "timeout_min": 120
