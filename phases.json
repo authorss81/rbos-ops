@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 2514,
+  "pending": 2544,
   "completed": 29,
   "phases": [
     {
@@ -40788,6 +40788,486 @@
       ],
       "depends_on": [
         "rbos-2542"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2544",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-page-fault-anon-write-zero",
+      "title": "Anonymously zero-fill write-fault pages with cache-safe allocator path",
+      "goal": "Anonymously zero-fill write-fault pages with cache-safe allocator path",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-fault-anon-write-zero exits 0"
+      ],
+      "depends_on": [
+        "rbos-2543"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2545",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-locking-rtmutex-pi-futex",
+      "title": "Priority-inheritance rtmutex backing for PI futex operations",
+      "goal": "Priority-inheritance rtmutex backing for PI futex operations",
+      "accept": [
+        "ops-core/verify.sh kernel-locking-rtmutex-pi-futex exits 0"
+      ],
+      "depends_on": [
+        "rbos-2544"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2546",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-rcu-preempt-grace-period",
+      "title": "Preemptible RCU grace-period state machine and callback batching",
+      "goal": "Preemptible RCU grace-period state machine and callback batching",
+      "accept": [
+        "ops-core/verify.sh kernel-rcu-preempt-grace-period exits 0"
+      ],
+      "depends_on": [
+        "rbos-2545"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2547",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-cgroup-pids-limiter",
+      "title": "cgroup pids controller with hierarchical limits and fork denial accounting",
+      "goal": "cgroup pids controller with hierarchical limits and fork denial accounting",
+      "accept": [
+        "ops-core/verify.sh kernel-cgroup-pids-limiter exits 0"
+      ],
+      "depends_on": [
+        "rbos-2546"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2548",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-namespace-multipath",
+      "title": "NVMe namespace discovery and multipath block-device aggregation",
+      "goal": "NVMe namespace discovery and multipath block-device aggregation",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-namespace-multipath exits 0"
+      ],
+      "depends_on": [
+        "rbos-2547"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2549",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-usb-xhci-transfer-ring",
+      "title": "USB xHCI transfer rings, TRBs, and event-ring completion handling",
+      "goal": "USB xHCI transfer rings, TRBs, and event-ring completion handling",
+      "accept": [
+        "ops-core/verify.sh driver-usb-xhci-transfer-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-2548"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2550",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-io-uring-registered-files",
+      "title": "io_uring registered file tables with sparse slots and fixed-file I/O",
+      "goal": "io_uring registered file tables with sparse slots and fixed-file I/O",
+      "accept": [
+        "ops-core/verify.sh vfs-io-uring-registered-files exits 0"
+      ],
+      "depends_on": [
+        "rbos-2549"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2551",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext4-inline-data-extents",
+      "title": "Ext4 inline data storage for small files and directories",
+      "goal": "Ext4 inline data storage for small files and directories",
+      "accept": [
+        "ops-core/verify.sh ext4-inline-data-extents exits 0"
+      ],
+      "depends_on": [
+        "rbos-2550"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2552",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-elf-rpath-runpath-search",
+      "title": "ELF dynamic loader RUNPATH and RPATH dependency search semantics",
+      "goal": "ELF dynamic loader RUNPATH and RPATH dependency search semantics",
+      "accept": [
+        "ops-core/verify.sh userland-elf-rpath-runpath-search exits 0"
+      ],
+      "depends_on": [
+        "rbos-2551"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2553",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-tcg-kvm-boot-benchmark-harness",
+      "title": "QEMU TCG and KVM boot-time benchmark and regression harness",
+      "goal": "QEMU TCG and KVM boot-time benchmark and regression harness",
+      "accept": [
+        "ops-core/verify.sh qemu-tcg-kvm-boot-benchmark-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2552"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2554",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-verw-stale-data-mitigation",
+      "title": "x86-64 VERW Stale Data Mitigation for User Return and MMIO Transitions",
+      "goal": "x86-64 VERW Stale Data Mitigation for User Return and MMIO Transitions",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-verw-stale-data-mitigation exits 0"
+      ],
+      "depends_on": [
+        "rbos-2553"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2555",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-hugetlb-reservation-surplus-pool",
+      "title": "Hugetlb Reservation Map, Surplus Page Pool and Fault-Time Consumption",
+      "goal": "Hugetlb Reservation Map, Surplus Page Pool and Fault-Time Consumption",
+      "accept": [
+        "ops-core/verify.sh mm-hugetlb-reservation-surplus-pool exits 0"
+      ],
+      "depends_on": [
+        "rbos-2554"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2556",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-rcu-nocb-callback-offload",
+      "title": "RCU NOCB Callback Offloading to Per-CPU Offload Kthreads",
+      "goal": "RCU NOCB Callback Offloading to Per-CPU Offload Kthreads",
+      "accept": [
+        "ops-core/verify.sh kernel-rcu-nocb-callback-offload exits 0"
+      ],
+      "depends_on": [
+        "rbos-2555"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2557",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-clockevents-tick-broadcast",
+      "title": "Clockevents Tick Broadcast for Deep Idle and Stopped Local Timers",
+      "goal": "Clockevents Tick Broadcast for Deep Idle and Stopped Local Timers",
+      "accept": [
+        "ops-core/verify.sh kernel-clockevents-tick-broadcast exits 0"
+      ],
+      "depends_on": [
+        "rbos-2556"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2558",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-mdts-telemetry-log",
+      "title": "NVMe Management Data Telemetry Log Retrieval and Decode",
+      "goal": "NVMe Management Data Telemetry Log Retrieval and Decode",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-mdts-telemetry-log exits 0"
+      ],
+      "depends_on": [
+        "rbos-2557"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2559",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-usb-hid-multitouch-mt-protocol",
+      "title": "USB HID Multi-Touch Report Protocol and Contact Tracking",
+      "goal": "USB HID Multi-Touch Report Protocol and Contact Tracking",
+      "accept": [
+        "ops-core/verify.sh driver-usb-hid-multitouch-mt-protocol exits 0"
+      ],
+      "depends_on": [
+        "rbos-2558"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2560",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ext4-ea-inode-xattr-storage",
+      "title": "Ext4 External Extended Attribute Inode Storage and Lookup",
+      "goal": "Ext4 External Extended Attribute Inode Storage and Lookup",
+      "accept": [
+        "ops-core/verify.sh vfs-ext4-ea-inode-xattr-storage exits 0"
+      ],
+      "depends_on": [
+        "rbos-2559"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2561",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-io-uring-send-zc-notification",
+      "title": "io_uring Zero-Copy Send with Notification CQEs",
+      "goal": "io_uring Zero-Copy Send with Notification CQEs",
+      "accept": [
+        "ops-core/verify.sh vfs-io-uring-send-zc-notification exits 0"
+      ],
+      "depends_on": [
+        "rbos-2560"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2562",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-ldso-audit-interface",
+      "title": "Dynamic Linker LD_AUDIT Interface and Callback Dispatch",
+      "goal": "Dynamic Linker LD_AUDIT Interface and Callback Dispatch",
+      "accept": [
+        "ops-core/verify.sh userland-ldso-audit-interface exits 0"
+      ],
+      "depends_on": [
+        "rbos-2561"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2563",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-nvme-mdts-telemetry-harness",
+      "title": "QEMU NVMe Telemetry and MDTS Boundary Harness",
+      "goal": "QEMU NVMe Telemetry and MDTS Boundary Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-nvme-mdts-telemetry-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2562"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2564",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-locking-percpu-rwlock",
+      "title": "Per-CPU read-write lock with fast optimistic reader path",
+      "goal": "Per-CPU read-write lock with fast optimistic reader path",
+      "accept": [
+        "ops-core/verify.sh kernel-locking-percpu-rwlock exits 0"
+      ],
+      "depends_on": [
+        "rbos-2563"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2565",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-alloc-percpu-pcp-drain",
+      "title": "Per-CPU page-list high/low watermark drain and refill",
+      "goal": "Per-CPU page-list high/low watermark drain and refill",
+      "accept": [
+        "ops-core/verify.sh mm-page-alloc-percpu-pcp-drain exits 0"
+      ],
+      "depends_on": [
+        "rbos-2564"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2566",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-fsgsbase-swapgs",
+      "title": "FSGSBASE and SWAPGS user/kernel GS base switching",
+      "goal": "FSGSBASE and SWAPGS user/kernel GS base switching",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-fsgsbase-swapgs exits 0"
+      ],
+      "depends_on": [
+        "rbos-2565"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2567",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-sched-eevdf-vruntime",
+      "title": "Earliest-eligible-virtual-deadline scheduler vruntime update",
+      "goal": "Earliest-eligible-virtual-deadline scheduler vruntime update",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-eevdf-vruntime exits 0"
+      ],
+      "depends_on": [
+        "rbos-2566"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2568",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-nvme-zoned-append",
+      "title": "NVMe zoned namespace zone-append and write-pointer handling",
+      "goal": "NVMe zoned namespace zone-append and write-pointer handling",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-zoned-append exits 0"
+      ],
+      "depends_on": [
+        "rbos-2567"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2569",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-usb-xhci-event-ring-interrupter",
+      "title": "xHCI event ring segment table and interrupter moderation",
+      "goal": "xHCI event ring segment table and interrupter moderation",
+      "accept": [
+        "ops-core/verify.sh driver-usb-xhci-event-ring-interrupter exits 0"
+      ],
+      "depends_on": [
+        "rbos-2568"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2570",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-io-uring-multishot-accept",
+      "title": "io_uring multishot accept with deferred socket installation",
+      "goal": "io_uring multishot accept with deferred socket installation",
+      "accept": [
+        "ops-core/verify.sh vfs-io-uring-multishot-accept exits 0"
+      ],
+      "depends_on": [
+        "rbos-2569"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2571",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-ext4-journal-fast-commit",
+      "title": "ext4 journal fast-commit blocks for metadata-heavy operations",
+      "goal": "ext4 journal fast-commit blocks for metadata-heavy operations",
+      "accept": [
+        "ops-core/verify.sh vfs-ext4-journal-fast-commit exits 0"
+      ],
+      "depends_on": [
+        "rbos-2570"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2572",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-elf-tls-initial-exec",
+      "title": "ELF initial-exec and local-exec TLS relocation support",
+      "goal": "ELF initial-exec and local-exec TLS relocation support",
+      "accept": [
+        "ops-core/verify.sh userland-elf-tls-initial-exec exits 0"
+      ],
+      "depends_on": [
+        "rbos-2571"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2573",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-smm-transition-harness",
+      "title": "QEMU SMM enter/exit transition verification harness",
+      "goal": "QEMU SMM enter/exit transition verification harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-smm-transition-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2572"
       ],
       "status": "pending",
       "timeout_min": 120
