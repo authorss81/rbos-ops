@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 2290,
+  "pending": 2319,
   "completed": 29,
   "phases": [
     {
@@ -37204,6 +37204,470 @@
       ],
       "depends_on": [
         "rbos-2318"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2320",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-percpu-slab-allocator",
+      "title": "Per-CPU slab caches with magazine front-end",
+      "goal": "Per-CPU slab caches with magazine front-end",
+      "accept": [
+        "ops-core/verify.sh kernel-percpu-slab-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-2319"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2321",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-fault-demand-zero-anon",
+      "title": "Demand-zero anonymous page fault path",
+      "goal": "Demand-zero anonymous page fault path",
+      "accept": [
+        "ops-core/verify.sh mm-page-fault-demand-zero-anon exits 0"
+      ],
+      "depends_on": [
+        "rbos-2320"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2322",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-dcache-inode-cache",
+      "title": "Dentry and inode caches with LRU reclaim",
+      "goal": "Dentry and inode caches with LRU reclaim",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-inode-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-2321"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2323",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-path-walk-permission",
+      "title": "Path walking with per-component permission checks",
+      "goal": "Path walking with per-component permission checks",
+      "accept": [
+        "ops-core/verify.sh vfs-path-walk-permission exits 0"
+      ],
+      "depends_on": [
+        "rbos-2322"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2324",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-virtio-net-sg-gso",
+      "title": "Virtio-net TX/RX scatter-gather with GSO offload",
+      "goal": "Virtio-net TX/RX scatter-gather with GSO offload",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-sg-gso exits 0"
+      ],
+      "depends_on": [
+        "rbos-2323"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2325",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-scheduler-cfs-vruntime",
+      "title": "Weighted fair scheduler with virtual runtime",
+      "goal": "Weighted fair scheduler with virtual runtime",
+      "accept": [
+        "ops-core/verify.sh kernel-scheduler-cfs-vruntime exits 0"
+      ],
+      "depends_on": [
+        "rbos-2324"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2326",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-signal-delivery-restorer",
+      "title": "Signal delivery with user-space restorer trampoline",
+      "goal": "Signal delivery with user-space restorer trampoline",
+      "accept": [
+        "ops-core/verify.sh kernel-signal-delivery-restorer exits 0"
+      ],
+      "depends_on": [
+        "rbos-2325"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2327",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-init-service-supervisor",
+      "title": "PID 1 init with service supervision and reaping",
+      "goal": "PID 1 init with service supervision and reaping",
+      "accept": [
+        "ops-core/verify.sh userland-init-service-supervisor exits 0"
+      ],
+      "depends_on": [
+        "rbos-2326"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2328",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-boot-selftest-harness",
+      "title": "QEMU boot smoke harness with serial assertions",
+      "goal": "QEMU boot smoke harness with serial assertions",
+      "accept": [
+        "ops-core/verify.sh qemu-boot-selftest-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2327"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2329",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-slab-reaper-shrinker",
+      "title": "Slab cache shrinker and memory-pressure reclaim",
+      "goal": "Slab cache shrinker and memory-pressure reclaim",
+      "accept": [
+        "ops-core/verify.sh kernel-slab-reaper-shrinker exits 0"
+      ],
+      "depends_on": [
+        "rbos-2328"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2330",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-inode-writeback-flusher",
+      "title": "Dirty inode writeback flusher thread",
+      "goal": "Dirty inode writeback flusher thread",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-writeback-flusher exits 0"
+      ],
+      "depends_on": [
+        "rbos-2329"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2331",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-9p-filesystem",
+      "title": "Virtio-9p shared-filesystem transport driver",
+      "goal": "Virtio-9p shared-filesystem transport driver",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-9p-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-2330"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2332",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-numa-balancing",
+      "title": "NUMA-aware page placement and periodic balancing",
+      "goal": "NUMA-aware page placement and periodic balancing",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-numa-balancing exits 0"
+      ],
+      "depends_on": [
+        "rbos-2331"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2333",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-fallocate-hole-punch",
+      "title": "VFS fallocate mode-zero hole punch and keep-size",
+      "goal": "VFS fallocate mode-zero hole punch and keep-size",
+      "accept": [
+        "ops-core/verify.sh vfs-fallocate-hole-punch exits 0"
+      ],
+      "depends_on": [
+        "rbos-2332"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2334",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-epoll-edge-trigger",
+      "title": "epoll with edge-triggered and level-triggered readiness",
+      "goal": "epoll with edge-triggered and level-triggered readiness",
+      "accept": [
+        "ops-core/verify.sh kernel-epoll-edge-trigger exits 0"
+      ],
+      "depends_on": [
+        "rbos-2333"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2335",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-runtime-loader-reloc",
+      "title": "Userland shared-object loader with relocation support",
+      "goal": "Userland shared-object loader with relocation support",
+      "accept": [
+        "ops-core/verify.sh userland-runtime-loader-reloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-2334"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2336",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-posix-timer-clock-nanosleep",
+      "title": "POSIX per-process timers and high-resolution nanosleep",
+      "goal": "POSIX per-process timers and high-resolution nanosleep",
+      "accept": [
+        "ops-core/verify.sh kernel-posix-timer-clock-nanosleep exits 0"
+      ],
+      "depends_on": [
+        "rbos-2335"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2337",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-multiqueue-admin",
+      "title": "NVMe admin queue and per-CPU IO submission queues",
+      "goal": "NVMe admin queue and per-CPU IO submission queues",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-multiqueue-admin exits 0"
+      ],
+      "depends_on": [
+        "rbos-2336"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2338",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-migration-state-harness",
+      "title": "QEMU savevm/loadvm state round-trip harness",
+      "goal": "QEMU savevm/loadvm state round-trip harness",
+      "accept": [
+        "ops-core/verify.sh qemu-migration-state-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2337"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2339",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-boot-e820-memory-map-import",
+      "title": "x86 Boot: Multiboot2/E820 Memory Map Import & Reservation Ledger",
+      "goal": "x86 Boot: Multiboot2/E820 Memory Map Import & Reservation Ledger",
+      "accept": [
+        "ops-core/verify.sh x86-boot-e820-memory-map-import exits 0"
+      ],
+      "depends_on": [
+        "rbos-2338"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2340",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-gdt-tss-ist-stacks",
+      "title": "x86 Kernel: Per-CPU GDT, TSS RSP0 & IST Exception Stacks",
+      "goal": "x86 Kernel: Per-CPU GDT, TSS RSP0 & IST Exception Stacks",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-gdt-tss-ist-stacks exits 0"
+      ],
+      "depends_on": [
+        "rbos-2339"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2341",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-page-table-walker-nx",
+      "title": "x86 MM: 4-Level Page Table Walker, NX/WP & Large-Page Splitting",
+      "goal": "x86 MM: 4-Level Page Table Walker, NX/WP & Large-Page Splitting",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-walker-nx exits 0"
+      ],
+      "depends_on": [
+        "rbos-2340"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2342",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-vmalloc-ioremap",
+      "title": "x86 MM: Guarded vmalloc Arenas & ioremap MMIO Mapping",
+      "goal": "x86 MM: Guarded vmalloc Arenas & ioremap MMIO Mapping",
+      "accept": [
+        "ops-core/verify.sh x86-mm-vmalloc-ioremap exits 0"
+      ],
+      "depends_on": [
+        "rbos-2341"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2343",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-pci-ecam-bar-assignment",
+      "title": "x86 Driver: PCIe ECAM/CF8 Enumeration, BAR Sizing & Resource Assignment",
+      "goal": "x86 Driver: PCIe ECAM/CF8 Enumeration, BAR Sizing & Resource Assignment",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-ecam-bar-assignment exits 0"
+      ],
+      "depends_on": [
+        "rbos-2342"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2344",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-pci-modern-init",
+      "title": "x86 Driver: VirtIO-PCI Modern Capability Negotiation & Queue Setup",
+      "goal": "x86 Driver: VirtIO-PCI Modern Capability Negotiation & Queue Setup",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-pci-modern-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-2343"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2345",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-open-file-description-table",
+      "title": "x86 VFS: Open File Description Table, FD Allocation & Close-on-Exec",
+      "goal": "x86 VFS: Open File Description Table, FD Allocation & Close-on-Exec",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-open-file-description-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-2344"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2346",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-mount-namespace-pivot-root",
+      "title": "x86 VFS: Mount Table, Bind Mounts, Pivot Root & Path Containment",
+      "goal": "x86 VFS: Mount Table, Bind Mounts, Pivot Root & Path Containment",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-mount-namespace-pivot-root exits 0"
+      ],
+      "depends_on": [
+        "rbos-2345"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2347",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-auxv-tls-startup",
+      "title": "x86 Userland: Auxiliary Vector, Static TLS & ELF Startup Contract",
+      "goal": "x86 Userland: Auxiliary Vector, Static TLS & ELF Startup Contract",
+      "accept": [
+        "ops-core/verify.sh x86-userland-auxv-tls-startup exits 0"
+      ],
+      "depends_on": [
+        "rbos-2346"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2348",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-block-fault-injection-harness",
+      "title": "x86 QEMU: Block I/O Fault Injection & Error-Recovery Matrix",
+      "goal": "x86 QEMU: Block I/O Fault Injection & Error-Recovery Matrix",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-block-fault-injection-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2347"
       ],
       "status": "pending",
       "timeout_min": 120
