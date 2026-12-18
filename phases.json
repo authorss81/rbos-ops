@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 2098,
+  "pending": 2128,
   "completed": 29,
   "phases": [
     {
@@ -34132,6 +34132,486 @@
       ],
       "depends_on": [
         "rbos-2126"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2128",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-membarrier-syscall",
+      "title": "x86 membarrier syscall with global and private expedited barriers",
+      "goal": "x86 membarrier syscall with global and private expedited barriers",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-membarrier-syscall exits 0"
+      ],
+      "depends_on": [
+        "rbos-2127"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2129",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-posix-timer-create-settime",
+      "title": "POSIX per-process interval timers create, settime, gettime and delete",
+      "goal": "POSIX per-process interval timers create, settime, gettime and delete",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-posix-timer-create-settime exits 0"
+      ],
+      "depends_on": [
+        "rbos-2128"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2130",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-robust-futex-list",
+      "title": "Robust futex list cleanup on thread exit",
+      "goal": "Robust futex list cleanup on thread exit",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-robust-futex-list exits 0"
+      ],
+      "depends_on": [
+        "rbos-2129"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2131",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-balloon-free-page-hint",
+      "title": "Virtio balloon free-page hinting and stats queue",
+      "goal": "Virtio balloon free-page hinting and stats queue",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-balloon-free-page-hint exits 0"
+      ],
+      "depends_on": [
+        "rbos-2130"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2132",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-iommu",
+      "title": "Virtio IOMMU probe, map, unmap and domain isolation",
+      "goal": "Virtio IOMMU probe, map, unmap and domain isolation",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-iommu exits 0"
+      ],
+      "depends_on": [
+        "rbos-2131"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2133",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-gpu-virgl",
+      "title": "Virtio GPU virgl 3D context and resource backing",
+      "goal": "Virtio GPU virgl 3D context and resource backing",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-gpu-virgl exits 0"
+      ],
+      "depends_on": [
+        "rbos-2132"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2134",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-splice-sendfile-pipe",
+      "title": "VFS splice and sendfile zero-copy pipe transfer",
+      "goal": "VFS splice and sendfile zero-copy pipe transfer",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-splice-sendfile-pipe exits 0"
+      ],
+      "depends_on": [
+        "rbos-2133"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2135",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-open-by-handle-name-to-handle",
+      "title": "VFS open_by_handle_at and name_to_handle_at support",
+      "goal": "VFS open_by_handle_at and name_to_handle_at support",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-open-by-handle-name-to-handle exits 0"
+      ],
+      "depends_on": [
+        "rbos-2134"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2136",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-taskset-cpumask",
+      "title": "Userland taskset utility for CPU affinity control",
+      "goal": "Userland taskset utility for CPU affinity control",
+      "accept": [
+        "ops-core/verify.sh x86-userland-taskset-cpumask exits 0"
+      ],
+      "depends_on": [
+        "rbos-2135"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2137",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-membarrier-posix-timer-harness",
+      "title": "QEMU harness for membarrier and POSIX timer semantics",
+      "goal": "QEMU harness for membarrier and POSIX timer semantics",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-membarrier-posix-timer-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2136"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2138",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-khugepaged-defrag",
+      "title": "khugepaged Background THP Collapse and Defrag",
+      "goal": "khugepaged Background THP Collapse and Defrag",
+      "accept": [
+        "ops-core/verify.sh x86-mm-khugepaged-defrag exits 0"
+      ],
+      "depends_on": [
+        "rbos-2137"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2139",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-fanotify-mark-notify",
+      "title": "fanotify Marks, Permission Events and Event Queue",
+      "goal": "fanotify Marks, Permission Events and Event Queue",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fanotify-mark-notify exits 0"
+      ],
+      "depends_on": [
+        "rbos-2138"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2140",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-nice-ionice-renice",
+      "title": "nice, ionice and renice Scheduling Utilities",
+      "goal": "nice, ionice and renice Scheduling Utilities",
+      "accept": [
+        "ops-core/verify.sh x86-userland-nice-ionice-renice exits 0"
+      ],
+      "depends_on": [
+        "rbos-2139"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2141",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-fanotify-khugepaged-harness",
+      "title": "QEMU Harness for fanotify and khugepaged",
+      "goal": "QEMU Harness for fanotify and khugepaged",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-fanotify-khugepaged-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2140"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2142",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-membarrier-private-expedited",
+      "title": "membarrier Private Expedited and Global Commands",
+      "goal": "membarrier Private Expedited and Global Commands",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-membarrier-private-expedited exits 0"
+      ],
+      "depends_on": [
+        "rbos-2141"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2143",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-renameat2-exchange",
+      "title": "mv Utility with renameat2 Exchange and Noreplace",
+      "goal": "mv Utility with renameat2 Exchange and Noreplace",
+      "accept": [
+        "ops-core/verify.sh x86-userland-renameat2-exchange exits 0"
+      ],
+      "depends_on": [
+        "rbos-2142"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2144",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-mlock2-onfault-lock",
+      "title": "mlock2 MLOCK_ONFAULT Lazy Locking",
+      "goal": "mlock2 MLOCK_ONFAULT Lazy Locking",
+      "accept": [
+        "ops-core/verify.sh x86-mm-mlock2-onfault-lock exits 0"
+      ],
+      "depends_on": [
+        "rbos-2143"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2145",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-sysrq-trigger",
+      "title": "SysRq Trigger Handler and Show-Tasks Output",
+      "goal": "SysRq Trigger Handler and Show-Tasks Output",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-sysrq-trigger exits 0"
+      ],
+      "depends_on": [
+        "rbos-2144"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2146",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-virtio-rng-entropy-fill",
+      "title": "Virtio RNG Device Driver and Entropy Pool Feed",
+      "goal": "Virtio RNG Device Driver and Entropy Pool Feed",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-rng-entropy-fill exits 0"
+      ],
+      "depends_on": [
+        "rbos-2145"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2147",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-inotify-fanotify-perm-events",
+      "title": "inotify Permission Mask and Directory Watch Events",
+      "goal": "inotify Permission Mask and Directory Watch Events",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-inotify-fanotify-perm-events exits 0"
+      ],
+      "depends_on": [
+        "rbos-2146"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2148",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-signalfd-create-mask",
+      "title": "Add signalfd4 creation and masked signal reads",
+      "goal": "Add signalfd4 creation and masked signal reads",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-signalfd-create-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-2147"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2149",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-kernel-eventfd-cloexec-flags",
+      "title": "Support eventfd creation flags and semaphore mode",
+      "goal": "Support eventfd creation flags and semaphore mode",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-eventfd-cloexec-flags exits 0"
+      ],
+      "depends_on": [
+        "rbos-2148"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2150",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-statx-stat-query",
+      "title": "Implement statx metadata queries with mask filtering",
+      "goal": "Implement statx metadata queries with mask filtering",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-statx-stat-query exits 0"
+      ],
+      "depends_on": [
+        "rbos-2149"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2151",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-pipe2-packet-mode",
+      "title": "Add pipe2 packet mode and atomic message boundaries",
+      "goal": "Add pipe2 packet mode and atomic message boundaries",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-pipe2-packet-mode exits 0"
+      ],
+      "depends_on": [
+        "rbos-2150"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2152",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-driver-virtio-console-port",
+      "title": "Probe virtio console and expose hvc console device",
+      "goal": "Probe virtio console and expose hvc console device",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-console-port exits 0"
+      ],
+      "depends_on": [
+        "rbos-2151"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2153",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-driver-virtio-input-keyboard",
+      "title": "Add virtio input keyboard event queue delivery",
+      "goal": "Add virtio input keyboard event queue delivery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-input-keyboard exits 0"
+      ],
+      "depends_on": [
+        "rbos-2152"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2154",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-mm-mlockall-munlockall",
+      "title": "Implement process-wide mlockall and munlockall",
+      "goal": "Implement process-wide mlockall and munlockall",
+      "accept": [
+        "ops-core/verify.sh x86-mm-mlockall-munlockall exits 0"
+      ],
+      "depends_on": [
+        "rbos-2153"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2155",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-getrandom-vdso",
+      "title": "Add getrandom support with vDSO fast path",
+      "goal": "Add getrandom support with vDSO fast path",
+      "accept": [
+        "ops-core/verify.sh x86-userland-getrandom-vdso exits 0"
+      ],
+      "depends_on": [
+        "rbos-2154"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2156",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-prctl-seccomp-dumpable",
+      "title": "Support prctl dumpable and no-new-privs controls",
+      "goal": "Support prctl dumpable and no-new-privs controls",
+      "accept": [
+        "ops-core/verify.sh x86-userland-prctl-seccomp-dumpable exits 0"
+      ],
+      "depends_on": [
+        "rbos-2155"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2157",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-qemu-signalfd-eventfd-harness",
+      "title": "Add QEMU harness for signalfd and eventfd behavior",
+      "goal": "Add QEMU harness for signalfd and eventfd behavior",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-signalfd-eventfd-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2156"
       ],
       "status": "pending",
       "timeout_min": 120
