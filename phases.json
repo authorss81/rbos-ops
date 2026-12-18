@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 2020,
+  "pending": 2048,
   "completed": 29,
   "phases": [
     {
@@ -32884,6 +32884,454 @@
       ],
       "depends_on": [
         "rbos-2048"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2050",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-compat-ia32-syscall",
+      "title": "x86-64 IA32 Compatibility Syscall Entry: int 0x80, SYSENTER & i386 ABI Translation",
+      "goal": "x86-64 IA32 Compatibility Syscall Entry: int 0x80, SYSENTER & i386 ABI Translation",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-compat-ia32-syscall exits 0"
+      ],
+      "depends_on": [
+        "rbos-2049"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2051",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-devmem-pfnmap-device",
+      "title": "/dev/mem Character Device with Validated PFN Mapping, PAT Attributes & remap_pfn_range",
+      "goal": "/dev/mem Character Device with Validated PFN Mapping, PAT Attributes & remap_pfn_range",
+      "accept": [
+        "ops-core/verify.sh x86-mm-devmem-pfnmap-device exits 0"
+      ],
+      "depends_on": [
+        "rbos-2050"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2052",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-ps2-mouse-wheel",
+      "title": "PS/2 IntelliMouse Wheel & 5-Button Extension: Sample-Rate Knock Sequence & evdev Events",
+      "goal": "PS/2 IntelliMouse Wheel & 5-Button Extension: Sample-Rate Knock Sequence & evdev Events",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ps2-mouse-wheel exits 0"
+      ],
+      "depends_on": [
+        "rbos-2051"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2053",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-nmi-softlockup-watchdog",
+      "title": "Per-CPU Softlockup & NMI Watchdog: Timestamp Heartbeat, Stack Dump & Hung-Task Detection",
+      "goal": "Per-CPU Softlockup & NMI Watchdog: Timestamp Heartbeat, Stack Dump & Hung-Task Detection",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-nmi-softlockup-watchdog exits 0"
+      ],
+      "depends_on": [
+        "rbos-2052"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2054",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-ext4-range-collapse-zero-insert",
+      "title": "ext4 FALLOC_FL_COLLAPSE_RANGE, ZERO_RANGE & INSERT_RANGE Extent Manipulation",
+      "goal": "ext4 FALLOC_FL_COLLAPSE_RANGE, ZERO_RANGE & INSERT_RANGE Extent Manipulation",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext4-range-collapse-zero-insert exits 0"
+      ],
+      "depends_on": [
+        "rbos-2053"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2055",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-ext4-fsync-barrier-fua",
+      "title": "ext4 fsync/fdatasync Durability: Ordered Journal Commit, Barrier Flush & FUA Writes",
+      "goal": "ext4 fsync/fdatasync Durability: Ordered Journal Commit, Barrier Flush & FUA Writes",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext4-fsync-barrier-fua exits 0"
+      ],
+      "depends_on": [
+        "rbos-2054"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2056",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-net-tcp-cubic-congestion",
+      "title": "TCP CUBIC Congestion Control: Cubic Window Growth, Epoch Tracking & Slow-Start Accounting",
+      "goal": "TCP CUBIC Congestion Control: Cubic Window Growth, Epoch Tracking & Slow-Start Accounting",
+      "accept": [
+        "ops-core/verify.sh x86-net-tcp-cubic-congestion exits 0"
+      ],
+      "depends_on": [
+        "rbos-2055"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2057",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-input-touchscreen",
+      "title": "VirtIO-Input Multitouch Touchscreen: Config Queries, ABS Events & MT Protocol B Slots",
+      "goal": "VirtIO-Input Multitouch Touchscreen: Config Queries, ABS Events & MT Protocol B Slots",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-input-touchscreen exits 0"
+      ],
+      "depends_on": [
+        "rbos-2056"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2058",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-virtio-input-touchscreen-harness",
+      "title": "QEMU VirtIO-Input Multitouch & PS/2 Wheel Harness with Scripted Event Assertions",
+      "goal": "QEMU VirtIO-Input Multitouch & PS/2 Wheel Harness with Scripted Event Assertions",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-virtio-input-touchscreen-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2057"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2059",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-setrlimit-nofile-ceiling",
+      "title": "Kernel: RLIMIT_NOFILE Ceiling Accounting and Per-Process FD Limit",
+      "goal": "Kernel: RLIMIT_NOFILE Ceiling Accounting and Per-Process FD Limit",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-setrlimit-nofile-ceiling exits 0"
+      ],
+      "depends_on": [
+        "rbos-2058"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2060",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-mq-notify-sigevent-thread",
+      "title": "Kernel: POSIX Message Queue mq_notify SIGEV_THREAD and Notification Delivery",
+      "goal": "Kernel: POSIX Message Queue mq_notify SIGEV_THREAD and Notification Delivery",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-mq-notify-sigevent-thread exits 0"
+      ],
+      "depends_on": [
+        "rbos-2059"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2061",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-nvme-firmware-commit-activate",
+      "title": "Driver: NVMe Firmware Download and Commit Activate",
+      "goal": "Driver: NVMe Firmware Download and Commit Activate",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-firmware-commit-activate exits 0"
+      ],
+      "depends_on": [
+        "rbos-2060"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2062",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-fs-dentry-lookup-cache",
+      "title": "Driver: Virtio-Fs Dentry Lookup Cache and Invalidate Notify",
+      "goal": "Driver: Virtio-Fs Dentry Lookup Cache and Invalidate Notify",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-fs-dentry-lookup-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-2061"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2063",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-ext4-inode-reservation-window",
+      "title": "VFS: Ext4 Inode Reservable Window and Delayed Inode Allocation",
+      "goal": "VFS: Ext4 Inode Reservable Window and Delayed Inode Allocation",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext4-inode-reservation-window exits 0"
+      ],
+      "depends_on": [
+        "rbos-2062"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2064",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-iversion-change-attribute",
+      "title": "VFS: i_version Change Attribute and STATX_CHANGE_COOKIE",
+      "goal": "VFS: i_version Change Attribute and STATX_CHANGE_COOKIE",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-iversion-change-attribute exits 0"
+      ],
+      "depends_on": [
+        "rbos-2063"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2065",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-xattr-ext4-inline-ea",
+      "title": "VFS: Ext4 Inline Extended Attributes in Inode Table",
+      "goal": "VFS: Ext4 Inline Extended Attributes in Inode Table",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-xattr-ext4-inline-ea exits 0"
+      ],
+      "depends_on": [
+        "rbos-2064"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2066",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-getopt-long-permute-args",
+      "title": "Userland: getopt_long Option Permutation and Optional Arguments",
+      "goal": "Userland: getopt_long Option Permutation and Optional Arguments",
+      "accept": [
+        "ops-core/verify.sh x86-userland-getopt-long-permute-args exits 0"
+      ],
+      "depends_on": [
+        "rbos-2065"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2067",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-logger-unix-syslog-socket",
+      "title": "Userland: logger Utility with /dev/log AF_UNIX Syslog Datagram Client",
+      "goal": "Userland: logger Utility with /dev/log AF_UNIX Syslog Datagram Client",
+      "accept": [
+        "ops-core/verify.sh x86-userland-logger-unix-syslog-socket exits 0"
+      ],
+      "depends_on": [
+        "rbos-2066"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2068",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-ext4-inline-ea-boot-harness",
+      "title": "QEMU: Ext4 Inline Extended Attribute Set/Get Boot Harness",
+      "goal": "QEMU: Ext4 Inline Extended Attribute Set/Get Boot Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-ext4-inline-ea-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2067"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2069",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-stack-guard-page",
+      "title": "Per-task kernel stack guard page with overflow fault diagnosis",
+      "goal": "Per-task kernel stack guard page with overflow fault diagnosis",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-stack-guard-page exits 0"
+      ],
+      "depends_on": [
+        "rbos-2068"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2070",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-kaslr-boot-randomization",
+      "title": "Kernel address space layout randomization seeded from boot entropy",
+      "goal": "Kernel address space layout randomization seeded from boot entropy",
+      "accept": [
+        "ops-core/verify.sh x86-mm-kaslr-boot-randomization exits 0"
+      ],
+      "depends_on": [
+        "rbos-2069"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2071",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-balloon",
+      "title": "Virtio-balloon driver with free-page reporting and deflate",
+      "goal": "Virtio-balloon driver with free-page reporting and deflate",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-balloon exits 0"
+      ],
+      "depends_on": [
+        "rbos-2070"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2072",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-ps2-keyboard-translate",
+      "title": "PS/2 keyboard scan-code set 2 translation with E0/E1 prefix handling",
+      "goal": "PS/2 keyboard scan-code set 2 translation with E0/E1 prefix handling",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ps2-keyboard-translate exits 0"
+      ],
+      "depends_on": [
+        "rbos-2071"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2073",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-ext4-orphan-recovery",
+      "title": "ext4 orphan file list recovery and truncate-on-mount",
+      "goal": "ext4 orphan file list recovery and truncate-on-mount",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext4-orphan-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-2072"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2074",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-tmpfs-mknod-special",
+      "title": "tmpfs mknod support for FIFOs, sockets, and device nodes",
+      "goal": "tmpfs mknod support for FIFOs, sockets, and device nodes",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-tmpfs-mknod-special exits 0"
+      ],
+      "depends_on": [
+        "rbos-2073"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2075",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-proc-pid-maps-perm",
+      "title": "procfs per-pid maps and smaps permission gating",
+      "goal": "procfs per-pid maps and smaps permission gating",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-proc-pid-maps-perm exits 0"
+      ],
+      "depends_on": [
+        "rbos-2074"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2076",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-statx-attributes",
+      "title": "statx(2) wrapper and tooling for extended file attributes",
+      "goal": "statx(2) wrapper and tooling for extended file attributes",
+      "accept": [
+        "ops-core/verify.sh x86-userland-statx-attributes exits 0"
+      ],
+      "depends_on": [
+        "rbos-2075"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2077",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-smp-resched-ipi",
+      "title": "QEMU SMP reschedule IPI and cross-CPU wakeup harness",
+      "goal": "QEMU SMP reschedule IPI and cross-CPU wakeup harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-smp-resched-ipi exits 0"
+      ],
+      "depends_on": [
+        "rbos-2076"
       ],
       "status": "pending",
       "timeout_min": 120
