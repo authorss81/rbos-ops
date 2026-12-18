@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 1515,
+  "pending": 1542,
   "completed": 29,
   "phases": [
     {
@@ -24804,6 +24804,438 @@
       ],
       "depends_on": [
         "rbos-1543"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1545",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-printk-ratelimit-suppression",
+      "title": "Kernel printk rate-limit and duplicate suppression",
+      "goal": "Kernel printk rate-limit and duplicate suppression",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-printk-ratelimit-suppression exits 0"
+      ],
+      "depends_on": [
+        "rbos-1544"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1546",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-prctl-process-attributes",
+      "title": "prctl process attribute syscall support",
+      "goal": "prctl process attribute syscall support",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-prctl-process-attributes exits 0"
+      ],
+      "depends_on": [
+        "rbos-1545"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1547",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-waitid-process-status",
+      "title": "waitid process-status syscall with siginfo output",
+      "goal": "waitid process-status syscall with siginfo output",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-waitid-process-status exits 0"
+      ],
+      "depends_on": [
+        "rbos-1546"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1548",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-devres-managed-resource-core",
+      "title": "Managed device resource (devres) lifecycle core",
+      "goal": "Managed device resource (devres) lifecycle core",
+      "accept": [
+        "ops-core/verify.sh x86-driver-devres-managed-resource-core exits 0"
+      ],
+      "depends_on": [
+        "rbos-1547"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1549",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-name-to-handle-open-by-handle",
+      "title": "VFS file-handle export and open_by_handle_at",
+      "goal": "VFS file-handle export and open_by_handle_at",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-name-to-handle-open-by-handle exits 0"
+      ],
+      "depends_on": [
+        "rbos-1548"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1550",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-sync-file-range-writeback",
+      "title": "sync_file_range selective writeback syscall",
+      "goal": "sync_file_range selective writeback syscall",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-sync-file-range-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-1549"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1551",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-page-cache-write-begin-commit",
+      "title": "VFS page-cache write_begin/write_end transaction hooks",
+      "goal": "VFS page-cache write_begin/write_end transaction hooks",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-page-cache-write-begin-commit exits 0"
+      ],
+      "depends_on": [
+        "rbos-1550"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1552",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-coreutils-find-xargs-tools",
+      "title": "Userland find and xargs traversal utilities",
+      "goal": "Userland find and xargs traversal utilities",
+      "accept": [
+        "ops-core/verify.sh x86-userland-coreutils-find-xargs-tools exits 0"
+      ],
+      "depends_on": [
+        "rbos-1551"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1553",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-qmp-monitor-query-harness",
+      "title": "QEMU QMP monitor query and event assertion harness",
+      "goal": "QEMU QMP monitor query and event assertion harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-qmp-monitor-query-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1552"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1554",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-posix-timer-clock",
+      "title": "x86 POSIX Per-Process CPU & Wall-Clock Timers",
+      "goal": "x86 POSIX Per-Process CPU & Wall-Clock Timers",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-posix-timer-clock exits 0"
+      ],
+      "depends_on": [
+        "rbos-1553"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1555",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-signal-rt-queue",
+      "title": "x86 Real-Time Signal Queue & sigqueue Delivery",
+      "goal": "x86 Real-Time Signal Queue & sigqueue Delivery",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-signal-rt-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-1554"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1556",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-e1000-network",
+      "title": "x86 Intel e1000 PCI NIC Driver with RX/TX Rings",
+      "goal": "x86 Intel e1000 PCI NIC Driver with RX/TX Rings",
+      "accept": [
+        "ops-core/verify.sh x86-driver-e1000-network exits 0"
+      ],
+      "depends_on": [
+        "rbos-1555"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1557",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-ata-pio-disk",
+      "title": "x86 Legacy ATA PIO Disk Driver",
+      "goal": "x86 Legacy ATA PIO Disk Driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ata-pio-disk exits 0"
+      ],
+      "depends_on": [
+        "rbos-1556"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1558",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-tmpfs-memory-fs",
+      "title": "x86 tmpfs In-Memory Filesystem with Shmem Pages",
+      "goal": "x86 tmpfs In-Memory Filesystem with Shmem Pages",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-tmpfs-memory-fs exits 0"
+      ],
+      "depends_on": [
+        "rbos-1557"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1559",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-pipe-ring-buffer",
+      "title": "x86 Pipe & FIFO Ring Buffer with Nonblocking I/O",
+      "goal": "x86 Pipe & FIFO Ring Buffer with Nonblocking I/O",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-pipe-ring-buffer exits 0"
+      ],
+      "depends_on": [
+        "rbos-1558"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1560",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-epoll-event-poll",
+      "title": "x86 epoll Event Poll Interface",
+      "goal": "x86 epoll Event Poll Interface",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-epoll-event-poll exits 0"
+      ],
+      "depends_on": [
+        "rbos-1559"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1561",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-tmpfs-smoke-harness",
+      "title": "QEMU Boot Harness for tmpfs & Pipe VFS Smoke Tests",
+      "goal": "QEMU Boot Harness for tmpfs & Pipe VFS Smoke Tests",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-tmpfs-smoke-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1560"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1562",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-buddy-pfn-allocator",
+      "title": "Buddy physical frame allocator with order-based split and coalesce",
+      "goal": "Buddy physical frame allocator with order-based split and coalesce",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-buddy-pfn-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-1561"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1563",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-slab-kmalloc-cache",
+      "title": "Slab allocator and kmalloc/kfree kernel heap",
+      "goal": "Slab allocator and kmalloc/kfree kernel heap",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-slab-kmalloc-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-1562"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1564",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-driver-8259-pic-irq-routing",
+      "title": "Dual 8259 PIC initialization and IRQ dispatch framework",
+      "goal": "Dual 8259 PIC initialization and IRQ dispatch framework",
+      "accept": [
+        "ops-core/verify.sh x86-driver-8259-pic-irq-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-1563"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1565",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-driver-8254-pit-scheduler-tick",
+      "title": "8254 PIT periodic timer and scheduler tick source",
+      "goal": "8254 PIT periodic timer and scheduler tick source",
+      "accept": [
+        "ops-core/verify.sh x86-driver-8254-pit-scheduler-tick exits 0"
+      ],
+      "depends_on": [
+        "rbos-1564"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1566",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-driver-16550-uart-console",
+      "title": "16550-compatible UART serial console driver",
+      "goal": "16550-compatible UART serial console driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-16550-uart-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-1565"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1567",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-kernel-syscall-entry-user-copy",
+      "title": "Syscall entry path with validated user-memory copy helpers",
+      "goal": "Syscall entry path with validated user-memory copy helpers",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-syscall-entry-user-copy exits 0"
+      ],
+      "depends_on": [
+        "rbos-1566"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1568",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-dentry-inode-path-cache",
+      "title": "VFS inode, dentry, and path-resolution cache",
+      "goal": "VFS inode, dentry, and path-resolution cache",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-dentry-inode-path-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-1567"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1569",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-initramfs-cpio-mount",
+      "title": "Initramfs cpio archive parser and rootfs mount",
+      "goal": "Initramfs cpio archive parser and rootfs mount",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-initramfs-cpio-mount exits 0"
+      ],
+      "depends_on": [
+        "rbos-1568"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1570",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-pid1-init-process-reaper",
+      "title": "Minimal PID 1 init process with child reaping",
+      "goal": "Minimal PID 1 init process with child reaping",
+      "accept": [
+        "ops-core/verify.sh x86-userland-pid1-init-process-reaper exits 0"
+      ],
+      "depends_on": [
+        "rbos-1569"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1571",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-boot-console-smoke-harness",
+      "title": "QEMU boot smoke harness with serial log assertions",
+      "goal": "QEMU boot smoke harness with serial log assertions",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-boot-console-smoke-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1570"
       ],
       "status": "pending",
       "timeout_min": 120
