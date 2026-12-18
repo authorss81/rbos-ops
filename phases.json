@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 1852,
+  "pending": 1879,
   "completed": 29,
   "phases": [
     {
@@ -30196,6 +30196,438 @@
       ],
       "depends_on": [
         "rbos-1880"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1882",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-hpet-periodic-clocksource",
+      "title": "HPET Periodic Clocksource and Per-CPU Timer Fallback",
+      "goal": "HPET Periodic Clocksource and Per-CPU Timer Fallback",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-hpet-periodic-clocksource exits 0"
+      ],
+      "depends_on": [
+        "rbos-1881"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1883",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-memory-tiering-demotion",
+      "title": "NUMA Memory Tiering with Cold-Page Demotion and Promotion",
+      "goal": "NUMA Memory Tiering with Cold-Page Demotion and Promotion",
+      "accept": [
+        "ops-core/verify.sh x86-mm-memory-tiering-demotion exits 0"
+      ],
+      "depends_on": [
+        "rbos-1882"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1884",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-cpuset-affinity-partition",
+      "title": "Cpuset CPU Affinity Partitioning and Load-Balancer Isolation",
+      "goal": "Cpuset CPU Affinity Partitioning and Load-Balancer Isolation",
+      "accept": [
+        "ops-core/verify.sh x86-sched-cpuset-affinity-partition exits 0"
+      ],
+      "depends_on": [
+        "rbos-1883"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1885",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-xhci-usb-msc-bot-scsi",
+      "title": "xHCI USB Mass Storage Bulk-Only Transport SCSI Block Driver",
+      "goal": "xHCI USB Mass Storage Bulk-Only Transport SCSI Block Driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-xhci-usb-msc-bot-scsi exits 0"
+      ],
+      "depends_on": [
+        "rbos-1884"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1886",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-gpu-virgl-fence-sync",
+      "title": "VirtIO-GPU Resource Blob Mapping and Fence Synchronization",
+      "goal": "VirtIO-GPU Resource Blob Mapping and Fence Synchronization",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-gpu-virgl-fence-sync exits 0"
+      ],
+      "depends_on": [
+        "rbos-1885"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1887",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-openat2-resolve-in-root",
+      "title": "openat2 RESOLVE_IN_ROOT, RESOLVE_BENEATH and Magic-Link Confinement",
+      "goal": "openat2 RESOLVE_IN_ROOT, RESOLVE_BENEATH and Magic-Link Confinement",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-openat2-resolve-in-root exits 0"
+      ],
+      "depends_on": [
+        "rbos-1886"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1888",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-inotify-watch-queue",
+      "title": "inotify Watch Descriptors, Event Coalescing and Overflow Handling",
+      "goal": "inotify Watch Descriptors, Event Coalescing and Overflow Handling",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-inotify-watch-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-1887"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1889",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-dynamic-linker-tls-tcb",
+      "title": "Dynamic Linker Variant-II TLS Allocation and Thread Control Block Setup",
+      "goal": "Dynamic Linker Variant-II TLS Allocation and Thread Control Block Setup",
+      "accept": [
+        "ops-core/verify.sh x86-userland-dynamic-linker-tls-tcb exits 0"
+      ],
+      "depends_on": [
+        "rbos-1888"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1890",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-sha256sum-streaming",
+      "title": "Streaming sha256sum Utility with Sparse-Safe Chunked Hashing",
+      "goal": "Streaming sha256sum Utility with Sparse-Safe Chunked Hashing",
+      "accept": [
+        "ops-core/verify.sh x86-userland-sha256sum-streaming exits 0"
+      ],
+      "depends_on": [
+        "rbos-1889"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1891",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-usb-storage-hotplug-harness",
+      "title": "QEMU Headless USB Storage Hotplug and Removal Test Harness",
+      "goal": "QEMU Headless USB Storage Hotplug and Removal Test Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-usb-storage-hotplug-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1890"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1892",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-buddy-allocator-order-coalesce",
+      "title": "Buddy allocator order tracking and coalescing",
+      "goal": "Buddy allocator order tracking and coalescing",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-buddy-allocator-order-coalesce exits 0"
+      ],
+      "depends_on": [
+        "rbos-1891"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1893",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-idt-page-fault-diagnostics",
+      "title": "Page-fault handler diagnostics and register dump",
+      "goal": "Page-fault handler diagnostics and register dump",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-idt-page-fault-diagnostics exits 0"
+      ],
+      "depends_on": [
+        "rbos-1892"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1894",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-sched-cfs-vruntime-slice-accounting",
+      "title": "CFS virtual-runtime slice accounting",
+      "goal": "CFS virtual-runtime slice accounting",
+      "accept": [
+        "ops-core/verify.sh x86-sched-cfs-vruntime-slice-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-1893"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1895",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-pci-msix-table-vector-allocator",
+      "title": "PCI MSI-X table parsing and vector allocation",
+      "goal": "PCI MSI-X table parsing and vector allocation",
+      "accept": [
+        "ops-core/verify.sh x86-pci-msix-table-vector-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-1894"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1896",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-nvme-admin-identify-namespace",
+      "title": "NVMe admin identify controller and namespace",
+      "goal": "NVMe admin identify controller and namespace",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-admin-identify-namespace exits 0"
+      ],
+      "depends_on": [
+        "rbos-1895"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1897",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-ext2-indirect-block-mapping",
+      "title": "ext2 single and double indirect block mapping",
+      "goal": "ext2 single and double indirect block mapping",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext2-indirect-block-mapping exits 0"
+      ],
+      "depends_on": [
+        "rbos-1896"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1898",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-qemu-serial-login-smoke-harness",
+      "title": "QEMU serial console login smoke harness",
+      "goal": "QEMU serial console login smoke harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-serial-login-smoke-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1897"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1899",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-apic-ipi-reschedule",
+      "title": "x86 Kernel: APIC IPI Reschedule and TLB Flush Delivery",
+      "goal": "x86 Kernel: APIC IPI Reschedule and TLB Flush Delivery",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-apic-ipi-reschedule exits 0"
+      ],
+      "depends_on": [
+        "rbos-1898"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1900",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-timer-tickless-idle",
+      "title": "x86 Kernel: Tickless Idle and One-Shot Local APIC Timer",
+      "goal": "x86 Kernel: Tickless Idle and One-Shot Local APIC Timer",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-timer-tickless-idle exits 0"
+      ],
+      "depends_on": [
+        "rbos-1899"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1901",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-driver-pci-msi-mask-unmask",
+      "title": "x86 Driver: PCI MSI-X Mask/Unmask and Per-Vector Affinity",
+      "goal": "x86 Driver: PCI MSI-X Mask/Unmask and Per-Vector Affinity",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-msi-mask-unmask exits 0"
+      ],
+      "depends_on": [
+        "rbos-1900"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1902",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-driver-virtio-blk-mq-request",
+      "title": "x86 Driver: Virtio-Blk Multi-Queue Request Submission",
+      "goal": "x86 Driver: Virtio-Blk Multi-Queue Request Submission",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-mq-request exits 0"
+      ],
+      "depends_on": [
+        "rbos-1901"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1903",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-ps2-keyboard-scancode",
+      "title": "x86 Driver: PS/2 Keyboard Scancode Set 1 Decoder",
+      "goal": "x86 Driver: PS/2 Keyboard Scancode Set 1 Decoder",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ps2-keyboard-scancode exits 0"
+      ],
+      "depends_on": [
+        "rbos-1902"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1904",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-tmpfs-hardlink-rename",
+      "title": "x86 VFS: Tmpfs Hardlink and Atomic Rename Semantics",
+      "goal": "x86 VFS: Tmpfs Hardlink and Atomic Rename Semantics",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-tmpfs-hardlink-rename exits 0"
+      ],
+      "depends_on": [
+        "rbos-1903"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1905",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-pipe-splice-tee",
+      "title": "x86 VFS: Pipe Splice and Tee Buffer Transfers",
+      "goal": "x86 VFS: Pipe Splice and Tee Buffer Transfers",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-pipe-splice-tee exits 0"
+      ],
+      "depends_on": [
+        "rbos-1904"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1906",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-dynamic-linker-reloc",
+      "title": "x86 Userland: Dynamic Linker RELA Relocation Pass",
+      "goal": "x86 Userland: Dynamic Linker RELA Relocation Pass",
+      "accept": [
+        "ops-core/verify.sh x86-userland-dynamic-linker-reloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-1905"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1907",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-mount-fstab-parser",
+      "title": "x86 Userland: Fstab Parser and Mount Helper",
+      "goal": "x86 Userland: Fstab Parser and Mount Helper",
+      "accept": [
+        "ops-core/verify.sh x86-userland-mount-fstab-parser exits 0"
+      ],
+      "depends_on": [
+        "rbos-1906"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1908",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-acpi-shutdown-smoke",
+      "title": "x86 QEMU: ACPI Poweroff Shutdown Smoke Harness",
+      "goal": "x86 QEMU: ACPI Poweroff Shutdown Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-acpi-shutdown-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-1907"
       ],
       "status": "pending",
       "timeout_min": 120
