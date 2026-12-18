@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 2486,
+  "pending": 2514,
   "completed": 29,
   "phases": [
     {
@@ -40340,6 +40340,454 @@
       ],
       "depends_on": [
         "rbos-2514"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2516",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-fsgsbase-swapgs-kernel-entry",
+      "title": "x86 SWAPGS and FSGSBASE Kernel Entry Isolation",
+      "goal": "x86 SWAPGS and FSGSBASE Kernel Entry Isolation",
+      "accept": [
+        "ops-core/verify.sh x86-fsgsbase-swapgs-kernel-entry exits 0"
+      ],
+      "depends_on": [
+        "rbos-2515"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2517",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-page-table-user-copy-boundary",
+      "title": "User-Copy Page-Table Boundary Validation",
+      "goal": "User-Copy Page-Table Boundary Validation",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-table-user-copy-boundary exits 0"
+      ],
+      "depends_on": [
+        "rbos-2516"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2518",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-allocator-cma-reserve-fallback",
+      "title": "CMA Reserve Fallback and Migration",
+      "goal": "CMA Reserve Fallback and Migration",
+      "accept": [
+        "ops-core/verify.sh mm-page-allocator-cma-reserve-fallback exits 0"
+      ],
+      "depends_on": [
+        "rbos-2517"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2519",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-virtio-net-rx-mergeable-buffers",
+      "title": "Virtio-Net Mergeable Receive Buffers",
+      "goal": "Virtio-Net Mergeable Receive Buffers",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rx-mergeable-buffers exits 0"
+      ],
+      "depends_on": [
+        "rbos-2518"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2520",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-timer-wheel-hrtimer-migration",
+      "title": "Per-CPU Timer Wheel with Hrtimer Migration",
+      "goal": "Per-CPU Timer Wheel with Hrtimer Migration",
+      "accept": [
+        "ops-core/verify.sh kernel-timer-wheel-hrtimer-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-2519"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2521",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fanotify-dentry-fid-reporting",
+      "title": "Fanotify File-Handle Event Reporting",
+      "goal": "Fanotify File-Handle Event Reporting",
+      "accept": [
+        "ops-core/verify.sh vfs-fanotify-dentry-fid-reporting exits 0"
+      ],
+      "depends_on": [
+        "rbos-2520"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2522",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-statmount-mount-id-reporting",
+      "title": "Statmount Mount-ID Reporting UAPI",
+      "goal": "Statmount Mount-ID Reporting UAPI",
+      "accept": [
+        "ops-core/verify.sh vfs-statmount-mount-id-reporting exits 0"
+      ],
+      "depends_on": [
+        "rbos-2521"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2523",
+      "tier": 2,
+      "layer": 4,
+      "component": "ext4-delayed-allocation-extent-reserve",
+      "title": "Ext4 Delayed Allocation Extent Reservations",
+      "goal": "Ext4 Delayed Allocation Extent Reservations",
+      "accept": [
+        "ops-core/verify.sh ext4-delayed-allocation-extent-reserve exits 0"
+      ],
+      "depends_on": [
+        "rbos-2522"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2524",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-elf-ifunc-gnu-hash",
+      "title": "ELF GNU Hash and IFUNC Loader Support",
+      "goal": "ELF GNU Hash and IFUNC Loader Support",
+      "accept": [
+        "ops-core/verify.sh userland-elf-ifunc-gnu-hash exits 0"
+      ],
+      "depends_on": [
+        "rbos-2523"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2525",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-fs-shared-rootfs-harness",
+      "title": "QEMU Virtio-FS Shared Rootfs Harness",
+      "goal": "QEMU Virtio-FS Shared Rootfs Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-fs-shared-rootfs-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2524"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2526",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-irq-msi-mask-unmask",
+      "title": "PCI MSI/MSI-X Interrupt Mask and Unmask Operations",
+      "goal": "PCI MSI/MSI-X Interrupt Mask and Unmask Operations",
+      "accept": [
+        "ops-core/verify.sh kernel-irq-msi-mask-unmask exits 0"
+      ],
+      "depends_on": [
+        "rbos-2525"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2527",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-timer-cpu-clock-posix-timer",
+      "title": "POSIX Per-Process CPU Clock Timers",
+      "goal": "POSIX Per-Process CPU Clock Timers",
+      "accept": [
+        "ops-core/verify.sh kernel-timer-cpu-clock-posix-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-2526"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2528",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-blk-poll-queue",
+      "title": "VirtIO Block Polled I/O Queue Mode",
+      "goal": "VirtIO Block Polled I/O Queue Mode",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-poll-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-2527"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2529",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-console-port-hotplug",
+      "title": "VirtIO Console Multiport Hotplug Enumeration",
+      "goal": "VirtIO Console Multiport Hotplug Enumeration",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-console-port-hotplug exits 0"
+      ],
+      "depends_on": [
+        "rbos-2528"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2530",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fsnotify-move-cookie-rename",
+      "title": "fsnotify Rename/Move Cookie Pairing",
+      "goal": "fsnotify Rename/Move Cookie Pairing",
+      "accept": [
+        "ops-core/verify.sh vfs-fsnotify-move-cookie-rename exits 0"
+      ],
+      "depends_on": [
+        "rbos-2529"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2531",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext4-fast-commit-torn-write-recovery",
+      "title": "Ext4 Fast-Commit Journal Tail Recovery",
+      "goal": "Ext4 Fast-Commit Journal Tail Recovery",
+      "accept": [
+        "ops-core/verify.sh ext4-fast-commit-torn-write-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-2530"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2532",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-file-lock-ofd-deadlock-detect",
+      "title": "OFD and POSIX File Lock Deadlock Detection",
+      "goal": "OFD and POSIX File Lock Deadlock Detection",
+      "accept": [
+        "ops-core/verify.sh vfs-file-lock-ofd-deadlock-detect exits 0"
+      ],
+      "depends_on": [
+        "rbos-2531"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2533",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-elf-dlclose-dtor-order",
+      "title": "ELF Dynamic Loader dlclose Destructor and TLS Teardown Order",
+      "goal": "ELF Dynamic Loader dlclose Destructor and TLS Teardown Order",
+      "accept": [
+        "ops-core/verify.sh userland-elf-dlclose-dtor-order exits 0"
+      ],
+      "depends_on": [
+        "rbos-2532"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2534",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-fs-dax-mmap-harness",
+      "title": "QEMU VirtIO-FS DAX Window mmap Verification Harness",
+      "goal": "QEMU VirtIO-FS DAX Window mmap Verification Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-fs-dax-mmap-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2533"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2535",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vmm-vma-interval-tree-gap-alloc",
+      "title": "VMA interval-tree gap search with lowest-address hint caching",
+      "goal": "VMA interval-tree gap search with lowest-address hint caching",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-interval-tree-gap-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-2534"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2536",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vmm-page-fault-anon-cow-batch",
+      "title": "Batched anonymous COW fault handling with per-mm rmap hints",
+      "goal": "Batched anonymous COW fault handling with per-mm rmap hints",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-fault-anon-cow-batch exits 0"
+      ],
+      "depends_on": [
+        "rbos-2535"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2537",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-inode-dcache-shrinker-pressure",
+      "title": "VFS dentry/inode cache shrinker with pressure-driven reclaim",
+      "goal": "VFS dentry/inode cache shrinker with pressure-driven reclaim",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-dcache-shrinker-pressure exits 0"
+      ],
+      "depends_on": [
+        "rbos-2536"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2538",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-path-walk-rcu-lookup",
+      "title": "RCU-walk path resolution with seqlock fallback to ref-walk",
+      "goal": "RCU-walk path resolution with seqlock fallback to ref-walk",
+      "accept": [
+        "ops-core/verify.sh vfs-path-walk-rcu-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-2537"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2539",
+      "tier": 1,
+      "layer": 4,
+      "component": "ext4-journal-checkpoint-fast-commit",
+      "title": "Ext4 journal checkpointing with fast-commit replay of small transactions",
+      "goal": "Ext4 journal checkpointing with fast-commit replay of small transactions",
+      "accept": [
+        "ops-core/verify.sh ext4-journal-checkpoint-fast-commit exits 0"
+      ],
+      "depends_on": [
+        "rbos-2538"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2540",
+      "tier": 2,
+      "layer": 5,
+      "component": "driver-virtio-blk-mq-multiqueue",
+      "title": "Virtio-blk multiqueue with per-CPU request queues and blk-mq mapping",
+      "goal": "Virtio-blk multiqueue with per-CPU request queues and blk-mq mapping",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-mq-multiqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-2539"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2541",
+      "tier": 2,
+      "layer": 5,
+      "component": "driver-virtio-net-xdp-redirect",
+      "title": "Virtio-net XDP redirect and AF_XDP zero-copy socket path",
+      "goal": "Virtio-net XDP redirect and AF_XDP zero-copy socket path",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-xdp-redirect exits 0"
+      ],
+      "depends_on": [
+        "rbos-2540"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2542",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-sched-eevdf-lag-tracking",
+      "title": "EEVDF scheduler with per-task lag, eligibility, and slice protection",
+      "goal": "EEVDF scheduler with per-task lag, eligibility, and slice protection",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-eevdf-lag-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-2541"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2543",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-ldso-tls-tprel-relocation",
+      "title": "Dynamic linker TLS and TPREL/DTV support for dlopen'd modules",
+      "goal": "Dynamic linker TLS and TPREL/DTV support for dlopen'd modules",
+      "accept": [
+        "ops-core/verify.sh userland-ldso-tls-tprel-relocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-2542"
       ],
       "status": "pending",
       "timeout_min": 120
