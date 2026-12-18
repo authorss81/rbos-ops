@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 1077,
+  "pending": 1106,
   "completed": 29,
   "phases": [
     {
@@ -17796,6 +17796,470 @@
       ],
       "depends_on": [
         "rbos-1105"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1107",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-acpi-madt-lapic-enumeration",
+      "title": "ACPI MADT Parsing, LAPIC/IOAPIC Enumeration & Interrupt Routing Table",
+      "goal": "ACPI MADT Parsing, LAPIC/IOAPIC Enumeration & Interrupt Routing Table",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-madt-lapic-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-1106"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1108",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-apic-timer-hpet-clocksource",
+      "title": "LAPIC Timer Calibration Against HPET/PIT and Monotonic Clocksource Abstraction",
+      "goal": "LAPIC Timer Calibration Against HPET/PIT and Monotonic Clocksource Abstraction",
+      "accept": [
+        "ops-core/verify.sh x86-apic-timer-hpet-clocksource exits 0"
+      ],
+      "depends_on": [
+        "rbos-1107"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1109",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-pci-msi-x-interrupt-remap",
+      "title": "PCI MSI/MSI-X Capability Parsing, Vector Allocation & IRQ Remap",
+      "goal": "PCI MSI/MSI-X Capability Parsing, Vector Allocation & IRQ Remap",
+      "accept": [
+        "ops-core/verify.sh x86-pci-msi-x-interrupt-remap exits 0"
+      ],
+      "depends_on": [
+        "rbos-1108"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1110",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-block-io-scheduler-elevator",
+      "title": "Block Layer Request Queue with Merge, Plug/Unplug and Deadline Elevator",
+      "goal": "Block Layer Request Queue with Merge, Plug/Unplug and Deadline Elevator",
+      "accept": [
+        "ops-core/verify.sh x86-block-io-scheduler-elevator exits 0"
+      ],
+      "depends_on": [
+        "rbos-1109"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1111",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vfs-fallocate-sparse-extents",
+      "title": "Sparse File Allocation: fallocate Modes, Hole Punching and Extent Mapping",
+      "goal": "Sparse File Allocation: fallocate Modes, Hole Punching and Extent Mapping",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fallocate-sparse-extents exits 0"
+      ],
+      "depends_on": [
+        "rbos-1110"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1112",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-signal-delivery-sigaction",
+      "title": "POSIX Signal Delivery, sigaction Masks and User Trampoline",
+      "goal": "POSIX Signal Delivery, sigaction Masks and User Trampoline",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-signal-delivery-sigaction exits 0"
+      ],
+      "depends_on": [
+        "rbos-1111"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1113",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-futex-wait-wake-requeue",
+      "title": "Futex Syscall: Wait, Wake, Requeue and Priority Inheritance Fast Path",
+      "goal": "Futex Syscall: Wait, Wake, Requeue and Priority Inheritance Fast Path",
+      "accept": [
+        "ops-core/verify.sh x86-futex-wait-wake-requeue exits 0"
+      ],
+      "depends_on": [
+        "rbos-1112"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1114",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-elf-dynamic-loader-userland",
+      "title": "Userland ELF Dynamic Loader with Relocations, PLT/GOT and Shared Library Cache",
+      "goal": "Userland ELF Dynamic Loader with Relocations, PLT/GOT and Shared Library Cache",
+      "accept": [
+        "ops-core/verify.sh x86-elf-dynamic-loader-userland exits 0"
+      ],
+      "depends_on": [
+        "rbos-1113"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1115",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-shell-job-control",
+      "title": "Userland Shell with Pipes, Redirection and Job Control Process Groups",
+      "goal": "Userland Shell with Pipes, Redirection and Job Control Process Groups",
+      "accept": [
+        "ops-core/verify.sh x86-userland-shell-job-control exits 0"
+      ],
+      "depends_on": [
+        "rbos-1114"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1116",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-boot-smoke-matrix",
+      "title": "QEMU Boot Smoke Matrix: Multi-Machine, Multi-Firmware and Regression Gating",
+      "goal": "QEMU Boot Smoke Matrix: Multi-Machine, Multi-Firmware and Regression Gating",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-boot-smoke-matrix exits 0"
+      ],
+      "depends_on": [
+        "rbos-1115"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1117",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-ipc-posix-mqueue",
+      "title": "POSIX Message Queues: mq_open, Priority Ordering, Blocking Notify",
+      "goal": "POSIX Message Queues: mq_open, Priority Ordering, Blocking Notify",
+      "accept": [
+        "ops-core/verify.sh x86-ipc-posix-mqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-1116"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1118",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-open-tmpfile",
+      "title": "O_TMPFILE Unnamed Files and linkat(AT_EMPTY_PATH)",
+      "goal": "O_TMPFILE Unnamed Files and linkat(AT_EMPTY_PATH)",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-open-tmpfile exits 0"
+      ],
+      "depends_on": [
+        "rbos-1117"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1119",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-open-by-handle",
+      "title": "File Handles: name_to_handle_at and open_by_handle_at",
+      "goal": "File Handles: name_to_handle_at and open_by_handle_at",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-open-by-handle exits 0"
+      ],
+      "depends_on": [
+        "rbos-1118"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1120",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-idmapped-mount",
+      "title": "ID-Mapped Mounts with UID/GID Translation",
+      "goal": "ID-Mapped Mounts with UID/GID Translation",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-idmapped-mount exits 0"
+      ],
+      "depends_on": [
+        "rbos-1119"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1121",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-pmem",
+      "title": "VirtIO-PMEM Persistent Memory and DAX Mapping",
+      "goal": "VirtIO-PMEM Persistent Memory and DAX Mapping",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-pmem exits 0"
+      ],
+      "depends_on": [
+        "rbos-1120"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1122",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-mem-hotplug",
+      "title": "VirtIO-MEM Dynamic Memory Plug and Unplug",
+      "goal": "VirtIO-MEM Dynamic Memory Plug and Unplug",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-mem-hotplug exits 0"
+      ],
+      "depends_on": [
+        "rbos-1121"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1123",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-perf-events",
+      "title": "perf_event_open Sampling with Per-CPU Ring Buffers",
+      "goal": "perf_event_open Sampling with Per-CPU Ring Buffers",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-perf-events exits 0"
+      ],
+      "depends_on": [
+        "rbos-1122"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1124",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-coredump-pipe",
+      "title": "ELF Core Dump to Pipe and File with Core Pattern Expansion",
+      "goal": "ELF Core Dump to Pipe and File with Core Pattern Expansion",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-coredump-pipe exits 0"
+      ],
+      "depends_on": [
+        "rbos-1123"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1125",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-tar-cpio-tools",
+      "title": "Userland tar, cpio, and gzip Archive Utilities",
+      "goal": "Userland tar, cpio, and gzip Archive Utilities",
+      "accept": [
+        "ops-core/verify.sh x86-userland-tar-cpio-tools exits 0"
+      ],
+      "depends_on": [
+        "rbos-1124"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1126",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-acpi-s3-suspend-harness",
+      "title": "QEMU ACPI S3 Suspend/Resume Boot Harness",
+      "goal": "QEMU ACPI S3 Suspend/Resume Boot Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-acpi-s3-suspend-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1125"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1127",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-rcu-grace-period",
+      "title": "RCU grace-period engine for lock-free kernel readers",
+      "goal": "RCU grace-period engine for lock-free kernel readers",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-rcu-grace-period exits 0"
+      ],
+      "depends_on": [
+        "rbos-1126"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1128",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-kaslr-slide",
+      "title": "KASLR kernel image randomization with boot-time entropy",
+      "goal": "KASLR kernel image randomization with boot-time entropy",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-kaslr-slide exits 0"
+      ],
+      "depends_on": [
+        "rbos-1127"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1129",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-virtio-fs-share",
+      "title": "virtio-fs driver with FUSE-backed host directory sharing",
+      "goal": "virtio-fs driver with FUSE-backed host directory sharing",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-fs-share exits 0"
+      ],
+      "depends_on": [
+        "rbos-1128"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1130",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-vsock-sockets",
+      "title": "virtio-vsock transport with host-guest AF_VSOCK sockets",
+      "goal": "virtio-vsock transport with host-guest AF_VSOCK sockets",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-vsock-sockets exits 0"
+      ],
+      "depends_on": [
+        "rbos-1129"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1131",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-inotify-watch-events",
+      "title": "inotify watch descriptors and filesystem event delivery",
+      "goal": "inotify watch descriptors and filesystem event delivery",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-inotify-watch-events exits 0"
+      ],
+      "depends_on": [
+        "rbos-1130"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1132",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-io-uring-submit-queue",
+      "title": "io_uring submission/completion rings for async VFS I/O",
+      "goal": "io_uring submission/completion rings for async VFS I/O",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-io-uring-submit-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-1131"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1133",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-kernel-pid-uts-namespaces",
+      "title": "PID and UTS namespaces with clone/unshare/setns",
+      "goal": "PID and UTS namespaces with clone/unshare/setns",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-pid-uts-namespaces exits 0"
+      ],
+      "depends_on": [
+        "rbos-1132"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1134",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-mkfs-fdisk-tools",
+      "title": "Userland mkfs and fdisk partitioning utilities",
+      "goal": "Userland mkfs and fdisk partitioning utilities",
+      "accept": [
+        "ops-core/verify.sh x86-userland-mkfs-fdisk-tools exits 0"
+      ],
+      "depends_on": [
+        "rbos-1133"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1135",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-9p-host-share-harness",
+      "title": "QEMU 9p host-share integration harness",
+      "goal": "QEMU 9p host-share integration harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-9p-host-share-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1134"
       ],
       "status": "pending",
       "timeout_min": 120
