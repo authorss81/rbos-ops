@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 1017,
+  "pending": 1047,
   "completed": 29,
   "phases": [
     {
@@ -16836,6 +16836,486 @@
       ],
       "depends_on": [
         "rbos-1045"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1047",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-gdt-idt-tss-tables",
+      "title": "GDT, IDT, and TSS Descriptor Tables with Exception Vectors",
+      "goal": "GDT, IDT, and TSS Descriptor Tables with Exception Vectors",
+      "accept": [
+        "ops-core/verify.sh x86-gdt-idt-tss-tables exits 0"
+      ],
+      "depends_on": [
+        "rbos-1046"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1048",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-pic-apic-interrupt-routing",
+      "title": "8259 PIC Remap, Local APIC, and IOAPIC Interrupt Routing",
+      "goal": "8259 PIC Remap, Local APIC, and IOAPIC Interrupt Routing",
+      "accept": [
+        "ops-core/verify.sh x86-pic-apic-interrupt-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-1047"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1049",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-timer-pit-hpet-monotonic-clock",
+      "title": "PIT/HPET Tick Source and Monotonic Kernel Clock",
+      "goal": "PIT/HPET Tick Source and Monotonic Kernel Clock",
+      "accept": [
+        "ops-core/verify.sh x86-timer-pit-hpet-monotonic-clock exits 0"
+      ],
+      "depends_on": [
+        "rbos-1048"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1050",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-slab-frame-allocator",
+      "title": "Physical Frame Allocator and Kernel Slab Heap",
+      "goal": "Physical Frame Allocator and Kernel Slab Heap",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-slab-frame-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-1049"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1051",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-syscall-msr-fast-path",
+      "title": "SYSCALL/SYSRET MSR Entry and User-Kernel ABI Dispatch",
+      "goal": "SYSCALL/SYSRET MSR Entry and User-Kernel ABI Dispatch",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-msr-fast-path exits 0"
+      ],
+      "depends_on": [
+        "rbos-1050"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1052",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-process-elf64-loader",
+      "title": "Process Creation and ELF64 User Binary Loader",
+      "goal": "Process Creation and ELF64 User Binary Loader",
+      "accept": [
+        "ops-core/verify.sh x86-process-elf64-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-1051"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1053",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-ps2-keyboard-mouse-console",
+      "title": "PS/2 Keyboard and Mouse Driver with TTY Input Queue",
+      "goal": "PS/2 Keyboard and Mouse Driver with TTY Input Queue",
+      "accept": [
+        "ops-core/verify.sh x86-ps2-keyboard-mouse-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-1052"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1054",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-tmpfs-ramfs",
+      "title": "In-Memory tmpfs/ramfs Filesystem Backing",
+      "goal": "In-Memory tmpfs/ramfs Filesystem Backing",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-tmpfs-ramfs exits 0"
+      ],
+      "depends_on": [
+        "rbos-1053"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1055",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-pipe-fifo-namespace",
+      "title": "Anonymous Pipes and Named FIFOs with Blocking I/O",
+      "goal": "Anonymous Pipes and Named FIFOs with Blocking I/O",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-pipe-fifo-namespace exits 0"
+      ],
+      "depends_on": [
+        "rbos-1054"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1056",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-boot-integration-harness",
+      "title": "QEMU Automation Harness for Userland Boot Smoke Tests",
+      "goal": "QEMU Automation Harness for Userland Boot Smoke Tests",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-boot-integration-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1055"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1057",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-mseal-immutable-vma",
+      "title": "mseal immutable virtual memory ranges",
+      "goal": "mseal immutable virtual memory ranges",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mseal-immutable-vma exits 0"
+      ],
+      "depends_on": [
+        "rbos-1056"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1058",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-futex-robust-exit-cleanup",
+      "title": "robust futex owner exit cleanup",
+      "goal": "robust futex owner exit cleanup",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-futex-robust-exit-cleanup exits 0"
+      ],
+      "depends_on": [
+        "rbos-1057"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1059",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-rseq-restartable-sequences",
+      "title": "rseq restartable userspace sequences",
+      "goal": "rseq restartable userspace sequences",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-rseq-restartable-sequences exits 0"
+      ],
+      "depends_on": [
+        "rbos-1058"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1060",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-virtio-iommu-dma",
+      "title": "virtio-iommu DMA translation",
+      "goal": "virtio-iommu DMA translation",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-iommu-dma exits 0"
+      ],
+      "depends_on": [
+        "rbos-1059"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1061",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-io-uring-registered-resources",
+      "title": "io_uring registered files and buffers",
+      "goal": "io_uring registered files and buffers",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-io-uring-registered-resources exits 0"
+      ],
+      "depends_on": [
+        "rbos-1060"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1062",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-statmount-mountinfo-api",
+      "title": "statmount and listmount mount introspection",
+      "goal": "statmount and listmount mount introspection",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-statmount-mountinfo-api exits 0"
+      ],
+      "depends_on": [
+        "rbos-1061"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1063",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-pthread-condvar-futex",
+      "title": "pthread condition variables over futex",
+      "goal": "pthread condition variables over futex",
+      "accept": [
+        "ops-core/verify.sh x86-userland-pthread-condvar-futex exits 0"
+      ],
+      "depends_on": [
+        "rbos-1062"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1064",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-pthread-cancellation-tsd",
+      "title": "thread cancellation and TSD destructors",
+      "goal": "thread cancellation and TSD destructors",
+      "accept": [
+        "ops-core/verify.sh x86-userland-pthread-cancellation-tsd exits 0"
+      ],
+      "depends_on": [
+        "rbos-1063"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1065",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-dlopen-dlsym-refcount",
+      "title": "dlopen and dlsym handle reference runtime",
+      "goal": "dlopen and dlsym handle reference runtime",
+      "accept": [
+        "ops-core/verify.sh x86-userland-dlopen-dlsym-refcount exits 0"
+      ],
+      "depends_on": [
+        "rbos-1064"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1066",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-smp-rseq-io-uring-harness",
+      "title": "QEMU SMP stress harness for rseq and io_uring",
+      "goal": "QEMU SMP stress harness for rseq and io_uring",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-smp-rseq-io-uring-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1065"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1067",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-kheap-redzone-quarantine",
+      "title": "Kernel Heap Redzones and Free Quarantine",
+      "goal": "Kernel Heap Redzones and Free Quarantine",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-kheap-redzone-quarantine exits 0"
+      ],
+      "depends_on": [
+        "rbos-1066"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1068",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-preempt-lazy-tlb-flush",
+      "title": "Lazy TLB Flush on Preemption",
+      "goal": "Lazy TLB Flush on Preemption",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-preempt-lazy-tlb-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-1067"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1069",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-rwlock-writer-fairness",
+      "title": "Writer-Fair Kernel RWLock",
+      "goal": "Writer-Fair Kernel RWLock",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-rwlock-writer-fairness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1068"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1070",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-snd-pcm-stream",
+      "title": "VirtIO Sound PCM Stream Driver",
+      "goal": "VirtIO Sound PCM Stream Driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-snd-pcm-stream exits 0"
+      ],
+      "depends_on": [
+        "rbos-1069"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1071",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-scsi-request-queue",
+      "title": "VirtIO SCSI Request Queue Driver",
+      "goal": "VirtIO SCSI Request Queue Driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-scsi-request-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-1070"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1072",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-pci-power-state-reset",
+      "title": "PCI Power-State and FLR Reset",
+      "goal": "PCI Power-State and FLR Reset",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-power-state-reset exits 0"
+      ],
+      "depends_on": [
+        "rbos-1071"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1073",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-page-cache-readahead",
+      "title": "Sequential Page-Cache Readahead",
+      "goal": "Sequential Page-Cache Readahead",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-page-cache-readahead exits 0"
+      ],
+      "depends_on": [
+        "rbos-1072"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1074",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-readdir-cursor-offsets",
+      "title": "Stable Readdir Cursor Offsets",
+      "goal": "Stable Readdir Cursor Offsets",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-readdir-cursor-offsets exits 0"
+      ],
+      "depends_on": [
+        "rbos-1073"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1075",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-malloc-mmap-brk",
+      "title": "Userland Malloc over brk and mmap",
+      "goal": "Userland Malloc over brk and mmap",
+      "accept": [
+        "ops-core/verify.sh x86-userland-malloc-mmap-brk exits 0"
+      ],
+      "depends_on": [
+        "rbos-1074"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1076",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-virtio-snd-audio-harness",
+      "title": "QEMU VirtIO Sound Boot Harness",
+      "goal": "QEMU VirtIO Sound Boot Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-virtio-snd-audio-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1075"
       ],
       "status": "pending",
       "timeout_min": 120
