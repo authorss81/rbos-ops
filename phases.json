@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 2798,
+  "pending": 2825,
   "completed": 29,
   "phases": [
     {
@@ -551,20 +551,20 @@
       "layer": 2,
       "component": "ps2-keyboard-irq",
       "title": "PS/2 keyboard interrupt driver",
-      "goal": "Requeued after retirement. Work only inside src/ps2-keyboard-irq/: read src/ and tests/, then WRITE code. Add at least one new edge-case/failure test per public function that tests/ does not already cover, and fix src/ so all tests (old and new) pass. Original goal: PS/2 keyboard interrupt driver [AUTO-REMEDIATED from needs_human: verify existing code with ops-core/verify.sh and fix only remaining blockers/edge-case tests without deleting working code.]",
+      "goal": "Requeued after retirement. Work only inside src/ps2-keyboard-irq/: read src/ and tests/, then WRITE code. Add at least one new edge-case/failure test per public function that tests/ does not already cover, and fix src/ so all tests (old and new) pass. Original goal: Requeued after retirement. Work only inside src/ps2-keyboard-irq/: read src/ and tests/, then WRITE code. Add at least one new edge-case/failure test per public function that tests/ does not already cover, and fix src/ so all tests (old and new) pass. Original goal: PS/2 keyboard interrupt driver [AUTO-REMEDIATED from needs_human: verify existing code with ops-core/verify.sh and fix only remaining blockers/edge-case tests without deleting working code.]",
       "accept": [
         "ops-core/verify.sh ps2-keyboard-irq exits 0"
       ],
       "depends_on": [
         "rbos-029"
       ],
-      "status": "needs_human",
+      "status": "pending",
       "timeout_min": 120,
-      "attempts": 3,
+      "attempts": 0,
       "reopened_count": 0,
-      "deferred_attempts": 646,
+      "deferred_attempts": 0,
       "needs_human_requeued": 1,
-      "requeued_at": "2026-12-12T01:23:36Z"
+      "requeued_at": "2026-12-18T11:29:55Z"
     },
     {
       "id": "rbos-031",
@@ -45348,6 +45348,422 @@
       ],
       "depends_on": [
         "rbos-2827"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2829",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-limine-framebuffer-console",
+      "title": "Limine framebuffer handoff to early kernel console",
+      "goal": "Limine framebuffer handoff to early kernel console",
+      "accept": [
+        "ops-core/verify.sh x86-limine-framebuffer-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-2828"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2830",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-multiboot2-module-list-parse",
+      "title": "Multiboot2 module tag list parsing and initramfs handoff",
+      "goal": "Multiboot2 module tag list parsing and initramfs handoff",
+      "accept": [
+        "ops-core/verify.sh x86-multiboot2-module-list-parse exits 0"
+      ],
+      "depends_on": [
+        "rbos-2829"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2831",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-idt-nmi-ist-switch",
+      "title": "NMI and double-fault IST stack switching in the IDT",
+      "goal": "NMI and double-fault IST stack switching in the IDT",
+      "accept": [
+        "ops-core/verify.sh x86-idt-nmi-ist-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-2830"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2832",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-user-copy-smap-guard",
+      "title": "SMAP-guarded copy_to_user/copy_from_user with fault fixup",
+      "goal": "SMAP-guarded copy_to_user/copy_from_user with fault fixup",
+      "accept": [
+        "ops-core/verify.sh x86-mm-user-copy-smap-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-2831"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2833",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-cfs-vruntime-pick",
+      "title": "CFS vruntime accounting and leftmost-task selection",
+      "goal": "CFS vruntime accounting and leftmost-task selection",
+      "accept": [
+        "ops-core/verify.sh x86-sched-cfs-vruntime-pick exits 0"
+      ],
+      "depends_on": [
+        "rbos-2832"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2834",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-ipi-reschedule-vector",
+      "title": "Reschedule IPI vector delivery and per-CPU need_resched",
+      "goal": "Reschedule IPI vector delivery and per-CPU need_resched",
+      "accept": [
+        "ops-core/verify.sh x86-ipi-reschedule-vector exits 0"
+      ],
+      "depends_on": [
+        "rbos-2833"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2835",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-mount-namespace-bind",
+      "title": "Mount namespaces with bind mounts and propagation flags",
+      "goal": "Mount namespaces with bind mounts and propagation flags",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-namespace-bind exits 0"
+      ],
+      "depends_on": [
+        "rbos-2834"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2836",
+      "tier": 2,
+      "layer": 5,
+      "component": "driver-nvme-io-queue-pair",
+      "title": "NVMe I/O submission/completion queue pair creation",
+      "goal": "NVMe I/O submission/completion queue pair creation",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-io-queue-pair exits 0"
+      ],
+      "depends_on": [
+        "rbos-2835"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2837",
+      "tier": 1,
+      "layer": 6,
+      "component": "ul-libc-printf-float-format",
+      "title": "Userland libc printf floating-point formatting",
+      "goal": "Userland libc printf floating-point formatting",
+      "accept": [
+        "ops-core/verify.sh ul-libc-printf-float-format exits 0"
+      ],
+      "depends_on": [
+        "rbos-2836"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2838",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-x86-64-smp-serial-harness",
+      "title": "QEMU x86-64 SMP boot harness with serial assertions",
+      "goal": "QEMU x86-64 SMP boot harness with serial assertions",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-smp-serial-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2837"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2839",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-mm-page-cache-reclaim-lru",
+      "title": "Page cache LRU reclaim with dirty writeback",
+      "goal": "Page cache LRU reclaim with dirty writeback",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-cache-reclaim-lru exits 0"
+      ],
+      "depends_on": [
+        "rbos-2838"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2840",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-sched-eevdf-lag-tracking",
+      "title": "EEVDF scheduler eligibility and lag accounting",
+      "goal": "EEVDF scheduler eligibility and lag accounting",
+      "accept": [
+        "ops-core/verify.sh x86-sched-eevdf-lag-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-2839"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2841",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-blk-mq-request-merge",
+      "title": "Virtio-blk multiqueue request merging and completion",
+      "goal": "Virtio-blk multiqueue request merging and completion",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-mq-request-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-2840"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2842",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-e1000-rx-ring-refill",
+      "title": "e1000 RX descriptor ring refill and NAPI poll",
+      "goal": "e1000 RX descriptor ring refill and NAPI poll",
+      "accept": [
+        "ops-core/verify.sh driver-e1000-rx-ring-refill exits 0"
+      ],
+      "depends_on": [
+        "rbos-2841"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2843",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-dcache-inode-lru-shrink",
+      "title": "Dentry and inode LRU shrinker with reference safety",
+      "goal": "Dentry and inode LRU shrinker with reference safety",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-inode-lru-shrink exits 0"
+      ],
+      "depends_on": [
+        "rbos-2842"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2844",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-rename-exchange-rwsem",
+      "title": "Atomic RENAME_EXCHANGE with directory rwsem ordering",
+      "goal": "Atomic RENAME_EXCHANGE with directory rwsem ordering",
+      "accept": [
+        "ops-core/verify.sh vfs-rename-exchange-rwsem exits 0"
+      ],
+      "depends_on": [
+        "rbos-2843"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2845",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-pipe-splice-ring-buffer",
+      "title": "Pipe ring buffer with splice zero-copy transfer",
+      "goal": "Pipe ring buffer with splice zero-copy transfer",
+      "accept": [
+        "ops-core/verify.sh vfs-pipe-splice-ring-buffer exits 0"
+      ],
+      "depends_on": [
+        "rbos-2844"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2846",
+      "tier": 2,
+      "layer": 6,
+      "component": "ul-libc-getaddrinfo-resolver",
+      "title": "getaddrinfo resolver with NSS and AI_ flags",
+      "goal": "getaddrinfo resolver with NSS and AI_ flags",
+      "accept": [
+        "ops-core/verify.sh ul-libc-getaddrinfo-resolver exits 0"
+      ],
+      "depends_on": [
+        "rbos-2845"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2847",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-pci-root-complex-harness",
+      "title": "QEMU x86-64 PCIe root complex boot harness",
+      "goal": "QEMU x86-64 PCIe root complex boot harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-pci-root-complex-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2846"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2848",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-slab-percpu-magazine",
+      "title": "Per-CPU slab magazine caches for hot kmalloc size classes",
+      "goal": "Per-CPU slab magazine caches for hot kmalloc size classes",
+      "accept": [
+        "ops-core/verify.sh x86-mm-slab-percpu-magazine exits 0"
+      ],
+      "depends_on": [
+        "rbos-2847"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2849",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-sched-rt-throttle-bandwidth",
+      "title": "RT bandwidth throttling with per-runqueue replenishment timer",
+      "goal": "RT bandwidth throttling with per-runqueue replenishment timer",
+      "accept": [
+        "ops-core/verify.sh x86-sched-rt-throttle-bandwidth exits 0"
+      ],
+      "depends_on": [
+        "rbos-2848"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2850",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-virtio-net-tx-scatter-gather",
+      "title": "Virtio-net TX scatter-gather with header and payload descriptors",
+      "goal": "Virtio-net TX scatter-gather with header and payload descriptors",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-tx-scatter-gather exits 0"
+      ],
+      "depends_on": [
+        "rbos-2849"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2851",
+      "tier": 1,
+      "layer": 5,
+      "component": "ul-libc-malloc-tcache-arena",
+      "title": "Thread-local malloc tcache with arena fallback",
+      "goal": "Thread-local malloc tcache with arena fallback",
+      "accept": [
+        "ops-core/verify.sh ul-libc-malloc-tcache-arena exits 0"
+      ],
+      "depends_on": [
+        "rbos-2850"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2852",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-virtio-net-harness",
+      "title": "QEMU x86-64 harness with virtio-net and host-forwarded TCP",
+      "goal": "QEMU x86-64 harness with virtio-net and host-forwarded TCP",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-virtio-net-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2851"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2853",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-anon-cow-fault-split",
+      "title": "Anonymous COW page fault handling with large folio split",
+      "goal": "Anonymous COW page fault handling with large folio split",
+      "accept": [
+        "ops-core/verify.sh x86-mm-anon-cow-fault-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-2852"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2854",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-xattr-acl-inherit",
+      "title": "Extended attributes and POSIX ACL inheritance on create",
+      "goal": "Extended attributes and POSIX ACL inheritance on create",
+      "accept": [
+        "ops-core/verify.sh vfs-xattr-acl-inherit exits 0"
+      ],
+      "depends_on": [
+        "rbos-2853"
       ],
       "status": "pending",
       "timeout_min": 120
