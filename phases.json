@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 1212,
+  "pending": 1240,
   "completed": 29,
   "phases": [
     {
@@ -19956,6 +19956,454 @@
       ],
       "depends_on": [
         "rbos-1240"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1242",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-epoll-edge-triggered-readiness",
+      "title": "Edge-triggered epoll readiness and wakeup tracking",
+      "goal": "Edge-triggered epoll readiness and wakeup tracking",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-epoll-edge-triggered-readiness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1241"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1243",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-io-uring-submission-completion",
+      "title": "io_uring submission and completion rings",
+      "goal": "io_uring submission and completion rings",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-io-uring-submission-completion exits 0"
+      ],
+      "depends_on": [
+        "rbos-1242"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1244",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-xhci-usb-hid-keyboard",
+      "title": "xHCI controller and USB HID keyboard enumeration",
+      "goal": "xHCI controller and USB HID keyboard enumeration",
+      "accept": [
+        "ops-core/verify.sh x86-driver-xhci-usb-hid-keyboard exits 0"
+      ],
+      "depends_on": [
+        "rbos-1243"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1245",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-igc-pcie-network-queue",
+      "title": "Intel IGC PCIe NIC transmit and receive queues",
+      "goal": "Intel IGC PCIe NIC transmit and receive queues",
+      "accept": [
+        "ops-core/verify.sh x86-driver-igc-pcie-network-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-1244"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1246",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-overlayfs-whiteout-opaque",
+      "title": "Overlayfs whiteouts and opaque directory handling",
+      "goal": "Overlayfs whiteouts and opaque directory handling",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-overlayfs-whiteout-opaque exits 0"
+      ],
+      "depends_on": [
+        "rbos-1245"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1247",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-project-quota-enforcement",
+      "title": "Project quota accounting and enforcement",
+      "goal": "Project quota accounting and enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-project-quota-enforcement exits 0"
+      ],
+      "depends_on": [
+        "rbos-1246"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1248",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-util-linux-mount-fsck",
+      "title": "util-linux mount and fsck integration",
+      "goal": "util-linux mount and fsck integration",
+      "accept": [
+        "ops-core/verify.sh x86-userland-util-linux-mount-fsck exits 0"
+      ],
+      "depends_on": [
+        "rbos-1247"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1249",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-qemu-usb-hid-nvme-storage-harness",
+      "title": "QEMU USB HID and NVMe integration harness",
+      "goal": "QEMU USB HID and NVMe integration harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-usb-hid-nvme-storage-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1248"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1250",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-hwpoison-memory-failure",
+      "title": "Memory Failure Handling: MADV_HWPOISON, Page Isolation and SIGBUS Delivery",
+      "goal": "Memory Failure Handling: MADV_HWPOISON, Page Isolation and SIGBUS Delivery",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-hwpoison-memory-failure exits 0"
+      ],
+      "depends_on": [
+        "rbos-1249"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1251",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-io-uring-sqpoll-poll",
+      "title": "io_uring SQPOLL Kernel Thread and IOPOLL Completion Reaping",
+      "goal": "io_uring SQPOLL Kernel Thread and IOPOLL Completion Reaping",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-io-uring-sqpoll-poll exits 0"
+      ],
+      "depends_on": [
+        "rbos-1250"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1252",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-bpf-tracepoint-attach",
+      "title": "eBPF Tracepoint Program Loading, Static Key Attachment and Perf Event Output",
+      "goal": "eBPF Tracepoint Program Loading, Static Key Attachment and Perf Event Output",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-bpf-tracepoint-attach exits 0"
+      ],
+      "depends_on": [
+        "rbos-1251"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1253",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-can-socket",
+      "title": "VirtIO CAN Controller Driver with SocketCAN Netdev Integration",
+      "goal": "VirtIO CAN Controller Driver with SocketCAN Netdev Integration",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-can-socket exits 0"
+      ],
+      "depends_on": [
+        "rbos-1252"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1254",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-md-raid1-mirror",
+      "title": "Software RAID1 Mirror Personality, Write-Intent Bitmap and Resync Worker",
+      "goal": "Software RAID1 Mirror Personality, Write-Intent Bitmap and Resync Worker",
+      "accept": [
+        "ops-core/verify.sh x86-driver-md-raid1-mirror exits 0"
+      ],
+      "depends_on": [
+        "rbos-1253"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1255",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-ext4-orphan-inode-reclaim",
+      "title": "ext4 Orphan Inode List Persistence and Mount-Time Deletion Recovery",
+      "goal": "ext4 Orphan Inode List Persistence and Mount-Time Deletion Recovery",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext4-orphan-inode-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-1254"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1256",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-ext4-metadata-csum",
+      "title": "ext4 Metadata Checksum Seeding, CRC32C Verification and Group Descriptor Backup",
+      "goal": "ext4 Metadata Checksum Seeding, CRC32C Verification and Group Descriptor Backup",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext4-metadata-csum exits 0"
+      ],
+      "depends_on": [
+        "rbos-1255"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1257",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-overlayfs-metacopy-redirect",
+      "title": "OverlayFS Metadata-Only Copy-Up with Metacopy and Redirect Directory",
+      "goal": "OverlayFS Metadata-Only Copy-Up with Metacopy and Redirect Directory",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-overlayfs-metacopy-redirect exits 0"
+      ],
+      "depends_on": [
+        "rbos-1256"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1258",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-modprobe-depmod",
+      "title": "Userland depmod, modprobe and insmod Module Dependency Tooling",
+      "goal": "Userland depmod, modprobe and insmod Module Dependency Tooling",
+      "accept": [
+        "ops-core/verify.sh x86-userland-modprobe-depmod exits 0"
+      ],
+      "depends_on": [
+        "rbos-1257"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1259",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-virtio-can-socketcan-harness",
+      "title": "QEMU VirtIO CAN SocketCAN End-to-End Harness",
+      "goal": "QEMU VirtIO CAN SocketCAN End-to-End Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-virtio-can-socketcan-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1258"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1260",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-mremap-resize-move",
+      "title": "mremap VMA Resize, Move, and DONTUNMAP Support",
+      "goal": "mremap VMA Resize, Move, and DONTUNMAP Support",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mremap-resize-move exits 0"
+      ],
+      "depends_on": [
+        "rbos-1259"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1261",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-kernel-semaphore-completion-api",
+      "title": "Counting Semaphores and Completion Barriers for Kernel Synchronization",
+      "goal": "Counting Semaphores and Completion Barriers for Kernel Synchronization",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-semaphore-completion-api exits 0"
+      ],
+      "depends_on": [
+        "rbos-1260"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1262",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-kernel-signal-altstack-ucontext",
+      "title": "sigaltstack and SA_ONSTACK Signal Frame Delivery",
+      "goal": "sigaltstack and SA_ONSTACK Signal Frame Delivery",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-signal-altstack-ucontext exits 0"
+      ],
+      "depends_on": [
+        "rbos-1261"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1263",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-uprobes-user-probes",
+      "title": "Uprobes User-Space Breakpoint Probes with Copy-on-Write Overlays",
+      "goal": "Uprobes User-Space Breakpoint Probes with Copy-on-Write Overlays",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-uprobes-user-probes exits 0"
+      ],
+      "depends_on": [
+        "rbos-1262"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1264",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-cpufreq-acpi-pstate",
+      "title": "ACPI Processor Performance State (P-State) and CPUFreq Scaling Driver",
+      "goal": "ACPI Processor Performance State (P-State) and CPUFreq Scaling Driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-cpufreq-acpi-pstate exits 0"
+      ],
+      "depends_on": [
+        "rbos-1263"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1265",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-configfs-kernel-objects",
+      "title": "Configfs Kernel-Object Filesystem with Attribute Groups and Symlink Wiring",
+      "goal": "Configfs Kernel-Object Filesystem with Attribute Groups and Symlink Wiring",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-configfs-kernel-objects exits 0"
+      ],
+      "depends_on": [
+        "rbos-1264"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1266",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-squashfs-readonly-filesystem",
+      "title": "SquashFS Read-Only Filesystem with Metadata and Compressed Data Blocks",
+      "goal": "SquashFS Read-Only Filesystem with Metadata and Compressed Data Blocks",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-squashfs-readonly-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-1265"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1267",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-sed-awk-text-tools",
+      "title": "POSIX-Style sed and awk Text Processing Utilities",
+      "goal": "POSIX-Style sed and awk Text Processing Utilities",
+      "accept": [
+        "ops-core/verify.sh x86-userland-sed-awk-text-tools exits 0"
+      ],
+      "depends_on": [
+        "rbos-1266"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1268",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-gzip-deflate-compression",
+      "title": "gzip-Compatible Deflate Compression and Decompression Utilities",
+      "goal": "gzip-Compatible Deflate Compression and Decompression Utilities",
+      "accept": [
+        "ops-core/verify.sh x86-userland-gzip-deflate-compression exits 0"
+      ],
+      "depends_on": [
+        "rbos-1267"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1269",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-squashfs-rootfs-boot-harness",
+      "title": "QEMU SquashFS Read-Only Rootfs Boot and Integrity Harness",
+      "goal": "QEMU SquashFS Read-Only Rootfs Boot and Integrity Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-squashfs-rootfs-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1268"
       ],
       "status": "pending",
       "timeout_min": 120
