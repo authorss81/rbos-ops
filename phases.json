@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 2715,
+  "pending": 2743,
   "completed": 29,
   "phases": [
     {
@@ -44004,6 +44004,454 @@
       ],
       "depends_on": [
         "rbos-2743"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2745",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-vmm-page-table-walk",
+      "title": "Four-level page table walker with huge-page handling",
+      "goal": "Four-level page table walker with huge-page handling",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-table-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-2744"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2746",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-vmm-vma-map-unmap",
+      "title": "Map and unmap virtual memory areas with TLB invalidation",
+      "goal": "Map and unmap virtual memory areas with TLB invalidation",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-map-unmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-2745"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2747",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-vmm-vma-split",
+      "title": "VMA split and range-boundary normalization",
+      "goal": "VMA split and range-boundary normalization",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-2746"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2748",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-vmm-mprotect",
+      "title": "mprotect page permission propagation",
+      "goal": "mprotect page permission propagation",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mprotect exits 0"
+      ],
+      "depends_on": [
+        "rbos-2747"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2749",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-demand-zero",
+      "title": "Demand-zero anonymous page fault resolution",
+      "goal": "Demand-zero anonymous page fault resolution",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-demand-zero exits 0"
+      ],
+      "depends_on": [
+        "rbos-2748"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2750",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vmm-elf-load",
+      "title": "ELF64 program header loader into VMA space",
+      "goal": "ELF64 program header loader into VMA space",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-elf-load exits 0"
+      ],
+      "depends_on": [
+        "rbos-2749"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2751",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-kernel-heap-guard",
+      "title": "Guard pages around kernel heap and stacks",
+      "goal": "Guard pages around kernel heap and stacks",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-kernel-heap-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-2750"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2752",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-gpu-fbdev",
+      "title": "Virtio-GPU framebuffer driver with dumb-buffer scanout",
+      "goal": "Virtio-GPU framebuffer driver with dumb-buffer scanout",
+      "accept": [
+        "ops-core/verify.sh virtio-gpu-fbdev exits 0"
+      ],
+      "depends_on": [
+        "rbos-2751"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2753",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-boot-selftest",
+      "title": "QEMU boot self-test harness for kernel integration",
+      "goal": "QEMU boot self-test harness for kernel integration",
+      "accept": [
+        "ops-core/verify.sh qemu-boot-selftest exits 0"
+      ],
+      "depends_on": [
+        "rbos-2752"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2754",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-seccomp-bpf-filter-jit",
+      "title": "x86 Seccomp-BPF Classic Filter Validation & JIT Interpreter",
+      "goal": "x86 Seccomp-BPF Classic Filter Validation & JIT Interpreter",
+      "accept": [
+        "ops-core/verify.sh x86-seccomp-bpf-filter-jit exits 0"
+      ],
+      "depends_on": [
+        "rbos-2753"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2755",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-preempt-rt-mutex-pi-chain",
+      "title": "x86 RT-Mutex Priority Inheritance Chain Walking & Scheduler Boost",
+      "goal": "x86 RT-Mutex Priority Inheritance Chain Walking & Scheduler Boost",
+      "accept": [
+        "ops-core/verify.sh x86-preempt-rt-mutex-pi-chain exits 0"
+      ],
+      "depends_on": [
+        "rbos-2754"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2756",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-fallocate-punch-hole-range",
+      "title": "VFS fallocate KEEP_SIZE, Punch Hole & Zero Range Semantics",
+      "goal": "VFS fallocate KEEP_SIZE, Punch Hole & Zero Range Semantics",
+      "accept": [
+        "ops-core/verify.sh vfs-fallocate-punch-hole-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-2755"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2757",
+      "tier": 2,
+      "layer": 5,
+      "component": "driver-virtio-fs-dax-window-map",
+      "title": "Virtio-FS DAX Shared Window Mapping & Coherent Fault Path",
+      "goal": "Virtio-FS DAX Shared Window Mapping & Coherent Fault Path",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-fs-dax-window-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-2756"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2758",
+      "tier": 2,
+      "layer": 6,
+      "component": "ul-libc-posix-spawn-file-actions",
+      "title": "Userland libc posix_spawn File-Action & Attribute Pipeline",
+      "goal": "Userland libc posix_spawn File-Action & Attribute Pipeline",
+      "accept": [
+        "ops-core/verify.sh ul-libc-posix-spawn-file-actions exits 0"
+      ],
+      "depends_on": [
+        "rbos-2757"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2759",
+      "tier": 1,
+      "layer": 1,
+      "component": "qemu-riscv64-sbi-console-harness",
+      "title": "QEMU RISC-V 64 SBI Console & Timer Boot Harness",
+      "goal": "QEMU RISC-V 64 SBI Console & Timer Boot Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-riscv64-sbi-console-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2758"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2760",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-apic-lapic-tsc-deadline-timer",
+      "title": "x86 LAPIC One-Shot TSC-Deadline Timer Programming",
+      "goal": "x86 LAPIC One-Shot TSC-Deadline Timer Programming",
+      "accept": [
+        "ops-core/verify.sh x86-apic-lapic-tsc-deadline-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-2759"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2761",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-io-uring-openat-close",
+      "title": "VFS io_uring OPENAT/CLOSE/STATX Request Ops",
+      "goal": "VFS io_uring OPENAT/CLOSE/STATX Request Ops",
+      "accept": [
+        "ops-core/verify.sh vfs-io-uring-openat-close exits 0"
+      ],
+      "depends_on": [
+        "rbos-2760"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2762",
+      "tier": 2,
+      "layer": 5,
+      "component": "driver-usb-hid-boot-report-parser",
+      "title": "USB HID Boot Protocol Keyboard & Mouse Report Parser",
+      "goal": "USB HID Boot Protocol Keyboard & Mouse Report Parser",
+      "accept": [
+        "ops-core/verify.sh driver-usb-hid-boot-report-parser exits 0"
+      ],
+      "depends_on": [
+        "rbos-2761"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2763",
+      "tier": 2,
+      "layer": 6,
+      "component": "ul-libc-getaddrinfo-nss-resolver",
+      "title": "Userland libc NSS-Based getaddrinfo Resolver & /etc/hosts Cache",
+      "goal": "Userland libc NSS-Based getaddrinfo Resolver & /etc/hosts Cache",
+      "accept": [
+        "ops-core/verify.sh ul-libc-getaddrinfo-nss-resolver exits 0"
+      ],
+      "depends_on": [
+        "rbos-2762"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2764",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-vmm-rmap-unmap-reverse",
+      "title": "Reverse mapping unmap for anon/file pages",
+      "goal": "Reverse mapping unmap for anon/file pages",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-rmap-unmap-reverse exits 0"
+      ],
+      "depends_on": [
+        "rbos-2763"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2765",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-vmm-page-migration-numa",
+      "title": "NUMA page migration via migrate_pages",
+      "goal": "NUMA page migration via migrate_pages",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-migration-numa exits 0"
+      ],
+      "depends_on": [
+        "rbos-2764"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2766",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-inode-writeback-dirty-ratelimit",
+      "title": "Per-bdi dirty page ratelimiting",
+      "goal": "Per-bdi dirty page ratelimiting",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-writeback-dirty-ratelimit exits 0"
+      ],
+      "depends_on": [
+        "rbos-2765"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2767",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-direct-io-aligned-bio",
+      "title": "O_DIRECT aligned bio submission",
+      "goal": "O_DIRECT aligned bio submission",
+      "accept": [
+        "ops-core/verify.sh vfs-direct-io-aligned-bio exits 0"
+      ],
+      "depends_on": [
+        "rbos-2766"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2768",
+      "tier": 1,
+      "layer": 5,
+      "component": "driver-nvme-admin-queue-create",
+      "title": "NVMe admin queue and identify controller",
+      "goal": "NVMe admin queue and identify controller",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-admin-queue-create exits 0"
+      ],
+      "depends_on": [
+        "rbos-2767"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2769",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-idt-exception-dispatch-table",
+      "title": "IDT gate setup and exception dispatch",
+      "goal": "IDT gate setup and exception dispatch",
+      "accept": [
+        "ops-core/verify.sh x86-idt-exception-dispatch-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-2768"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2770",
+      "tier": 2,
+      "layer": 6,
+      "component": "ul-libc-pthread-cond-clock-np",
+      "title": "pthread_condattr_setclock support",
+      "goal": "pthread_condattr_setclock support",
+      "accept": [
+        "ops-core/verify.sh ul-libc-pthread-cond-clock-np exits 0"
+      ],
+      "depends_on": [
+        "rbos-2769"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2771",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-aarch64-gicv3-its-harness",
+      "title": "QEMU aarch64 GICv3 ITS boot harness",
+      "goal": "QEMU aarch64 GICv3 ITS boot harness",
+      "accept": [
+        "ops-core/verify.sh qemu-aarch64-gicv3-its-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2770"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2772",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-smp-cpu-hotplug-online",
+      "title": "SMP CPU hotplug online/offline",
+      "goal": "SMP CPU hotplug online/offline",
+      "accept": [
+        "ops-core/verify.sh x86-smp-cpu-hotplug-online exits 0"
+      ],
+      "depends_on": [
+        "rbos-2771"
       ],
       "status": "pending",
       "timeout_min": 120
