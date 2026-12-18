@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 2346,
+  "pending": 2374,
   "completed": 29,
   "phases": [
     {
@@ -38100,6 +38100,454 @@
       ],
       "depends_on": [
         "rbos-2374"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2376",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-percpu-allocator",
+      "title": "Per-CPU Page Frame Caches and Batched Free Lists",
+      "goal": "Per-CPU Page Frame Caches and Batched Free Lists",
+      "accept": [
+        "ops-core/verify.sh x86-mm-percpu-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-2375"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2377",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-kasan-shadow-poisoning",
+      "title": "KASAN Shadow Mapping, Redzones and Quarantine",
+      "goal": "KASAN Shadow Mapping, Redzones and Quarantine",
+      "accept": [
+        "ops-core/verify.sh x86-mm-kasan-shadow-poisoning exits 0"
+      ],
+      "depends_on": [
+        "rbos-2376"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2378",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-hugepage-thp-fault",
+      "title": "Transparent Huge Page Fault Collapse and Split",
+      "goal": "Transparent Huge Page Fault Collapse and Split",
+      "accept": [
+        "ops-core/verify.sh x86-mm-hugepage-thp-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-2377"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2379",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-mprotect-tlb-flush",
+      "title": "mprotect Range Protection Upgrade and Targeted TLB Shootdown",
+      "goal": "mprotect Range Protection Upgrade and Targeted TLB Shootdown",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mprotect-tlb-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-2378"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2380",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-ahci-sata-port-init",
+      "title": "AHCI HBA Reset, Port Bring-Up and Command Issue",
+      "goal": "AHCI HBA Reset, Port Bring-Up and Command Issue",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ahci-sata-port-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-2379"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2381",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-e1000-net-rx-tx",
+      "title": "Intel e1000/e1000e NIC Ring Setup and Packet Path",
+      "goal": "Intel e1000/e1000e NIC Ring Setup and Packet Path",
+      "accept": [
+        "ops-core/verify.sh driver-e1000-net-rx-tx exits 0"
+      ],
+      "depends_on": [
+        "rbos-2380"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2382",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-usb-xhci-enumeration",
+      "title": "xHCI Host Controller Bring-Up and USB Device Enumeration",
+      "goal": "xHCI Host Controller Bring-Up and USB Device Enumeration",
+      "accept": [
+        "ops-core/verify.sh driver-usb-xhci-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-2381"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2383",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-ext4-extent-tree-lookup",
+      "title": "ext4 Extent Tree Read Path and Hole Handling",
+      "goal": "ext4 Extent Tree Read Path and Hole Handling",
+      "accept": [
+        "ops-core/verify.sh vfs-ext4-extent-tree-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-2382"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2384",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-dlopen-symbol-resolution",
+      "title": "User-Space dlopen/dlsym Relocation and Lazy Binding",
+      "goal": "User-Space dlopen/dlsym Relocation and Lazy Binding",
+      "accept": [
+        "ops-core/verify.sh userland-dlopen-symbol-resolution exits 0"
+      ],
+      "depends_on": [
+        "rbos-2383"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2385",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-pci-hotplug-eject-harness",
+      "title": "QEMU PCI Hotplug Insert/Eject Recovery Harness",
+      "goal": "QEMU PCI Hotplug Insert/Eject Recovery Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-pci-hotplug-eject-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2384"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2386",
+      "tier": 1,
+      "layer": 1,
+      "component": "acpi-madt-cpu-topology",
+      "title": "ACPI MADT parser and CPU topology discovery",
+      "goal": "ACPI MADT parser and CPU topology discovery",
+      "accept": [
+        "ops-core/verify.sh acpi-madt-cpu-topology exits 0"
+      ],
+      "depends_on": [
+        "rbos-2385"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2387",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-cow-fork",
+      "title": "Copy-on-write fork for user address spaces",
+      "goal": "Copy-on-write fork for user address spaces",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-cow-fork exits 0"
+      ],
+      "depends_on": [
+        "rbos-2386"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2388",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-waitqueue-sleep-wake",
+      "title": "IRQ-safe wait queues and sleep/wake primitives",
+      "goal": "IRQ-safe wait queues and sleep/wake primitives",
+      "accept": [
+        "ops-core/verify.sh kernel-waitqueue-sleep-wake exits 0"
+      ],
+      "depends_on": [
+        "rbos-2387"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2389",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-uaccess-smep-copy",
+      "title": "Safe user-memory copy with SMEP/SMAP enforcement",
+      "goal": "Safe user-memory copy with SMEP/SMAP enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-uaccess-smep-copy exits 0"
+      ],
+      "depends_on": [
+        "rbos-2388"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2390",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-9p-fs",
+      "title": "Virtio-9p host filesystem transport client",
+      "goal": "Virtio-9p host filesystem transport client",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-9p-fs exits 0"
+      ],
+      "depends_on": [
+        "rbos-2389"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2391",
+      "tier": 2,
+      "layer": 3,
+      "component": "usb-hid-keyboard-boot-protocol",
+      "title": "USB HID boot-protocol keyboard driver",
+      "goal": "USB HID boot-protocol keyboard driver",
+      "accept": [
+        "ops-core/verify.sh usb-hid-keyboard-boot-protocol exits 0"
+      ],
+      "depends_on": [
+        "rbos-2390"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2392",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-epoll-eventpoll-core",
+      "title": "epoll eventpoll descriptor and readiness core",
+      "goal": "epoll eventpoll descriptor and readiness core",
+      "accept": [
+        "ops-core/verify.sh vfs-epoll-eventpoll-core exits 0"
+      ],
+      "depends_on": [
+        "rbos-2391"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2393",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-ext4-journal-replay",
+      "title": "ext4 journal replay and recovery mount",
+      "goal": "ext4 journal replay and recovery mount",
+      "accept": [
+        "ops-core/verify.sh vfs-ext4-journal-replay exits 0"
+      ],
+      "depends_on": [
+        "rbos-2392"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2394",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-posix-pthread-tls",
+      "title": "POSIX pthreads with TLS and futex synchronization",
+      "goal": "POSIX pthreads with TLS and futex synchronization",
+      "accept": [
+        "ops-core/verify.sh userland-posix-pthread-tls exits 0"
+      ],
+      "depends_on": [
+        "rbos-2393"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2395",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-serial-console-16550",
+      "title": "Early 16550 UART serial console with polled TX/RX",
+      "goal": "Early 16550 UART serial console with polled TX/RX",
+      "accept": [
+        "ops-core/verify.sh kernel-serial-console-16550 exits 0"
+      ],
+      "depends_on": [
+        "rbos-2394"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2396",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-pmm-buddy-allocator",
+      "title": "Physical page buddy allocator over E820 memory map",
+      "goal": "Physical page buddy allocator over E820 memory map",
+      "accept": [
+        "ops-core/verify.sh kernel-pmm-buddy-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-2395"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2397",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-idt-exception-fault-handler",
+      "title": "IDT setup and synchronous exception dispatch with register dump",
+      "goal": "IDT setup and synchronous exception dispatch with register dump",
+      "accept": [
+        "ops-core/verify.sh x86-idt-exception-fault-handler exits 0"
+      ],
+      "depends_on": [
+        "rbos-2396"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2398",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-pit-timer-tick-scheduler",
+      "title": "PIT/PIC periodic timer tick and basic preemptive scheduling",
+      "goal": "PIT/PIC periodic timer tick and basic preemptive scheduling",
+      "accept": [
+        "ops-core/verify.sh x86-pit-timer-tick-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-2397"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2399",
+      "tier": 1,
+      "layer": 2,
+      "component": "driver-pci-config-enumeration",
+      "title": "PCI configuration space enumeration and BAR resource assignment",
+      "goal": "PCI configuration space enumeration and BAR resource assignment",
+      "accept": [
+        "ops-core/verify.sh driver-pci-config-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-2398"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2400",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-virtio-blk-request-queue",
+      "title": "Virtio-blk device init and virtqueue request submission",
+      "goal": "Virtio-blk device init and virtqueue request submission",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-request-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-2399"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2401",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-tmpfs-ramfs-inode-ops",
+      "title": "In-memory tmpfs with page-backed file data and directory ops",
+      "goal": "In-memory tmpfs with page-backed file data and directory ops",
+      "accept": [
+        "ops-core/verify.sh vfs-tmpfs-ramfs-inode-ops exits 0"
+      ],
+      "depends_on": [
+        "rbos-2400"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2402",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-init-elf-exec-spawn",
+      "title": "ELF64 user image loader and init process spawn",
+      "goal": "ELF64 user image loader and init process spawn",
+      "accept": [
+        "ops-core/verify.sh userland-init-elf-exec-spawn exits 0"
+      ],
+      "depends_on": [
+        "rbos-2401"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2403",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-boot-smoke-test-harness",
+      "title": "Headless QEMU boot smoke harness with reboot and panic detection",
+      "goal": "Headless QEMU boot smoke harness with reboot and panic detection",
+      "accept": [
+        "ops-core/verify.sh qemu-boot-smoke-test-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2402"
       ],
       "status": "pending",
       "timeout_min": 120
