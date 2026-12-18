@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 1710,
+  "pending": 1740,
   "completed": 29,
   "phases": [
     {
@@ -27924,6 +27924,486 @@
       ],
       "depends_on": [
         "rbos-1738"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1740",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-damon-proactive-reclaim",
+      "title": "DAMON access monitoring and proactive page reclaim",
+      "goal": "DAMON access monitoring and proactive page reclaim",
+      "accept": [
+        "ops-core/verify.sh x86-mm-damon-proactive-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-1739"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1741",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-evm-ima-appraisal",
+      "title": "IMA measurement and EVM file appraisal",
+      "goal": "IMA measurement and EVM file appraisal",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-evm-ima-appraisal exits 0"
+      ],
+      "depends_on": [
+        "rbos-1740"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1742",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-keyring-keyctl-permissions",
+      "title": "Kernel keyring and keyctl permission enforcement",
+      "goal": "Kernel keyring and keyctl permission enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-keyring-keyctl-permissions exits 0"
+      ],
+      "depends_on": [
+        "rbos-1741"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1743",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-hwmon-lm75-sensors",
+      "title": "HWMON LM75/SMBus temperature sensor driver",
+      "goal": "HWMON LM75/SMBus temperature sensor driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-hwmon-lm75-sensors exits 0"
+      ],
+      "depends_on": [
+        "rbos-1742"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1744",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-usb-ohci-controller",
+      "title": "USB OHCI host controller PCI driver",
+      "goal": "USB OHCI host controller PCI driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-usb-ohci-controller exits 0"
+      ],
+      "depends_on": [
+        "rbos-1743"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1745",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-f2fs-writable-filesystem",
+      "title": "F2FS writable filesystem with node and segment management",
+      "goal": "F2FS writable filesystem with node and segment management",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-f2fs-writable-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-1744"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1746",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-nfsv4-client",
+      "title": "NFSv4.1 client with compound RPC and lease renewal",
+      "goal": "NFSv4.1 client with compound RPC and lease renewal",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-nfsv4-client exits 0"
+      ],
+      "depends_on": [
+        "rbos-1745"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1747",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-devmapper-thin-snapshot",
+      "title": "Device-mapper thin provisioning and snapshot targets",
+      "goal": "Device-mapper thin provisioning and snapshot targets",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-devmapper-thin-snapshot exits 0"
+      ],
+      "depends_on": [
+        "rbos-1746"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1748",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-gdb-remote-stub",
+      "title": "Userland gdbserver remote protocol stub",
+      "goal": "Userland gdbserver remote protocol stub",
+      "accept": [
+        "ops-core/verify.sh x86-userland-gdb-remote-stub exits 0"
+      ],
+      "depends_on": [
+        "rbos-1747"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1749",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-f2fs-writable-rootfs-harness",
+      "title": "QEMU F2FS writable root filesystem boot harness",
+      "goal": "QEMU F2FS writable root filesystem boot harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-f2fs-writable-rootfs-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1748"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1750",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-avx512-zmm-context",
+      "title": "x86-64 AVX-512 XSAVE State & Context Switch",
+      "goal": "x86-64 AVX-512 XSAVE State & Context Switch",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-avx512-zmm-context exits 0"
+      ],
+      "depends_on": [
+        "rbos-1749"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1751",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-cma-contiguous-allocator",
+      "title": "CMA Contiguous Memory Allocator & Range Migration",
+      "goal": "CMA Contiguous Memory Allocator & Range Migration",
+      "accept": [
+        "ops-core/verify.sh x86-mm-cma-contiguous-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-1750"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1752",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-pageblock-migratetype-allocator",
+      "title": "Pageblock Migratetype Tracking & Fallback",
+      "goal": "Pageblock Migratetype Tracking & Fallback",
+      "accept": [
+        "ops-core/verify.sh x86-mm-pageblock-migratetype-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-1751"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1753",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-soft-dirty-pfn-tracking",
+      "title": "Soft-Dirty PTE Tracking & clear_refs/pagemap",
+      "goal": "Soft-Dirty PTE Tracking & clear_refs/pagemap",
+      "accept": [
+        "ops-core/verify.sh x86-mm-soft-dirty-pfn-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-1752"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1754",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-kernel-pidfd-getfd-transfer",
+      "title": "pidfd_getfd File Descriptor Transfer Syscall",
+      "goal": "pidfd_getfd File Descriptor Transfer Syscall",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-pidfd-getfd-transfer exits 0"
+      ],
+      "depends_on": [
+        "rbos-1753"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1755",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-sched-pelt-utilization",
+      "title": "PELT Per-Task & Per-CPU Utilization Tracking",
+      "goal": "PELT Per-Task & Per-CPU Utilization Tracking",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-sched-pelt-utilization exits 0"
+      ],
+      "depends_on": [
+        "rbos-1754"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1756",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-dma-buf-fence-sharing",
+      "title": "DMA-BUF Shared Buffers & Sync Fence Framework",
+      "goal": "DMA-BUF Shared Buffers & Sync Fence Framework",
+      "accept": [
+        "ops-core/verify.sh x86-driver-dma-buf-fence-sharing exits 0"
+      ],
+      "depends_on": [
+        "rbos-1755"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1757",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-vfs-nsfs-namespace-files",
+      "title": "nsfs Namespace Files & setns Descriptor API",
+      "goal": "nsfs Namespace Files & setns Descriptor API",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-nsfs-namespace-files exits 0"
+      ],
+      "depends_on": [
+        "rbos-1756"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1758",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-passwd-shadow-tools",
+      "title": "Userland passwd, shadow & Account Management Tools",
+      "goal": "Userland passwd, shadow & Account Management Tools",
+      "accept": [
+        "ops-core/verify.sh x86-userland-passwd-shadow-tools exits 0"
+      ],
+      "depends_on": [
+        "rbos-1757"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1759",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-cma-dmabuf-harness",
+      "title": "QEMU Harness: CMA-Backed DMA-BUF & Sync Fence Validation",
+      "goal": "QEMU Harness: CMA-Backed DMA-BUF & Sync Fence Validation",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-cma-dmabuf-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1758"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1760",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-sched-ext-bpf-scheduler",
+      "title": "sched_ext BPF Extensible Scheduler: dispatch/run/tick Ops, DSQ Fan-Out & Watchdog Kick",
+      "goal": "sched_ext BPF Extensible Scheduler: dispatch/run/tick Ops, DSQ Fan-Out & Watchdog Kick",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-sched-ext-bpf-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-1759"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1761",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-hmm-device-private-mirror",
+      "title": "HMM Device Memory Mirroring: hmm_range_fault, ZONE_DEVICE PFNs & Migration to Device Private Pages",
+      "goal": "HMM Device Memory Mirroring: hmm_range_fault, ZONE_DEVICE PFNs & Migration to Device Private Pages",
+      "accept": [
+        "ops-core/verify.sh x86-mm-hmm-device-private-mirror exits 0"
+      ],
+      "depends_on": [
+        "rbos-1760"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1762",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-userfaultfd-minor-fault",
+      "title": "userfaultfd MINOR Mode: Write-Protect Registration, Minor Fault Delivery & UFFDIO_CONTINUE",
+      "goal": "userfaultfd MINOR Mode: Write-Protect Registration, Minor Fault Delivery & UFFDIO_CONTINUE",
+      "accept": [
+        "ops-core/verify.sh x86-mm-userfaultfd-minor-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-1761"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1763",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-cgroup-v2-freezer-controller",
+      "title": "cgroup v2 Freezer Controller: FROZEN State, cgroup.freeze & Task Migration Semantics",
+      "goal": "cgroup v2 Freezer Controller: FROZEN State, cgroup.freeze & Task Migration Semantics",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-cgroup-v2-freezer-controller exits 0"
+      ],
+      "depends_on": [
+        "rbos-1762"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1764",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-net-af-xdp-zero-copy",
+      "title": "AF_XDP Zero-Copy Sockets: UMEM Fill/Completion Rings, XDP_REDIRECT & Driver XSK Pool",
+      "goal": "AF_XDP Zero-Copy Sockets: UMEM Fill/Completion Rings, XDP_REDIRECT & Driver XSK Pool",
+      "accept": [
+        "ops-core/verify.sh x86-net-af-xdp-zero-copy exits 0"
+      ],
+      "depends_on": [
+        "rbos-1763"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1765",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-regulator-power-framework",
+      "title": "Regulator Framework: Consumer/Provider API, Voltage Constraint Aggregation & Enable Refcounting",
+      "goal": "Regulator Framework: Consumer/Provider API, Voltage Constraint Aggregation & Enable Refcounting",
+      "accept": [
+        "ops-core/verify.sh x86-driver-regulator-power-framework exits 0"
+      ],
+      "depends_on": [
+        "rbos-1764"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1766",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-nvme-native-multipath",
+      "title": "NVMe Native Multipath: Subsystem/Namspace Headers, ANA States & Path Failover Selection",
+      "goal": "NVMe Native Multipath: Subsystem/Namspace Headers, ANA States & Path Failover Selection",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-native-multipath exits 0"
+      ],
+      "depends_on": [
+        "rbos-1765"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1767",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-fuse-notify-invalidate",
+      "title": "FUSE Notify & Invalidation: notify_inval_inode/entry, notify_store/retrieve & Poll Wakeup",
+      "goal": "FUSE Notify & Invalidation: notify_inval_inode/entry, notify_store/retrieve & Poll Wakeup",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fuse-notify-invalidate exits 0"
+      ],
+      "depends_on": [
+        "rbos-1766"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1768",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-tcpdump-pcap-capture",
+      "title": "Userland Packet Capture: AF_PACKET TPACKET_V3 Rings, BPF Filter Compile & pcap Writer",
+      "goal": "Userland Packet Capture: AF_PACKET TPACKET_V3 Rings, BPF Filter Compile & pcap Writer",
+      "accept": [
+        "ops-core/verify.sh x86-userland-tcpdump-pcap-capture exits 0"
+      ],
+      "depends_on": [
+        "rbos-1767"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1769",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-hmm-userfaultfd-harness",
+      "title": "QEMU Harness: HMM Device Mirror & userfaultfd Minor-Fault Regression Matrix",
+      "goal": "QEMU Harness: HMM Device Mirror & userfaultfd Minor-Fault Regression Matrix",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-hmm-userfaultfd-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1768"
       ],
       "status": "pending",
       "timeout_min": 120
