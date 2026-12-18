@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 2628,
+  "pending": 2656,
   "completed": 29,
   "phases": [
     {
@@ -42612,6 +42612,454 @@
       ],
       "depends_on": [
         "rbos-2656"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2658",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-page-fault-lazy-anon-zero",
+      "title": "Lazy anonymous fault with shared zero page and COW break",
+      "goal": "Lazy anonymous fault with shared zero page and COW break",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-fault-lazy-anon-zero exits 0"
+      ],
+      "depends_on": [
+        "rbos-2657"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2659",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-mlock-munlock",
+      "title": "mlock/munlock with VM_LOCKED accounting and unevictable LRU",
+      "goal": "mlock/munlock with VM_LOCKED accounting and unevictable LRU",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mlock-munlock exits 0"
+      ],
+      "depends_on": [
+        "rbos-2658"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2660",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-swap-lru-clock-reclaim",
+      "title": "Two-list LRU clock reclaim with swap-backed eviction",
+      "goal": "Two-list LRU clock reclaim with swap-backed eviction",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-swap-lru-clock-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-2659"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2661",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-thp-khugepaged-scan",
+      "title": "khugepaged background collapse of anon THP candidates",
+      "goal": "khugepaged background collapse of anon THP candidates",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-thp-khugepaged-scan exits 0"
+      ],
+      "depends_on": [
+        "rbos-2660"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2662",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-acpi-dmar-rmrr-atsr-parse",
+      "title": "ACPI DMAR table parse: DRHD, RMRR and ATSR units",
+      "goal": "ACPI DMAR table parse: DRHD, RMRR and ATSR units",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-dmar-rmrr-atsr-parse exits 0"
+      ],
+      "depends_on": [
+        "rbos-2661"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2663",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-vtd-dmar-iotlb-invalidate",
+      "title": "VT-d IOTLB and context-cache invalidation with completion wait",
+      "goal": "VT-d IOTLB and context-cache invalidation with completion wait",
+      "accept": [
+        "ops-core/verify.sh x86-vtd-dmar-iotlb-invalidate exits 0"
+      ],
+      "depends_on": [
+        "rbos-2662"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2664",
+      "tier": 2,
+      "layer": 3,
+      "component": "vfs-dcache-lru-shrinker",
+      "title": "Dentry/inode cache LRU with shrinker-driven reclaim",
+      "goal": "Dentry/inode cache LRU with shrinker-driven reclaim",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-lru-shrinker exits 0"
+      ],
+      "depends_on": [
+        "rbos-2663"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2665",
+      "tier": 2,
+      "layer": 3,
+      "component": "vfs-ext2-htree-dir-lookup",
+      "title": "ext2 htree indexed directory lookup and readdir",
+      "goal": "ext2 htree indexed directory lookup and readdir",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-htree-dir-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-2664"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2666",
+      "tier": 2,
+      "layer": 5,
+      "component": "syscall-mmap-mremap-abi",
+      "title": "mremap, mprotect and msync syscall ABI with MREMAP_FIXED",
+      "goal": "mremap, mprotect and msync syscall ABI with MREMAP_FIXED",
+      "accept": [
+        "ops-core/verify.sh syscall-mmap-mremap-abi exits 0"
+      ],
+      "depends_on": [
+        "rbos-2665"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2667",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-runner-smp-snapshot-replay",
+      "title": "QEMU SMP boot harness with snapshot save and deterministic replay",
+      "goal": "QEMU SMP boot harness with snapshot save and deterministic replay",
+      "accept": [
+        "ops-core/verify.sh qemu-runner-smp-snapshot-replay exits 0"
+      ],
+      "depends_on": [
+        "rbos-2666"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2668",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-memblock-cma-reserve",
+      "title": "Memblock CMA Region Reservation and Contiguous Allocator",
+      "goal": "Memblock CMA Region Reservation and Contiguous Allocator",
+      "accept": [
+        "ops-core/verify.sh x86-mm-memblock-cma-reserve exits 0"
+      ],
+      "depends_on": [
+        "rbos-2667"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2669",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-page-table-fold-split-lock",
+      "title": "Per-Level Page Table Locks for Fold and Split",
+      "goal": "Per-Level Page Table Locks for Fold and Split",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-fold-split-lock exits 0"
+      ],
+      "depends_on": [
+        "rbos-2668"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2670",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-ahci-ncq-command-slot",
+      "title": "AHCI Native Command Queueing with 32 Command Slots",
+      "goal": "AHCI Native Command Queueing with 32 Command Slots",
+      "accept": [
+        "ops-core/verify.sh driver-ahci-ncq-command-slot exits 0"
+      ],
+      "depends_on": [
+        "rbos-2669"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2671",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-pcie-aer-error-recovery",
+      "title": "PCIe AER Capability Parsing and Error Recovery",
+      "goal": "PCIe AER Capability Parsing and Error Recovery",
+      "accept": [
+        "ops-core/verify.sh driver-pcie-aer-error-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-2670"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2672",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-openat2-mount-fd-path",
+      "title": "openat2 Resolution Flags with Mount and Root Anchoring",
+      "goal": "openat2 Resolution Flags with Mount and Root Anchoring",
+      "accept": [
+        "ops-core/verify.sh vfs-openat2-mount-fd-path exits 0"
+      ],
+      "depends_on": [
+        "rbos-2671"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2673",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-pipe-splice-page-steal",
+      "title": "splice Page Stealing Between Pipe and Page Cache",
+      "goal": "splice Page Stealing Between Pipe and Page Cache",
+      "accept": [
+        "ops-core/verify.sh vfs-pipe-splice-page-steal exits 0"
+      ],
+      "depends_on": [
+        "rbos-2672"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2674",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fiemap-extent-report",
+      "title": "FIEMAP Extent Reporting for ext2/ext4 Block Maps",
+      "goal": "FIEMAP Extent Reporting for ext2/ext4 Block Maps",
+      "accept": [
+        "ops-core/verify.sh vfs-fiemap-extent-report exits 0"
+      ],
+      "depends_on": [
+        "rbos-2673"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2675",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-posix-ppoll-pselect-timeout",
+      "title": "ppoll and pselect6 with Atomic Signal Mask Swap",
+      "goal": "ppoll and pselect6 with Atomic Signal Mask Swap",
+      "accept": [
+        "ops-core/verify.sh userland-posix-ppoll-pselect-timeout exits 0"
+      ],
+      "depends_on": [
+        "rbos-2674"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2676",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-ldso-ifunc-indirect",
+      "title": "Dynamic Linker STT_GNU_IFUNC Resolver Support",
+      "goal": "Dynamic Linker STT_GNU_IFUNC Resolver Support",
+      "accept": [
+        "ops-core/verify.sh userland-ldso-ifunc-indirect exits 0"
+      ],
+      "depends_on": [
+        "rbos-2675"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2677",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-live-migration-harness",
+      "title": "QEMU Live Migration Continuity Harness",
+      "goal": "QEMU Live Migration Continuity Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-live-migration-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2676"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2678",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-cow-fork-refcount",
+      "title": "Copy-on-write fork with page refcount accounting",
+      "goal": "Copy-on-write fork with page refcount accounting",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-cow-fork-refcount exits 0"
+      ],
+      "depends_on": [
+        "rbos-2677"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2679",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-vma-anon-hugetlb-reserve",
+      "title": "Reserved hugetlb VMA mapping for anonymous regions",
+      "goal": "Reserved hugetlb VMA mapping for anonymous regions",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-anon-hugetlb-reserve exits 0"
+      ],
+      "depends_on": [
+        "rbos-2678"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2680",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-nvme-queue-pair-create",
+      "title": "NVMe admin and I/O queue pair creation",
+      "goal": "NVMe admin and I/O queue pair creation",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-queue-pair-create exits 0"
+      ],
+      "depends_on": [
+        "rbos-2679"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2681",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-pci-msix-vector-alloc",
+      "title": "PCI MSI-X table parsing and vector allocation",
+      "goal": "PCI MSI-X table parsing and vector allocation",
+      "accept": [
+        "ops-core/verify.sh driver-pci-msix-vector-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-2680"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2682",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-inode-dirty-writeback-list",
+      "title": "Inode dirty list and background writeback",
+      "goal": "Inode dirty list and background writeback",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-dirty-writeback-list exits 0"
+      ],
+      "depends_on": [
+        "rbos-2681"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2683",
+      "tier": 1,
+      "layer": 5,
+      "component": "syscall-futex-wait-wake-abi",
+      "title": "futex wait and wake syscall ABI",
+      "goal": "futex wait and wake syscall ABI",
+      "accept": [
+        "ops-core/verify.sh syscall-futex-wait-wake-abi exits 0"
+      ],
+      "depends_on": [
+        "rbos-2682"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2684",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-dynamic-loader-relro-bind",
+      "title": "Dynamic loader RELRO and symbol binding",
+      "goal": "Dynamic loader RELRO and symbol binding",
+      "accept": [
+        "ops-core/verify.sh userland-dynamic-loader-relro-bind exits 0"
+      ],
+      "depends_on": [
+        "rbos-2683"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2685",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-runner-virtio-9p-share",
+      "title": "QEMU runner virtio-9p host share mount",
+      "goal": "QEMU runner virtio-9p host share mount",
+      "accept": [
+        "ops-core/verify.sh qemu-runner-virtio-9p-share exits 0"
+      ],
+      "depends_on": [
+        "rbos-2684"
       ],
       "status": "pending",
       "timeout_min": 120
