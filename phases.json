@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 1295,
+  "pending": 1323,
   "completed": 29,
   "phases": [
     {
@@ -21284,6 +21284,454 @@
       ],
       "depends_on": [
         "rbos-1323"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1325",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-vma-split-merge",
+      "title": "VMA interval tree split, merge, and range adjustment",
+      "goal": "VMA interval tree split, merge, and range adjustment",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-split-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-1324"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1326",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-address-space-reap",
+      "title": "User address-space teardown and page-table reclamation",
+      "goal": "User address-space teardown and page-table reclamation",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-address-space-reap exits 0"
+      ],
+      "depends_on": [
+        "rbos-1325"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1327",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-process-group-session",
+      "title": "POSIX process groups, sessions, and controlling terminal",
+      "goal": "POSIX process groups, sessions, and controlling terminal",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-process-group-session exits 0"
+      ],
+      "depends_on": [
+        "rbos-1326"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1328",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-ipc-posix-shm-tmpfs",
+      "title": "POSIX shared memory objects on tmpfs",
+      "goal": "POSIX shared memory objects on tmpfs",
+      "accept": [
+        "ops-core/verify.sh x86-ipc-posix-shm-tmpfs exits 0"
+      ],
+      "depends_on": [
+        "rbos-1327"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1329",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-blk-reset-recovery",
+      "title": "Virtio block request timeout, reset, and queue recovery",
+      "goal": "Virtio block request timeout, reset, and queue recovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-reset-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-1328"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1330",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-pci-msix-vector-mask",
+      "title": "PCI MSI-X per-vector masking and pending interrupt handling",
+      "goal": "PCI MSI-X per-vector masking and pending interrupt handling",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-msix-vector-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-1329"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1331",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-seek-data-hole",
+      "title": "SEEK_DATA and SEEK_HOLE sparse-file support",
+      "goal": "SEEK_DATA and SEEK_HOLE sparse-file support",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-seek-data-hole exits 0"
+      ],
+      "depends_on": [
+        "rbos-1330"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1332",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-sticky-setgid-permissions",
+      "title": "Sticky-bit, setgid-directory, and supplementary-group permission checks",
+      "goal": "Sticky-bit, setgid-directory, and supplementary-group permission checks",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-sticky-setgid-permissions exits 0"
+      ],
+      "depends_on": [
+        "rbos-1331"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1333",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-posix-spawn-popen",
+      "title": "POSIX spawn file actions and popen pipes",
+      "goal": "POSIX spawn file actions and popen pipes",
+      "accept": [
+        "ops-core/verify.sh x86-userland-posix-spawn-popen exits 0"
+      ],
+      "depends_on": [
+        "rbos-1332"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1334",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-vfs-crash-consistency-harness",
+      "title": "QEMU VFS write-and-crash consistency harness",
+      "goal": "QEMU VFS write-and-crash consistency harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-vfs-crash-consistency-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1333"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1335",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-interrupt-controller-apic-routing",
+      "title": "x86 APIC/IOAPIC Interrupt Routing and Vector Allocation",
+      "goal": "x86 APIC/IOAPIC Interrupt Routing and Vector Allocation",
+      "accept": [
+        "ops-core/verify.sh x86-interrupt-controller-apic-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-1334"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1336",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-smp-cpu-bringup",
+      "title": "SMP CPU Bringup, Per-CPU State and Startup IPI Sequence",
+      "goal": "SMP CPU Bringup, Per-CPU State and Startup IPI Sequence",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-smp-cpu-bringup exits 0"
+      ],
+      "depends_on": [
+        "rbos-1335"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1337",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-preemptive-scheduler-runqueue",
+      "title": "Preemptive Kernel/User Scheduler with Priority Runqueues",
+      "goal": "Preemptive Kernel/User Scheduler with Priority Runqueues",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-preemptive-scheduler-runqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-1336"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1338",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-elf64-user-exec-loader",
+      "title": "ELF64 User Exec Loader with Argument and Environment Setup",
+      "goal": "ELF64 User Exec Loader with Argument and Environment Setup",
+      "accept": [
+        "ops-core/verify.sh x86-elf64-user-exec-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-1337"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1339",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-kernel-signal-delivery-sigreturn",
+      "title": "POSIX Signal Delivery, User Handlers and sigreturn Frame",
+      "goal": "POSIX Signal Delivery, User Handlers and sigreturn Frame",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-signal-delivery-sigreturn exits 0"
+      ],
+      "depends_on": [
+        "rbos-1338"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1340",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-path-resolution-dcache",
+      "title": "VFS Path Resolution, Mount Crossing and Dentry Cache",
+      "goal": "VFS Path Resolution, Mount Crossing and Dentry Cache",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-path-resolution-dcache exits 0"
+      ],
+      "depends_on": [
+        "rbos-1339"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1341",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-ramfs-inode-allocation",
+      "title": "Ramfs/Tmpfs Inode Allocation and File Data Lifecycle",
+      "goal": "Ramfs/Tmpfs Inode Allocation and File Data Lifecycle",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ramfs-inode-allocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-1340"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1342",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-driver-virtio-console-tty",
+      "title": "VirtIO Console Driver with TTY Line Discipline",
+      "goal": "VirtIO Console Driver with TTY Line Discipline",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-console-tty exits 0"
+      ],
+      "depends_on": [
+        "rbos-1341"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1343",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-coreutils-shell-subset",
+      "title": "Minimal Userland Shell and Core Utilities",
+      "goal": "Minimal Userland Shell and Core Utilities",
+      "accept": [
+        "ops-core/verify.sh x86-userland-coreutils-shell-subset exits 0"
+      ],
+      "depends_on": [
+        "rbos-1342"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1344",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-smp-boot-selftest-harness",
+      "title": "QEMU SMP Boot and Syscall Regression Self-Test Harness",
+      "goal": "QEMU SMP Boot and Syscall Regression Self-Test Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-smp-boot-selftest-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1343"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1345",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-waitqueue-sleep-wakeup",
+      "title": "Sleepable Waitqueues and Exclusive Wakeup",
+      "goal": "Sleepable Waitqueues and Exclusive Wakeup",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-waitqueue-sleep-wakeup exits 0"
+      ],
+      "depends_on": [
+        "rbos-1344"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1346",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-clock-nanosleep-timers",
+      "title": "Monotonic Clock, POSIX Timers and Nanosleep",
+      "goal": "Monotonic Clock, POSIX Timers and Nanosleep",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-clock-nanosleep-timers exits 0"
+      ],
+      "depends_on": [
+        "rbos-1345"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1347",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-pipe-fifo-buffer",
+      "title": "Pipe and FIFO Ring Buffer with Blocking I/O",
+      "goal": "Pipe and FIFO Ring Buffer with Blocking I/O",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-pipe-fifo-buffer exits 0"
+      ],
+      "depends_on": [
+        "rbos-1346"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1348",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-epoll-poll-events",
+      "title": "Poll, Select and Epoll Event Multiplexing",
+      "goal": "Poll, Select and Epoll Event Multiplexing",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-epoll-poll-events exits 0"
+      ],
+      "depends_on": [
+        "rbos-1347"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1349",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-rename-unlink-rmdir",
+      "title": "Atomic Rename, Unlink, Rmdir and Directory Entry Integrity",
+      "goal": "Atomic Rename, Unlink, Rmdir and Directory Entry Integrity",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-rename-unlink-rmdir exits 0"
+      ],
+      "depends_on": [
+        "rbos-1348"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1350",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-ps2-keyboard-mouse",
+      "title": "PS/2 Keyboard and Mouse Driver with TTY Input Events",
+      "goal": "PS/2 Keyboard and Mouse Driver with TTY Input Events",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ps2-keyboard-mouse exits 0"
+      ],
+      "depends_on": [
+        "rbos-1349"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1351",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-ldso-shared-libraries",
+      "title": "Dynamic Linker and ELF64 Shared Library Loading",
+      "goal": "Dynamic Linker and ELF64 Shared Library Loading",
+      "accept": [
+        "ops-core/verify.sh x86-userland-ldso-shared-libraries exits 0"
+      ],
+      "depends_on": [
+        "rbos-1350"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1352",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-syscall-oracle-fuzz-harness",
+      "title": "QEMU Syscall Oracle and Fuzz Regression Harness",
+      "goal": "QEMU Syscall Oracle and Fuzz Regression Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-syscall-oracle-fuzz-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1351"
       ],
       "status": "pending",
       "timeout_min": 120
