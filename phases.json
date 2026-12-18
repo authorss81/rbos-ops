@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 1938,
+  "pending": 1967,
   "completed": 29,
   "phases": [
     {
@@ -31572,6 +31572,470 @@
       ],
       "depends_on": [
         "rbos-1966"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1968",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-syscall-restart",
+      "title": "Restartable Syscall Semantics on Signal Interruption",
+      "goal": "Restartable Syscall Semantics on Signal Interruption",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-syscall-restart exits 0"
+      ],
+      "depends_on": [
+        "rbos-1967"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1969",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-kallsyms-symbol-lookup",
+      "title": "Kernel Symbol Table and Stack Trace Resolution",
+      "goal": "Kernel Symbol Table and Stack Trace Resolution",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-kallsyms-symbol-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-1968"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1970",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-page-fault-error-code-dispatch",
+      "title": "Page Fault Error-Code Dispatch for Demand Paging, COW, and Stack Growth",
+      "goal": "Page Fault Error-Code Dispatch for Demand Paging, COW, and Stack Growth",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-fault-error-code-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-1969"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1971",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-slab-bucket-allocator",
+      "title": "Per-CPU Slab Bucket Allocator with Size Classes and Shrinking",
+      "goal": "Per-CPU Slab Bucket Allocator with Size Classes and Shrinking",
+      "accept": [
+        "ops-core/verify.sh x86-mm-slab-bucket-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-1970"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1972",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-pci-power-management-d3hot",
+      "title": "PCI D3hot Power State Transitions and Context Save/Restore",
+      "goal": "PCI D3hot Power State Transitions and Context Save/Restore",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-power-management-d3hot exits 0"
+      ],
+      "depends_on": [
+        "rbos-1971"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1973",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-net-multiqueue-rss",
+      "title": "VirtIO-Net Multi-Queue Receive/Transmit and Flow Steering",
+      "goal": "VirtIO-Net Multi-Queue Receive/Transmit and Flow Steering",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-net-multiqueue-rss exits 0"
+      ],
+      "depends_on": [
+        "rbos-1972"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1974",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-vfs-ext2-directory-index-htree",
+      "title": "ext2 Directory Index (HTree) Lookups",
+      "goal": "ext2 Directory Index (HTree) Lookups",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext2-directory-index-htree exits 0"
+      ],
+      "depends_on": [
+        "rbos-1973"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1975",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-vfs-fuse-writeback-cache",
+      "title": "FUSE Writeback Caching and Page Cache Coherency",
+      "goal": "FUSE Writeback Caching and Page Cache Coherency",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fuse-writeback-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-1974"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1976",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-coreutils-head-tail",
+      "title": "Coreutils head and tail Streaming Utilities",
+      "goal": "Coreutils head and tail Streaming Utilities",
+      "accept": [
+        "ops-core/verify.sh x86-userland-coreutils-head-tail exits 0"
+      ],
+      "depends_on": [
+        "rbos-1975"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1977",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-vmm-cow-page-fault",
+      "title": "Copy-on-write anonymous page fault handling",
+      "goal": "Copy-on-write anonymous page fault handling",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-cow-page-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-1976"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1978",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-vmm-anon-fork-clone",
+      "title": "Anonymous VMA fork and clone semantics",
+      "goal": "Anonymous VMA fork and clone semantics",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-anon-fork-clone exits 0"
+      ],
+      "depends_on": [
+        "rbos-1977"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1979",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-page-reclaim-lru",
+      "title": "LRU-based anonymous page reclaim",
+      "goal": "LRU-based anonymous page reclaim",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-reclaim-lru exits 0"
+      ],
+      "depends_on": [
+        "rbos-1978"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1980",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-virtio-blk-request-queue",
+      "title": "Virtio block request queue submission and completion",
+      "goal": "Virtio block request queue submission and completion",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-request-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-1979"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1981",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-virtio-pci-msix",
+      "title": "Virtio PCI MSI-X interrupt setup",
+      "goal": "Virtio PCI MSI-X interrupt setup",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-pci-msix exits 0"
+      ],
+      "depends_on": [
+        "rbos-1980"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1982",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-ext2-extent-allocation",
+      "title": "Ext2 block allocation and extent-aware file growth",
+      "goal": "Ext2 block allocation and extent-aware file growth",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext2-extent-allocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-1981"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1983",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-tmpfs-xattr-inode",
+      "title": "Tmpfs extended attribute storage",
+      "goal": "Tmpfs extended attribute storage",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-tmpfs-xattr-inode exits 0"
+      ],
+      "depends_on": [
+        "rbos-1982"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1984",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-epoll-edge-triggered",
+      "title": "Epoll edge-triggered readiness delivery",
+      "goal": "Epoll edge-triggered readiness delivery",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-epoll-edge-triggered exits 0"
+      ],
+      "depends_on": [
+        "rbos-1983"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1985",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-elf-dynamic-reloc",
+      "title": "Userland ELF dynamic relocation loader",
+      "goal": "Userland ELF dynamic relocation loader",
+      "accept": [
+        "ops-core/verify.sh x86-userland-elf-dynamic-reloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-1984"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1986",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-virtio-blk-smoke-harness",
+      "title": "QEMU virtio-blk boot and I/O smoke harness",
+      "goal": "QEMU virtio-blk boot and I/O smoke harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-virtio-blk-smoke-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1985"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1987",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-scm-rights-fd-passing",
+      "title": "UNIX Socket SCM_RIGHTS Descriptor Passing",
+      "goal": "UNIX Socket SCM_RIGHTS Descriptor Passing",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-scm-rights-fd-passing exits 0"
+      ],
+      "depends_on": [
+        "rbos-1986"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1988",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-pidfd-poll-epoll",
+      "title": "pidfd Poll and epoll Wait Integration",
+      "goal": "pidfd Poll and epoll Wait Integration",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-pidfd-poll-epoll exits 0"
+      ],
+      "depends_on": [
+        "rbos-1987"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1989",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-page-table-accessed-bit-aging",
+      "title": "Page Table Accessed/Dirty Bit Aging and Refault Detection",
+      "goal": "Page Table Accessed/Dirty Bit Aging and Refault Detection",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-accessed-bit-aging exits 0"
+      ],
+      "depends_on": [
+        "rbos-1988"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1990",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-pci-ats-pasid-invalidate",
+      "title": "PCIe ATS Address Translation with PASID Invalidation",
+      "goal": "PCIe ATS Address Translation with PASID Invalidation",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-ats-pasid-invalidate exits 0"
+      ],
+      "depends_on": [
+        "rbos-1989"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1991",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtiofs-metadata-cache",
+      "title": "Virtio-FS Inode Metadata Cache and Invalidation",
+      "goal": "Virtio-FS Inode Metadata Cache and Invalidation",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtiofs-metadata-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-1990"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1992",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-inotify-recursive-watch-mark",
+      "title": "Recursive inotify Watch Marks",
+      "goal": "Recursive inotify Watch Marks",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-inotify-recursive-watch-mark exits 0"
+      ],
+      "depends_on": [
+        "rbos-1991"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1993",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-coreutils-du-df-usage",
+      "title": "Userland du and df Space Accounting Tools",
+      "goal": "Userland du and df Space Accounting Tools",
+      "accept": [
+        "ops-core/verify.sh x86-userland-coreutils-du-df-usage exits 0"
+      ],
+      "depends_on": [
+        "rbos-1992"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1994",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-pthread-mutex-robust",
+      "title": "Robust Pthread Mutex Owner Death Recovery",
+      "goal": "Robust Pthread Mutex Owner Death Recovery",
+      "accept": [
+        "ops-core/verify.sh x86-userland-pthread-mutex-robust exits 0"
+      ],
+      "depends_on": [
+        "rbos-1993"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1995",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-pidfd-epoll-wait-harness",
+      "title": "QEMU pidfd epoll Wakeup Harness",
+      "goal": "QEMU pidfd epoll Wakeup Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-pidfd-epoll-wait-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1994"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1996",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-inotify-recursive-watch-harness",
+      "title": "QEMU Recursive inotify Watch Harness",
+      "goal": "QEMU Recursive inotify Watch Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-inotify-recursive-watch-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1995"
       ],
       "status": "pending",
       "timeout_min": 120
