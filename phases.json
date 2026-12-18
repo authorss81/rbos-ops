@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 2128,
+  "pending": 2157,
   "completed": 29,
   "phases": [
     {
@@ -34612,6 +34612,470 @@
       ],
       "depends_on": [
         "rbos-2156"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2158",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-futex-pi-mutex",
+      "title": "Priority-Inheriting Futex Mutex and Robust List Handling",
+      "goal": "Priority-Inheriting Futex Mutex and Robust List Handling",
+      "accept": [
+        "ops-core/verify.sh x86-futex-pi-mutex exits 0"
+      ],
+      "depends_on": [
+        "rbos-2157"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2159",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-ebpf-verifier-jit",
+      "title": "eBPF Instruction Verifier and x86-64 JIT Compiler",
+      "goal": "eBPF Instruction Verifier and x86-64 JIT Compiler",
+      "accept": [
+        "ops-core/verify.sh x86-ebpf-verifier-jit exits 0"
+      ],
+      "depends_on": [
+        "rbos-2158"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2160",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-pidfd-process-handle",
+      "title": "pidfd File Descriptor and Process Exit Notification",
+      "goal": "pidfd File Descriptor and Process Exit Notification",
+      "accept": [
+        "ops-core/verify.sh x86-pidfd-process-handle exits 0"
+      ],
+      "depends_on": [
+        "rbos-2159"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2161",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-perf-event-ring-buffer",
+      "title": "Perf Event Sampling and Per-CPU Ring Buffer",
+      "goal": "Perf Event Sampling and Per-CPU Ring Buffer",
+      "accept": [
+        "ops-core/verify.sh x86-perf-event-ring-buffer exits 0"
+      ],
+      "depends_on": [
+        "rbos-2160"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2162",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-io-uring-fixed-buffers",
+      "title": "io_uring Registered Fixed Buffers and Files",
+      "goal": "io_uring Registered Fixed Buffers and Files",
+      "accept": [
+        "ops-core/verify.sh x86-io-uring-fixed-buffers exits 0"
+      ],
+      "depends_on": [
+        "rbos-2161"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2163",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-landlock-lsm-rules",
+      "title": "Landlock LSM Filesystem Access Rules",
+      "goal": "Landlock LSM Filesystem Access Rules",
+      "accept": [
+        "ops-core/verify.sh x86-landlock-lsm-rules exits 0"
+      ],
+      "depends_on": [
+        "rbos-2162"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2164",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-cgroup-v2-cpu-controller",
+      "title": "cgroup v2 CPU Weight and Bandwidth Controller",
+      "goal": "cgroup v2 CPU Weight and Bandwidth Controller",
+      "accept": [
+        "ops-core/verify.sh x86-cgroup-v2-cpu-controller exits 0"
+      ],
+      "depends_on": [
+        "rbos-2163"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2165",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-overlayfs-whiteout",
+      "title": "OverlayFS Lower/Upper Layer Merge and Whiteouts",
+      "goal": "OverlayFS Lower/Upper Layer Merge and Whiteouts",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-overlayfs-whiteout exits 0"
+      ],
+      "depends_on": [
+        "rbos-2164"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2166",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-qemu-acpi-s3-suspend",
+      "title": "QEMU ACPI S3 Suspend-to-RAM and Resume Path",
+      "goal": "QEMU ACPI S3 Suspend-to-RAM and Resume Path",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-acpi-s3-suspend exits 0"
+      ],
+      "depends_on": [
+        "rbos-2165"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2167",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-deadline-edf",
+      "title": "SCHED_DEADLINE EDF Admission Control and Timer Migration",
+      "goal": "SCHED_DEADLINE EDF Admission Control and Timer Migration",
+      "accept": [
+        "ops-core/verify.sh x86-sched-deadline-edf exits 0"
+      ],
+      "depends_on": [
+        "rbos-2166"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2168",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-setns-unshare-namespaces",
+      "title": "Namespace unshare and setns Syscalls",
+      "goal": "Namespace unshare and setns Syscalls",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-setns-unshare-namespaces exits 0"
+      ],
+      "depends_on": [
+        "rbos-2167"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2169",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-pkey-mprotect-protection-keys",
+      "title": "Memory Protection Keys Allocation and mprotect",
+      "goal": "Memory Protection Keys Allocation and mprotect",
+      "accept": [
+        "ops-core/verify.sh x86-mm-pkey-mprotect-protection-keys exits 0"
+      ],
+      "depends_on": [
+        "rbos-2168"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2170",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-vsock-stream",
+      "title": "Virtio-vsock Device Driver and Stream Sockets",
+      "goal": "Virtio-vsock Device Driver and Stream Sockets",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-vsock-stream exits 0"
+      ],
+      "depends_on": [
+        "rbos-2169"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2171",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-fwcfg-sysfs-interface",
+      "title": "QEMU fw_cfg Driver and sysfs Exposure",
+      "goal": "QEMU fw_cfg Driver and sysfs Exposure",
+      "accept": [
+        "ops-core/verify.sh x86-driver-fwcfg-sysfs-interface exits 0"
+      ],
+      "depends_on": [
+        "rbos-2170"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2172",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-open-tree-move-mount-detached",
+      "title": "Detached Mount Trees with open_tree and move_mount",
+      "goal": "Detached Mount Trees with open_tree and move_mount",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-open-tree-move-mount-detached exits 0"
+      ],
+      "depends_on": [
+        "rbos-2171"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2173",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-fchmodat2-faccessat2-flags",
+      "title": "fchmodat2 and faccessat2 at_flags Semantics",
+      "goal": "fchmodat2 and faccessat2 at_flags Semantics",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fchmodat2-faccessat2-flags exits 0"
+      ],
+      "depends_on": [
+        "rbos-2172"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2174",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-ulimit-prlimit-utility",
+      "title": "ulimit/prlimit Process Resource Limit Utility",
+      "goal": "ulimit/prlimit Process Resource Limit Utility",
+      "accept": [
+        "ops-core/verify.sh x86-userland-ulimit-prlimit-utility exits 0"
+      ],
+      "depends_on": [
+        "rbos-2173"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2175",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-nsenter-lsns-utility",
+      "title": "lsns and nsenter Namespace Utilities",
+      "goal": "lsns and nsenter Namespace Utilities",
+      "accept": [
+        "ops-core/verify.sh x86-userland-nsenter-lsns-utility exits 0"
+      ],
+      "depends_on": [
+        "rbos-2174"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2176",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-vsock-fwcfg-namespace-harness",
+      "title": "QEMU vsock, fw_cfg and Namespace Integration Harness",
+      "goal": "QEMU vsock, fw_cfg and Namespace Integration Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-vsock-fwcfg-namespace-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2175"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2177",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-vfs-statx-mount-id",
+      "title": "Implement statx with mount ID and basic attributes",
+      "goal": "Implement statx with mount ID and basic attributes",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-statx-mount-id exits 0"
+      ],
+      "depends_on": [
+        "rbos-2176"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2178",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-vfs-readlinkat-empty-path",
+      "title": "Support readlinkat with AT_EMPTY_PATH symlink resolution",
+      "goal": "Support readlinkat with AT_EMPTY_PATH symlink resolution",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-readlinkat-empty-path exits 0"
+      ],
+      "depends_on": [
+        "rbos-2177"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2179",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-vfs-renameat2-exchange",
+      "title": "Implement renameat2 exchange and noreplace flags",
+      "goal": "Implement renameat2 exchange and noreplace flags",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-renameat2-exchange exits 0"
+      ],
+      "depends_on": [
+        "rbos-2178"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2180",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-vfs-openat2-mode",
+      "title": "Add openat2 with resolve and mode restrictions",
+      "goal": "Add openat2 with resolve and mode restrictions",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-openat2-mode exits 0"
+      ],
+      "depends_on": [
+        "rbos-2179"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2181",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-vfs-fallocate-punch-hole",
+      "title": "Implement fallocate with punch hole and zero range",
+      "goal": "Implement fallocate with punch hole and zero range",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fallocate-punch-hole exits 0"
+      ],
+      "depends_on": [
+        "rbos-2180"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2182",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vfs-eventfd-semaphore",
+      "title": "Add eventfd semaphore mode and poll wakeups",
+      "goal": "Add eventfd semaphore mode and poll wakeups",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-eventfd-semaphore exits 0"
+      ],
+      "depends_on": [
+        "rbos-2181"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2183",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-driver-ps2-mouse-queue",
+      "title": "Add PS/2 mouse input queue and /dev/input device",
+      "goal": "Add PS/2 mouse input queue and /dev/input device",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ps2-mouse-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-2182"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2184",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-driver-virtio-net-rx-queue",
+      "title": "Implement virtio-net receive queue and userland socket bridge",
+      "goal": "Implement virtio-net receive queue and userland socket bridge",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-net-rx-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-2183"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2185",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-tar-rootfs-extract",
+      "title": "Add minimal tar rootfs extraction utility in initramfs",
+      "goal": "Add minimal tar rootfs extraction utility in initramfs",
+      "accept": [
+        "ops-core/verify.sh x86-userland-tar-rootfs-extract exits 0"
+      ],
+      "depends_on": [
+        "rbos-2184"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2186",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-net-smoke-harness",
+      "title": "Add QEMU harness for boot network device smoke test",
+      "goal": "Add QEMU harness for boot network device smoke test",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-net-smoke-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2185"
       ],
       "status": "pending",
       "timeout_min": 120
