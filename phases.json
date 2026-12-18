@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 1687,
+  "pending": 1710,
   "completed": 29,
   "phases": [
     {
@@ -27556,6 +27556,374 @@
       ],
       "depends_on": [
         "rbos-1715"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1717",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-ioperm-iobus-permission-bitmap",
+      "title": "x86 I/O permission bitmap with ioperm/iopl controls",
+      "goal": "x86 I/O permission bitmap with ioperm/iopl controls",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-ioperm-iobus-permission-bitmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-1716"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1718",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-mglru-multigen-reclaim",
+      "title": "Multi-generational LRU page reclaim with workingset tracking",
+      "goal": "Multi-generational LRU page reclaim with workingset tracking",
+      "accept": [
+        "ops-core/verify.sh x86-mm-mglru-multigen-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-1717"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1719",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-process-mrelease-async-teardown",
+      "title": "process_mrelease asynchronous address-space teardown",
+      "goal": "process_mrelease asynchronous address-space teardown",
+      "accept": [
+        "ops-core/verify.sh x86-mm-process-mrelease-async-teardown exits 0"
+      ],
+      "depends_on": [
+        "rbos-1718"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1720",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-io-uring-provided-buffer-ring",
+      "title": "io_uring provided buffer rings and multishot buffer selection",
+      "goal": "io_uring provided buffer rings and multishot buffer selection",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-io-uring-provided-buffer-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-1719"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1721",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-ac97-pci-audio",
+      "title": "Intel AC'97 PCI audio controller PCM playback driver",
+      "goal": "Intel AC'97 PCI audio controller PCM playback driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ac97-pci-audio exits 0"
+      ],
+      "depends_on": [
+        "rbos-1720"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1722",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-pcnet32-pci-nic",
+      "title": "AMD PCnet32 PCI Ethernet NIC driver with DMA descriptor rings",
+      "goal": "AMD PCnet32 PCI Ethernet NIC driver with DMA descriptor rings",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pcnet32-pci-nic exits 0"
+      ],
+      "depends_on": [
+        "rbos-1721"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1723",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-new-mount-api-detached-mounts",
+      "title": "New mount API with fsopen, fsmount, open_tree, and move_mount",
+      "goal": "New mount API with fsopen, fsmount, open_tree, and move_mount",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-new-mount-api-detached-mounts exits 0"
+      ],
+      "depends_on": [
+        "rbos-1722"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1724",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-iomap-direct-io",
+      "title": "iomap direct I/O path with O_DIRECT alignment and coherency",
+      "goal": "iomap direct I/O path with O_DIRECT alignment and coherency",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-iomap-direct-io exits 0"
+      ],
+      "depends_on": [
+        "rbos-1723"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1725",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-pthread-atfork-fork-safety",
+      "title": "pthread_atfork handlers and multithreaded fork safety",
+      "goal": "pthread_atfork handlers and multithreaded fork safety",
+      "accept": [
+        "ops-core/verify.sh x86-userland-pthread-atfork-fork-safety exits 0"
+      ],
+      "depends_on": [
+        "rbos-1724"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1726",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-pcnet32-net-boot-harness",
+      "title": "QEMU PCnet32 network boot and userspace traffic harness",
+      "goal": "QEMU PCnet32 network boot and userspace traffic harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-pcnet32-net-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1725"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1727",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-page-fault-error-code-decode",
+      "title": "Decode x86 page-fault error codes into VMA fault actions",
+      "goal": "Decode x86 page-fault error codes into VMA fault actions",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-fault-error-code-decode exits 0"
+      ],
+      "depends_on": [
+        "rbos-1726"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1728",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-numa-aware-buddy-allocator",
+      "title": "NUMA-aware buddy allocator with per-node free lists",
+      "goal": "NUMA-aware buddy allocator with per-node free lists",
+      "accept": [
+        "ops-core/verify.sh x86-mm-numa-aware-buddy-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-1727"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1729",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-e1000-pci-nic",
+      "title": "Intel e1000 PCI network driver with TX/RX rings",
+      "goal": "Intel e1000 PCI network driver with TX/RX rings",
+      "accept": [
+        "ops-core/verify.sh x86-driver-e1000-pci-nic exits 0"
+      ],
+      "depends_on": [
+        "rbos-1728"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1730",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-inode-dcache-shrinker",
+      "title": "Inode and dentry cache shrinkers under memory pressure",
+      "goal": "Inode and dentry cache shrinkers under memory pressure",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-inode-dcache-shrinker exits 0"
+      ],
+      "depends_on": [
+        "rbos-1729"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1731",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-posix-signal-delivery",
+      "title": "POSIX signal delivery, masks and sigreturn",
+      "goal": "POSIX signal delivery, masks and sigreturn",
+      "accept": [
+        "ops-core/verify.sh x86-userland-posix-signal-delivery exits 0"
+      ],
+      "depends_on": [
+        "rbos-1730"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1732",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-preemptible-tickless-scheduler",
+      "title": "Preemptible tickless scheduler with per-CPU run queues",
+      "goal": "Preemptible tickless scheduler with per-CPU run queues",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-preemptible-tickless-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-1731"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1733",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-smp-boot-harness",
+      "title": "QEMU SMP boot harness with serial log assertions",
+      "goal": "QEMU SMP boot harness with serial log assertions",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-smp-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1732"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1734",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-highmem-kmap-atomics",
+      "title": "Highmem Temporary Kernel Mappings",
+      "goal": "Highmem Temporary Kernel Mappings",
+      "accept": [
+        "ops-core/verify.sh x86-mm-highmem-kmap-atomics exits 0"
+      ],
+      "depends_on": [
+        "rbos-1733"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1735",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-xhci-usb3-controller",
+      "title": "USB 3.x xHCI Host Controller Driver",
+      "goal": "USB 3.x xHCI Host Controller Driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-xhci-usb3-controller exits 0"
+      ],
+      "depends_on": [
+        "rbos-1734"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1736",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-hda-intel-audio",
+      "title": "Intel HDA Audio Controller Driver",
+      "goal": "Intel HDA Audio Controller Driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-hda-intel-audio exits 0"
+      ],
+      "depends_on": [
+        "rbos-1735"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1737",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-xattr-posix-acl",
+      "title": "Extended Attributes and POSIX ACLs",
+      "goal": "Extended Attributes and POSIX ACLs",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-xattr-posix-acl exits 0"
+      ],
+      "depends_on": [
+        "rbos-1736"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1738",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-posix-shell-pipelines",
+      "title": "POSIX Shell Pipelines and Job Control",
+      "goal": "POSIX Shell Pipelines and Job Control",
+      "accept": [
+        "ops-core/verify.sh x86-userland-posix-shell-pipelines exits 0"
+      ],
+      "depends_on": [
+        "rbos-1737"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1739",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-ovmf-uefi-boot-harness",
+      "title": "QEMU OVMF UEFI Boot Harness",
+      "goal": "QEMU OVMF UEFI Boot Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-ovmf-uefi-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1738"
       ],
       "status": "pending",
       "timeout_min": 120
