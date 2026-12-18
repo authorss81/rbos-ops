@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 2374,
+  "pending": 2404,
   "completed": 29,
   "phases": [
     {
@@ -38548,6 +38548,486 @@
       ],
       "depends_on": [
         "rbos-2402"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2404",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-64-nmi-ist-stack",
+      "title": "NMI IST Stack Switch and Non-Maskable Interrupt Handler",
+      "goal": "NMI IST Stack Switch and Non-Maskable Interrupt Handler",
+      "accept": [
+        "ops-core/verify.sh x86-64-nmi-ist-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-2403"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2405",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-waitqueue-exclusive-wake",
+      "title": "Wait Queues with Exclusive Wakeup, Timeout and Condition Interrupts",
+      "goal": "Wait Queues with Exclusive Wakeup, Timeout and Condition Interrupts",
+      "accept": [
+        "ops-core/verify.sh kernel-waitqueue-exclusive-wake exits 0"
+      ],
+      "depends_on": [
+        "rbos-2404"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2406",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-vmalloc-vmap-guard",
+      "title": "VMalloc/VMap Guard Pages and Unmapped-Range Fault Detection",
+      "goal": "VMalloc/VMap Guard Pages and Unmapped-Range Fault Detection",
+      "accept": [
+        "ops-core/verify.sh x86-mm-vmalloc-vmap-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-2405"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2407",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-page-table-dirty-bit-clear",
+      "title": "Page Table Dirty-Bit Clearing and Writeback Dirty Tracking",
+      "goal": "Page Table Dirty-Bit Clearing and Writeback Dirty Tracking",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-dirty-bit-clear exits 0"
+      ],
+      "depends_on": [
+        "rbos-2406"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2408",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-gpu-cursor-plane",
+      "title": "Virtio-GPU Hardware Cursor Plane and Asynchronous Plane Updates",
+      "goal": "Virtio-GPU Hardware Cursor Plane and Asynchronous Plane Updates",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-cursor-plane exits 0"
+      ],
+      "depends_on": [
+        "rbos-2407"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2409",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-usb-hid-mouse-wheel",
+      "title": "USB HID Mouse Report Descriptor Parser and Wheel Input Driver",
+      "goal": "USB HID Mouse Report Descriptor Parser and Wheel Input Driver",
+      "accept": [
+        "ops-core/verify.sh driver-usb-hid-mouse-wheel exits 0"
+      ],
+      "depends_on": [
+        "rbos-2408"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2410",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-ext4-delalloc-reservation",
+      "title": "ext4 Delayed Allocation Reservation and ENOSPC Rollback",
+      "goal": "ext4 Delayed Allocation Reservation and ENOSPC Rollback",
+      "accept": [
+        "ops-core/verify.sh vfs-ext4-delalloc-reservation exits 0"
+      ],
+      "depends_on": [
+        "rbos-2409"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2411",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-ftruncate-shrink-pagecache",
+      "title": "Truncate Page Cache Invalidation and Partial-Block Zeroing",
+      "goal": "Truncate Page Cache Invalidation and Partial-Block Zeroing",
+      "accept": [
+        "ops-core/verify.sh vfs-ftruncate-shrink-pagecache exits 0"
+      ],
+      "depends_on": [
+        "rbos-2410"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2412",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-posix-semaphore",
+      "title": "POSIX Named and Unnamed Semaphores with Futex-Backed Blocking",
+      "goal": "POSIX Named and Unnamed Semaphores with Futex-Backed Blocking",
+      "accept": [
+        "ops-core/verify.sh userland-posix-semaphore exits 0"
+      ],
+      "depends_on": [
+        "rbos-2411"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2413",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-iommu-harness",
+      "title": "QEMU virtio-iommu Boot and DMA Isolation Test Harness",
+      "goal": "QEMU virtio-iommu Boot and DMA Isolation Test Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-iommu-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2412"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2414",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-vmm-page-fault-error-code",
+      "title": "Decode x86 page-fault error codes in VMM fault path",
+      "goal": "Decode x86 page-fault error codes in VMM fault path",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-fault-error-code exits 0"
+      ],
+      "depends_on": [
+        "rbos-2413"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2415",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-vmm-anon-fault-accounting",
+      "title": "Account anonymous page faults and RSS transitions",
+      "goal": "Account anonymous page faults and RSS transitions",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-anon-fault-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-2414"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2416",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-vmm-mprotect-split-enforcement",
+      "title": "Enforce mprotect permissions across split VMAs",
+      "goal": "Enforce mprotect permissions across split VMAs",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mprotect-split-enforcement exits 0"
+      ],
+      "depends_on": [
+        "rbos-2415"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2417",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-interrupt-vector-dispatch",
+      "title": "Centralize interrupt vector dispatch and handler registration",
+      "goal": "Centralize interrupt vector dispatch and handler registration",
+      "accept": [
+        "ops-core/verify.sh x86-interrupt-vector-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-2416"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2418",
+      "tier": 1,
+      "layer": 2,
+      "component": "driver-virtio-rng-seed-pool",
+      "title": "Add virtio-rng entropy source into kernel seed pool",
+      "goal": "Add virtio-rng entropy source into kernel seed pool",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-rng-seed-pool exits 0"
+      ],
+      "depends_on": [
+        "rbos-2417"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2419",
+      "tier": 1,
+      "layer": 2,
+      "component": "driver-pci-msi-x-vector-allocation",
+      "title": "Add PCI MSI-X capability parsing and vector allocation",
+      "goal": "Add PCI MSI-X capability parsing and vector allocation",
+      "accept": [
+        "ops-core/verify.sh driver-pci-msi-x-vector-allocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-2418"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2420",
+      "tier": 2,
+      "layer": 3,
+      "component": "vfs-dentry-negative-cache",
+      "title": "Add negative dentry caching to VFS path lookup",
+      "goal": "Add negative dentry caching to VFS path lookup",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-negative-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-2419"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2421",
+      "tier": 2,
+      "layer": 3,
+      "component": "vfs-file-lock-conflict-check",
+      "title": "Add advisory whole-file lock conflict handling",
+      "goal": "Add advisory whole-file lock conflict handling",
+      "accept": [
+        "ops-core/verify.sh vfs-file-lock-conflict-check exits 0"
+      ],
+      "depends_on": [
+        "rbos-2420"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2422",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-posix-pipe-nonblocking",
+      "title": "Implement nonblocking pipe read and write semantics",
+      "goal": "Implement nonblocking pipe read and write semantics",
+      "accept": [
+        "ops-core/verify.sh userland-posix-pipe-nonblocking exits 0"
+      ],
+      "depends_on": [
+        "rbos-2421"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2423",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-boot-smoke-tcg-serial",
+      "title": "Add QEMU TCG serial boot smoke harness",
+      "goal": "Add QEMU TCG serial boot smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-boot-smoke-tcg-serial exits 0"
+      ],
+      "depends_on": [
+        "rbos-2422"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2424",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-apic-ioapic-routing",
+      "title": "Local APIC + IOAPIC interrupt routing and EOI discipline",
+      "goal": "Local APIC + IOAPIC interrupt routing and EOI discipline",
+      "accept": [
+        "ops-core/verify.sh x86-apic-ioapic-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-2423"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2425",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-hrtimer-wheel-rearm",
+      "title": "Per-CPU high-resolution timer wheel with cascade and rearm",
+      "goal": "Per-CPU high-resolution timer wheel with cascade and rearm",
+      "accept": [
+        "ops-core/verify.sh kernel-hrtimer-wheel-rearm exits 0"
+      ],
+      "depends_on": [
+        "rbos-2424"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2426",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-kaslr-relocate",
+      "title": "Kernel ASLR base randomization with relocation fixups",
+      "goal": "Kernel ASLR base randomization with relocation fixups",
+      "accept": [
+        "ops-core/verify.sh x86-mm-kaslr-relocate exits 0"
+      ],
+      "depends_on": [
+        "rbos-2425"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2427",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-mq-rx-steering",
+      "title": "VirtIO-net multi-queue RX steering and per-queue NAPI",
+      "goal": "VirtIO-net multi-queue RX steering and per-queue NAPI",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-mq-rx-steering exits 0"
+      ],
+      "depends_on": [
+        "rbos-2426"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2428",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-ahci-ncq-command-issue",
+      "title": "AHCI native command queuing with tag allocation and completion",
+      "goal": "AHCI native command queuing with tag allocation and completion",
+      "accept": [
+        "ops-core/verify.sh driver-ahci-ncq-command-issue exits 0"
+      ],
+      "depends_on": [
+        "rbos-2427"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2429",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-overlayfs-copy-up",
+      "title": "Overlay filesystem copy-up, whiteouts and redirect dirs",
+      "goal": "Overlay filesystem copy-up, whiteouts and redirect dirs",
+      "accept": [
+        "ops-core/verify.sh vfs-overlayfs-copy-up exits 0"
+      ],
+      "depends_on": [
+        "rbos-2428"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2430",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-inotify-watch-descriptor",
+      "title": "inotify watch descriptors with event queue and overflow",
+      "goal": "inotify watch descriptors with event queue and overflow",
+      "accept": [
+        "ops-core/verify.sh vfs-inotify-watch-descriptor exits 0"
+      ],
+      "depends_on": [
+        "rbos-2429"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2431",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-dynamic-linker-reloc",
+      "title": "Userspace ELF dynamic linker with lazy PLT binding",
+      "goal": "Userspace ELF dynamic linker with lazy PLT binding",
+      "accept": [
+        "ops-core/verify.sh userland-dynamic-linker-reloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-2430"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2432",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-job-control-tty-pgrp",
+      "title": "POSIX job control: sessions, process groups and terminal signals",
+      "goal": "POSIX job control: sessions, process groups and terminal signals",
+      "accept": [
+        "ops-core/verify.sh userland-job-control-tty-pgrp exits 0"
+      ],
+      "depends_on": [
+        "rbos-2431"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2433",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-smp-race-detector",
+      "title": "QEMU SMP stress harness with lockdep and race assertion",
+      "goal": "QEMU SMP stress harness with lockdep and race assertion",
+      "accept": [
+        "ops-core/verify.sh qemu-smp-race-detector exits 0"
+      ],
+      "depends_on": [
+        "rbos-2432"
       ],
       "status": "pending",
       "timeout_min": 120
