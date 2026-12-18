@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 1379,
+  "pending": 1407,
   "completed": 29,
   "phases": [
     {
@@ -22628,6 +22628,454 @@
       ],
       "depends_on": [
         "rbos-1407"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1409",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-cpu-mce-machine-check",
+      "title": "Machine check exception handling and MCA bank reporting",
+      "goal": "Machine check exception handling and MCA bank reporting",
+      "accept": [
+        "ops-core/verify.sh x86-cpu-mce-machine-check exits 0"
+      ],
+      "depends_on": [
+        "rbos-1408"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1410",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-speculation-mitigations-ibrs-ibpb",
+      "title": "CPU speculation mitigation support with IBRS/IBPB and VERW",
+      "goal": "CPU speculation mitigation support with IBRS/IBPB and VERW",
+      "accept": [
+        "ops-core/verify.sh x86-speculation-mitigations-ibrs-ibpb exits 0"
+      ],
+      "depends_on": [
+        "rbos-1409"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1411",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-pci-aer-error-recovery",
+      "title": "PCIe AER capability parsing and error recovery",
+      "goal": "PCIe AER capability parsing and error recovery",
+      "accept": [
+        "ops-core/verify.sh x86-pci-aer-error-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-1410"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1412",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-acpi-s3-suspend-resume",
+      "title": "ACPI S3 suspend-to-RAM and resume vector",
+      "goal": "ACPI S3 suspend-to-RAM and resume vector",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-s3-suspend-resume exits 0"
+      ],
+      "depends_on": [
+        "rbos-1411"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1413",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-inotify-fanotify-events",
+      "title": "Inotify-style filesystem event notification",
+      "goal": "Inotify-style filesystem event notification",
+      "accept": [
+        "ops-core/verify.sh vfs-inotify-fanotify-events exits 0"
+      ],
+      "depends_on": [
+        "rbos-1412"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1414",
+      "tier": 1,
+      "layer": 3,
+      "component": "io-uring-submission-queue",
+      "title": "io_uring submission and completion ring support",
+      "goal": "io_uring submission and completion ring support",
+      "accept": [
+        "ops-core/verify.sh io-uring-submission-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-1413"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1415",
+      "tier": 2,
+      "layer": 3,
+      "component": "net-tcp-congestion-control",
+      "title": "TCP congestion control framework and Reno/CUBIC",
+      "goal": "TCP congestion control framework and Reno/CUBIC",
+      "accept": [
+        "ops-core/verify.sh net-tcp-congestion-control exits 0"
+      ],
+      "depends_on": [
+        "rbos-1414"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1416",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-dhcp-dns-resolver",
+      "title": "Userland DHCP client and DNS resolver",
+      "goal": "Userland DHCP client and DNS resolver",
+      "accept": [
+        "ops-core/verify.sh userland-dhcp-dns-resolver exits 0"
+      ],
+      "depends_on": [
+        "rbos-1415"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1417",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-gdt-idt-tss",
+      "title": "x86_64 GDT, IDT, and TSS bootstrap",
+      "goal": "x86_64 GDT, IDT, and TSS bootstrap",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-gdt-idt-tss exits 0"
+      ],
+      "depends_on": [
+        "rbos-1416"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1418",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-physical-frame-buddy",
+      "title": "Buddy physical frame allocator",
+      "goal": "Buddy physical frame allocator",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-physical-frame-buddy exits 0"
+      ],
+      "depends_on": [
+        "rbos-1417"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1419",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-kmalloc-slab-allocator",
+      "title": "Kernel slab and kmalloc allocator",
+      "goal": "Kernel slab and kmalloc allocator",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-kmalloc-slab-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-1418"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1420",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-syscall-table-dispatch",
+      "title": "SYSCALL/SYSRET dispatch table",
+      "goal": "SYSCALL/SYSRET dispatch table",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-syscall-table-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-1419"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1421",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-driver-uart-16550-console",
+      "title": "16550 UART serial console driver",
+      "goal": "16550 UART serial console driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-uart-16550-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-1420"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1422",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-driver-pci-config-enumeration",
+      "title": "PCI configuration space enumeration",
+      "goal": "PCI configuration space enumeration",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-config-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-1421"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1423",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-driver-virtio-blk-mq",
+      "title": "VirtIO block multi-queue driver",
+      "goal": "VirtIO block multi-queue driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-mq exits 0"
+      ],
+      "depends_on": [
+        "rbos-1422"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1424",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-vfs-superblock-mount-api",
+      "title": "VFS superblock and mount API",
+      "goal": "VFS superblock and mount API",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-superblock-mount-api exits 0"
+      ],
+      "depends_on": [
+        "rbos-1423"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1425",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-init-stage1",
+      "title": "Userland PID 1 init stage",
+      "goal": "Userland PID 1 init stage",
+      "accept": [
+        "ops-core/verify.sh x86-userland-init-stage1 exits 0"
+      ],
+      "depends_on": [
+        "rbos-1424"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1426",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-initramfs-boot-harness",
+      "title": "QEMU initramfs boot CI harness",
+      "goal": "QEMU initramfs boot CI harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-initramfs-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1425"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1427",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-boot-uefi-secure-boot-verify",
+      "title": "UEFI Secure Boot PE/COFF Verification and db/dbx Policy Enforcement",
+      "goal": "UEFI Secure Boot PE/COFF Verification and db/dbx Policy Enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-boot-uefi-secure-boot-verify exits 0"
+      ],
+      "depends_on": [
+        "rbos-1426"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1428",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-swiotlb-bounce-buffer",
+      "title": "Software IO TLB Bounce Buffering for DMA-Restricted Devices",
+      "goal": "Software IO TLB Bounce Buffering for DMA-Restricted Devices",
+      "accept": [
+        "ops-core/verify.sh x86-mm-swiotlb-bounce-buffer exits 0"
+      ],
+      "depends_on": [
+        "rbos-1427"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1429",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-smp-call-function-ipi",
+      "title": "SMP Cross-CPU Function Call IPI Framework",
+      "goal": "SMP Cross-CPU Function Call IPI Framework",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-smp-call-function-ipi exits 0"
+      ],
+      "depends_on": [
+        "rbos-1428"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1430",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-seccomp-user-notify",
+      "title": "Seccomp User Notification Supervisor Interface",
+      "goal": "Seccomp User Notification Supervisor Interface",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-seccomp-user-notify exits 0"
+      ],
+      "depends_on": [
+        "rbos-1429"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1431",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-usb-cdc-acm-serial",
+      "title": "USB CDC ACM Serial Class Driver with TTY Bridge",
+      "goal": "USB CDC ACM Serial Class Driver with TTY Bridge",
+      "accept": [
+        "ops-core/verify.sh x86-driver-usb-cdc-acm-serial exits 0"
+      ],
+      "depends_on": [
+        "rbos-1430"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1432",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-usb-cdc-ecm-network",
+      "title": "USB CDC ECM Ethernet Network Driver",
+      "goal": "USB CDC ECM Ethernet Network Driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-usb-cdc-ecm-network exits 0"
+      ],
+      "depends_on": [
+        "rbos-1431"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1433",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-tracefs-tracing-filesystem",
+      "title": "Tracefs Pseudo-Filesystem for Ftrace and Kprobe Control",
+      "goal": "Tracefs Pseudo-Filesystem for Ftrace and Kprobe Control",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-tracefs-tracing-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-1432"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1434",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-http-fetch-client",
+      "title": "POSIX Userland HTTP/1.1 Fetch and Download Utility",
+      "goal": "POSIX Userland HTTP/1.1 Fetch and Download Utility",
+      "accept": [
+        "ops-core/verify.sh x86-userland-http-fetch-client exits 0"
+      ],
+      "depends_on": [
+        "rbos-1433"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1435",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-diff-patch-utility",
+      "title": "POSIX Unified diff Generator and patch Applier",
+      "goal": "POSIX Unified diff Generator and patch Applier",
+      "accept": [
+        "ops-core/verify.sh x86-userland-diff-patch-utility exits 0"
+      ],
+      "depends_on": [
+        "rbos-1434"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1436",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-usb-net-cdc-ecm-harness",
+      "title": "QEMU USB CDC ECM Network End-to-End Harness",
+      "goal": "QEMU USB CDC ECM Network End-to-End Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-usb-net-cdc-ecm-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1435"
       ],
       "status": "pending",
       "timeout_min": 120
