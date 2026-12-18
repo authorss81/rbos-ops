@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 2770,
+  "pending": 2799,
   "completed": 29,
   "phases": [
     {
@@ -44884,6 +44884,470 @@
       ],
       "depends_on": [
         "rbos-2798"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2800",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-multiboot2-boot-info-parse",
+      "title": "Tier 2 Boot: Multiboot2 Header, Tag Walk & Boot Information Handoff",
+      "goal": "Tier 2 Boot: Multiboot2 Header, Tag Walk & Boot Information Handoff",
+      "accept": [
+        "ops-core/verify.sh x86-multiboot2-boot-info-parse exits 0"
+      ],
+      "depends_on": [
+        "rbos-2799"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2801",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-e820-memory-map-sanitize",
+      "title": "Tier 2 Boot: E820 Memory Map Sanitization & Usable-RAM Partitioning",
+      "goal": "Tier 2 Boot: E820 Memory Map Sanitization & Usable-RAM Partitioning",
+      "accept": [
+        "ops-core/verify.sh x86-e820-memory-map-sanitize exits 0"
+      ],
+      "depends_on": [
+        "rbos-2800"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2802",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-page-table-4level-walk",
+      "title": "Tier 1 MMU: 4-Level Page Table Walk, Leaf Decode & NX/Writability Resolution",
+      "goal": "Tier 1 MMU: 4-Level Page Table Walk, Leaf Decode & NX/Writability Resolution",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-table-4level-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-2801"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2803",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-slab-kmem-cache-shrink",
+      "title": "Tier 1 Allocator: SLAB Per-Cache Reclaim, Free-List Drain & Object Accounting",
+      "goal": "Tier 1 Allocator: SLAB Per-Cache Reclaim, Free-List Drain & Object Accounting",
+      "accept": [
+        "ops-core/verify.sh x86-slab-kmem-cache-shrink exits 0"
+      ],
+      "depends_on": [
+        "rbos-2802"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2804",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-idt-spurious-irq-handler",
+      "title": "Tier 2 Interrupts: Spurious IRQ7/IRQ15 Detection & EOI Discipline",
+      "goal": "Tier 2 Interrupts: Spurious IRQ7/IRQ15 Detection & EOI Discipline",
+      "accept": [
+        "ops-core/verify.sh x86-idt-spurious-irq-handler exits 0"
+      ],
+      "depends_on": [
+        "rbos-2803"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2805",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-pci-ecam-mmconfig-enumerate",
+      "title": "Tier 2 PCI: ECAM/MMCONFIG Enumeration with MCFG Validation",
+      "goal": "Tier 2 PCI: ECAM/MMCONFIG Enumeration with MCFG Validation",
+      "accept": [
+        "ops-core/verify.sh driver-pci-ecam-mmconfig-enumerate exits 0"
+      ],
+      "depends_on": [
+        "rbos-2804"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2806",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-posix-flock-file-lock",
+      "title": "Tier 2 VFS: POSIX flock Advisory Locks with Owner Tracking",
+      "goal": "Tier 2 VFS: POSIX flock Advisory Locks with Owner Tracking",
+      "accept": [
+        "ops-core/verify.sh vfs-posix-flock-file-lock exits 0"
+      ],
+      "depends_on": [
+        "rbos-2805"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2807",
+      "tier": 2,
+      "layer": 5,
+      "component": "driver-ahci-port-dma-command",
+      "title": "Tier 2 Storage: AHCI Port DMA Command Issue, PRDT Scatter-Gather & Completion IRQ",
+      "goal": "Tier 2 Storage: AHCI Port DMA Command Issue, PRDT Scatter-Gather & Completion IRQ",
+      "accept": [
+        "ops-core/verify.sh driver-ahci-port-dma-command exits 0"
+      ],
+      "depends_on": [
+        "rbos-2806"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2808",
+      "tier": 2,
+      "layer": 6,
+      "component": "ul-libc-stdio-buffered-write",
+      "title": "Tier 2 Userland: stdio Full/Line Buffering, Flush on Exit & Short-Write Retry",
+      "goal": "Tier 2 Userland: stdio Full/Line Buffering, Flush on Exit & Short-Write Retry",
+      "accept": [
+        "ops-core/verify.sh ul-libc-stdio-buffered-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-2807"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2809",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-multiboot2-smoke-harness",
+      "title": "Tier 2 QEMU: x86_64 Multiboot2 Boot Smoke Harness with Serial Assertions",
+      "goal": "Tier 2 QEMU: x86_64 Multiboot2 Boot Smoke Harness with Serial Assertions",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-multiboot2-smoke-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2808"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2810",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-cpuid-extended-leaf-probe",
+      "title": "x86-64 CPUID Extended Leaf & Feature Probing",
+      "goal": "x86-64 CPUID Extended Leaf & Feature Probing",
+      "accept": [
+        "ops-core/verify.sh x86-cpuid-extended-leaf-probe exits 0"
+      ],
+      "depends_on": [
+        "rbos-2809"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2811",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-msr-efer-nxe-enable",
+      "title": "x86-64 IA32_EFER NXE & SCE Configuration",
+      "goal": "x86-64 IA32_EFER NXE & SCE Configuration",
+      "accept": [
+        "ops-core/verify.sh x86-msr-efer-nxe-enable exits 0"
+      ],
+      "depends_on": [
+        "rbos-2810"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2812",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-buddy-alloc-order-coalesce",
+      "title": "Buddy Allocator Order Split & Coalescing",
+      "goal": "Buddy Allocator Order Split & Coalescing",
+      "accept": [
+        "ops-core/verify.sh x86-mm-buddy-alloc-order-coalesce exits 0"
+      ],
+      "depends_on": [
+        "rbos-2811"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2813",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-vmalloc-area-rbtree",
+      "title": "vmap/vmalloc Virtual Area Red-Black Tree Allocator",
+      "goal": "vmap/vmalloc Virtual Area Red-Black Tree Allocator",
+      "accept": [
+        "ops-core/verify.sh x86-mm-vmalloc-area-rbtree exits 0"
+      ],
+      "depends_on": [
+        "rbos-2812"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2814",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-priority-inherit-chain-walk",
+      "title": "Priority Inheritance Chain Walk for RT Mutexes",
+      "goal": "Priority Inheritance Chain Walk for RT Mutexes",
+      "accept": [
+        "ops-core/verify.sh x86-sched-priority-inherit-chain-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-2813"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2815",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-ahci-h2d-fis-issue",
+      "title": "AHCI Host-to-Device FIS Command Issue",
+      "goal": "AHCI Host-to-Device FIS Command Issue",
+      "accept": [
+        "ops-core/verify.sh driver-ahci-h2d-fis-issue exits 0"
+      ],
+      "depends_on": [
+        "rbos-2814"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2816",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-e1000-eeprom-mac-address",
+      "title": "Intel e1000 EEPROM MAC Address & NVM Read",
+      "goal": "Intel e1000 EEPROM MAC Address & NVM Read",
+      "accept": [
+        "ops-core/verify.sh driver-e1000-eeprom-mac-address exits 0"
+      ],
+      "depends_on": [
+        "rbos-2815"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2817",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dcache-dentry-shrink-scan",
+      "title": "VFS Dentry LRU Shrinker & Negative Cache Reclaim",
+      "goal": "VFS Dentry LRU Shrinker & Negative Cache Reclaim",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-dentry-shrink-scan exits 0"
+      ],
+      "depends_on": [
+        "rbos-2816"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2818",
+      "tier": 2,
+      "layer": 6,
+      "component": "ul-libc-malloc-fastbin-consolidate",
+      "title": "Userland malloc Fastbin & Coalescing Allocator",
+      "goal": "Userland malloc Fastbin & Coalescing Allocator",
+      "accept": [
+        "ops-core/verify.sh ul-libc-malloc-fastbin-consolidate exits 0"
+      ],
+      "depends_on": [
+        "rbos-2817"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2819",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-x86-64-serial-log-capture-harness",
+      "title": "QEMU x86-64 Serial Log Capture & Assertion Harness",
+      "goal": "QEMU x86-64 Serial Log Capture & Assertion Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-serial-log-capture-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2818"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2820",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-gdt-tss-ring-transition",
+      "title": "GDT, TSS and Ring 3 to Ring 0 transitions",
+      "goal": "GDT, TSS and Ring 3 to Ring 0 transitions",
+      "accept": [
+        "ops-core/verify.sh x86-gdt-tss-ring-transition exits 0"
+      ],
+      "depends_on": [
+        "rbos-2819"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2821",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-pic-remap-irq-mask",
+      "title": "8259 PIC remap and IRQ masking",
+      "goal": "8259 PIC remap and IRQ masking",
+      "accept": [
+        "ops-core/verify.sh x86-pic-remap-irq-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-2820"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2822",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-pci-msi-msix-vector-alloc",
+      "title": "PCI MSI/MSI-X capability parsing and vector allocation",
+      "goal": "PCI MSI/MSI-X capability parsing and vector allocation",
+      "accept": [
+        "ops-core/verify.sh driver-pci-msi-msix-vector-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-2821"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2823",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-timer-hpet-periodic-tick",
+      "title": "HPET periodic timer and scheduler tick",
+      "goal": "HPET periodic timer and scheduler tick",
+      "accept": [
+        "ops-core/verify.sh x86-timer-hpet-periodic-tick exits 0"
+      ],
+      "depends_on": [
+        "rbos-2822"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2824",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-mm-buddy-page-refcount",
+      "title": "Physical page reference counting and free guard",
+      "goal": "Physical page reference counting and free guard",
+      "accept": [
+        "ops-core/verify.sh x86-mm-buddy-page-refcount exits 0"
+      ],
+      "depends_on": [
+        "rbos-2823"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2825",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-path-lookup-mount-crossing",
+      "title": "Path lookup with mount crossing and symlink resolution",
+      "goal": "Path lookup with mount crossing and symlink resolution",
+      "accept": [
+        "ops-core/verify.sh vfs-path-lookup-mount-crossing exits 0"
+      ],
+      "depends_on": [
+        "rbos-2824"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2826",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-net-rx-queue",
+      "title": "Virtio-net receive queue processing",
+      "goal": "Virtio-net receive queue processing",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rx-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-2825"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2827",
+      "tier": 2,
+      "layer": 6,
+      "component": "ul-libc-pthread-mutex-futex",
+      "title": "Userspace futex-backed pthread mutex",
+      "goal": "Userspace futex-backed pthread mutex",
+      "accept": [
+        "ops-core/verify.sh ul-libc-pthread-mutex-futex exits 0"
+      ],
+      "depends_on": [
+        "rbos-2826"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2828",
+      "tier": 2,
+      "layer": 1,
+      "component": "qemu-x86-64-gdbstub-debug-harness",
+      "title": "QEMU x86-64 GDB stub debug harness",
+      "goal": "QEMU x86-64 GDB stub debug harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-gdbstub-debug-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2827"
       ],
       "status": "pending",
       "timeout_min": 120
