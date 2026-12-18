@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 987,
+  "pending": 1017,
   "completed": 29,
   "phases": [
     {
@@ -16356,6 +16356,486 @@
       ],
       "depends_on": [
         "rbos-1015"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1017",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-buddy-allocator",
+      "title": "Physical Page Buddy Allocator with Free Lists and Statistics",
+      "goal": "Physical Page Buddy Allocator with Free Lists and Statistics",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-buddy-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-1016"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1018",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-kernel-waitqueue-sleep-wake",
+      "title": "Kernel Wait Queues with Interruptible Sleep and Wakeup",
+      "goal": "Kernel Wait Queues with Interruptible Sleep and Wakeup",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-waitqueue-sleep-wake exits 0"
+      ],
+      "depends_on": [
+        "rbos-1017"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1019",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-nanosleep-hrtimer",
+      "title": "High-Resolution Nanosleep and Deadline Timers",
+      "goal": "High-Resolution Nanosleep and Deadline Timers",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-nanosleep-hrtimer exits 0"
+      ],
+      "depends_on": [
+        "rbos-1018"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1020",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-dcache-negative-lookup",
+      "title": "VFS Dentry Cache with Negative Lookup Caching and LRU Reclaim",
+      "goal": "VFS Dentry Cache with Negative Lookup Caching and LRU Reclaim",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-dcache-negative-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-1019"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1021",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-file-fsync-fdatasync",
+      "title": "VFS fsync and fdatasync Writeback Path",
+      "goal": "VFS fsync and fdatasync Writeback Path",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-file-fsync-fdatasync exits 0"
+      ],
+      "depends_on": [
+        "rbos-1020"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1022",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-memfd-seals",
+      "title": "Anonymous memfd with Sealing and Shared Mappings",
+      "goal": "Anonymous memfd with Sealing and Shared Mappings",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-memfd-seals exits 0"
+      ],
+      "depends_on": [
+        "rbos-1021"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1023",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-rng-entropy",
+      "title": "Virtio RNG Entropy Driver and Kernel Random Pool",
+      "goal": "Virtio RNG Entropy Driver and Kernel Random Pool",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-rng-entropy exits 0"
+      ],
+      "depends_on": [
+        "rbos-1022"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1024",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-balloon-memory",
+      "title": "Virtio Balloon Memory Reclaim Driver",
+      "goal": "Virtio Balloon Memory Reclaim Driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-balloon-memory exits 0"
+      ],
+      "depends_on": [
+        "rbos-1023"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1025",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-job-control-shell",
+      "title": "Userland Shell Job Control and Process Groups",
+      "goal": "Userland Shell Job Control and Process Groups",
+      "accept": [
+        "ops-core/verify.sh x86-userland-job-control-shell exits 0"
+      ],
+      "depends_on": [
+        "rbos-1024"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1026",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-virtiofs-rootfs-boot",
+      "title": "QEMU virtiofs Root Filesystem Boot Integration",
+      "goal": "QEMU virtiofs Root Filesystem Boot Integration",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-virtiofs-rootfs-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-1025"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1027",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-spinlock-rwlock-irq",
+      "title": "SMP-safe spinlocks, rwlocks and IRQ-safe lock ordering",
+      "goal": "SMP-safe spinlocks, rwlocks and IRQ-safe lock ordering",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-spinlock-rwlock-irq exits 0"
+      ],
+      "depends_on": [
+        "rbos-1026"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1028",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-rcu-deferred-reclaim",
+      "title": "Read-copy-update grace periods and deferred reclamation",
+      "goal": "Read-copy-update grace periods and deferred reclamation",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-rcu-deferred-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-1027"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1029",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vfs-rename-unlink-atomic",
+      "title": "Atomic rename, unlink and directory entry transactions",
+      "goal": "Atomic rename, unlink and directory entry transactions",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-rename-unlink-atomic exits 0"
+      ],
+      "depends_on": [
+        "rbos-1028"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1030",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vfs-extended-attributes",
+      "title": "Inode extended attributes and permission checks",
+      "goal": "Inode extended attributes and permission checks",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-extended-attributes exits 0"
+      ],
+      "depends_on": [
+        "rbos-1029"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1031",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-ahci-sata-disk",
+      "title": "AHCI SATA controller and block device driver",
+      "goal": "AHCI SATA controller and block device driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ahci-sata-disk exits 0"
+      ],
+      "depends_on": [
+        "rbos-1030"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1032",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-xhci-usb-hid",
+      "title": "xHCI USB controller and HID keyboard/mouse input",
+      "goal": "xHCI USB controller and HID keyboard/mouse input",
+      "accept": [
+        "ops-core/verify.sh x86-driver-xhci-usb-hid exits 0"
+      ],
+      "depends_on": [
+        "rbos-1031"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1033",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-userland-posix-signals",
+      "title": "POSIX signal delivery, masks and sigreturn",
+      "goal": "POSIX signal delivery, masks and sigreturn",
+      "accept": [
+        "ops-core/verify.sh x86-userland-posix-signals exits 0"
+      ],
+      "depends_on": [
+        "rbos-1032"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1034",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-userland-pthread-clone-threads",
+      "title": "clone threads, futex wait/wake and pthread runtime",
+      "goal": "clone threads, futex wait/wake and pthread runtime",
+      "accept": [
+        "ops-core/verify.sh x86-userland-pthread-clone-threads exits 0"
+      ],
+      "depends_on": [
+        "rbos-1033"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1035",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-dhcp-dns-resolver",
+      "title": "Userland DHCP client and DNS stub resolver",
+      "goal": "Userland DHCP client and DNS stub resolver",
+      "accept": [
+        "ops-core/verify.sh x86-userland-dhcp-dns-resolver exits 0"
+      ],
+      "depends_on": [
+        "rbos-1034"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1036",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-smp-ap-bringup",
+      "title": "QEMU SMP AP bring-up with APIC and per-CPU state",
+      "goal": "QEMU SMP AP bring-up with APIC and per-CPU state",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-smp-ap-bringup exits 0"
+      ],
+      "depends_on": [
+        "rbos-1035"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1037",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-futex-wait-wake",
+      "title": "Futex wait/wake syscall core",
+      "goal": "Futex wait/wake syscall core",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-futex-wait-wake exits 0"
+      ],
+      "depends_on": [
+        "rbos-1036"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1038",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-vdso-clock-gettime",
+      "title": "vDSO clock_gettime fast path",
+      "goal": "vDSO clock_gettime fast path",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-vdso-clock-gettime exits 0"
+      ],
+      "depends_on": [
+        "rbos-1037"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1039",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-cgroup-v2-resource-limits",
+      "title": "cgroup v2 hierarchy and controllers",
+      "goal": "cgroup v2 hierarchy and controllers",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-cgroup-v2-resource-limits exits 0"
+      ],
+      "depends_on": [
+        "rbos-1038"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1040",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-pci-msi-x-interrupts",
+      "title": "PCI MSI/MSI-X interrupt support",
+      "goal": "PCI MSI/MSI-X interrupt support",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-msi-x-interrupts exits 0"
+      ],
+      "depends_on": [
+        "rbos-1039"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1041",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-nvme-queue-pair",
+      "title": "NVMe admin and I/O queue pairs",
+      "goal": "NVMe admin and I/O queue pairs",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-queue-pair exits 0"
+      ],
+      "depends_on": [
+        "rbos-1040"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1042",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-inotify-fanotify",
+      "title": "inotify and fanotify event notification",
+      "goal": "inotify and fanotify event notification",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-inotify-fanotify exits 0"
+      ],
+      "depends_on": [
+        "rbos-1041"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1043",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-fallocate-hole-punch",
+      "title": "fallocate modes and sparse file support",
+      "goal": "fallocate modes and sparse file support",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fallocate-hole-punch exits 0"
+      ],
+      "depends_on": [
+        "rbos-1042"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1044",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-splice-sendfile-zero-copy",
+      "title": "splice/sendfile zero-copy data path",
+      "goal": "splice/sendfile zero-copy data path",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-splice-sendfile-zero-copy exits 0"
+      ],
+      "depends_on": [
+        "rbos-1043"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1045",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-elf-tls-thread-local-storage",
+      "title": "ELF TLS and thread-local storage",
+      "goal": "ELF TLS and thread-local storage",
+      "accept": [
+        "ops-core/verify.sh x86-userland-elf-tls-thread-local-storage exits 0"
+      ],
+      "depends_on": [
+        "rbos-1044"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1046",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-qemu-acpi-table-parsing",
+      "title": "ACPI table discovery and MADT/HPET parsing",
+      "goal": "ACPI table discovery and MADT/HPET parsing",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-acpi-table-parsing exits 0"
+      ],
+      "depends_on": [
+        "rbos-1045"
       ],
       "status": "pending",
       "timeout_min": 120
