@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 2214,
+  "pending": 2238,
   "completed": 29,
   "phases": [
     {
@@ -35988,6 +35988,390 @@
       ],
       "depends_on": [
         "rbos-2242"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2244",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-shmem-madvise-dontneed",
+      "title": "MADV_DONTNEED reclaim for shmem VMAs",
+      "goal": "MADV_DONTNEED reclaim for shmem VMAs",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-shmem-madvise-dontneed exits 0"
+      ],
+      "depends_on": [
+        "rbos-2243"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2245",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-anon-hugepage-collapse",
+      "title": "khugepaged-style anon THP collapse",
+      "goal": "khugepaged-style anon THP collapse",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-anon-hugepage-collapse exits 0"
+      ],
+      "depends_on": [
+        "rbos-2244"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2246",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-swap-writeback-daemon",
+      "title": "kswapd-driven anonymous page writeback",
+      "goal": "kswapd-driven anonymous page writeback",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-swap-writeback-daemon exits 0"
+      ],
+      "depends_on": [
+        "rbos-2245"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2247",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-virtio-net-scatter-gather",
+      "title": "Virtio-net mergeable RX buffers and GSO",
+      "goal": "Virtio-net mergeable RX buffers and GSO",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-net-scatter-gather exits 0"
+      ],
+      "depends_on": [
+        "rbos-2246"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2248",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-ahci-ncq",
+      "title": "AHCI native command queueing",
+      "goal": "AHCI native command queueing",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ahci-ncq exits 0"
+      ],
+      "depends_on": [
+        "rbos-2247"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2249",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-inode-writeback-bdi",
+      "title": "Per-backing-device dirty writeback throttling",
+      "goal": "Per-backing-device dirty writeback throttling",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-writeback-bdi exits 0"
+      ],
+      "depends_on": [
+        "rbos-2248"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2250",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-coreutils-statfs",
+      "title": "statfs/statvfs plumbing and df utility",
+      "goal": "statfs/statvfs plumbing and df utility",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-statfs exits 0"
+      ],
+      "depends_on": [
+        "rbos-2249"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2251",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-boot-smp-stress-harness",
+      "title": "SMP boot and stress regression harness",
+      "goal": "SMP boot and stress regression harness",
+      "accept": [
+        "ops-core/verify.sh qemu-boot-smp-stress-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2250"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2252",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-vmm-page-table-accessed-bit",
+      "title": "x86 page-table accessed-bit tracking",
+      "goal": "x86 page-table accessed-bit tracking",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-table-accessed-bit exits 0"
+      ],
+      "depends_on": [
+        "rbos-2251"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2253",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-vmm-mlock-populate",
+      "title": "mlock/munlock and MAP_POPULATE prefaulting",
+      "goal": "mlock/munlock and MAP_POPULATE prefaulting",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mlock-populate exits 0"
+      ],
+      "depends_on": [
+        "rbos-2252"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2254",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-vmm-mremap",
+      "title": "mremap move, grow, and shrink",
+      "goal": "mremap move, grow, and shrink",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mremap exits 0"
+      ],
+      "depends_on": [
+        "rbos-2253"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2255",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-driver-virtio-blk-discard-flush",
+      "title": "virtio-blk flush, discard, and write-zeroes",
+      "goal": "virtio-blk flush, discard, and write-zeroes",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-discard-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-2254"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2256",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-driver-virtio-net-rx-checksum-offload",
+      "title": "virtio-net receive checksum offload",
+      "goal": "virtio-net receive checksum offload",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-net-rx-checksum-offload exits 0"
+      ],
+      "depends_on": [
+        "rbos-2255"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2257",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-driver-pci-msix-vector-affinity",
+      "title": "PCI MSI-X vector allocation and CPU affinity",
+      "goal": "PCI MSI-X vector allocation and CPU affinity",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-msix-vector-affinity exits 0"
+      ],
+      "depends_on": [
+        "rbos-2256"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2258",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-dcache-shrinker-reclaim",
+      "title": "dentry shrinker and reclaim under memory pressure",
+      "goal": "dentry shrinker and reclaim under memory pressure",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-shrinker-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-2257"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2259",
+      "tier": 2,
+      "layer": 4,
+      "component": "userland-procps-free-meminfo",
+      "title": "procps-compatible free and /proc/meminfo",
+      "goal": "procps-compatible free and /proc/meminfo",
+      "accept": [
+        "ops-core/verify.sh userland-procps-free-meminfo exits 0"
+      ],
+      "depends_on": [
+        "rbos-2258"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2260",
+      "tier": 2,
+      "layer": 5,
+      "component": "qemu-virtio-blk-flush-discard-harness",
+      "title": "QEMU virtio-blk flush/discard validation harness",
+      "goal": "QEMU virtio-blk flush/discard validation harness",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-blk-flush-discard-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2259"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2261",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-cgroup-v2-freezer",
+      "title": "cgroup v2 freezer controller and task transitions",
+      "goal": "cgroup v2 freezer controller and task transitions",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-cgroup-v2-freezer exits 0"
+      ],
+      "depends_on": [
+        "rbos-2260"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2262",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-mlockall-future",
+      "title": "mlockall and munlockall with future and onfault locking",
+      "goal": "mlockall and munlockall with future and onfault locking",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mlockall-future exits 0"
+      ],
+      "depends_on": [
+        "rbos-2261"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2263",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-mbind-range-validate",
+      "title": "mbind memory policy range validation and inheritance",
+      "goal": "mbind memory policy range validation and inheritance",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mbind-range-validate exits 0"
+      ],
+      "depends_on": [
+        "rbos-2262"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2264",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-nvme-namespace-rescan",
+      "title": "NVMe namespace discovery and live rescan",
+      "goal": "NVMe namespace discovery and live rescan",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-namespace-rescan exits 0"
+      ],
+      "depends_on": [
+        "rbos-2263"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2265",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-dcache-dentry-revalidate",
+      "title": "dentry revalidation and RCU walk fallback",
+      "goal": "dentry revalidation and RCU walk fallback",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-dcache-dentry-revalidate exits 0"
+      ],
+      "depends_on": [
+        "rbos-2264"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2266",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-copy-file-range-shared-extents",
+      "title": "copy_file_range with reflink and cross-filesystem fallback",
+      "goal": "copy_file_range with reflink and cross-filesystem fallback",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-copy-file-range-shared-extents exits 0"
+      ],
+      "depends_on": [
+        "rbos-2265"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2267",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-xargs-null-batching",
+      "title": "Userland xargs null-delimited command batching",
+      "goal": "Userland xargs null-delimited command batching",
+      "accept": [
+        "ops-core/verify.sh x86-userland-xargs-null-batching exits 0"
+      ],
+      "depends_on": [
+        "rbos-2266"
       ],
       "status": "pending",
       "timeout_min": 120
