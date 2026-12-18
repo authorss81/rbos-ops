@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 1047,
+  "pending": 1077,
   "completed": 29,
   "phases": [
     {
@@ -17316,6 +17316,486 @@
       ],
       "depends_on": [
         "rbos-1075"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1077",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-cow-fork-pages",
+      "title": "Copy-on-write fork and page-fault handling for anonymous mappings",
+      "goal": "Copy-on-write fork and page-fault handling for anonymous mappings",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-cow-fork-pages exits 0"
+      ],
+      "depends_on": [
+        "rbos-1076"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1078",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-file-backed-mmap-msync",
+      "title": "File-backed mmap, shared mappings and msync writeback",
+      "goal": "File-backed mmap, shared mappings and msync writeback",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-file-backed-mmap-msync exits 0"
+      ],
+      "depends_on": [
+        "rbos-1077"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1079",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-binfmt-script-interpreter",
+      "title": "Script execution through #! binfmt interpreter dispatch",
+      "goal": "Script execution through #! binfmt interpreter dispatch",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-binfmt-script-interpreter exits 0"
+      ],
+      "depends_on": [
+        "rbos-1078"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1080",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-ioctl-fcntl-dispatch",
+      "title": "Generic ioctl and fcntl command dispatch over file descriptions",
+      "goal": "Generic ioctl and fcntl command dispatch over file descriptions",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ioctl-fcntl-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-1079"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1081",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-overlayfs-union",
+      "title": "Overlay/union filesystem with lower and upper layers",
+      "goal": "Overlay/union filesystem with lower and upper layers",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-overlayfs-union exits 0"
+      ],
+      "depends_on": [
+        "rbos-1080"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1082",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-cmos-rtc-wallclock",
+      "title": "CMOS/RTC wall-clock driver with epoch and alarm support",
+      "goal": "CMOS/RTC wall-clock driver with epoch and alarm support",
+      "accept": [
+        "ops-core/verify.sh x86-driver-cmos-rtc-wallclock exits 0"
+      ],
+      "depends_on": [
+        "rbos-1081"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1083",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-seccomp-bpf-filter",
+      "title": "Seccomp BPF syscall filtering with action enforcement",
+      "goal": "Seccomp BPF syscall filtering with action enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-seccomp-bpf-filter exits 0"
+      ],
+      "depends_on": [
+        "rbos-1082"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1084",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-elf-module-loader",
+      "title": "Loadable kernel module ELF64 loader and symbol resolver",
+      "goal": "Loadable kernel module ELF64 loader and symbol resolver",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-elf-module-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-1083"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1085",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-fuse-protocol-core",
+      "title": "FUSE protocol core with userspace filesystem daemon transport",
+      "goal": "FUSE protocol core with userspace filesystem daemon transport",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fuse-protocol-core exits 0"
+      ],
+      "depends_on": [
+        "rbos-1084"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1086",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-init-service-supervisor",
+      "title": "PID 1 init process with service manifest and restart supervision",
+      "goal": "PID 1 init process with service manifest and restart supervision",
+      "accept": [
+        "ops-core/verify.sh x86-userland-init-service-supervisor exits 0"
+      ],
+      "depends_on": [
+        "rbos-1085"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1087",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-serial-16550-console-driver",
+      "title": "Early 16550 UART serial console with IRQ-driven RX ring",
+      "goal": "Early 16550 UART serial console with IRQ-driven RX ring",
+      "accept": [
+        "ops-core/verify.sh x86-serial-16550-console-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-1086"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1088",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-gdt-idt-tss-privilege-transition",
+      "title": "GDT, IDT, TSS and ring3 privilege transition",
+      "goal": "GDT, IDT, TSS and ring3 privilege transition",
+      "accept": [
+        "ops-core/verify.sh x86-gdt-idt-tss-privilege-transition exits 0"
+      ],
+      "depends_on": [
+        "rbos-1087"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1089",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-pic-apic-timer-preemption",
+      "title": "8259 PIC remap, local APIC and preemptive timer tick",
+      "goal": "8259 PIC remap, local APIC and preemptive timer tick",
+      "accept": [
+        "ops-core/verify.sh x86-pic-apic-timer-preemption exits 0"
+      ],
+      "depends_on": [
+        "rbos-1088"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1090",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-slab-heap-allocator",
+      "title": "Buddy frame allocator plus slab/slub object caches",
+      "goal": "Buddy frame allocator plus slab/slub object caches",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-slab-heap-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-1089"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1091",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-anonymous-mmap-brk",
+      "title": "Anonymous mmap, brk heap growth and VMA tracking",
+      "goal": "Anonymous mmap, brk heap growth and VMA tracking",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-anonymous-mmap-brk exits 0"
+      ],
+      "depends_on": [
+        "rbos-1090"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1092",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-signal-delivery-trampoline",
+      "title": "POSIX signal delivery, altstack and sigreturn trampoline",
+      "goal": "POSIX signal delivery, altstack and sigreturn trampoline",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-signal-delivery-trampoline exits 0"
+      ],
+      "depends_on": [
+        "rbos-1091"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1093",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-wait-exit-zombie-reap",
+      "title": "Process exit, zombie state, wait4 and reparenting",
+      "goal": "Process exit, zombie state, wait4 and reparenting",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-wait-exit-zombie-reap exits 0"
+      ],
+      "depends_on": [
+        "rbos-1092"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1094",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-pci-ecam-enumeration",
+      "title": "PCIe ECAM enumeration, BAR allocation and MSI-X",
+      "goal": "PCIe ECAM enumeration, BAR allocation and MSI-X",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-ecam-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-1093"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1095",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-ext2-readonly-driver",
+      "title": "Read-only ext2 filesystem driver over block device",
+      "goal": "Read-only ext2 filesystem driver over block device",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext2-readonly-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-1094"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1096",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-dynamic-linker-ldso",
+      "title": "Userland ELF dynamic linker with relocations and PLT",
+      "goal": "Userland ELF dynamic linker with relocations and PLT",
+      "accept": [
+        "ops-core/verify.sh x86-userland-dynamic-linker-ldso exits 0"
+      ],
+      "depends_on": [
+        "rbos-1095"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1097",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-kernel-kthread-workqueue",
+      "title": "Kernel kthread Workqueue and Deferred Execution",
+      "goal": "Kernel kthread Workqueue and Deferred Execution",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-kthread-workqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-1096"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1098",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-tlb-shootdown-flush",
+      "title": "Cross-CPU TLB Shootdown and Page Table Reclaim",
+      "goal": "Cross-CPU TLB Shootdown and Page Table Reclaim",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-tlb-shootdown-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-1097"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1099",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-kernel-eventfd-timerfd-signalfd",
+      "title": "eventfd timerfd and signalfd File Descriptors",
+      "goal": "eventfd timerfd and signalfd File Descriptors",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-eventfd-timerfd-signalfd exits 0"
+      ],
+      "depends_on": [
+        "rbos-1098"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1100",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-ext4-journal-replay",
+      "title": "ext4 Journal Replay and Metadata Recovery",
+      "goal": "ext4 Journal Replay and Metadata Recovery",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext4-journal-replay exits 0"
+      ],
+      "depends_on": [
+        "rbos-1099"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1101",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-ext4-writeback-ordered",
+      "title": "ext4 Ordered Writeback and Delayed Allocation",
+      "goal": "ext4 Ordered Writeback and Delayed Allocation",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext4-writeback-ordered exits 0"
+      ],
+      "depends_on": [
+        "rbos-1100"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1102",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-posix-shm-tmpfs-mmap",
+      "title": "POSIX Shared Memory over tmpfs and mmap",
+      "goal": "POSIX Shared Memory over tmpfs and mmap",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-posix-shm-tmpfs-mmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-1101"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1103",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-shell-pipeline-redirection",
+      "title": "Userland Shell Pipelines and Redirection",
+      "goal": "Userland Shell Pipelines and Redirection",
+      "accept": [
+        "ops-core/verify.sh x86-userland-shell-pipeline-redirection exits 0"
+      ],
+      "depends_on": [
+        "rbos-1102"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1104",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-pty-terminal-emulator",
+      "title": "Userland PTY Master Slave and Terminal Line Discipline",
+      "goal": "Userland PTY Master Slave and Terminal Line Discipline",
+      "accept": [
+        "ops-core/verify.sh x86-userland-pty-terminal-emulator exits 0"
+      ],
+      "depends_on": [
+        "rbos-1103"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1105",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-acpi-battery-thermal",
+      "title": "ACPI Battery and Thermal Zone Driver",
+      "goal": "ACPI Battery and Thermal Zone Driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-acpi-battery-thermal exits 0"
+      ],
+      "depends_on": [
+        "rbos-1104"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1106",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-nvme-boot-smoke-harness",
+      "title": "QEMU NVMe Boot and Storage Smoke Harness",
+      "goal": "QEMU NVMe Boot and Storage Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-nvme-boot-smoke-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1105"
       ],
       "status": "pending",
       "timeout_min": 120
