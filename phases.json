@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 2319,
+  "pending": 2346,
   "completed": 29,
   "phases": [
     {
@@ -37668,6 +37668,438 @@
       ],
       "depends_on": [
         "rbos-2347"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2349",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-cow-fork-writefault",
+      "title": "Copy-on-write fork and write-fault break",
+      "goal": "Copy-on-write fork and write-fault break",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-cow-fork-writefault exits 0"
+      ],
+      "depends_on": [
+        "rbos-2348"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2350",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-munmap-tlb-batch",
+      "title": "Batched munmap and ranged TLB invalidation",
+      "goal": "Batched munmap and ranged TLB invalidation",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-munmap-tlb-batch exits 0"
+      ],
+      "depends_on": [
+        "rbos-2349"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2351",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-path-lookup-rcu",
+      "title": "RCU-protected lockless path lookup",
+      "goal": "RCU-protected lockless path lookup",
+      "accept": [
+        "ops-core/verify.sh vfs-path-lookup-rcu exits 0"
+      ],
+      "depends_on": [
+        "rbos-2350"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2352",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-fsync-data-metadata",
+      "title": "Implement fsync and fdatasync writeback ordering",
+      "goal": "Implement fsync and fdatasync writeback ordering",
+      "accept": [
+        "ops-core/verify.sh vfs-fsync-data-metadata exits 0"
+      ],
+      "depends_on": [
+        "rbos-2351"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2353",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-scheduler-cgroup-cpu-quota",
+      "title": "CPU bandwidth quotas for task groups",
+      "goal": "CPU bandwidth quotas for task groups",
+      "accept": [
+        "ops-core/verify.sh kernel-scheduler-cgroup-cpu-quota exits 0"
+      ],
+      "depends_on": [
+        "rbos-2352"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2354",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-msi-x-interrupt-routing",
+      "title": "MSI-X capability and APIC vector routing",
+      "goal": "MSI-X capability and APIC vector routing",
+      "accept": [
+        "ops-core/verify.sh x86-driver-msi-x-interrupt-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-2353"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2355",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-virtio-blk-mq-request",
+      "title": "Virtio-blk multiqueue request scheduling",
+      "goal": "Virtio-blk multiqueue request scheduling",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-mq-request exits 0"
+      ],
+      "depends_on": [
+        "rbos-2354"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2356",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-block-fault-recovery-harness",
+      "title": "QEMU block timeout and reset recovery harness",
+      "goal": "QEMU block timeout and reset recovery harness",
+      "accept": [
+        "ops-core/verify.sh qemu-block-fault-recovery-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2355"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2357",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-apic-ioapic-msi-delivery",
+      "title": "IOAPIC and MSI interrupt delivery path",
+      "goal": "IOAPIC and MSI interrupt delivery path",
+      "accept": [
+        "ops-core/verify.sh x86-apic-ioapic-msi-delivery exits 0"
+      ],
+      "depends_on": [
+        "rbos-2356"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2358",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-scheduler-load-balance-idle-steal",
+      "title": "SMP idle CPU work stealing",
+      "goal": "SMP idle CPU work stealing",
+      "accept": [
+        "ops-core/verify.sh kernel-scheduler-load-balance-idle-steal exits 0"
+      ],
+      "depends_on": [
+        "rbos-2357"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2359",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-posix-mq-message-queue",
+      "title": "POSIX message queue syscalls",
+      "goal": "POSIX message queue syscalls",
+      "accept": [
+        "ops-core/verify.sh kernel-posix-mq-message-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-2358"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2360",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-io-uring-submit-complete",
+      "title": "io_uring submission and completion ring path",
+      "goal": "io_uring submission and completion ring path",
+      "accept": [
+        "ops-core/verify.sh vfs-io-uring-submit-complete exits 0"
+      ],
+      "depends_on": [
+        "rbos-2359"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2361",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-rename-exchange-whiteout",
+      "title": "Atomic rename exchange with whiteout semantics",
+      "goal": "Atomic rename exchange with whiteout semantics",
+      "accept": [
+        "ops-core/verify.sh vfs-rename-exchange-whiteout exits 0"
+      ],
+      "depends_on": [
+        "rbos-2360"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2362",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ext4-inode-allocation",
+      "title": "ext4 inode and block allocation",
+      "goal": "ext4 inode and block allocation",
+      "accept": [
+        "ops-core/verify.sh vfs-ext4-inode-allocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-2361"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2363",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-console-multiport",
+      "title": "Virtio console multi-port device driver",
+      "goal": "Virtio console multi-port device driver",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-console-multiport exits 0"
+      ],
+      "depends_on": [
+        "rbos-2362"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2364",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-tls-dlopen-reloc",
+      "title": "TLS relocation support for dlopen modules",
+      "goal": "TLS relocation support for dlopen modules",
+      "accept": [
+        "ops-core/verify.sh x86-userland-tls-dlopen-reloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-2363"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2365",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-snapshot-save-restore-harness",
+      "title": "QEMU savevm/loadvm snapshot round-trip harness",
+      "goal": "QEMU savevm/loadvm snapshot round-trip harness",
+      "accept": [
+        "ops-core/verify.sh qemu-snapshot-save-restore-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2364"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2366",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-coreutils-busybox-subset",
+      "title": "BusyBox-style coreutils userland subset",
+      "goal": "BusyBox-style coreutils userland subset",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-busybox-subset exits 0"
+      ],
+      "depends_on": [
+        "rbos-2365"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2367",
+      "tier": 2,
+      "layer": 2,
+      "component": "mem-page-cache-reclaim",
+      "title": "Unified Page Cache with LRU Reclaim and Background Writeback",
+      "goal": "Unified Page Cache with LRU Reclaim and Background Writeback",
+      "accept": [
+        "ops-core/verify.sh mem-page-cache-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-2366"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2368",
+      "tier": 2,
+      "layer": 3,
+      "component": "vfs-dentry-inode-cache-eviction",
+      "title": "Dentry/Inode Hash Caches with RCU Lookup and Shrinker",
+      "goal": "Dentry/Inode Hash Caches with RCU Lookup and Shrinker",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-inode-cache-eviction exits 0"
+      ],
+      "depends_on": [
+        "rbos-2367"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2369",
+      "tier": 2,
+      "layer": 3,
+      "component": "vfs-ext4-journal-replay-recovery",
+      "title": "ext4 Journal (JBD2-style) Commit, Checkpoint and Crash Replay",
+      "goal": "ext4 Journal (JBD2-style) Commit, Checkpoint and Crash Replay",
+      "accept": [
+        "ops-core/verify.sh vfs-ext4-journal-replay-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-2368"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2370",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-io-submission-completion",
+      "title": "NVMe Driver Submission/Completion Queues and Interrupt Coalescing",
+      "goal": "NVMe Driver Submission/Completion Queues and Interrupt Coalescing",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-io-submission-completion exits 0"
+      ],
+      "depends_on": [
+        "rbos-2369"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2371",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-scheduler-deadline-edf",
+      "title": "Earliest-Deadline-First Scheduling Class with Bandwidth Throttling",
+      "goal": "Earliest-Deadline-First Scheduling Class with Bandwidth Throttling",
+      "accept": [
+        "ops-core/verify.sh kernel-scheduler-deadline-edf exits 0"
+      ],
+      "depends_on": [
+        "rbos-2370"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2372",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-apic-timer-hpet-clockevent",
+      "title": "HPET/LAPIC Timer Clocksource and Clockevent Framework",
+      "goal": "HPET/LAPIC Timer Clocksource and Clockevent Framework",
+      "accept": [
+        "ops-core/verify.sh x86-apic-timer-hpet-clockevent exits 0"
+      ],
+      "depends_on": [
+        "rbos-2371"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2373",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-signal-delivery-ucontext",
+      "title": "POSIX Signal Delivery, sigframe Construction and sigreturn",
+      "goal": "POSIX Signal Delivery, sigframe Construction and sigreturn",
+      "accept": [
+        "ops-core/verify.sh kernel-signal-delivery-ucontext exits 0"
+      ],
+      "depends_on": [
+        "rbos-2372"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2374",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-syscall-wrappers",
+      "title": "Minimal libc with Syscall Wrappers, errno Mapping and TLS Setup",
+      "goal": "Minimal libc with Syscall Wrappers, errno Mapping and TLS Setup",
+      "accept": [
+        "ops-core/verify.sh userland-libc-syscall-wrappers exits 0"
+      ],
+      "depends_on": [
+        "rbos-2373"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2375",
+      "tier": 1,
+      "layer": 5,
+      "component": "qemu-virtio-9p-share-harness",
+      "title": "QEMU virtio-9p Host Share and Boot Test Harness",
+      "goal": "QEMU virtio-9p Host Share and Boot Test Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-9p-share-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2374"
       ],
       "status": "pending",
       "timeout_min": 120
