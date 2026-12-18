@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 1353,
+  "pending": 1379,
   "completed": 29,
   "phases": [
     {
@@ -22212,6 +22212,422 @@
       ],
       "depends_on": [
         "rbos-1381"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1383",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-static-call-tracepoints",
+      "title": "Static Call Sites and Tracepoint Descriptor Table",
+      "goal": "Static Call Sites and Tracepoint Descriptor Table",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-static-call-tracepoints exits 0"
+      ],
+      "depends_on": [
+        "rbos-1382"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1384",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-vmalloc-ioremap",
+      "title": "Kernel vmalloc, vmap and ioremap Virtual Mapping Allocator",
+      "goal": "Kernel vmalloc, vmap and ioremap Virtual Mapping Allocator",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-vmalloc-ioremap exits 0"
+      ],
+      "depends_on": [
+        "rbos-1383"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1385",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-nvme-admin-io-queues",
+      "title": "NVMe Admin and I/O Submission/Completion Queue Pair Driver",
+      "goal": "NVMe Admin and I/O Submission/Completion Queue Pair Driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-admin-io-queues exits 0"
+      ],
+      "depends_on": [
+        "rbos-1384"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1386",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-overlayfs-upper-lower-merge",
+      "title": "Overlayfs Stacked Filesystem with Copy-Up and Whiteouts",
+      "goal": "Overlayfs Stacked Filesystem with Copy-Up and Whiteouts",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-overlayfs-upper-lower-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-1385"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1387",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-fuse-userspace-daemon",
+      "title": "FUSE Kernel VFS Bridge and Userspace Filesystem Protocol",
+      "goal": "FUSE Kernel VFS Bridge and Userspace Filesystem Protocol",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fuse-userspace-daemon exits 0"
+      ],
+      "depends_on": [
+        "rbos-1386"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1388",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-netfs-nfs-client",
+      "title": "NFSv3 Client with RPC Transport and Page Cache Integration",
+      "goal": "NFSv3 Client with RPC Transport and Page Cache Integration",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-netfs-nfs-client exits 0"
+      ],
+      "depends_on": [
+        "rbos-1387"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1389",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-kmod-module-loading",
+      "title": "Userland modprobe and insmod/rmmod Module Management Utilities",
+      "goal": "Userland modprobe and insmod/rmmod Module Management Utilities",
+      "accept": [
+        "ops-core/verify.sh x86-userland-kmod-module-loading exits 0"
+      ],
+      "depends_on": [
+        "rbos-1388"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1390",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-overlayfs-boot-harness",
+      "title": "QEMU Boot Harness for Overlayfs, FUSE, and Module Loading",
+      "goal": "QEMU Boot Harness for Overlayfs, FUSE, and Module Loading",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-overlayfs-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1389"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1391",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-percpu-refcount-batch",
+      "title": "Per-CPU batched reference counting",
+      "goal": "Per-CPU batched reference counting",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-percpu-refcount-batch exits 0"
+      ],
+      "depends_on": [
+        "rbos-1390"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1392",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-io-uring-submit-complete",
+      "title": "io_uring submission and completion rings",
+      "goal": "io_uring submission and completion rings",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-io-uring-submit-complete exits 0"
+      ],
+      "depends_on": [
+        "rbos-1391"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1393",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-cgroup2-memory-controller",
+      "title": "cgroup v2 memory controller accounting",
+      "goal": "cgroup v2 memory controller accounting",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-cgroup2-memory-controller exits 0"
+      ],
+      "depends_on": [
+        "rbos-1392"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1394",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-driver-nvme-zoned-namespaces",
+      "title": "NVMe ZNS namespace support",
+      "goal": "NVMe ZNS namespace support",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-zoned-namespaces exits 0"
+      ],
+      "depends_on": [
+        "rbos-1393"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1395",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-vfs-ext4-journal-replay-recovery",
+      "title": "ext4 journal replay on mount",
+      "goal": "ext4 journal replay on mount",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext4-journal-replay-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-1394"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1396",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-vfs-fanotify-file-events",
+      "title": "fanotify file access notification",
+      "goal": "fanotify file access notification",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fanotify-file-events exits 0"
+      ],
+      "depends_on": [
+        "rbos-1395"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1397",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-userland-minimal-sshd-remote-shell",
+      "title": "Minimal SSH daemon with remote shell",
+      "goal": "Minimal SSH daemon with remote shell",
+      "accept": [
+        "ops-core/verify.sh x86-userland-minimal-sshd-remote-shell exits 0"
+      ],
+      "depends_on": [
+        "rbos-1396"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1398",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-userland-awk-text-processing",
+      "title": "POSIX awk interpreter",
+      "goal": "POSIX awk interpreter",
+      "accept": [
+        "ops-core/verify.sh x86-userland-awk-text-processing exits 0"
+      ],
+      "depends_on": [
+        "rbos-1397"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1399",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-qemu-fanotify-boot-harness",
+      "title": "QEMU fanotify boot harness",
+      "goal": "QEMU fanotify boot harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-fanotify-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1398"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1400",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-rbtree-interval-tree",
+      "title": "Red-Black Tree and Interval Tree Kernel Library",
+      "goal": "Red-Black Tree and Interval Tree Kernel Library",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-rbtree-interval-tree exits 0"
+      ],
+      "depends_on": [
+        "rbos-1399"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1401",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-vfs-inotify-file-watch",
+      "title": "Inotify File and Directory Watch Subsystem",
+      "goal": "Inotify File and Directory Watch Subsystem",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-inotify-file-watch exits 0"
+      ],
+      "depends_on": [
+        "rbos-1400"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1402",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-driver-ahci-sata-port-dma",
+      "title": "AHCI SATA Controller and Port DMA Block Driver",
+      "goal": "AHCI SATA Controller and Port DMA Block Driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ahci-sata-port-dma exits 0"
+      ],
+      "depends_on": [
+        "rbos-1401"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1403",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-grep-regex-tool",
+      "title": "POSIX Userland grep with Basic and Extended Regex",
+      "goal": "POSIX Userland grep with Basic and Extended Regex",
+      "accept": [
+        "ops-core/verify.sh x86-userland-grep-regex-tool exits 0"
+      ],
+      "depends_on": [
+        "rbos-1402"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1404",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-vfs-ext4-extent-tree-read-write",
+      "title": "Ext4 Extent Tree Parsing and File Read/Write",
+      "goal": "Ext4 Extent Tree Parsing and File Read/Write",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext4-extent-tree-read-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-1403"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1405",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-smp-futex-wake-stress-harness",
+      "title": "QEMU SMP Futex and Scheduler Wakeup Stress Harness",
+      "goal": "QEMU SMP Futex and Scheduler Wakeup Stress Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-smp-futex-wake-stress-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1404"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1406",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-kernel-perf-event-sampling",
+      "title": "Perf Event Sampling and Counter Interface",
+      "goal": "Perf Event Sampling and Counter Interface",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-perf-event-sampling exits 0"
+      ],
+      "depends_on": [
+        "rbos-1405"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1407",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-vfs-sysfs-device-model-export",
+      "title": "Sysfs Device Model and Attribute Export",
+      "goal": "Sysfs Device Model and Attribute Export",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-sysfs-device-model-export exits 0"
+      ],
+      "depends_on": [
+        "rbos-1406"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1408",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-tar-archive-utility",
+      "title": "POSIX Userland tar Archive Create and Extract Utility",
+      "goal": "POSIX Userland tar Archive Create and Extract Utility",
+      "accept": [
+        "ops-core/verify.sh x86-userland-tar-archive-utility exits 0"
+      ],
+      "depends_on": [
+        "rbos-1407"
       ],
       "status": "pending",
       "timeout_min": 120
