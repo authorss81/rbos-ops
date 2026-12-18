@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 1768,
+  "pending": 1797,
   "completed": 29,
   "phases": [
     {
@@ -28852,6 +28852,470 @@
       ],
       "depends_on": [
         "rbos-1796"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1798",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vmm-userfaultfd-wp-write-protect",
+      "title": "Userfaultfd write-protect mode for VMA dirty tracking",
+      "goal": "Userfaultfd write-protect mode for VMA dirty tracking",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-userfaultfd-wp-write-protect exits 0"
+      ],
+      "depends_on": [
+        "rbos-1797"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1799",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vmm-uffdio-copy-continue",
+      "title": "UFFDIO_COPY and UFFDIO_CONTINUE page resolution",
+      "goal": "UFFDIO_COPY and UFFDIO_CONTINUE page resolution",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-uffdio-copy-continue exits 0"
+      ],
+      "depends_on": [
+        "rbos-1798"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1800",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vmm-memory-cgroup-charge",
+      "title": "Per-cgroup memory accounting and reclaim trigger",
+      "goal": "Per-cgroup memory accounting and reclaim trigger",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-memory-cgroup-charge exits 0"
+      ],
+      "depends_on": [
+        "rbos-1799"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1801",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vmm-ksm-page-merging",
+      "title": "Kernel same-page merging with stable-tree dedup",
+      "goal": "Kernel same-page merging with stable-tree dedup",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-ksm-page-merging exits 0"
+      ],
+      "depends_on": [
+        "rbos-1800"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1802",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vmm-swap-slot-allocator",
+      "title": "Swap slot allocator with PTE swap encoding",
+      "goal": "Swap slot allocator with PTE swap encoding",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-swap-slot-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-1801"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1803",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vmm-page-cache-radix-lookup",
+      "title": "File page cache with radix-tree index and readahead",
+      "goal": "File page cache with radix-tree index and readahead",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-cache-radix-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-1802"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1804",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vmm-rmap-reverse-mapping",
+      "title": "Reverse mapping for anon and file pages",
+      "goal": "Reverse mapping for anon and file pages",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-rmap-reverse-mapping exits 0"
+      ],
+      "depends_on": [
+        "rbos-1803"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1805",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vmm-numa-policy-mbind",
+      "title": "NUMA memory policy and mbind/set_mempolicy",
+      "goal": "NUMA memory policy and mbind/set_mempolicy",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-numa-policy-mbind exits 0"
+      ],
+      "depends_on": [
+        "rbos-1804"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1806",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vmm-vma-lock-split-tree",
+      "title": "Per-VMA locking with maple-tree style split locks",
+      "goal": "Per-VMA locking with maple-tree style split locks",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-lock-split-tree exits 0"
+      ],
+      "depends_on": [
+        "rbos-1805"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1807",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vmm-hugepage-thp-anon",
+      "title": "Transparent huge pages for anonymous memory",
+      "goal": "Transparent huge pages for anonymous memory",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-hugepage-thp-anon exits 0"
+      ],
+      "depends_on": [
+        "rbos-1806"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1808",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-alternatives-text-poke",
+      "title": "x86 Kernel Alternatives, Static Call Sites & Safe Text Patching",
+      "goal": "x86 Kernel Alternatives, Static Call Sites & Safe Text Patching",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-alternatives-text-poke exits 0"
+      ],
+      "depends_on": [
+        "rbos-1807"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1809",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-membarrier-expedited-private",
+      "title": "membarrier(2): Private Expedited, Global Expedited & Registration",
+      "goal": "membarrier(2): Private Expedited, Global Expedited & Registration",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-membarrier-expedited-private exits 0"
+      ],
+      "depends_on": [
+        "rbos-1808"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1810",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-stackleak-stack-erasure",
+      "title": "Kernel Stack Depth Tracking & Stackleak Poison Erasure",
+      "goal": "Kernel Stack Depth Tracking & Stackleak Poison Erasure",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-stackleak-stack-erasure exits 0"
+      ],
+      "depends_on": [
+        "rbos-1809"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1811",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-vmemmap-sparse-section-hotplug",
+      "title": "Sparse vmemmap Section Population for Memory Hotplug",
+      "goal": "Sparse vmemmap Section Population for Memory Hotplug",
+      "accept": [
+        "ops-core/verify.sh x86-mm-vmemmap-sparse-section-hotplug exits 0"
+      ],
+      "depends_on": [
+        "rbos-1810"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1812",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-vmgenid-acpi-generation-id",
+      "title": "QEMU VM Generation ID ACPI Device Driver",
+      "goal": "QEMU VM Generation ID ACPI Device Driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-vmgenid-acpi-generation-id exits 0"
+      ],
+      "depends_on": [
+        "rbos-1811"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1813",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-i6300esb-pci-watchdog",
+      "title": "Intel 6300ESB PCI Watchdog Timer Driver",
+      "goal": "Intel 6300ESB PCI Watchdog Timer Driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-i6300esb-pci-watchdog exits 0"
+      ],
+      "depends_on": [
+        "rbos-1812"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1814",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-cachestat-page-cache-stats",
+      "title": "cachestat(2) Page-Cache Range Statistics",
+      "goal": "cachestat(2) Page-Cache Range Statistics",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-cachestat-page-cache-stats exits 0"
+      ],
+      "depends_on": [
+        "rbos-1813"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1815",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-vmsplice-tee-pipe-graft",
+      "title": "vmsplice & tee Pipe Page Grafting",
+      "goal": "vmsplice & tee Pipe Page Grafting",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-vmsplice-tee-pipe-graft exits 0"
+      ],
+      "depends_on": [
+        "rbos-1814"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1816",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-klogd-kmsg-bridge",
+      "title": "klogd Kernel Log Bridge & Persistent Syslog Daemon",
+      "goal": "klogd Kernel Log Bridge & Persistent Syslog Daemon",
+      "accept": [
+        "ops-core/verify.sh x86-userland-klogd-kmsg-bridge exits 0"
+      ],
+      "depends_on": [
+        "rbos-1815"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1817",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-bpf-lsm-hooks",
+      "title": "BPF LSM security hooks",
+      "goal": "BPF LSM security hooks",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-bpf-lsm-hooks exits 0"
+      ],
+      "depends_on": [
+        "rbos-1816"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1818",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-zone-device-dax",
+      "title": "ZONE_DEVICE DAX memory mapping",
+      "goal": "ZONE_DEVICE DAX memory mapping",
+      "accept": [
+        "ops-core/verify.sh x86-mm-zone-device-dax exits 0"
+      ],
+      "depends_on": [
+        "rbos-1817"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1819",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-pci-dpc-containment",
+      "title": "PCIe DPC error containment",
+      "goal": "PCIe DPC error containment",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-dpc-containment exits 0"
+      ],
+      "depends_on": [
+        "rbos-1818"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1820",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-ahci-port-multiplier-hotplug",
+      "title": "AHCI port multiplier and hotplug",
+      "goal": "AHCI port multiplier and hotplug",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ahci-port-multiplier-hotplug exits 0"
+      ],
+      "depends_on": [
+        "rbos-1819"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1821",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-9p-virtio-client",
+      "title": "Virtio 9P VFS client",
+      "goal": "Virtio 9P VFS client",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-9p-virtio-client exits 0"
+      ],
+      "depends_on": [
+        "rbos-1820"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1822",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-net-udp-datagram-socket",
+      "title": "UDP datagram socket layer",
+      "goal": "UDP datagram socket layer",
+      "accept": [
+        "ops-core/verify.sh x86-net-udp-datagram-socket exits 0"
+      ],
+      "depends_on": [
+        "rbos-1821"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1823",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-net-icmp-echo-ping",
+      "title": "ICMPv4 echo request and reply",
+      "goal": "ICMPv4 echo request and reply",
+      "accept": [
+        "ops-core/verify.sh x86-net-icmp-echo-ping exits 0"
+      ],
+      "depends_on": [
+        "rbos-1822"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1824",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-mdev-device-manager",
+      "title": "mdev hotplug device manager",
+      "goal": "mdev hotplug device manager",
+      "accept": [
+        "ops-core/verify.sh x86-userland-mdev-device-manager exits 0"
+      ],
+      "depends_on": [
+        "rbos-1823"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1825",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-ping-icmp-tool",
+      "title": "ping ICMP utility",
+      "goal": "ping ICMP utility",
+      "accept": [
+        "ops-core/verify.sh x86-userland-ping-icmp-tool exits 0"
+      ],
+      "depends_on": [
+        "rbos-1824"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1826",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-qemu-udp-ping-harness",
+      "title": "QEMU UDP and ICMP ping harness",
+      "goal": "QEMU UDP and ICMP ping harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-udp-ping-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1825"
       ],
       "status": "pending",
       "timeout_min": 120
