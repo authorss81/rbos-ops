@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 2264,
+  "pending": 2290,
   "completed": 29,
   "phases": [
     {
@@ -36788,6 +36788,422 @@
       ],
       "depends_on": [
         "rbos-2292"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2294",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-percpu-gdt-tss",
+      "title": "Per-CPU GDT/TSS with kernel stack switch on ring transition",
+      "goal": "Per-CPU GDT/TSS with kernel stack switch on ring transition",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-percpu-gdt-tss exits 0"
+      ],
+      "depends_on": [
+        "rbos-2293"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2295",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-syscall-sysret-fastpath",
+      "title": "SYSCALL/SYSRET fast path with STAR/LSTAR/FMASK MSRs",
+      "goal": "SYSCALL/SYSRET fast path with STAR/LSTAR/FMASK MSRs",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-syscall-sysret-fastpath exits 0"
+      ],
+      "depends_on": [
+        "rbos-2294"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2296",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-slab-percpu-cache",
+      "title": "Slab allocator with per-CPU magazines and NUMA-safe partial lists",
+      "goal": "Slab allocator with per-CPU magazines and NUMA-safe partial lists",
+      "accept": [
+        "ops-core/verify.sh x86-mm-slab-percpu-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-2295"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2297",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-page-cache-readahead",
+      "title": "Adaptive page-cache readahead window with async prefetch",
+      "goal": "Adaptive page-cache readahead window with async prefetch",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-cache-readahead exits 0"
+      ],
+      "depends_on": [
+        "rbos-2296"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2298",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-driver-pci-bar-mmio-map",
+      "title": "PCI BAR probing and ioremap of MMIO regions",
+      "goal": "PCI BAR probing and ioremap of MMIO regions",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-bar-mmio-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-2297"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2299",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-ps2-keyboard-scancode-set2",
+      "title": "i8042 PS/2 keyboard driver with scancode set 2 translation",
+      "goal": "i8042 PS/2 keyboard driver with scancode set 2 translation",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ps2-keyboard-scancode-set2 exits 0"
+      ],
+      "depends_on": [
+        "rbos-2298"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2300",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-inode-lru-writeback-throttle",
+      "title": "VFS inode LRU reclaim with dirty writeback throttling",
+      "goal": "VFS inode LRU reclaim with dirty writeback throttling",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-lru-writeback-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-2299"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2301",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-sysfs-attribute-store",
+      "title": "sysfs attribute store path with show/store callbacks",
+      "goal": "sysfs attribute store path with show/store callbacks",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-sysfs-attribute-store exits 0"
+      ],
+      "depends_on": [
+        "rbos-2300"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2302",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-pipe-splice-file",
+      "title": "splice() from pipe to file and file to pipe via page cache",
+      "goal": "splice() from pipe to file and file to pipe via page cache",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-pipe-splice-file exits 0"
+      ],
+      "depends_on": [
+        "rbos-2301"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2303",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-block-io-fault-inject",
+      "title": "QEMU harness injecting block I/O errors and timeouts",
+      "goal": "QEMU harness injecting block I/O errors and timeouts",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-block-io-fault-inject exits 0"
+      ],
+      "depends_on": [
+        "rbos-2302"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2304",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-apic-ioapic-irq-routing",
+      "title": "Route legacy and MSI interrupts through LAPIC/IOAPIC",
+      "goal": "Route legacy and MSI interrupts through LAPIC/IOAPIC",
+      "accept": [
+        "ops-core/verify.sh x86-apic-ioapic-irq-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-2303"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2305",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-smp-startup-ap-bringup",
+      "title": "Bring up application processors with INIT-SIPI-SIPI",
+      "goal": "Bring up application processors with INIT-SIPI-SIPI",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-smp-startup-ap-bringup exits 0"
+      ],
+      "depends_on": [
+        "rbos-2304"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2306",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-buddy-zone-compaction",
+      "title": "Add zone-aware buddy compaction for high-order allocations",
+      "goal": "Add zone-aware buddy compaction for high-order allocations",
+      "accept": [
+        "ops-core/verify.sh x86-mm-buddy-zone-compaction exits 0"
+      ],
+      "depends_on": [
+        "rbos-2305"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2307",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-virtio-pci-blk-queue",
+      "title": "Implement virtio-pci block queue and request engine",
+      "goal": "Implement virtio-pci block queue and request engine",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-pci-blk-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-2306"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2308",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-dcache-inode-hash-lookup",
+      "title": "Add dentry cache and hashed inode lookup",
+      "goal": "Add dentry cache and hashed inode lookup",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-dcache-inode-hash-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-2307"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2309",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-posix-spawn-execve",
+      "title": "Implement fork/execve process creation path",
+      "goal": "Implement fork/execve process creation path",
+      "accept": [
+        "ops-core/verify.sh x86-userland-posix-spawn-execve exits 0"
+      ],
+      "depends_on": [
+        "rbos-2308"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2310",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-qemu-smp-boot-smoke-matrix",
+      "title": "Add QEMU SMP boot smoke matrix across machines",
+      "goal": "Add QEMU SMP boot smoke matrix across machines",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-smp-boot-smoke-matrix exits 0"
+      ],
+      "depends_on": [
+        "rbos-2309"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2311",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-physical-frame-allocator",
+      "title": "x86 MM: Bitmap Physical Frame Allocator & Zeroed Page Allocation",
+      "goal": "x86 MM: Bitmap Physical Frame Allocator & Zeroed Page Allocation",
+      "accept": [
+        "ops-core/verify.sh x86-mm-physical-frame-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-2310"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2312",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-kernel-virtual-mapping",
+      "title": "x86 MM: Kernel Virtual Address Space & Page Table Walker",
+      "goal": "x86 MM: Kernel Virtual Address Space & Page Table Walker",
+      "accept": [
+        "ops-core/verify.sh x86-mm-kernel-virtual-mapping exits 0"
+      ],
+      "depends_on": [
+        "rbos-2311"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2313",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-serial-uart-16550",
+      "title": "x86 Driver: 16550 UART COM1 Initialization, IRQ & Console",
+      "goal": "x86 Driver: 16550 UART COM1 Initialization, IRQ & Console",
+      "accept": [
+        "ops-core/verify.sh x86-driver-serial-uart-16550 exits 0"
+      ],
+      "depends_on": [
+        "rbos-2312"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2314",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-pic-timer-tick",
+      "title": "x86 Driver: 8259 PIC Remap, PIT Channel 0 Timer & Tick Source",
+      "goal": "x86 Driver: 8259 PIC Remap, PIT Channel 0 Timer & Tick Source",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pic-timer-tick exits 0"
+      ],
+      "depends_on": [
+        "rbos-2313"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2315",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-kernel-heap-kmalloc",
+      "title": "x86 MM: Kernel Heap Allocator with Slab and kmalloc/kfree",
+      "goal": "x86 MM: Kernel Heap Allocator with Slab and kmalloc/kfree",
+      "accept": [
+        "ops-core/verify.sh x86-mm-kernel-heap-kmalloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-2314"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2316",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-virtual-filesystem-core",
+      "title": "x86 VFS: Dentry/Inode/Mount Core & Path Resolution",
+      "goal": "x86 VFS: Dentry/Inode/Mount Core & Path Resolution",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-virtual-filesystem-core exits 0"
+      ],
+      "depends_on": [
+        "rbos-2315"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2317",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-ramfs-tmpfs-file-io",
+      "title": "x86 VFS: In-Memory File Data Pages, Truncate & Directory Ops",
+      "goal": "x86 VFS: In-Memory File Data Pages, Truncate & Directory Ops",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ramfs-tmpfs-file-io exits 0"
+      ],
+      "depends_on": [
+        "rbos-2316"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2318",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-elf-static-loader",
+      "title": "x86 Userland: ELF64 Loader, User Stack Setup & Ring-3 Entry",
+      "goal": "x86 Userland: ELF64 Loader, User Stack Setup & Ring-3 Entry",
+      "accept": [
+        "ops-core/verify.sh x86-userland-elf-static-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-2317"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2319",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-boot-smoke-initramfs",
+      "title": "x86 QEMU: Boot Smoke Harness with Multiboot Initramfs Payload",
+      "goal": "x86 QEMU: Boot Smoke Harness with Multiboot Initramfs Payload",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-boot-smoke-initramfs exits 0"
+      ],
+      "depends_on": [
+        "rbos-2318"
       ],
       "status": "pending",
       "timeout_min": 120
