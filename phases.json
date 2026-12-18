@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 908,
+  "pending": 935,
   "completed": 29,
   "phases": [
     {
@@ -15092,6 +15092,438 @@
       ],
       "depends_on": [
         "rbos-936"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-938",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-idt-exception-handlers",
+      "title": "x86 IDT, exception stubs and fault dispatch table",
+      "goal": "x86 IDT, exception stubs and fault dispatch table",
+      "accept": [
+        "ops-core/verify.sh x86-idt-exception-handlers exits 0"
+      ],
+      "depends_on": [
+        "rbos-937"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-939",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-panic-diagnostics",
+      "title": "Kernel panic path with register, stack and backtrace dump",
+      "goal": "Kernel panic path with register, stack and backtrace dump",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-panic-diagnostics exits 0"
+      ],
+      "depends_on": [
+        "rbos-938"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-940",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-log-ringbuffer",
+      "title": "Lock-free kernel log ring buffer and severity-filtered console sink",
+      "goal": "Lock-free kernel log ring buffer and severity-filtered console sink",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-log-ringbuffer exits 0"
+      ],
+      "depends_on": [
+        "rbos-939"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-941",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-virtio-block-driver",
+      "title": "VirtIO block device driver with request queues and sector I/O",
+      "goal": "VirtIO block device driver with request queues and sector I/O",
+      "accept": [
+        "ops-core/verify.sh x86-virtio-block-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-940"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-942",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-block-buffer-cache",
+      "title": "Block buffer cache with dirty tracking and writeback",
+      "goal": "Block buffer cache with dirty tracking and writeback",
+      "accept": [
+        "ops-core/verify.sh x86-block-buffer-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-941"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-943",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-mount-namespace",
+      "title": "VFS mount table, path resolution and bind-mount lookup",
+      "goal": "VFS mount table, path resolution and bind-mount lookup",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-mount-namespace exits 0"
+      ],
+      "depends_on": [
+        "rbos-942"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-944",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-fat32-readonly-driver",
+      "title": "Read-only FAT32 filesystem driver",
+      "goal": "Read-only FAT32 filesystem driver",
+      "accept": [
+        "ops-core/verify.sh x86-fat32-readonly-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-943"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-945",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-tty-line-discipline",
+      "title": "TTY line discipline with echo, canonical mode and job control",
+      "goal": "TTY line discipline with echo, canonical mode and job control",
+      "accept": [
+        "ops-core/verify.sh x86-tty-line-discipline exits 0"
+      ],
+      "depends_on": [
+        "rbos-944"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-946",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-init-supervisor",
+      "title": "Userland init process supervisor with service lifecycle",
+      "goal": "Userland init process supervisor with service lifecycle",
+      "accept": [
+        "ops-core/verify.sh x86-userland-init-supervisor exits 0"
+      ],
+      "depends_on": [
+        "rbos-945"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-947",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-local-apic-timer",
+      "title": "Local APIC enablement and LAPIC timer calibration",
+      "goal": "Local APIC enablement and LAPIC timer calibration",
+      "accept": [
+        "ops-core/verify.sh x86-local-apic-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-946"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-948",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-ioapic-interrupt-routing",
+      "title": "IOAPIC programming with ISA and PCI IRQ routing",
+      "goal": "IOAPIC programming with ISA and PCI IRQ routing",
+      "accept": [
+        "ops-core/verify.sh x86-ioapic-interrupt-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-947"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-949",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-spinlock-mutex",
+      "title": "Kernel spinlocks, mutexes and IRQ-safe critical sections",
+      "goal": "Kernel spinlocks, mutexes and IRQ-safe critical sections",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-spinlock-mutex exits 0"
+      ],
+      "depends_on": [
+        "rbos-948"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-950",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-dma-coherent-allocator",
+      "title": "Coherent and streaming DMA buffer allocation for device drivers",
+      "goal": "Coherent and streaming DMA buffer allocation for device drivers",
+      "accept": [
+        "ops-core/verify.sh x86-dma-coherent-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-949"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-951",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-block-partition-table",
+      "title": "MBR and GPT partition table scanning over block devices",
+      "goal": "MBR and GPT partition table scanning over block devices",
+      "accept": [
+        "ops-core/verify.sh x86-block-partition-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-950"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-952",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-inode-dentry-cache",
+      "title": "VFS inode and dentry caches with reference counting",
+      "goal": "VFS inode and dentry caches with reference counting",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-inode-dentry-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-951"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-953",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-pipe-ipc",
+      "title": "Anonymous pipes with blocking, poll and EOF semantics",
+      "goal": "Anonymous pipes with blocking, poll and EOF semantics",
+      "accept": [
+        "ops-core/verify.sh x86-pipe-ipc exits 0"
+      ],
+      "depends_on": [
+        "rbos-952"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-954",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-elf64-user-loader",
+      "title": "ELF64 executable loader with argv/envp stack construction",
+      "goal": "ELF64 executable loader with argv/envp stack construction",
+      "accept": [
+        "ops-core/verify.sh x86-elf64-user-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-953"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-955",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-boot-smoke-suite",
+      "title": "Automated QEMU boot smoke suite with serial verdict parsing",
+      "goal": "Automated QEMU boot smoke suite with serial verdict parsing",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-boot-smoke-suite exits 0"
+      ],
+      "depends_on": [
+        "rbos-954"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-956",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-cmdline-module-parser",
+      "title": "Multiboot2 command-line and boot-module descriptor parser",
+      "goal": "Multiboot2 command-line and boot-module descriptor parser",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-cmdline-module-parser exits 0"
+      ],
+      "depends_on": [
+        "rbos-955"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-957",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-guard-page-stacks",
+      "title": "Guard-paged kernel thread stacks with overflow detection",
+      "goal": "Guard-paged kernel thread stacks with overflow detection",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-guard-page-stacks exits 0"
+      ],
+      "depends_on": [
+        "rbos-956"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-958",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-ring3-iret-transition",
+      "title": "Ring-3 user mode entry and return via IRETQ with TSS RSP0",
+      "goal": "Ring-3 user mode entry and return via IRETQ with TSS RSP0",
+      "accept": [
+        "ops-core/verify.sh x86-ring3-iret-transition exits 0"
+      ],
+      "depends_on": [
+        "rbos-957"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-959",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-kernel-mutex-rwlock",
+      "title": "Blocking kernel mutex and read-write lock primitives",
+      "goal": "Blocking kernel mutex and read-write lock primitives",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-mutex-rwlock exits 0"
+      ],
+      "depends_on": [
+        "rbos-958"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-960",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-posix-shared-memory",
+      "title": "POSIX shared memory segments with mmap and shm syscalls",
+      "goal": "POSIX shared memory segments with mmap and shm syscalls",
+      "accept": [
+        "ops-core/verify.sh x86-posix-shared-memory exits 0"
+      ],
+      "depends_on": [
+        "rbos-959"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-961",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-ps2-mouse-input",
+      "title": "PS/2 auxiliary mouse driver with IRQ12 packet decoding",
+      "goal": "PS/2 auxiliary mouse driver with IRQ12 packet decoding",
+      "accept": [
+        "ops-core/verify.sh driver-ps2-mouse-input exits 0"
+      ],
+      "depends_on": [
+        "rbos-960"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-962",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-rng-entropy",
+      "title": "Virtio-RNG entropy device driver with kernel CSPRNG seeding",
+      "goal": "Virtio-RNG entropy device driver with kernel CSPRNG seeding",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-rng-entropy exits 0"
+      ],
+      "depends_on": [
+        "rbos-961"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-963",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-devfs-character-registry",
+      "title": "Device filesystem and dynamic character-device registry",
+      "goal": "Device filesystem and dynamic character-device registry",
+      "accept": [
+        "ops-core/verify.sh vfs-devfs-character-registry exits 0"
+      ],
+      "depends_on": [
+        "rbos-962"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-964",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-gpu-console",
+      "title": "QEMU virtio-gpu 2D scanout and framebuffer console harness",
+      "goal": "QEMU virtio-gpu 2D scanout and framebuffer console harness",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-gpu-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-963"
       ],
       "status": "pending",
       "timeout_min": 120
