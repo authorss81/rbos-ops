@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 1165,
+  "pending": 1192,
   "completed": 29,
   "phases": [
     {
@@ -19204,6 +19204,438 @@
       ],
       "depends_on": [
         "rbos-1193"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1195",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-copy-on-write-fork",
+      "title": "COW anonymous page sharing for fork()",
+      "goal": "COW anonymous page sharing for fork()",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-copy-on-write-fork exits 0"
+      ],
+      "depends_on": [
+        "rbos-1194"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1196",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-mlock-madvise-hints",
+      "title": "mlock/munlock and madvise memory hints",
+      "goal": "mlock/munlock and madvise memory hints",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mlock-madvise-hints exits 0"
+      ],
+      "depends_on": [
+        "rbos-1195"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1197",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-sched-preemptive-tick-round-robin",
+      "title": "Timer-driven preemptive scheduler with priorities",
+      "goal": "Timer-driven preemptive scheduler with priorities",
+      "accept": [
+        "ops-core/verify.sh x86-sched-preemptive-tick-round-robin exits 0"
+      ],
+      "depends_on": [
+        "rbos-1196"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1198",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-futex-wait-wake",
+      "title": "futex wait/wake/requeue syscall support",
+      "goal": "futex wait/wake/requeue syscall support",
+      "accept": [
+        "ops-core/verify.sh x86-futex-wait-wake exits 0"
+      ],
+      "depends_on": [
+        "rbos-1197"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1199",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-pci-msi-x-interrupt-routing",
+      "title": "MSI/MSI-X capability programming and vector routing",
+      "goal": "MSI/MSI-X capability programming and vector routing",
+      "accept": [
+        "ops-core/verify.sh x86-pci-msi-x-interrupt-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-1198"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1200",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-virtio-rng-entropy-driver",
+      "title": "Virtio entropy device and kernel CSPRNG seeding",
+      "goal": "Virtio entropy device and kernel CSPRNG seeding",
+      "accept": [
+        "ops-core/verify.sh x86-virtio-rng-entropy-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-1199"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1201",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-inotify-fanotify-events",
+      "title": "inotify/fanotify file event notification",
+      "goal": "inotify/fanotify file event notification",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-inotify-fanotify-events exits 0"
+      ],
+      "depends_on": [
+        "rbos-1200"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1202",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-qemu-smp-multicore-boot",
+      "title": "SMP bring-up with AP startup and per-CPU state",
+      "goal": "SMP bring-up with AP startup and per-CPU state",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-smp-multicore-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-1201"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1203",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-acpi-madt-cpu-topology",
+      "title": "ACPI MADT CPU topology discovery",
+      "goal": "ACPI MADT CPU topology discovery",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-madt-cpu-topology exits 0"
+      ],
+      "depends_on": [
+        "rbos-1202"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1204",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-apic-ioapic-interrupt-controller",
+      "title": "Local APIC and IOAPIC interrupt routing",
+      "goal": "Local APIC and IOAPIC interrupt routing",
+      "accept": [
+        "ops-core/verify.sh x86-apic-ioapic-interrupt-controller exits 0"
+      ],
+      "depends_on": [
+        "rbos-1203"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1205",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-userfaultfd-missing-page",
+      "title": "userfaultfd missing-page fault forwarding",
+      "goal": "userfaultfd missing-page fault forwarding",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-userfaultfd-missing-page exits 0"
+      ],
+      "depends_on": [
+        "rbos-1204"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1206",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-block-request-queue-scheduler",
+      "title": "Generic block request queue and elevator",
+      "goal": "Generic block request queue and elevator",
+      "accept": [
+        "ops-core/verify.sh x86-block-request-queue-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-1205"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1207",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-virtio-fs-shared-fs-driver",
+      "title": "Virtio-fs shared filesystem driver",
+      "goal": "Virtio-fs shared filesystem driver",
+      "accept": [
+        "ops-core/verify.sh x86-virtio-fs-shared-fs-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-1206"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1208",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-overlayfs-union-mount",
+      "title": "Overlayfs union mount with copy-up",
+      "goal": "Overlayfs union mount with copy-up",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-overlayfs-union-mount exits 0"
+      ],
+      "depends_on": [
+        "rbos-1207"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1209",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-fallocate-punch-hole-sparse",
+      "title": "fallocate allocate, punch-hole, and sparse files",
+      "goal": "fallocate allocate, punch-hole, and sparse files",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fallocate-punch-hole-sparse exits 0"
+      ],
+      "depends_on": [
+        "rbos-1208"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1210",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-futex-pi-robust-list",
+      "title": "Priority-inheritance and robust futexes",
+      "goal": "Priority-inheritance and robust futexes",
+      "accept": [
+        "ops-core/verify.sh x86-futex-pi-robust-list exits 0"
+      ],
+      "depends_on": [
+        "rbos-1209"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1211",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-syscall-seccomp-bpf-filter",
+      "title": "seccomp-BPF syscall filtering",
+      "goal": "seccomp-BPF syscall filtering",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-seccomp-bpf-filter exits 0"
+      ],
+      "depends_on": [
+        "rbos-1210"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1212",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-stack-unwind-backtrace",
+      "title": "Kernel RBP Chain Unwinder and Symbolized Panic Backtraces",
+      "goal": "Kernel RBP Chain Unwinder and Symbolized Panic Backtraces",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-stack-unwind-backtrace exits 0"
+      ],
+      "depends_on": [
+        "rbos-1211"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1213",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-page-table-walker-introspection",
+      "title": "Virtual Memory Page Table Walker and Mapping Introspection API",
+      "goal": "Virtual Memory Page Table Walker and Mapping Introspection API",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-table-walker-introspection exits 0"
+      ],
+      "depends_on": [
+        "rbos-1212"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1214",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-scheduler-load-balancer",
+      "title": "SMP Scheduler Load Balancing and CPU Affinity Migration",
+      "goal": "SMP Scheduler Load Balancing and CPU Affinity Migration",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-scheduler-load-balancer exits 0"
+      ],
+      "depends_on": [
+        "rbos-1213"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1215",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-posix-cpu-timers",
+      "title": "POSIX CPU Timers, Process CPU Accounting, and RLIMIT_CPU",
+      "goal": "POSIX CPU Timers, Process CPU Accounting, and RLIMIT_CPU",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-posix-cpu-timers exits 0"
+      ],
+      "depends_on": [
+        "rbos-1214"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1216",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-gpu-cursor-plane",
+      "title": "VirtIO GPU Hardware Cursor Plane Driver",
+      "goal": "VirtIO GPU Hardware Cursor Plane Driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-gpu-cursor-plane exits 0"
+      ],
+      "depends_on": [
+        "rbos-1215"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1217",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-i2c-adapter",
+      "title": "VirtIO I2C Adapter and Sensor Client Enumeration",
+      "goal": "VirtIO I2C Adapter and Sensor Client Enumeration",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-i2c-adapter exits 0"
+      ],
+      "depends_on": [
+        "rbos-1216"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1218",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-casefold-directory-lookup",
+      "title": "Per-Directory Case-Insensitive Lookup with Unicode Casefold",
+      "goal": "Per-Directory Case-Insensitive Lookup with Unicode Casefold",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-casefold-directory-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-1217"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1219",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-fanotify-permission-events",
+      "title": "Fanotify Permission Events with Response Queue and Timeout",
+      "goal": "Fanotify Permission Events with Response Queue and Timeout",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fanotify-permission-events exits 0"
+      ],
+      "depends_on": [
+        "rbos-1218"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1220",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-fanotify-watch-daemon",
+      "title": "Userland Fanotify Watch Daemon and Policy Tool",
+      "goal": "Userland Fanotify Watch Daemon and Policy Tool",
+      "accept": [
+        "ops-core/verify.sh x86-userland-fanotify-watch-daemon exits 0"
+      ],
+      "depends_on": [
+        "rbos-1219"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1221",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-gpu-cursor-fanotify-harness",
+      "title": "QEMU Integration Harness for GPU Cursor, I2C, Casefold VFS, and Fanotify",
+      "goal": "QEMU Integration Harness for GPU Cursor, I2C, Casefold VFS, and Fanotify",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-gpu-cursor-fanotify-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1220"
       ],
       "status": "pending",
       "timeout_min": 120
