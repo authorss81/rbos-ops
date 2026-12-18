@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 1407,
+  "pending": 1434,
   "completed": 29,
   "phases": [
     {
@@ -23076,6 +23076,438 @@
       ],
       "depends_on": [
         "rbos-1435"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1437",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-timerfd-interval-timers",
+      "title": "POSIX timerfd_create, Settime and Readable Poll Semantics",
+      "goal": "POSIX timerfd_create, Settime and Readable Poll Semantics",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-timerfd-interval-timers exits 0"
+      ],
+      "depends_on": [
+        "rbos-1436"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1438",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-io-uring-submission-queue",
+      "title": "io_uring Submission Queue Setup, SQE Dispatch and Completion Ring",
+      "goal": "io_uring Submission Queue Setup, SQE Dispatch and Completion Ring",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-io-uring-submission-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-1437"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1439",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-cgroup-v2-memory-controller",
+      "title": "cgroup v2 Memory Controller with Limit, Usage and OOM Enforcement",
+      "goal": "cgroup v2 Memory Controller with Limit, Usage and OOM Enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-cgroup-v2-memory-controller exits 0"
+      ],
+      "depends_on": [
+        "rbos-1438"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1440",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-nvme-io-queue-pci",
+      "title": "PCI NVMe Admin and I/O Queue Block Device Driver",
+      "goal": "PCI NVMe Admin and I/O Queue Block Device Driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-io-queue-pci exits 0"
+      ],
+      "depends_on": [
+        "rbos-1439"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1441",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-usb-hid-boot-keyboard-mouse",
+      "title": "USB HID Boot Protocol Keyboard and Mouse Input Driver",
+      "goal": "USB HID Boot Protocol Keyboard and Mouse Input Driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-usb-hid-boot-keyboard-mouse exits 0"
+      ],
+      "depends_on": [
+        "rbos-1440"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1442",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-overlayfs-copy-up-merge",
+      "title": "OverlayFS Read-Only Lower and Writable Upper Mount Merge",
+      "goal": "OverlayFS Read-Only Lower and Writable Upper Mount Merge",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-overlayfs-copy-up-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-1441"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1443",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-fuse-passthrough-daemon",
+      "title": "FUSE Character Device Protocol and User-Space Passthrough Filesystem",
+      "goal": "FUSE Character Device Protocol and User-Space Passthrough Filesystem",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fuse-passthrough-daemon exits 0"
+      ],
+      "depends_on": [
+        "rbos-1442"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1444",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-tar-ustar-archive-tool",
+      "title": "POSIX tar USTAR Create, Extract and List Utility",
+      "goal": "POSIX tar USTAR Create, Extract and List Utility",
+      "accept": [
+        "ops-core/verify.sh x86-userland-tar-ustar-archive-tool exits 0"
+      ],
+      "depends_on": [
+        "rbos-1443"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1445",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-rsync-delta-copy",
+      "title": "User-Space Rolling-Checksum Delta File Synchronizer",
+      "goal": "User-Space Rolling-Checksum Delta File Synchronizer",
+      "accept": [
+        "ops-core/verify.sh x86-userland-rsync-delta-copy exits 0"
+      ],
+      "depends_on": [
+        "rbos-1444"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1446",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-nvme-storage-boot-harness",
+      "title": "QEMU NVMe Storage Boot and Filesystem End-to-End Harness",
+      "goal": "QEMU NVMe Storage Boot and Filesystem End-to-End Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-nvme-storage-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1445"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1447",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-signal-delivery-restart",
+      "title": "POSIX Signal Delivery, Alternate Stacks & Syscall Restart",
+      "goal": "POSIX Signal Delivery, Alternate Stacks & Syscall Restart",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-signal-delivery-restart exits 0"
+      ],
+      "depends_on": [
+        "rbos-1446"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1448",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-driver-virtio-9p-pci",
+      "title": "Virtio-9P PCI Transport and 9P2000.L Protocol Client",
+      "goal": "Virtio-9P PCI Transport and 9P2000.L Protocol Client",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-9p-pci exits 0"
+      ],
+      "depends_on": [
+        "rbos-1447"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1449",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vfs-tmpfs-inode-alloc",
+      "title": "tmpfs Backing Store: Inode Allocation, Page Cache & Size Limits",
+      "goal": "tmpfs Backing Store: Inode Allocation, Page Cache & Size Limits",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-tmpfs-inode-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-1448"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1450",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vfs-ext2-read-write-inode",
+      "title": "ext2 Filesystem Write Path: Block Groups, Bitmaps & Indirect Blocks",
+      "goal": "ext2 Filesystem Write Path: Block Groups, Bitmaps & Indirect Blocks",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext2-read-write-inode exits 0"
+      ],
+      "depends_on": [
+        "rbos-1449"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1451",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-userland-elf-dynamic-linker",
+      "title": "ELF64 Dynamic Loader with PLT/GOT Relocation and Shared Libraries",
+      "goal": "ELF64 Dynamic Loader with PLT/GOT Relocation and Shared Libraries",
+      "accept": [
+        "ops-core/verify.sh x86-userland-elf-dynamic-linker exits 0"
+      ],
+      "depends_on": [
+        "rbos-1450"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1452",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-userland-posix-shell-job-control",
+      "title": "POSIX Shell with Pipelines, Redirection and Job Control",
+      "goal": "POSIX Shell with Pipelines, Redirection and Job Control",
+      "accept": [
+        "ops-core/verify.sh x86-userland-posix-shell-job-control exits 0"
+      ],
+      "depends_on": [
+        "rbos-1451"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1453",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-qemu-smp-apic-boot-harness",
+      "title": "QEMU SMP Boot Harness: AP Startup, IOAPIC Routing & IPIs",
+      "goal": "QEMU SMP Boot Harness: AP Startup, IOAPIC Routing & IPIs",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-smp-apic-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1452"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1454",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-boot-to-shell-smoke",
+      "title": "End-to-End QEMU Boot-to-Shell Smoke Gate",
+      "goal": "End-to-End QEMU Boot-to-Shell Smoke Gate",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-boot-to-shell-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-1453"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1455",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-rcu-read-copy-update",
+      "title": "RCU Read-Side Critical Sections and Grace-Period Callback Reclamation",
+      "goal": "RCU Read-Side Critical Sections and Grace-Period Callback Reclamation",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-rcu-read-copy-update exits 0"
+      ],
+      "depends_on": [
+        "rbos-1454"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1456",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-procfs-process-interface",
+      "title": "procfs Virtual Filesystem Exporting Process, CPU, and Memory State",
+      "goal": "procfs Virtual Filesystem Exporting Process, CPU, and Memory State",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-procfs-process-interface exits 0"
+      ],
+      "depends_on": [
+        "rbos-1455"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1457",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-epoll-event-poll",
+      "title": "epoll_ctl and epoll_wait Readiness Notification Multiplexer",
+      "goal": "epoll_ctl and epoll_wait Readiness Notification Multiplexer",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-epoll-event-poll exits 0"
+      ],
+      "depends_on": [
+        "rbos-1456"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1458",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-squashfs-read-only-filesystem",
+      "title": "SquashFS Read-Only Filesystem with Metadata Decompression",
+      "goal": "SquashFS Read-Only Filesystem with Metadata Decompression",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-squashfs-read-only-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-1457"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1459",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-pty-line-discipline",
+      "title": "PTY Master/Slave Pairs with Termios Line Discipline",
+      "goal": "PTY Master/Slave Pairs with Termios Line Discipline",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-pty-line-discipline exits 0"
+      ],
+      "depends_on": [
+        "rbos-1458"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1460",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-namespace-mount-isolation",
+      "title": "Mount Namespace Isolation with Clone and Unshare",
+      "goal": "Mount Namespace Isolation with Clone and Unshare",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-namespace-mount-isolation exits 0"
+      ],
+      "depends_on": [
+        "rbos-1459"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1461",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-e1000-pci-network",
+      "title": "Intel e1000 PCI Gigabit Network Adapter Driver",
+      "goal": "Intel e1000 PCI Gigabit Network Adapter Driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-e1000-pci-network exits 0"
+      ],
+      "depends_on": [
+        "rbos-1460"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1462",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-sed-stream-editor",
+      "title": "sed Stream Editor with BRE/ERE Substitution",
+      "goal": "sed Stream Editor with BRE/ERE Substitution",
+      "accept": [
+        "ops-core/verify.sh x86-userland-sed-stream-editor exits 0"
+      ],
+      "depends_on": [
+        "rbos-1461"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1463",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-block-multiqueue-stress-harness",
+      "title": "QEMU Multi-Queue Block I/O and Filesystem Crash-Stress Harness",
+      "goal": "QEMU Multi-Queue Block I/O and Filesystem Crash-Stress Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-block-multiqueue-stress-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1462"
       ],
       "status": "pending",
       "timeout_min": 120
