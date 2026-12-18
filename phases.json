@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 2077,
+  "pending": 2098,
   "completed": 29,
   "phases": [
     {
@@ -33796,6 +33796,342 @@
       ],
       "depends_on": [
         "rbos-2105"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2107",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-ptrace-syscall-trace",
+      "title": "x86 Kernel: PTRACE_SYSCALL Entry/Exit Stop Reporting",
+      "goal": "x86 Kernel: PTRACE_SYSCALL Entry/Exit Stop Reporting",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-ptrace-syscall-trace exits 0"
+      ],
+      "depends_on": [
+        "rbos-2106"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2108",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-page-table-offline-migration",
+      "title": "x86 MM: Page Migration for Memory Offlining",
+      "goal": "x86 MM: Page Migration for Memory Offlining",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-offline-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-2107"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2109",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-rcu-callback-kthread",
+      "title": "x86 Kernel: RCU Callback Offload Kthread",
+      "goal": "x86 Kernel: RCU Callback Offload Kthread",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-rcu-callback-kthread exits 0"
+      ],
+      "depends_on": [
+        "rbos-2108"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2110",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-pci-aer-recovery",
+      "title": "x86 Driver: PCIe AER Error Capture & Recovery",
+      "goal": "x86 Driver: PCIe AER Error Capture & Recovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-aer-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-2109"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2111",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-overlayfs-metacopy",
+      "title": "x86 VFS: OverlayFS Metadata-Only Copy-Up",
+      "goal": "x86 VFS: OverlayFS Metadata-Only Copy-Up",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-overlayfs-metacopy exits 0"
+      ],
+      "depends_on": [
+        "rbos-2110"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2112",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-stat-fs-utility",
+      "title": "x86 Userland: statfs/fstatfs Filesystem Info Utility",
+      "goal": "x86 Userland: statfs/fstatfs Filesystem Info Utility",
+      "accept": [
+        "ops-core/verify.sh x86-userland-stat-fs-utility exits 0"
+      ],
+      "depends_on": [
+        "rbos-2111"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2113",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-smp-cpu-hotplug-harness",
+      "title": "x86 QEMU: SMP CPU Hotplug Boot Harness",
+      "goal": "x86 QEMU: SMP CPU Hotplug Boot Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-smp-cpu-hotplug-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2112"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2114",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-clockevents-timerfd",
+      "title": "Implement hrtimer clockevents and timerfd syscalls",
+      "goal": "Implement hrtimer clockevents and timerfd syscalls",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-clockevents-timerfd exits 0"
+      ],
+      "depends_on": [
+        "rbos-2113"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2115",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-page-cache-reclaim",
+      "title": "Add page-cache reclaim with LRU lists",
+      "goal": "Add page-cache reclaim with LRU lists",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-cache-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-2114"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2116",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-net-multiqueue",
+      "title": "Implement virtio-net multiqueue and RSS steering",
+      "goal": "Implement virtio-net multiqueue and RSS steering",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-net-multiqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-2115"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2117",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-tmpfs-xattr",
+      "title": "Add extended attributes to tmpfs",
+      "goal": "Add extended attributes to tmpfs",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-tmpfs-xattr exits 0"
+      ],
+      "depends_on": [
+        "rbos-2116"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2118",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-procps-utility",
+      "title": "Build procps process listing utility",
+      "goal": "Build procps process listing utility",
+      "accept": [
+        "ops-core/verify.sh x86-userland-procps-utility exits 0"
+      ],
+      "depends_on": [
+        "rbos-2117"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2119",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-top-monitor",
+      "title": "Implement terminal top process monitor",
+      "goal": "Implement terminal top process monitor",
+      "accept": [
+        "ops-core/verify.sh x86-userland-top-monitor exits 0"
+      ],
+      "depends_on": [
+        "rbos-2118"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2120",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-qemu-virtio-blk-boot-harness",
+      "title": "Add QEMU virtio-blk boot test harness",
+      "goal": "Add QEMU virtio-blk boot test harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-virtio-blk-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2119"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2121",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-signalfd-sigtimedwait",
+      "title": "signalfd4 & sigtimedwait Signal Dequeue Path",
+      "goal": "signalfd4 & sigtimedwait Signal Dequeue Path",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-signalfd-sigtimedwait exits 0"
+      ],
+      "depends_on": [
+        "rbos-2120"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2122",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-hugepage-migration-compaction",
+      "title": "Transparent Hugepage Migration & Memory Compaction",
+      "goal": "Transparent Hugepage Migration & Memory Compaction",
+      "accept": [
+        "ops-core/verify.sh x86-mm-hugepage-migration-compaction exits 0"
+      ],
+      "depends_on": [
+        "rbos-2121"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2123",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-timerfd-abs-rearm",
+      "title": "timerfd Absolute/Relative Rearm and Clock Domain Semantics",
+      "goal": "timerfd Absolute/Relative Rearm and Clock Domain Semantics",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-timerfd-abs-rearm exits 0"
+      ],
+      "depends_on": [
+        "rbos-2122"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2124",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-xattr-user-namespace",
+      "title": "User xattr Namespace Enforcement Across VFS",
+      "goal": "User xattr Namespace Enforcement Across VFS",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-xattr-user-namespace exits 0"
+      ],
+      "depends_on": [
+        "rbos-2123"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2125",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-pidfd-getfd-reopen",
+      "title": "pidfd_open/pidfd_getfd Cross-Process fd Duplication",
+      "goal": "pidfd_open/pidfd_getfd Cross-Process fd Duplication",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-pidfd-getfd-reopen exits 0"
+      ],
+      "depends_on": [
+        "rbos-2124"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2126",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-lsattr-getfattr",
+      "title": "lsattr/chattr & getfattr/setfattr Utilities",
+      "goal": "lsattr/chattr & getfattr/setfattr Utilities",
+      "accept": [
+        "ops-core/verify.sh x86-userland-lsattr-getfattr exits 0"
+      ],
+      "depends_on": [
+        "rbos-2125"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2127",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-signalfd-splice-tty-harness",
+      "title": "QEMU Boot Harness for signalfd, splice and Multiport TTY",
+      "goal": "QEMU Boot Harness for signalfd, splice and Multiport TTY",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-signalfd-splice-tty-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2126"
       ],
       "status": "pending",
       "timeout_min": 120
