@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 959,
+  "pending": 987,
   "completed": 29,
   "phases": [
     {
@@ -15908,6 +15908,454 @@
       ],
       "depends_on": [
         "rbos-987"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-989",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-percpu-gs-segment",
+      "title": "x86-64 Per-CPU GS Base and Descriptor Initialization",
+      "goal": "x86-64 Per-CPU GS Base and Descriptor Initialization",
+      "accept": [
+        "ops-core/verify.sh x86-percpu-gs-segment exits 0"
+      ],
+      "depends_on": [
+        "rbos-988"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-990",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-tss-ist-exception-stacks",
+      "title": "x86-64 TSS and IST Exception Stack Configuration",
+      "goal": "x86-64 TSS and IST Exception Stack Configuration",
+      "accept": [
+        "ops-core/verify.sh x86-tss-ist-exception-stacks exits 0"
+      ],
+      "depends_on": [
+        "rbos-989"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-991",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-demand-zero-page",
+      "title": "x86-64 Demand-Zero Anonymous Page Fault Handling",
+      "goal": "x86-64 Demand-Zero Anonymous Page Fault Handling",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-demand-zero-page exits 0"
+      ],
+      "depends_on": [
+        "rbos-990"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-992",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-apic-timer-preemption",
+      "title": "x86-64 Local APIC Timer Preemptive Scheduling Tick",
+      "goal": "x86-64 Local APIC Timer Preemptive Scheduling Tick",
+      "accept": [
+        "ops-core/verify.sh x86-apic-timer-preemption exits 0"
+      ],
+      "depends_on": [
+        "rbos-991"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-993",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-pci-config-enumeration",
+      "title": "x86 PCI/PCIe Configuration Space Enumeration",
+      "goal": "x86 PCI/PCIe Configuration Space Enumeration",
+      "accept": [
+        "ops-core/verify.sh x86-pci-config-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-992"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-994",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-virtio-pci-modern-transport",
+      "title": "VirtIO PCI Modern Transport Core",
+      "goal": "VirtIO PCI Modern Transport Core",
+      "accept": [
+        "ops-core/verify.sh x86-virtio-pci-modern-transport exits 0"
+      ],
+      "depends_on": [
+        "rbos-993"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-995",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-block-partition-gpt",
+      "title": "Block Device Partition Table Parser for MBR and GPT",
+      "goal": "Block Device Partition Table Parser for MBR and GPT",
+      "accept": [
+        "ops-core/verify.sh x86-block-partition-gpt exits 0"
+      ],
+      "depends_on": [
+        "rbos-994"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-996",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-path-resolution",
+      "title": "VFS Path Resolution with Mount Crossing and Permissions",
+      "goal": "VFS Path Resolution with Mount Crossing and Permissions",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-path-resolution exits 0"
+      ],
+      "depends_on": [
+        "rbos-995"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-997",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-elf-exec-loader",
+      "title": "Userland ELF64 Program Loader and Stack Setup",
+      "goal": "Userland ELF64 Program Loader and Stack Setup",
+      "accept": [
+        "ops-core/verify.sh x86-userland-elf-exec-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-996"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-998",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-gdt-segment-descriptors",
+      "title": "Install a 64-bit GDT with kernel and user segment descriptors",
+      "goal": "Install a 64-bit GDT with kernel and user segment descriptors",
+      "accept": [
+        "ops-core/verify.sh x86-gdt-segment-descriptors exits 0"
+      ],
+      "depends_on": [
+        "rbos-997"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-999",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-idt-exception-gates",
+      "title": "Set up interrupt descriptor table exception gates",
+      "goal": "Set up interrupt descriptor table exception gates",
+      "accept": [
+        "ops-core/verify.sh x86-idt-exception-gates exits 0"
+      ],
+      "depends_on": [
+        "rbos-998"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1000",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-pic-8259-remap",
+      "title": "Remap and mask the legacy 8259 PIC",
+      "goal": "Remap and mask the legacy 8259 PIC",
+      "accept": [
+        "ops-core/verify.sh x86-pic-8259-remap exits 0"
+      ],
+      "depends_on": [
+        "rbos-999"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1001",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-pit-channel0-timer",
+      "title": "Program PIT channel 0 for periodic kernel ticks",
+      "goal": "Program PIT channel 0 for periodic kernel ticks",
+      "accept": [
+        "ops-core/verify.sh x86-pit-channel0-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-1000"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1002",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-file-operations-dispatch",
+      "title": "Add VFS file_operations dispatch for open file descriptions",
+      "goal": "Add VFS file_operations dispatch for open file descriptions",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-file-operations-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-1001"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1003",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-special-device-nodes",
+      "title": "Expose /dev null, zero, full, and random through VFS",
+      "goal": "Expose /dev null, zero, full, and random through VFS",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-special-device-nodes exits 0"
+      ],
+      "depends_on": [
+        "rbos-1002"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1004",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-elf-dynamic-loader",
+      "title": "Load dynamically linked ELF user programs and shared objects",
+      "goal": "Load dynamically linked ELF user programs and shared objects",
+      "accept": [
+        "ops-core/verify.sh x86-userland-elf-dynamic-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-1003"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1005",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-minimal-libc",
+      "title": "Provide a minimal userland libc with syscall and runtime wrappers",
+      "goal": "Provide a minimal userland libc with syscall and runtime wrappers",
+      "accept": [
+        "ops-core/verify.sh x86-userland-minimal-libc exits 0"
+      ],
+      "depends_on": [
+        "rbos-1004"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1006",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-smoke-test-runner",
+      "title": "Automate QEMU boot smoke tests with serial assertions",
+      "goal": "Automate QEMU boot smoke tests with serial assertions",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-smoke-test-runner exits 0"
+      ],
+      "depends_on": [
+        "rbos-1005"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1007",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-cpuid-cpu-feature-probe",
+      "title": "x86 CPUID feature probe and boot capability table",
+      "goal": "x86 CPUID feature probe and boot capability table",
+      "accept": [
+        "ops-core/verify.sh x86-cpuid-cpu-feature-probe exits 0"
+      ],
+      "depends_on": [
+        "rbos-1006"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1008",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-memory-layout",
+      "title": "Higher-half kernel virtual memory layout and section permissions",
+      "goal": "Higher-half kernel virtual memory layout and section permissions",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-memory-layout exits 0"
+      ],
+      "depends_on": [
+        "rbos-1007"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1009",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-kernel-credential-uid-gid",
+      "title": "Kernel process credentials, UID/GID and privilege checks",
+      "goal": "Kernel process credentials, UID/GID and privilege checks",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-credential-uid-gid exits 0"
+      ],
+      "depends_on": [
+        "rbos-1008"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1010",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-workqueue-deferred",
+      "title": "Kernel deferred workqueue and timer callback framework",
+      "goal": "Kernel deferred workqueue and timer callback framework",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-workqueue-deferred exits 0"
+      ],
+      "depends_on": [
+        "rbos-1009"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1011",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-balloon-memory",
+      "title": "Virtio balloon driver for guest memory reclaim",
+      "goal": "Virtio balloon driver for guest memory reclaim",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-balloon-memory exits 0"
+      ],
+      "depends_on": [
+        "rbos-1010"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1012",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-eventfd-timerfd",
+      "title": "VFS eventfd and timerfd descriptor notifications",
+      "goal": "VFS eventfd and timerfd descriptor notifications",
+      "accept": [
+        "ops-core/verify.sh vfs-eventfd-timerfd exits 0"
+      ],
+      "depends_on": [
+        "rbos-1011"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1013",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-advisory-file-locks",
+      "title": "VFS advisory file locking with fcntl lock ranges",
+      "goal": "VFS advisory file locking with fcntl lock ranges",
+      "accept": [
+        "ops-core/verify.sh vfs-advisory-file-locks exits 0"
+      ],
+      "depends_on": [
+        "rbos-1012"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1014",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-symlink-hardlink-support",
+      "title": "VFS symbolic and hard link resolution with loop protection",
+      "goal": "VFS symbolic and hard link resolution with loop protection",
+      "accept": [
+        "ops-core/verify.sh vfs-symlink-hardlink-support exits 0"
+      ],
+      "depends_on": [
+        "rbos-1013"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1015",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-coreutils-applets",
+      "title": "Minimal userland coreutils applet suite",
+      "goal": "Minimal userland coreutils applet suite",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-applets exits 0"
+      ],
+      "depends_on": [
+        "rbos-1014"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1016",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-ext2-rootfs-boot-integration",
+      "title": "QEMU virtio-blk ext2 rootfs boot integration",
+      "goal": "QEMU virtio-blk ext2 rootfs boot integration",
+      "accept": [
+        "ops-core/verify.sh qemu-ext2-rootfs-boot-integration exits 0"
+      ],
+      "depends_on": [
+        "rbos-1015"
       ],
       "status": "pending",
       "timeout_min": 120
