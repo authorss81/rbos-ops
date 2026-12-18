@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 1192,
+  "pending": 1212,
   "completed": 29,
   "phases": [
     {
@@ -19636,6 +19636,326 @@
       ],
       "depends_on": [
         "rbos-1220"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1222",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-fsync-fdatasync",
+      "title": "fsync/fdatasync durability with writeback barriers",
+      "goal": "fsync/fdatasync durability with writeback barriers",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fsync-fdatasync exits 0"
+      ],
+      "depends_on": [
+        "rbos-1221"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1223",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-get-user-pages-pin",
+      "title": "Get-User-Pages Pinning, Write-Fault COW Break, and Pin Accounting",
+      "goal": "Get-User-Pages Pinning, Write-Fault COW Break, and Pin Accounting",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-get-user-pages-pin exits 0"
+      ],
+      "depends_on": [
+        "rbos-1222"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1224",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-mincore-pagemap",
+      "title": "Mincore and Pagemap Virtual-Memory Introspection",
+      "goal": "Mincore and Pagemap Virtual-Memory Introspection",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mincore-pagemap exits 0"
+      ],
+      "depends_on": [
+        "rbos-1223"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1225",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-posix-aio-iocb",
+      "title": "POSIX Asynchronous I/O IOCB Submission and Completion",
+      "goal": "POSIX Asynchronous I/O IOCB Submission and Completion",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-posix-aio-iocb exits 0"
+      ],
+      "depends_on": [
+        "rbos-1224"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1226",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-blk-write-zeroes",
+      "title": "Virtio-Blk Write-Zeroes, Discard, and Secure-Erase Request Support",
+      "goal": "Virtio-Blk Write-Zeroes, Discard, and Secure-Erase Request Support",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-write-zeroes exits 0"
+      ],
+      "depends_on": [
+        "rbos-1225"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1227",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-e1000e-pcie-nic",
+      "title": "Intel e1000e PCIe NIC Driver with MSI-X and TX/RX Rings",
+      "goal": "Intel e1000e PCIe NIC Driver with MSI-X and TX/RX Rings",
+      "accept": [
+        "ops-core/verify.sh x86-driver-e1000e-pcie-nic exits 0"
+      ],
+      "depends_on": [
+        "rbos-1226"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1228",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-fallocate-collapse-range",
+      "title": "FALLOC_FL_COLLAPSE_RANGE Extent Shift and File-Size Update",
+      "goal": "FALLOC_FL_COLLAPSE_RANGE Extent Shift and File-Size Update",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fallocate-collapse-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-1227"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1229",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-pipe-resize-capacity",
+      "title": "Resizable Pipe Ring Buffers via F_SETPIPE_SZ and F_GETPIPE_SZ",
+      "goal": "Resizable Pipe Ring Buffers via F_SETPIPE_SZ and F_GETPIPE_SZ",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-pipe-resize-capacity exits 0"
+      ],
+      "depends_on": [
+        "rbos-1228"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1230",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-vfs-syncfs-writeback-barrier",
+      "title": "Per-Superblock syncfs Writeback and Flush Ordering",
+      "goal": "Per-Superblock syncfs Writeback and Flush Ordering",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-syncfs-writeback-barrier exits 0"
+      ],
+      "depends_on": [
+        "rbos-1229"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1231",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-iproute2-config-tools",
+      "title": "iproute2-Style Network Configuration CLI over Netlink",
+      "goal": "iproute2-Style Network Configuration CLI over Netlink",
+      "accept": [
+        "ops-core/verify.sh x86-userland-iproute2-config-tools exits 0"
+      ],
+      "depends_on": [
+        "rbos-1230"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1232",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-virtio-balloon-harness",
+      "title": "QEMU Virtio-Balloon Inflate/Deflate Integration Harness",
+      "goal": "QEMU Virtio-Balloon Inflate/Deflate Integration Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-virtio-balloon-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1231"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1233",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-slab-allocator-kmem-cache",
+      "title": "Slab Allocator with Per-CPU Caches and Kmem Caches",
+      "goal": "Slab Allocator with Per-CPU Caches and Kmem Caches",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-slab-allocator-kmem-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-1232"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1234",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-dma-mapping-iommu-api",
+      "title": "DMA Mapping API with Coherent and Streaming Operations",
+      "goal": "DMA Mapping API with Coherent and Streaming Operations",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-dma-mapping-iommu-api exits 0"
+      ],
+      "depends_on": [
+        "rbos-1233"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1235",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-ahci-sata-ncq",
+      "title": "AHCI SATA Controller Driver with NCQ Support",
+      "goal": "AHCI SATA Controller Driver with NCQ Support",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ahci-sata-ncq exits 0"
+      ],
+      "depends_on": [
+        "rbos-1234"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1236",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-scsi-hba",
+      "title": "VirtIO-SCSI HBA Driver with Request Queues",
+      "goal": "VirtIO-SCSI HBA Driver with Request Queues",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-scsi-hba exits 0"
+      ],
+      "depends_on": [
+        "rbos-1235"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1237",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-vfs-ext2-rw-filesystem",
+      "title": "Read-Write Ext2 Filesystem Driver",
+      "goal": "Read-Write Ext2 Filesystem Driver",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext2-rw-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-1236"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1238",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-fuse-kernel-protocol",
+      "title": "FUSE Kernel Protocol and /dev/fuse Transport",
+      "goal": "FUSE Kernel Protocol and /dev/fuse Transport",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fuse-kernel-protocol exits 0"
+      ],
+      "depends_on": [
+        "rbos-1237"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1239",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-net-arp-ipv4-routing-icmp",
+      "title": "ARP, IPv4 Forwarding, Routing Table, and ICMP",
+      "goal": "ARP, IPv4 Forwarding, Routing Table, and ICMP",
+      "accept": [
+        "ops-core/verify.sh x86-net-arp-ipv4-routing-icmp exits 0"
+      ],
+      "depends_on": [
+        "rbos-1238"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1240",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-net-tcp-socket-state-machine",
+      "title": "TCP Socket State Machine with Reliable Delivery",
+      "goal": "TCP Socket State Machine with Reliable Delivery",
+      "accept": [
+        "ops-core/verify.sh x86-net-tcp-socket-state-machine exits 0"
+      ],
+      "depends_on": [
+        "rbos-1239"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1241",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-tap-net-loss-harness",
+      "title": "QEMU Network Harness with Packet Loss and Capture",
+      "goal": "QEMU Network Harness with Packet Loss and Capture",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-tap-net-loss-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1240"
       ],
       "status": "pending",
       "timeout_min": 120
