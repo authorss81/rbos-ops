@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 1434,
+  "pending": 1463,
   "completed": 29,
   "phases": [
     {
@@ -23508,6 +23508,470 @@
       ],
       "depends_on": [
         "rbos-1462"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1464",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-msr-allowlist",
+      "title": "x86-64 MSR Allowlist and Sanitized CPU Feature Policy",
+      "goal": "x86-64 MSR Allowlist and Sanitized CPU Feature Policy",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-msr-allowlist exits 0"
+      ],
+      "depends_on": [
+        "rbos-1463"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1465",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-preempt-rcu",
+      "title": "Preemptible RCU Read-Side Sections and Grace-Period Reclamation",
+      "goal": "Preemptible RCU Read-Side Sections and Grace-Period Reclamation",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-preempt-rcu exits 0"
+      ],
+      "depends_on": [
+        "rbos-1464"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1466",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-acpi-ec-core",
+      "title": "ACPI Embedded Controller Core with GPE Handling and Client Registration",
+      "goal": "ACPI Embedded Controller Core with GPE Handling and Client Registration",
+      "accept": [
+        "ops-core/verify.sh x86-driver-acpi-ec-core exits 0"
+      ],
+      "depends_on": [
+        "rbos-1465"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1467",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-pci-resource-rebalance",
+      "title": "PCI Bridge Window and BAR Resource Rebalancing",
+      "goal": "PCI Bridge Window and BAR Resource Rebalancing",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-resource-rebalance exits 0"
+      ],
+      "depends_on": [
+        "rbos-1466"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1468",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-copy-file-range-reflink",
+      "title": "VFS copy_file_range with Same-Filesystem Reflink and Sparse Fallback",
+      "goal": "VFS copy_file_range with Same-Filesystem Reflink and Sparse Fallback",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-copy-file-range-reflink exits 0"
+      ],
+      "depends_on": [
+        "rbos-1467"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1469",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-flock-ofd-locks",
+      "title": "BSD flock and Open-File-Description Byte-Range Locks",
+      "goal": "BSD flock and Open-File-Description Byte-Range Locks",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-flock-ofd-locks exits 0"
+      ],
+      "depends_on": [
+        "rbos-1468"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1470",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-vfs-io-priority-classes",
+      "title": "Per-Task I/O Priority Classes and Block Request Inheritance",
+      "goal": "Per-Task I/O Priority Classes and Block Request Inheritance",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-io-priority-classes exits 0"
+      ],
+      "depends_on": [
+        "rbos-1469"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1471",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-elf-symbol-versioning",
+      "title": "Userland Dynamic Linker GNU Symbol Versioning and Binding Rules",
+      "goal": "Userland Dynamic Linker GNU Symbol Versioning and Binding Rules",
+      "accept": [
+        "ops-core/verify.sh x86-userland-elf-symbol-versioning exits 0"
+      ],
+      "depends_on": [
+        "rbos-1470"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1472",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-pci-hotplug-rebalance-harness",
+      "title": "QEMU PCI Hotplug and Bridge Resource Rebalance Test Harness",
+      "goal": "QEMU PCI Hotplug and Bridge Resource Rebalance Test Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-pci-hotplug-rebalance-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1471"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1473",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-s4-hibernate-resume-harness",
+      "title": "QEMU ACPI S4 Hibernate Image Save and Resume Harness",
+      "goal": "QEMU ACPI S4 Hibernate Image Save and Resume Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-s4-hibernate-resume-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1472"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1474",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-audit-syscall-rules",
+      "title": "Kernel Audit Subsystem: Syscall Rule Filtering and Event Ring",
+      "goal": "Kernel Audit Subsystem: Syscall Rule Filtering and Event Ring",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-audit-syscall-rules exits 0"
+      ],
+      "depends_on": [
+        "rbos-1473"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1475",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-driver-pci-function-level-reset",
+      "title": "PCIe Function-Level Reset and Bus Reset Recovery",
+      "goal": "PCIe Function-Level Reset and Bus Reset Recovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-function-level-reset exits 0"
+      ],
+      "depends_on": [
+        "rbos-1474"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1476",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-user-namespaces",
+      "title": "User Namespaces with UID/GID Mapping and Capability Scoping",
+      "goal": "User Namespaces with UID/GID Mapping and Capability Scoping",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-user-namespaces exits 0"
+      ],
+      "depends_on": [
+        "rbos-1475"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1477",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-process-vm-rw",
+      "title": "Cross-Process Memory Access: process_vm_readv and process_vm_writev",
+      "goal": "Cross-Process Memory Access: process_vm_readv and process_vm_writev",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-process-vm-rw exits 0"
+      ],
+      "depends_on": [
+        "rbos-1476"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1478",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-nvme-controller-reset-recovery",
+      "title": "NVMe Timeout Detection, Controller Reset and Queue Recovery",
+      "goal": "NVMe Timeout Detection, Controller Reset and Queue Recovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-controller-reset-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-1477"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1479",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-zonefs-zoned-filesystem",
+      "title": "Zonefs Filesystem for Zoned Block Devices",
+      "goal": "Zonefs Filesystem for Zoned Block Devices",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-zonefs-zoned-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-1478"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1480",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-bpf-fs-pinned-objects",
+      "title": "bpffs Pseudo-Filesystem for Pinned BPF Maps and Programs",
+      "goal": "bpffs Pseudo-Filesystem for Pinned BPF Maps and Programs",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-bpf-fs-pinned-objects exits 0"
+      ],
+      "depends_on": [
+        "rbos-1479"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1481",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-make-posix-build",
+      "title": "POSIX make Build Utility with Pattern and Suffix Rules",
+      "goal": "POSIX make Build Utility with Pattern and Suffix Rules",
+      "accept": [
+        "ops-core/verify.sh x86-userland-make-posix-build exits 0"
+      ],
+      "depends_on": [
+        "rbos-1480"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1482",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-userns-mountns-isolation-harness",
+      "title": "QEMU User and Mount Namespace Isolation Boot Harness",
+      "goal": "QEMU User and Mount Namespace Isolation Boot Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-userns-mountns-isolation-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1481"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1483",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-nvme-reset-zonefs-harness",
+      "title": "QEMU NVMe ZNS, FLR Reset and Zonefs Recovery Harness",
+      "goal": "QEMU NVMe ZNS, FLR Reset and Zonefs Recovery Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-nvme-reset-zonefs-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1482"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1484",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-itimer-cpu-timers",
+      "title": "POSIX interval timers with per-process and per-thread CPU-time clocks",
+      "goal": "POSIX interval timers with per-process and per-thread CPU-time clocks",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-itimer-cpu-timers exits 0"
+      ],
+      "depends_on": [
+        "rbos-1483"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1485",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-pidfd-open-send-signal",
+      "title": "PID file descriptors with pidfd_open, pidfd_send_signal, and exit polling",
+      "goal": "PID file descriptors with pidfd_open, pidfd_send_signal, and exit polling",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-pidfd-open-send-signal exits 0"
+      ],
+      "depends_on": [
+        "rbos-1484"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1486",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-driver-acpi-erst-error-record",
+      "title": "ACPI ERST persistent error record storage and pstore backend",
+      "goal": "ACPI ERST persistent error record storage and pstore backend",
+      "accept": [
+        "ops-core/verify.sh x86-driver-acpi-erst-error-record exits 0"
+      ],
+      "depends_on": [
+        "rbos-1485"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1487",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vfs-ext4-delalloc-block-reservation",
+      "title": "EXT4 delayed allocation with cluster reservation and ENOSPC rollback",
+      "goal": "EXT4 delayed allocation with cluster reservation and ENOSPC rollback",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext4-delalloc-block-reservation exits 0"
+      ],
+      "depends_on": [
+        "rbos-1486"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1488",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-vfs-securityfs-lsm-policy-export",
+      "title": "SecurityFS virtual filesystem for LSM policy and state export",
+      "goal": "SecurityFS virtual filesystem for LSM policy and state export",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-securityfs-lsm-policy-export exits 0"
+      ],
+      "depends_on": [
+        "rbos-1487"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1489",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-userland-ldd-elf-dependency-inspector",
+      "title": "ELF dependency inspector with interpreter and RPATH/RUNPATH resolution",
+      "goal": "ELF dependency inspector with interpreter and RPATH/RUNPATH resolution",
+      "accept": [
+        "ops-core/verify.sh x86-userland-ldd-elf-dependency-inspector exits 0"
+      ],
+      "depends_on": [
+        "rbos-1488"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1490",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-userland-rtnetlink-route-tool",
+      "title": "Minimal iproute2-style rtnetlink link, address, and route utility",
+      "goal": "Minimal iproute2-style rtnetlink link, address, and route utility",
+      "accept": [
+        "ops-core/verify.sh x86-userland-rtnetlink-route-tool exits 0"
+      ],
+      "depends_on": [
+        "rbos-1489"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1491",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-qemu-cputime-itimer-harness",
+      "title": "QEMU SMP harness for POSIX CPU timers and interval timer signal delivery",
+      "goal": "QEMU SMP harness for POSIX CPU timers and interval timer signal delivery",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-cputime-itimer-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1490"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1492",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-ext4-delalloc-enospc-harness",
+      "title": "QEMU end-to-end harness for EXT4 delayed allocation, ENOSPC, and recovery",
+      "goal": "QEMU end-to-end harness for EXT4 delayed allocation, ENOSPC, and recovery",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-ext4-delalloc-enospc-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1491"
       ],
       "status": "pending",
       "timeout_min": 120
