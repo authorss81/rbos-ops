@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 1269,
+  "pending": 1295,
   "completed": 29,
   "phases": [
     {
@@ -20868,6 +20868,422 @@
       ],
       "depends_on": [
         "rbos-1297"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1299",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-elf-loader-execve",
+      "title": "ELF64 Program Loader, argv/envp Stack Setup & execve Replacement",
+      "goal": "ELF64 Program Loader, argv/envp Stack Setup & execve Replacement",
+      "accept": [
+        "ops-core/verify.sh x86-elf-loader-execve exits 0"
+      ],
+      "depends_on": [
+        "rbos-1298"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1300",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-process-fork-clone-threads",
+      "title": "fork/clone Task Creation, Thread Groups & Kernel Stacks",
+      "goal": "fork/clone Task Creation, Thread Groups & Kernel Stacks",
+      "accept": [
+        "ops-core/verify.sh x86-process-fork-clone-threads exits 0"
+      ],
+      "depends_on": [
+        "rbos-1299"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1301",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-scheduler-cfs-preemption",
+      "title": "Preemptive Scheduler with Runqueues, Priorities & Idle Task",
+      "goal": "Preemptive Scheduler with Runqueues, Priorities & Idle Task",
+      "accept": [
+        "ops-core/verify.sh x86-scheduler-cfs-preemption exits 0"
+      ],
+      "depends_on": [
+        "rbos-1300"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1302",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-signal-delivery-rt-sigaction",
+      "title": "POSIX Signal Delivery, altstack, sigreturn & Real-Time Signals",
+      "goal": "POSIX Signal Delivery, altstack, sigreturn & Real-Time Signals",
+      "accept": [
+        "ops-core/verify.sh x86-signal-delivery-rt-sigaction exits 0"
+      ],
+      "depends_on": [
+        "rbos-1301"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1303",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-pipe-socketpair-fifo-ipc",
+      "title": "Pipes, FIFOs, socketpair & poll/select Multiplexing",
+      "goal": "Pipes, FIFOs, socketpair & poll/select Multiplexing",
+      "accept": [
+        "ops-core/verify.sh x86-pipe-socketpair-fifo-ipc exits 0"
+      ],
+      "depends_on": [
+        "rbos-1302"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1304",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-ext2-readonly-filesystem",
+      "title": "ext2 Read Path: Superblock, Inodes, Extents-Free Block Maps & Directory Lookup",
+      "goal": "ext2 Read Path: Superblock, Inodes, Extents-Free Block Maps & Directory Lookup",
+      "accept": [
+        "ops-core/verify.sh x86-ext2-readonly-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-1303"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1305",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-vfs-dentry-inode-cache",
+      "title": "VFS Core: dentry/inode Caches, Path Resolution & Mount Namespace",
+      "goal": "VFS Core: dentry/inode Caches, Path Resolution & Mount Namespace",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-dentry-inode-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-1304"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1306",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-tmpfs-ramfs-writeback",
+      "title": "tmpfs/ramfs Backing with Page Cache, Truncate & msync",
+      "goal": "tmpfs/ramfs Backing with Page Cache, Truncate & msync",
+      "accept": [
+        "ops-core/verify.sh x86-tmpfs-ramfs-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-1305"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1307",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-block-buffer-cache-io-sched",
+      "title": "Buffer Cache, Writeback & Block I/O Elevator",
+      "goal": "Buffer Cache, Writeback & Block I/O Elevator",
+      "accept": [
+        "ops-core/verify.sh x86-block-buffer-cache-io-sched exits 0"
+      ],
+      "depends_on": [
+        "rbos-1306"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1308",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-acpi-madt-table-parsing",
+      "title": "ACPI table discovery and MADT/RSDT parsing",
+      "goal": "ACPI table discovery and MADT/RSDT parsing",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-madt-table-parsing exits 0"
+      ],
+      "depends_on": [
+        "rbos-1307"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1309",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-apic-ioapic-msi-routing",
+      "title": "LAPIC, IOAPIC and MSI interrupt routing",
+      "goal": "LAPIC, IOAPIC and MSI interrupt routing",
+      "accept": [
+        "ops-core/verify.sh x86-apic-ioapic-msi-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-1308"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1310",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-hpet-pit-clocksource-timer",
+      "title": "HPET/PIT clocksource and oneshot timer subsystem",
+      "goal": "HPET/PIT clocksource and oneshot timer subsystem",
+      "accept": [
+        "ops-core/verify.sh x86-hpet-pit-clocksource-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-1309"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1311",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-syscall-msr-fastpath",
+      "title": "SYSCALL/SYSRET fast-path entry and dispatch table",
+      "goal": "SYSCALL/SYSRET fast-path entry and dispatch table",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-msr-fastpath exits 0"
+      ],
+      "depends_on": [
+        "rbos-1310"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1312",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-serial-16550-early-console",
+      "title": "16550 UART driver and early console",
+      "goal": "16550 UART driver and early console",
+      "accept": [
+        "ops-core/verify.sh x86-serial-16550-early-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-1311"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1313",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-pci-enumeration-config-space",
+      "title": "PCI/PCIe bus enumeration and config space access",
+      "goal": "PCI/PCIe bus enumeration and config space access",
+      "accept": [
+        "ops-core/verify.sh x86-pci-enumeration-config-space exits 0"
+      ],
+      "depends_on": [
+        "rbos-1312"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1314",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-path-resolution-mount-namespace",
+      "title": "VFS path walk, mount namespace and lookup caching",
+      "goal": "VFS path walk, mount namespace and lookup caching",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-path-resolution-mount-namespace exits 0"
+      ],
+      "depends_on": [
+        "rbos-1313"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1315",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-qemu-boot-ci-matrix",
+      "title": "QEMU boot smoke-test matrix and artifact capture",
+      "goal": "QEMU boot smoke-test matrix and artifact capture",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-boot-ci-matrix exits 0"
+      ],
+      "depends_on": [
+        "rbos-1314"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1316",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-kernel-futex-wait-wake-requeue",
+      "title": "Futex wait, wake, and requeue with hash-bucketed wait queues",
+      "goal": "Futex wait, wake, and requeue with hash-bucketed wait queues",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-futex-wait-wake-requeue exits 0"
+      ],
+      "depends_on": [
+        "rbos-1315"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1317",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-kernel-epoll-eventfd-timerfd",
+      "title": "epoll, eventfd, and timerfd event notification",
+      "goal": "epoll, eventfd, and timerfd event notification",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-epoll-eventfd-timerfd exits 0"
+      ],
+      "depends_on": [
+        "rbos-1316"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1318",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-tty-line-discipline-termios",
+      "title": "N_TTY line discipline and termios ioctl support",
+      "goal": "N_TTY line discipline and termios ioctl support",
+      "accept": [
+        "ops-core/verify.sh x86-tty-line-discipline-termios exits 0"
+      ],
+      "depends_on": [
+        "rbos-1317"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1319",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-ps2-keyboard-mouse-controller",
+      "title": "i8042 PS/2 keyboard and mouse controller driver",
+      "goal": "i8042 PS/2 keyboard and mouse controller driver",
+      "accept": [
+        "ops-core/verify.sh x86-ps2-keyboard-mouse-controller exits 0"
+      ],
+      "depends_on": [
+        "rbos-1318"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1320",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-intel-e1000-pci-network-driver",
+      "title": "Intel 82540EM e1000 PCI network driver",
+      "goal": "Intel 82540EM e1000 PCI network driver",
+      "accept": [
+        "ops-core/verify.sh x86-intel-e1000-pci-network-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-1319"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1321",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-unix-domain-socket-stream-dgram",
+      "title": "AF_UNIX stream and datagram sockets with credentials",
+      "goal": "AF_UNIX stream and datagram sockets with credentials",
+      "accept": [
+        "ops-core/verify.sh x86-unix-domain-socket-stream-dgram exits 0"
+      ],
+      "depends_on": [
+        "rbos-1320"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1322",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-vfs-symlink-hardlink-rename",
+      "title": "VFS symbolic links, hard links, and atomic rename",
+      "goal": "VFS symbolic links, hard links, and atomic rename",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-symlink-hardlink-rename exits 0"
+      ],
+      "depends_on": [
+        "rbos-1321"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1323",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-ext2-writable-inode-block-allocation",
+      "title": "Writable ext2 filesystem with inode and block allocation",
+      "goal": "Writable ext2 filesystem with inode and block allocation",
+      "accept": [
+        "ops-core/verify.sh x86-ext2-writable-inode-block-allocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-1322"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1324",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-gdbstub-panic-debug-harness",
+      "title": "QEMU GDB stub, panic capture, and reproducible debug harness",
+      "goal": "QEMU GDB stub, panic capture, and reproducible debug harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-gdbstub-panic-debug-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1323"
       ],
       "status": "pending",
       "timeout_min": 120
