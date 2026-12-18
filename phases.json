@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 1657,
+  "pending": 1687,
   "completed": 29,
   "phases": [
     {
@@ -27076,6 +27076,486 @@
       ],
       "depends_on": [
         "rbos-1685"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1687",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-lockdep-annotation",
+      "title": "Lock Dependency Validator & Splustlock Annotation Checking",
+      "goal": "Lock Dependency Validator & Splustlock Annotation Checking",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-lockdep-annotation exits 0"
+      ],
+      "depends_on": [
+        "rbos-1686"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1688",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-page-owner-tracking",
+      "title": "Page Owner Stack Capture & Allocation Provenance Reporting",
+      "goal": "Page Owner Stack Capture & Allocation Provenance Reporting",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-owner-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-1687"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1689",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-bpf-map-hash",
+      "title": "BPF Hash Map Lookup, Update & Delete Syscalls",
+      "goal": "BPF Hash Map Lookup, Update & Delete Syscalls",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-bpf-map-hash exits 0"
+      ],
+      "depends_on": [
+        "rbos-1688"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1690",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-nvme-admin-queue",
+      "title": "NVMe Controller Admin Queue & Identify Namespace Discovery",
+      "goal": "NVMe Controller Admin Queue & Identify Namespace Discovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-admin-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-1689"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1691",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-vfs-xattr-security-capability",
+      "title": "VFS Security Capability Xattr Support",
+      "goal": "VFS Security Capability Xattr Support",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-xattr-security-capability exits 0"
+      ],
+      "depends_on": [
+        "rbos-1690"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1692",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-coreutils-hexdump-od",
+      "title": "Coreutils hexdump and od Binary Dump Applets",
+      "goal": "Coreutils hexdump and od Binary Dump Applets",
+      "accept": [
+        "ops-core/verify.sh x86-userland-coreutils-hexdump-od exits 0"
+      ],
+      "depends_on": [
+        "rbos-1691"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1693",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-nvme-pcie-root-boot-harness",
+      "title": "QEMU NVMe PCIe Root Boot & Userspace Smoke Harness",
+      "goal": "QEMU NVMe PCIe Root Boot & Userspace Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-nvme-pcie-root-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1692"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1694",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-usb-storage-scsi-bridge",
+      "title": "USB Mass Storage Bulk-Only SCSI Command Bridge",
+      "goal": "USB Mass Storage Bulk-Only SCSI Command Bridge",
+      "accept": [
+        "ops-core/verify.sh x86-driver-usb-storage-scsi-bridge exits 0"
+      ],
+      "depends_on": [
+        "rbos-1693"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1695",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-procfs-pagemap-permission",
+      "title": "procfs Pagemap Permission & PFN Masking Controls",
+      "goal": "procfs Pagemap Permission & PFN Masking Controls",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-procfs-pagemap-permission exits 0"
+      ],
+      "depends_on": [
+        "rbos-1694"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1696",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-util-linux-mount-fstab",
+      "title": "util-linux mount Applet fstab Resolution & Options Parsing",
+      "goal": "util-linux mount Applet fstab Resolution & Options Parsing",
+      "accept": [
+        "ops-core/verify.sh x86-userland-util-linux-mount-fstab exits 0"
+      ],
+      "depends_on": [
+        "rbos-1695"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1697",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-early-console-ringbuffer",
+      "title": "Early Serial Console Ring Buffer and Panic Dump Flush",
+      "goal": "Early Serial Console Ring Buffer and Panic Dump Flush",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-early-console-ringbuffer exits 0"
+      ],
+      "depends_on": [
+        "rbos-1696"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1698",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-page-table-integrity-checker",
+      "title": "Page Table Integrity Checker and Walk Diagnostics",
+      "goal": "Page Table Integrity Checker and Walk Diagnostics",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-integrity-checker exits 0"
+      ],
+      "depends_on": [
+        "rbos-1697"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1699",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-driver-i8042-ps2-controller-bridge",
+      "title": "i8042 PS/2 Controller Bridge with Command Queue and IRQ Routing",
+      "goal": "i8042 PS/2 Controller Bridge with Command Queue and IRQ Routing",
+      "accept": [
+        "ops-core/verify.sh x86-driver-i8042-ps2-controller-bridge exits 0"
+      ],
+      "depends_on": [
+        "rbos-1698"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1700",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-timerfd-signalfd",
+      "title": "timerfd and signalfd Syscall Interface with Poll Integration",
+      "goal": "timerfd and signalfd Syscall Interface with Poll Integration",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-timerfd-signalfd exits 0"
+      ],
+      "depends_on": [
+        "rbos-1699"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1701",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-driver-ahci-sata-dma",
+      "title": "AHCI SATA Controller Driver with Command List and DMA Engine",
+      "goal": "AHCI SATA Controller Driver with Command List and DMA Engine",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ahci-sata-dma exits 0"
+      ],
+      "depends_on": [
+        "rbos-1700"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1702",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-inotify-fanotify-watch-queue",
+      "title": "inotify and fanotify Watch Queues with VFS Event Hooks",
+      "goal": "inotify and fanotify Watch Queues with VFS Event Hooks",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-inotify-fanotify-watch-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-1701"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1703",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-vfs-ext4-journal-recovery",
+      "title": "Ext4 JBD2 Journal Replay and Crash Recovery",
+      "goal": "Ext4 JBD2 Journal Replay and Crash Recovery",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext4-journal-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-1702"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1704",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-squashfs-readonly",
+      "title": "SquashFS Read-Only Filesystem with Compression and Metadata Parsing",
+      "goal": "SquashFS Read-Only Filesystem with Compression and Metadata Parsing",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-squashfs-readonly exits 0"
+      ],
+      "depends_on": [
+        "rbos-1703"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1705",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-coreutils-diff-patch",
+      "title": "Userland diff and patch Utilities with Unified Format Support",
+      "goal": "Userland diff and patch Utilities with Unified Format Support",
+      "accept": [
+        "ops-core/verify.sh x86-userland-coreutils-diff-patch exits 0"
+      ],
+      "depends_on": [
+        "rbos-1704"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1706",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-ahci-sata-rootfs-harness",
+      "title": "QEMU AHCI SATA Rootfs Boot and I/O Persistence Harness",
+      "goal": "QEMU AHCI SATA Rootfs Boot and I/O Persistence Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-ahci-sata-rootfs-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1705"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1707",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-workqueue-worker-pool",
+      "title": "Kernel deferred workqueue worker pool",
+      "goal": "Kernel deferred workqueue worker pool",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-workqueue-worker-pool exits 0"
+      ],
+      "depends_on": [
+        "rbos-1706"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1708",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-percpu-allocator",
+      "title": "Per-CPU static and dynamic allocation",
+      "goal": "Per-CPU static and dynamic allocation",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-percpu-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-1707"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1709",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-pci-msi-msix-interrupts",
+      "title": "PCI MSI and MSI-X interrupt routing",
+      "goal": "PCI MSI and MSI-X interrupt routing",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-msi-msix-interrupts exits 0"
+      ],
+      "depends_on": [
+        "rbos-1708"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1710",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-e1000-nic",
+      "title": "Intel e1000 Ethernet NIC driver",
+      "goal": "Intel e1000 Ethernet NIC driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-e1000-nic exits 0"
+      ],
+      "depends_on": [
+        "rbos-1709"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1711",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-uhci-usb-host",
+      "title": "UHCI USB host controller driver",
+      "goal": "UHCI USB host controller driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-uhci-usb-host exits 0"
+      ],
+      "depends_on": [
+        "rbos-1710"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1712",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-ext4-extent-readwrite",
+      "title": "ext4 extent tree read/write path",
+      "goal": "ext4 extent tree read/write path",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext4-extent-readwrite exits 0"
+      ],
+      "depends_on": [
+        "rbos-1711"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1713",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-devtmpfs",
+      "title": "devtmpfs device node filesystem",
+      "goal": "devtmpfs device node filesystem",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-devtmpfs exits 0"
+      ],
+      "depends_on": [
+        "rbos-1712"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1714",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-fuse-user-fs-bridge",
+      "title": "FUSE userspace filesystem bridge",
+      "goal": "FUSE userspace filesystem bridge",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fuse-user-fs-bridge exits 0"
+      ],
+      "depends_on": [
+        "rbos-1713"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1715",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-dash-shell",
+      "title": "Minimal POSIX dash-compatible shell",
+      "goal": "Minimal POSIX dash-compatible shell",
+      "accept": [
+        "ops-core/verify.sh x86-userland-dash-shell exits 0"
+      ],
+      "depends_on": [
+        "rbos-1714"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1716",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-e1000-net-boot-harness",
+      "title": "QEMU e1000 network boot harness",
+      "goal": "QEMU e1000 network boot harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-e1000-net-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1715"
       ],
       "status": "pending",
       "timeout_min": 120
