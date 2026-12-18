@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 1542,
+  "pending": 1571,
   "completed": 29,
   "phases": [
     {
@@ -25236,6 +25236,470 @@
       ],
       "depends_on": [
         "rbos-1570"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1572",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-spinlock-irq-locking",
+      "title": "IRQ-safe spinlocks and per-CPU critical sections",
+      "goal": "IRQ-safe spinlocks and per-CPU critical sections",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-spinlock-irq-locking exits 0"
+      ],
+      "depends_on": [
+        "rbos-1571"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1573",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-driver-pci-bus-enumeration",
+      "title": "PCI bus enumeration, BAR sizing and config-space access",
+      "goal": "PCI bus enumeration, BAR sizing and config-space access",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-bus-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-1572"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1574",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-driver-ps2-keyboard-input",
+      "title": "i8042 PS/2 controller and keyboard scancode driver",
+      "goal": "i8042 PS/2 controller and keyboard scancode driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ps2-keyboard-input exits 0"
+      ],
+      "depends_on": [
+        "rbos-1573"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1575",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-kernel-elf-execve-loader",
+      "title": "ELF64 loader and execve syscall with argv/envp stack",
+      "goal": "ELF64 loader and execve syscall with argv/envp stack",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-elf-execve-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-1574"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1576",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-block-buffer-cache",
+      "title": "Block device layer and LRU buffer cache",
+      "goal": "Block device layer and LRU buffer cache",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-block-buffer-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-1575"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1577",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-ext2-readonly-mount",
+      "title": "Read-only ext2 filesystem driver over the buffer cache",
+      "goal": "Read-only ext2 filesystem driver over the buffer cache",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext2-readonly-mount exits 0"
+      ],
+      "depends_on": [
+        "rbos-1576"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1578",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-mount-namespace-chroot",
+      "title": "Mount table, path resolution roots and chroot",
+      "goal": "Mount table, path resolution roots and chroot",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-mount-namespace-chroot exits 0"
+      ],
+      "depends_on": [
+        "rbos-1577"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1579",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-shell-command-loop",
+      "title": "Userland shell with line editing and command dispatch",
+      "goal": "Userland shell with line editing and command dispatch",
+      "accept": [
+        "ops-core/verify.sh x86-userland-shell-command-loop exits 0"
+      ],
+      "depends_on": [
+        "rbos-1578"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1580",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-ext2-shell-smoke-harness",
+      "title": "QEMU end-to-end harness for ext2 rootfs and shell",
+      "goal": "QEMU end-to-end harness for ext2 rootfs and shell",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-ext2-shell-smoke-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1579"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1581",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-percpu-gdt-tss-ist",
+      "title": "Per-CPU GDT, TSS, Kernel Stacks and IST Exception Stacks",
+      "goal": "Per-CPU GDT, TSS, Kernel Stacks and IST Exception Stacks",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-percpu-gdt-tss-ist exits 0"
+      ],
+      "depends_on": [
+        "rbos-1580"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1582",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-xsave-fpu-context",
+      "title": "XSAVE/XRSTOR FPU and SIMD Context Switching",
+      "goal": "XSAVE/XRSTOR FPU and SIMD Context Switching",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-xsave-fpu-context exits 0"
+      ],
+      "depends_on": [
+        "rbos-1581"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1583",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-driver-acpi-madt-cpu-topology",
+      "title": "ACPI MADT CPU, APIC ID and NUMA Topology Discovery",
+      "goal": "ACPI MADT CPU, APIC ID and NUMA Topology Discovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-acpi-madt-cpu-topology exits 0"
+      ],
+      "depends_on": [
+        "rbos-1582"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1584",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-hpet-highres-timer",
+      "title": "HPET High-Resolution Clockevent and Clocksource Driver",
+      "goal": "HPET High-Resolution Clockevent and Clocksource Driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-hpet-highres-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-1583"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1585",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-devfs-device-nodes",
+      "title": "devfs Device Node Registry with char/block Dispatch and Permissions",
+      "goal": "devfs Device Node Registry with char/block Dispatch and Permissions",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-devfs-device-nodes exits 0"
+      ],
+      "depends_on": [
+        "rbos-1584"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1586",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-sysfs-kobject-tree",
+      "title": "sysfs Attribute Tree and kobject Lifecycle",
+      "goal": "sysfs Attribute Tree and kobject Lifecycle",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-sysfs-kobject-tree exits 0"
+      ],
+      "depends_on": [
+        "rbos-1585"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1587",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-dcache-shrinker-reclaim",
+      "title": "Dentry and Inode Shrinker with LRU Reclaim Under Memory Pressure",
+      "goal": "Dentry and Inode Shrinker with LRU Reclaim Under Memory Pressure",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-dcache-shrinker-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-1586"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1588",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-mount-util",
+      "title": "mount Utility with fstab Parsing, Source Resolution and Remount Options",
+      "goal": "mount Utility with fstab Parsing, Source Resolution and Remount Options",
+      "accept": [
+        "ops-core/verify.sh x86-userland-mount-util exits 0"
+      ],
+      "depends_on": [
+        "rbos-1587"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1589",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-procps-process-viewer",
+      "title": "procps-style Process Viewer Reading /proc State",
+      "goal": "procps-style Process Viewer Reading /proc State",
+      "accept": [
+        "ops-core/verify.sh x86-userland-procps-process-viewer exits 0"
+      ],
+      "depends_on": [
+        "rbos-1588"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1590",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-devfs-sysfs-mount-harness",
+      "title": "QEMU Harness for devfs, sysfs and mount Workflow",
+      "goal": "QEMU Harness for devfs, sysfs and mount Workflow",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-devfs-sysfs-mount-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1589"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1591",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-syscall-entry-msr-dispatch",
+      "title": "SYSCALL/SYSRET MSR entry and syscall dispatch",
+      "goal": "SYSCALL/SYSRET MSR entry and syscall dispatch",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-syscall-entry-msr-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-1590"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1592",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-preemptive-runqueue-scheduler",
+      "title": "Preemptive round-robin runqueue scheduler",
+      "goal": "Preemptive round-robin runqueue scheduler",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-preemptive-runqueue-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-1591"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1593",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-ioapic-msi-routing",
+      "title": "IOAPIC and PCI MSI interrupt routing",
+      "goal": "IOAPIC and PCI MSI interrupt routing",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ioapic-msi-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-1592"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1594",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-rtc-cmos-wallclock",
+      "title": "CMOS RTC wall-clock timekeeping",
+      "goal": "CMOS RTC wall-clock timekeeping",
+      "accept": [
+        "ops-core/verify.sh x86-driver-rtc-cmos-wallclock exits 0"
+      ],
+      "depends_on": [
+        "rbos-1593"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1595",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-ramfs-inode-dentry",
+      "title": "In-memory ramfs inode and dentry layer",
+      "goal": "In-memory ramfs inode and dentry layer",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ramfs-inode-dentry exits 0"
+      ],
+      "depends_on": [
+        "rbos-1594"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1596",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-pathname-walk-symlink",
+      "title": "Pathname resolution with symlinks and mount crossing",
+      "goal": "Pathname resolution with symlinks and mount crossing",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-pathname-walk-symlink exits 0"
+      ],
+      "depends_on": [
+        "rbos-1595"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1597",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-libc-crt0-syscalls",
+      "title": "Minimal libc, crt0, and syscall wrappers",
+      "goal": "Minimal libc, crt0, and syscall wrappers",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-crt0-syscalls exits 0"
+      ],
+      "depends_on": [
+        "rbos-1596"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1598",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-pid1-init-reaper",
+      "title": "PID 1 init process and orphan reaper",
+      "goal": "PID 1 init process and orphan reaper",
+      "accept": [
+        "ops-core/verify.sh x86-userland-pid1-init-reaper exits 0"
+      ],
+      "depends_on": [
+        "rbos-1597"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1599",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-qemu-syscall-init-smoke-harness",
+      "title": "QEMU syscall and init smoke harness",
+      "goal": "QEMU syscall and init smoke harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-syscall-init-smoke-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1598"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1600",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-preemption-scheduler-harness",
+      "title": "QEMU preemption and scheduler stress harness",
+      "goal": "QEMU preemption and scheduler stress harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-preemption-scheduler-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1599"
       ],
       "status": "pending",
       "timeout_min": 120
