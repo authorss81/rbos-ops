@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 1106,
+  "pending": 1135,
   "completed": 29,
   "phases": [
     {
@@ -18260,6 +18260,470 @@
       ],
       "depends_on": [
         "rbos-1134"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1136",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-fiemap-extent-ioctl",
+      "title": "FIEMAP extent ioctl for logical-to-physical extent mapping",
+      "goal": "FIEMAP extent ioctl for logical-to-physical extent mapping",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fiemap-extent-ioctl exits 0"
+      ],
+      "depends_on": [
+        "rbos-1135"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1137",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-quota-project-id",
+      "title": "Project quota IDs, quota transfer and soft/hard limit enforcement",
+      "goal": "Project quota IDs, quota transfer and soft/hard limit enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-quota-project-id exits 0"
+      ],
+      "depends_on": [
+        "rbos-1136"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1138",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-fs-verity-merkle",
+      "title": "fs-verity Merkle tree verification and enable ioctl",
+      "goal": "fs-verity Merkle tree verification and enable ioctl",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fs-verity-merkle exits 0"
+      ],
+      "depends_on": [
+        "rbos-1137"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1139",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-fscrypt-data-encryption",
+      "title": "fscrypt per-file key policies and inline data encryption",
+      "goal": "fscrypt per-file key policies and inline data encryption",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fscrypt-data-encryption exits 0"
+      ],
+      "depends_on": [
+        "rbos-1138"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1140",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-landlock-sandbox",
+      "title": "Landlock unprivileged access-control rulesets",
+      "goal": "Landlock unprivileged access-control rulesets",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-landlock-sandbox exits 0"
+      ],
+      "depends_on": [
+        "rbos-1139"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1141",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-bpf-verifier",
+      "title": "eBPF verifier and socket filter program loader",
+      "goal": "eBPF verifier and socket filter program loader",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-bpf-verifier exits 0"
+      ],
+      "depends_on": [
+        "rbos-1140"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1142",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-debugfs-kprobe",
+      "title": "debugfs tracing files and kprobe event registration",
+      "goal": "debugfs tracing files and kprobe event registration",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-debugfs-kprobe exits 0"
+      ],
+      "depends_on": [
+        "rbos-1141"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1143",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-systemd-service-manager",
+      "title": "Userland service manager with unit dependencies and restart policy",
+      "goal": "Userland service manager with unit dependencies and restart policy",
+      "accept": [
+        "ops-core/verify.sh x86-userland-systemd-service-manager exits 0"
+      ],
+      "depends_on": [
+        "rbos-1142"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1144",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-swtpm-tpm2-measurement",
+      "title": "QEMU swtpm TPM2 measurement and sealing harness",
+      "goal": "QEMU swtpm TPM2 measurement and sealing harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-swtpm-tpm2-measurement exits 0"
+      ],
+      "depends_on": [
+        "rbos-1143"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1145",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-dirty-pfn-bitmap-tracking",
+      "title": "x86 VMM: Dirty PFN Bitmap Tracking & Write-Protect Fault Accounting",
+      "goal": "x86 VMM: Dirty PFN Bitmap Tracking & Write-Protect Fault Accounting",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-dirty-pfn-bitmap-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-1144"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1146",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-cpu-hotplug-offline-online",
+      "title": "x86 Kernel: CPU Hotplug Offline/Online State Machine & IRQ Migration",
+      "goal": "x86 Kernel: CPU Hotplug Offline/Online State Machine & IRQ Migration",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-cpu-hotplug-offline-online exits 0"
+      ],
+      "depends_on": [
+        "rbos-1145"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1147",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-kernel-pstore-ramoops-panic-log",
+      "title": "x86 Kernel: Persistent pstore/Ramoops Panic Logging & Recovery Export",
+      "goal": "x86 Kernel: Persistent pstore/Ramoops Panic Logging & Recovery Export",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-pstore-ramoops-panic-log exits 0"
+      ],
+      "depends_on": [
+        "rbos-1146"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1148",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-virtio-console-multiport",
+      "title": "Virtio Console: Multiport Device & /dev/vportN Discovery",
+      "goal": "Virtio Console: Multiport Device & /dev/vportN Discovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-console-multiport exits 0"
+      ],
+      "depends_on": [
+        "rbos-1147"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1149",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-crypto-session",
+      "title": "Virtio Crypto: Control/Data Queues & Session Lifecycle",
+      "goal": "Virtio Crypto: Control/Data Queues & Session Lifecycle",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-crypto-session exits 0"
+      ],
+      "depends_on": [
+        "rbos-1148"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1150",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-ofd-posix-file-locks",
+      "title": "VFS: Open File Description POSIX File Locks (F_OFD_*)",
+      "goal": "VFS: Open File Description POSIX File Locks (F_OFD_*)",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ofd-posix-file-locks exits 0"
+      ],
+      "depends_on": [
+        "rbos-1149"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1151",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-direct-io-dio-alignment",
+      "title": "VFS: O_DIRECT Unbuffered I/O with Alignment & Coherency",
+      "goal": "VFS: O_DIRECT Unbuffered I/O with Alignment & Coherency",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-direct-io-dio-alignment exits 0"
+      ],
+      "depends_on": [
+        "rbos-1150"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1152",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-nfsv3-rpc-client",
+      "title": "VFS: NFSv3/RPC Client over UDP/TCP with Mount & File Operations",
+      "goal": "VFS: NFSv3/RPC Client over UDP/TCP with Mount & File Operations",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-nfsv3-rpc-client exits 0"
+      ],
+      "depends_on": [
+        "rbos-1151"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1153",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-http-static-server",
+      "title": "Userland: Static HTTP/1.1 Server with Range & MIME Support",
+      "goal": "Userland: Static HTTP/1.1 Server with Range & MIME Support",
+      "accept": [
+        "ops-core/verify.sh x86-userland-http-static-server exits 0"
+      ],
+      "depends_on": [
+        "rbos-1152"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1154",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-kexec-pstore-crash-harness",
+      "title": "QEMU Harness: Kexec Crashkernel Load, Panic Reboot & Pstore Validation",
+      "goal": "QEMU Harness: Kexec Crashkernel Load, Panic Reboot & Pstore Validation",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-kexec-pstore-crash-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1153"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1155",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-kcsan-data-race-detector",
+      "title": "Kernel Concurrency Sanitizer: Watchpoint Sampling and Data-Race Reports",
+      "goal": "Kernel Concurrency Sanitizer: Watchpoint Sampling and Data-Race Reports",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-kcsan-data-race-detector exits 0"
+      ],
+      "depends_on": [
+        "rbos-1154"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1156",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-userfaultfd-write-protect",
+      "title": "userfaultfd Write-Protect Mode for Dirty Tracking and Snapshots",
+      "goal": "userfaultfd Write-Protect Mode for Dirty Tracking and Snapshots",
+      "accept": [
+        "ops-core/verify.sh x86-mm-userfaultfd-write-protect exits 0"
+      ],
+      "depends_on": [
+        "rbos-1155"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1157",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-cgroup-pids-io-controller",
+      "title": "cgroup v2 PID and IO Bandwidth Controllers",
+      "goal": "cgroup v2 PID and IO Bandwidth Controllers",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-cgroup-pids-io-controller exits 0"
+      ],
+      "depends_on": [
+        "rbos-1156"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1158",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-vfio-pci-passthrough",
+      "title": "VFIO PCI Passthrough with IOMMU DMA Isolation",
+      "goal": "VFIO PCI Passthrough with IOMMU DMA Isolation",
+      "accept": [
+        "ops-core/verify.sh x86-driver-vfio-pci-passthrough exits 0"
+      ],
+      "depends_on": [
+        "rbos-1157"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1159",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-vhost-net-backend",
+      "title": "vhost-net Backend with Pinned Memory Tables and Eventfd Kick/Call",
+      "goal": "vhost-net Backend with Pinned Memory Tables and Eventfd Kick/Call",
+      "accept": [
+        "ops-core/verify.sh x86-driver-vhost-net-backend exits 0"
+      ],
+      "depends_on": [
+        "rbos-1158"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1160",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-xhci-isochronous-transfers",
+      "title": "xHCI Isochronous Endpoint Scheduling and USB Audio Streaming",
+      "goal": "xHCI Isochronous Endpoint Scheduling and USB Audio Streaming",
+      "accept": [
+        "ops-core/verify.sh x86-driver-xhci-isochronous-transfers exits 0"
+      ],
+      "depends_on": [
+        "rbos-1159"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1161",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-swapfile-activation",
+      "title": "Block-Backed Swapfile Activation and Extent-Backed Page-Out",
+      "goal": "Block-Backed Swapfile Activation and Extent-Backed Page-Out",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-swapfile-activation exits 0"
+      ],
+      "depends_on": [
+        "rbos-1160"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1162",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-erofs-readonly-filesystem",
+      "title": "EROFS Read-Only Filesystem with Compressed Extents and Xattrs",
+      "goal": "EROFS Read-Only Filesystem with Compressed Extents and Xattrs",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-erofs-readonly-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-1161"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1163",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-oci-container-runtime",
+      "title": "OCI Container Runtime with Namespaces, Cgroups, and Pivot Root",
+      "goal": "OCI Container Runtime with Namespaces, Cgroups, and Pivot Root",
+      "accept": [
+        "ops-core/verify.sh x86-userland-oci-container-runtime exits 0"
+      ],
+      "depends_on": [
+        "rbos-1162"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1164",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-virtio-iommu-passthrough-harness",
+      "title": "QEMU virtio-iommu Harness for DMA Remapping and Passthrough Tests",
+      "goal": "QEMU virtio-iommu Harness for DMA Remapping and Passthrough Tests",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-virtio-iommu-passthrough-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1163"
       ],
       "status": "pending",
       "timeout_min": 120
