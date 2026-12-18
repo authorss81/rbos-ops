@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 2048,
+  "pending": 2077,
   "completed": 29,
   "phases": [
     {
@@ -33332,6 +33332,470 @@
       ],
       "depends_on": [
         "rbos-2076"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2078",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-uaccess-extable-fixup",
+      "title": "User-access exception table and fault fixup",
+      "goal": "User-access exception table and fault fixup",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-uaccess-extable-fixup exits 0"
+      ],
+      "depends_on": [
+        "rbos-2077"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2079",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-mempolicy-numa-mbind",
+      "title": "NUMA memory policy and mbind/set_mempolicy enforcement",
+      "goal": "NUMA memory policy and mbind/set_mempolicy enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-mm-mempolicy-numa-mbind exits 0"
+      ],
+      "depends_on": [
+        "rbos-2078"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2080",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-delayacct-taskstats",
+      "title": "Per-task delay accounting and taskstats netlink export",
+      "goal": "Per-task delay accounting and taskstats netlink export",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-delayacct-taskstats exits 0"
+      ],
+      "depends_on": [
+        "rbos-2079"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2081",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-rtc-cmos-alarm-wakealarm",
+      "title": "CMOS RTC alarm and wakealarm interface",
+      "goal": "CMOS RTC alarm and wakealarm interface",
+      "accept": [
+        "ops-core/verify.sh x86-driver-rtc-cmos-alarm-wakealarm exits 0"
+      ],
+      "depends_on": [
+        "rbos-2080"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2082",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-net-tcp-sack-selective-retransmit",
+      "title": "TCP SACK option parsing and selective retransmission",
+      "goal": "TCP SACK option parsing and selective retransmission",
+      "accept": [
+        "ops-core/verify.sh x86-net-tcp-sack-selective-retransmit exits 0"
+      ],
+      "depends_on": [
+        "rbos-2081"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2083",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-bcachefs-readonly-filesystem",
+      "title": "bcachefs read-only filesystem driver",
+      "goal": "bcachefs read-only filesystem driver",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-bcachefs-readonly-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-2082"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2084",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-posix-acl-default-inheritance",
+      "title": "POSIX ACL default inheritance and access evaluation",
+      "goal": "POSIX ACL default inheritance and access evaluation",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-posix-acl-default-inheritance exits 0"
+      ],
+      "depends_on": [
+        "rbos-2083"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2085",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-dmesg-klogctl-tool",
+      "title": "dmesg utility with klogctl log access and follow mode",
+      "goal": "dmesg utility with klogctl log access and follow mode",
+      "accept": [
+        "ops-core/verify.sh x86-userland-dmesg-klogctl-tool exits 0"
+      ],
+      "depends_on": [
+        "rbos-2084"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2086",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-tcp-sack-loss-recovery-harness",
+      "title": "QEMU TCP SACK loss and reordering recovery harness",
+      "goal": "QEMU TCP SACK loss and reordering recovery harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-tcp-sack-loss-recovery-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2085"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2087",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-espfix-16bit-return",
+      "title": "x86 Kernel: 16-bit ESPFIX Stack Return Frames",
+      "goal": "x86 Kernel: 16-bit ESPFIX Stack Return Frames",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-espfix-16bit-return exits 0"
+      ],
+      "depends_on": [
+        "rbos-2086"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2088",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-vm86-monitor-trap",
+      "title": "x86 Kernel: VM86 Monitor Trap and I/O Bitmap Emulation",
+      "goal": "x86 Kernel: VM86 Monitor Trap and I/O Bitmap Emulation",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-vm86-monitor-trap exits 0"
+      ],
+      "depends_on": [
+        "rbos-2087"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2089",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-kernel-signalfd-sigwaitinfo-queue",
+      "title": "x86 Kernel: Signalfd Dequeue and SIGWAITINFO Queueing",
+      "goal": "x86 Kernel: Signalfd Dequeue and SIGWAITINFO Queueing",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-signalfd-sigwaitinfo-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-2088"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2090",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-acpi-ec-sci-gpe-event",
+      "title": "x86 Driver: ACPI Embedded Controller SCI GPE Event Handling",
+      "goal": "x86 Driver: ACPI Embedded Controller SCI GPE Event Handling",
+      "accept": [
+        "ops-core/verify.sh x86-driver-acpi-ec-sci-gpe-event exits 0"
+      ],
+      "depends_on": [
+        "rbos-2089"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2091",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-snd-jack-control",
+      "title": "x86 Driver: Virtio Sound Jack and Headphone Control",
+      "goal": "x86 Driver: Virtio Sound Jack and Headphone Control",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-snd-jack-control exits 0"
+      ],
+      "depends_on": [
+        "rbos-2090"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2092",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-fsopen-fsmount-move-mount",
+      "title": "x86 VFS: fsopen, fsmount, and Move-Mount API",
+      "goal": "x86 VFS: fsopen, fsmount, and Move-Mount API",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fsopen-fsmount-move-mount exits 0"
+      ],
+      "depends_on": [
+        "rbos-2091"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2093",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-listmount-statmount-mount-id",
+      "title": "x86 VFS: Listmount and Statmount Mount-ID Queries",
+      "goal": "x86 VFS: Listmount and Statmount Mount-ID Queries",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-listmount-statmount-mount-id exits 0"
+      ],
+      "depends_on": [
+        "rbos-2092"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2094",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-vfs-ficlone-range-dedupe-ioctl",
+      "title": "x86 VFS: FICLONERANGE and FIDEDUPERANGE File Range Sharing",
+      "goal": "x86 VFS: FICLONERANGE and FIDEDUPERANGE File Range Sharing",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ficlone-range-dedupe-ioctl exits 0"
+      ],
+      "depends_on": [
+        "rbos-2093"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2095",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-ipcrm-posix-shm-remove",
+      "title": "Userland: ipcrm Tool for POSIX Shared Memory Removal",
+      "goal": "Userland: ipcrm Tool for POSIX Shared Memory Removal",
+      "accept": [
+        "ops-core/verify.sh x86-userland-ipcrm-posix-shm-remove exits 0"
+      ],
+      "depends_on": [
+        "rbos-2094"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2096",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-mount-api-listmount-harness",
+      "title": "QEMU Harness: Mount API and Listmount Integration Boot",
+      "goal": "QEMU Harness: Mount API and Listmount Integration Boot",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-mount-api-listmount-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2095"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2097",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-pidfd-waitid-exit-status",
+      "title": "waitid(P_PIDFD) exit-status and reap semantics",
+      "goal": "waitid(P_PIDFD) exit-status and reap semantics",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-pidfd-waitid-exit-status exits 0"
+      ],
+      "depends_on": [
+        "rbos-2096"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2098",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-shmem-swapin-readahead",
+      "title": "Shmem clustered swap-in readahead",
+      "goal": "Shmem clustered swap-in readahead",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-shmem-swapin-readahead exits 0"
+      ],
+      "depends_on": [
+        "rbos-2097"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2099",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-bpf-ringbuf-mmap",
+      "title": "BPF ring buffer map with mmap and poll",
+      "goal": "BPF ring buffer map with mmap and poll",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-bpf-ringbuf-mmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-2098"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2100",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-fs-setattr-truncate",
+      "title": "Virtio-fs setattr, truncate, and stale-cache invalidation",
+      "goal": "Virtio-fs setattr, truncate, and stale-cache invalidation",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-fs-setattr-truncate exits 0"
+      ],
+      "depends_on": [
+        "rbos-2099"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2101",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-pmem-flush-fsync",
+      "title": "Virtio-pmem flush command and fsync durability",
+      "goal": "Virtio-pmem flush command and fsync durability",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-pmem-flush-fsync exits 0"
+      ],
+      "depends_on": [
+        "rbos-2100"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2102",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-openat2-resolve-beneath-noxdev",
+      "title": "openat2 RESOLVE_BENEATH and RESOLVE_NO_XDEV enforcement",
+      "goal": "openat2 RESOLVE_BENEATH and RESOLVE_NO_XDEV enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-openat2-resolve-beneath-noxdev exits 0"
+      ],
+      "depends_on": [
+        "rbos-2101"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2103",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-fcntl-file-lease-break-notify",
+      "title": "fcntl file leases with SIGIO break notification",
+      "goal": "fcntl file leases with SIGIO break notification",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fcntl-file-lease-break-notify exits 0"
+      ],
+      "depends_on": [
+        "rbos-2102"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2104",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-capsh-capset-launcher",
+      "title": "capsh-compatible capability launcher",
+      "goal": "capsh-compatible capability launcher",
+      "accept": [
+        "ops-core/verify.sh x86-userland-capsh-capset-launcher exits 0"
+      ],
+      "depends_on": [
+        "rbos-2103"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2105",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-pidfd-waitid-monitor",
+      "title": "pidfd exit-status monitor utility",
+      "goal": "pidfd exit-status monitor utility",
+      "accept": [
+        "ops-core/verify.sh x86-userland-pidfd-waitid-monitor exits 0"
+      ],
+      "depends_on": [
+        "rbos-2104"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2106",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-virtiofs-setattr-lease-harness",
+      "title": "QEMU virtio-fs setattr and lease-break harness",
+      "goal": "QEMU virtio-fs setattr and lease-break harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-virtiofs-setattr-lease-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2105"
       ],
       "status": "pending",
       "timeout_min": 120
