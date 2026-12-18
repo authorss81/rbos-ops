@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 2187,
+  "pending": 2214,
   "completed": 29,
   "phases": [
     {
@@ -35556,6 +35556,438 @@
       ],
       "depends_on": [
         "rbos-2215"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2217",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-cpu-feature-probe",
+      "title": "Per-CPU CPUID and XCR0 feature discovery",
+      "goal": "Per-CPU CPUID and XCR0 feature discovery",
+      "accept": [
+        "ops-core/verify.sh x86-cpu-feature-probe exits 0"
+      ],
+      "depends_on": [
+        "rbos-2216"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2218",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-double-fault-ist",
+      "title": "Dedicated IST stacks for fatal exceptions",
+      "goal": "Dedicated IST stacks for fatal exceptions",
+      "accept": [
+        "ops-core/verify.sh x86-double-fault-ist exits 0"
+      ],
+      "depends_on": [
+        "rbos-2217"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2219",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-page-table-cow-fork",
+      "title": "Copy-on-write anonymous pages across fork",
+      "goal": "Copy-on-write anonymous pages across fork",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-table-cow-fork exits 0"
+      ],
+      "depends_on": [
+        "rbos-2218"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2220",
+      "tier": 1,
+      "layer": 3,
+      "component": "pci-msix-vector-allocator",
+      "title": "PCIe MSI-X vector allocation and affinity",
+      "goal": "PCIe MSI-X vector allocation and affinity",
+      "accept": [
+        "ops-core/verify.sh pci-msix-vector-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-2219"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2221",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-dentry-inode-cache-reclaim",
+      "title": "Reclaimable dentry and inode caches",
+      "goal": "Reclaimable dentry and inode caches",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-inode-cache-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-2220"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2222",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-elf-dynamic-loader",
+      "title": "ELF64 static and dynamic program loading",
+      "goal": "ELF64 static and dynamic program loading",
+      "accept": [
+        "ops-core/verify.sh userland-elf-dynamic-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-2221"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2223",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-posix-signal-frame",
+      "title": "POSIX signal delivery and sigreturn",
+      "goal": "POSIX signal delivery and sigreturn",
+      "accept": [
+        "ops-core/verify.sh userland-posix-signal-frame exits 0"
+      ],
+      "depends_on": [
+        "rbos-2222"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2224",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-9p-host-share",
+      "title": "Virtio-9p host share mounted through VFS",
+      "goal": "Virtio-9p host share mounted through VFS",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-9p-host-share exits 0"
+      ],
+      "depends_on": [
+        "rbos-2223"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2225",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-idt-tss-privilege-gate",
+      "title": "Tier 2: IDT Gate Descriptors, IST Stacks & TSS Privilege Transition",
+      "goal": "Tier 2: IDT Gate Descriptors, IST Stacks & TSS Privilege Transition",
+      "accept": [
+        "ops-core/verify.sh x86-idt-tss-privilege-gate exits 0"
+      ],
+      "depends_on": [
+        "rbos-2224"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2226",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-pic-ioapic-vector-routing",
+      "title": "Tier 2: 8259 PIC Remap, IOAPIC Redirection Table & LAPIC EOI Path",
+      "goal": "Tier 2: 8259 PIC Remap, IOAPIC Redirection Table & LAPIC EOI Path",
+      "accept": [
+        "ops-core/verify.sh x86-pic-ioapic-vector-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-2225"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2227",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-msr-syscall-fastpath",
+      "title": "Tier 2: SYSCALL/SYSRET MSR Fastpath & Per-CPU Kernel Entry Stack",
+      "goal": "Tier 2: SYSCALL/SYSRET MSR Fastpath & Per-CPU Kernel Entry Stack",
+      "accept": [
+        "ops-core/verify.sh x86-msr-syscall-fastpath exits 0"
+      ],
+      "depends_on": [
+        "rbos-2226"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2228",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-smp-ap-bringup",
+      "title": "Tier 2: SMP Application Processor Boot, INIT-SIPI Trampoline & Per-CPU Data",
+      "goal": "Tier 2: SMP Application Processor Boot, INIT-SIPI Trampoline & Per-CPU Data",
+      "accept": [
+        "ops-core/verify.sh x86-smp-ap-bringup exits 0"
+      ],
+      "depends_on": [
+        "rbos-2227"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2229",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-inode-ops-dispatch",
+      "title": "Tier 2 VFS: Superblock/Inode/Dentry Objects & File Operations Dispatch Table",
+      "goal": "Tier 2 VFS: Superblock/Inode/Dentry Objects & File Operations Dispatch Table",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-ops-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-2228"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2230",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-mount-namespace-pivot",
+      "title": "Tier 2 VFS: Mount Table, Bind Mounts & Pivot_Root Namespace Switch",
+      "goal": "Tier 2 VFS: Mount Table, Bind Mounts & Pivot_Root Namespace Switch",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-namespace-pivot exits 0"
+      ],
+      "depends_on": [
+        "rbos-2229"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2231",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-dcache-negative-lookup",
+      "title": "Tier 2 VFS: Dcache Hash Lookup, Negative Dentries & RCU Path Walk",
+      "goal": "Tier 2 VFS: Dcache Hash Lookup, Negative Dentries & RCU Path Walk",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-negative-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-2230"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2232",
+      "tier": 2,
+      "layer": 5,
+      "component": "virtio-net-rx-tx-rings",
+      "title": "Tier 2 Driver: virtio-net Split Virtqueues, RX/TX Rings & NAPI Polling",
+      "goal": "Tier 2 Driver: virtio-net Split Virtqueues, RX/TX Rings & NAPI Polling",
+      "accept": [
+        "ops-core/verify.sh virtio-net-rx-tx-rings exits 0"
+      ],
+      "depends_on": [
+        "rbos-2231"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2233",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-initramfs-boot-selftest",
+      "title": "Tier 2 QEMU: initramfs Unpack, Early Userland Exec & Boot Self-Test Harness",
+      "goal": "Tier 2 QEMU: initramfs Unpack, Early Userland Exec & Boot Self-Test Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-initramfs-boot-selftest exits 0"
+      ],
+      "depends_on": [
+        "rbos-2232"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2234",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-rt-sigqueue-queue",
+      "title": "POSIX realtime signal queue and siginfo delivery",
+      "goal": "POSIX realtime signal queue and siginfo delivery",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-rt-sigqueue-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-2233"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2235",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-posix-mq-open-send",
+      "title": "POSIX message queues with priorities and mqueuefs",
+      "goal": "POSIX message queues with priorities and mqueuefs",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-posix-mq-open-send exits 0"
+      ],
+      "depends_on": [
+        "rbos-2234"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2236",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-mremap-grow-shrink",
+      "title": "mremap grow, shrink, move and MREMAP_FIXED support",
+      "goal": "mremap grow, shrink, move and MREMAP_FIXED support",
+      "accept": [
+        "ops-core/verify.sh x86-mm-mremap-grow-shrink exits 0"
+      ],
+      "depends_on": [
+        "rbos-2235"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2237",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-virtio-balloon-pages",
+      "title": "VirtIO balloon inflate, deflate and memory stats",
+      "goal": "VirtIO balloon inflate, deflate and memory stats",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-balloon-pages exits 0"
+      ],
+      "depends_on": [
+        "rbos-2236"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2238",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-pci-msix-mask-unmask",
+      "title": "PCI MSI-X table masking and vector teardown",
+      "goal": "PCI MSI-X table masking and vector teardown",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-msix-mask-unmask exits 0"
+      ],
+      "depends_on": [
+        "rbos-2237"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2239",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-ofd-lock-conflict",
+      "title": "Open file description locks with conflict reporting",
+      "goal": "Open file description locks with conflict reporting",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ofd-lock-conflict exits 0"
+      ],
+      "depends_on": [
+        "rbos-2238"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2240",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-tmpfs-xattr-security",
+      "title": "tmpfs extended attributes with namespace validation",
+      "goal": "tmpfs extended attributes with namespace validation",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-tmpfs-xattr-security exits 0"
+      ],
+      "depends_on": [
+        "rbos-2239"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2241",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-diff-unified-output",
+      "title": "Userland diff utility with unified and normal output",
+      "goal": "Userland diff utility with unified and normal output",
+      "accept": [
+        "ops-core/verify.sh x86-userland-diff-unified-output exits 0"
+      ],
+      "depends_on": [
+        "rbos-2240"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2242",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-strace-syscall-trace",
+      "title": "Userland strace syscall tracing via ptrace",
+      "goal": "Userland strace syscall tracing via ptrace",
+      "accept": [
+        "ops-core/verify.sh x86-userland-strace-syscall-trace exits 0"
+      ],
+      "depends_on": [
+        "rbos-2241"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2243",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-posix-mq-rt-signal-harness",
+      "title": "QEMU harness for realtime signals, POSIX mqueues and mremap",
+      "goal": "QEMU harness for realtime signals, POSIX mqueues and mremap",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-posix-mq-rt-signal-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2242"
       ],
       "status": "pending",
       "timeout_min": 120
