@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 1135,
+  "pending": 1165,
   "completed": 29,
   "phases": [
     {
@@ -18724,6 +18724,486 @@
       ],
       "depends_on": [
         "rbos-1163"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1165",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-page-table-reclaim",
+      "title": "x86_64 VMM: Page-Table Reclaim and Empty PT/PD Teardown",
+      "goal": "x86_64 VMM: Page-Table Reclaim and Empty PT/PD Teardown",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-table-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-1164"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1166",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-acpi-aml-interpreter",
+      "title": "x86 ACPI: AML Namespace Interpreter and OperationRegion Evaluator",
+      "goal": "x86 ACPI: AML Namespace Interpreter and OperationRegion Evaluator",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-aml-interpreter exits 0"
+      ],
+      "depends_on": [
+        "rbos-1165"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1167",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-cpu-idle-governor",
+      "title": "x86_64 Kernel: Per-CPU Idle Governor and C-State Selection",
+      "goal": "x86_64 Kernel: Per-CPU Idle Governor and C-State Selection",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-cpu-idle-governor exits 0"
+      ],
+      "depends_on": [
+        "rbos-1166"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1168",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-acpi-s3-suspend-resume",
+      "title": "x86 ACPI S3 Suspend, Wake Vector, and Device Resume",
+      "goal": "x86 ACPI S3 Suspend, Wake Vector, and Device Resume",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-acpi-s3-suspend-resume exits 0"
+      ],
+      "depends_on": [
+        "rbos-1167"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1169",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-gpu-virgl-context",
+      "title": "x86 VirtIO-GPU: VirGL 3D Context and Command Submission",
+      "goal": "x86 VirtIO-GPU: VirGL 3D Context and Command Submission",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-gpu-virgl-context exits 0"
+      ],
+      "depends_on": [
+        "rbos-1168"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1170",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-usb-mass-storage-bot",
+      "title": "x86 xHCI: USB Mass Storage Bulk-Only Transport Driver",
+      "goal": "x86 xHCI: USB Mass Storage Bulk-Only Transport Driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-usb-mass-storage-bot exits 0"
+      ],
+      "depends_on": [
+        "rbos-1169"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1171",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-vfs-fadvise-madvise-hints",
+      "title": "x86 VFS: posix_fadvise and madvise Hint Semantics",
+      "goal": "x86 VFS: posix_fadvise and madvise Hint Semantics",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fadvise-madvise-hints exits 0"
+      ],
+      "depends_on": [
+        "rbos-1170"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1172",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-getty-login-auth",
+      "title": "x86 Userland: Getty, Login, and Shadow Password Authentication",
+      "goal": "x86 Userland: Getty, Login, and Shadow Password Authentication",
+      "accept": [
+        "ops-core/verify.sh x86-userland-getty-login-auth exits 0"
+      ],
+      "depends_on": [
+        "rbos-1171"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1173",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-virtio-gpu-virgl-harness",
+      "title": "QEMU CI Harness: VirtIO-GPU VirGL 3D Render and Readback",
+      "goal": "QEMU CI Harness: VirtIO-GPU VirGL 3D Render and Readback",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-virtio-gpu-virgl-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1172"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1174",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-vsock-host-bridge-harness",
+      "title": "QEMU CI Harness: vhost-vsock Host-Guest Bridge and Bulk Transfer",
+      "goal": "QEMU CI Harness: vhost-vsock Host-Guest Bridge and Bulk Transfer",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-vsock-host-bridge-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1173"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1175",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-io-uring-wait-cancel",
+      "title": "io_uring poll, timeout, cancel and wait completion",
+      "goal": "io_uring poll, timeout, cancel and wait completion",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-io-uring-wait-cancel exits 0"
+      ],
+      "depends_on": [
+        "rbos-1174"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1176",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-openat2-resolve",
+      "title": "openat2 and RESOLVE_* path resolution constraints",
+      "goal": "openat2 and RESOLVE_* path resolution constraints",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-openat2-resolve exits 0"
+      ],
+      "depends_on": [
+        "rbos-1175"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1177",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-statx-metadata",
+      "title": "statx extended metadata and atomic timestamps",
+      "goal": "statx extended metadata and atomic timestamps",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-statx-metadata exits 0"
+      ],
+      "depends_on": [
+        "rbos-1176"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1178",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-f2fs-readonly-filesystem",
+      "title": "F2FS read-only filesystem driver",
+      "goal": "F2FS read-only filesystem driver",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-f2fs-readonly-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-1177"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1179",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-usb-uas",
+      "title": "USB Attached SCSI mass-storage driver",
+      "goal": "USB Attached SCSI mass-storage driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-usb-uas exits 0"
+      ],
+      "depends_on": [
+        "rbos-1178"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1180",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-i2c-hid-touchpad",
+      "title": "I2C HID precision touchpad driver",
+      "goal": "I2C HID precision touchpad driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-i2c-hid-touchpad exits 0"
+      ],
+      "depends_on": [
+        "rbos-1179"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1181",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-rlimit-resource-limits",
+      "title": "Per-process rlimit enforcement and prlimit64",
+      "goal": "Per-process rlimit enforcement and prlimit64",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-rlimit-resource-limits exits 0"
+      ],
+      "depends_on": [
+        "rbos-1180"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1182",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-net-tcp-congestion-control",
+      "title": "TCP congestion control framework and Reno implementation",
+      "goal": "TCP congestion control framework and Reno implementation",
+      "accept": [
+        "ops-core/verify.sh x86-net-tcp-congestion-control exits 0"
+      ],
+      "depends_on": [
+        "rbos-1181"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1183",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-pthread-rwlock-barrier",
+      "title": "POSIX pthread rwlock and barrier implementation",
+      "goal": "POSIX pthread rwlock and barrier implementation",
+      "accept": [
+        "ops-core/verify.sh x86-userland-pthread-rwlock-barrier exits 0"
+      ],
+      "depends_on": [
+        "rbos-1182"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1184",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-live-migration-harness",
+      "title": "QEMU live migration compatibility harness",
+      "goal": "QEMU live migration compatibility harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-live-migration-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1183"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1185",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-kasan-shadow-memory",
+      "title": "Kernel Address Sanitizer with Shadow Memory and Access Instrumentation",
+      "goal": "Kernel Address Sanitizer with Shadow Memory and Access Instrumentation",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-kasan-shadow-memory exits 0"
+      ],
+      "depends_on": [
+        "rbos-1184"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1186",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-lru-reclaim-shrinker",
+      "title": "Multi-Gen LRU Page Reclaim and Kernel Shrinker Registry",
+      "goal": "Multi-Gen LRU Page Reclaim and Kernel Shrinker Registry",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-lru-reclaim-shrinker exits 0"
+      ],
+      "depends_on": [
+        "rbos-1185"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1187",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-ptrace-process-tracing",
+      "title": "ptrace Process Tracing with Registers, Memory, and Syscall Stops",
+      "goal": "ptrace Process Tracing with Registers, Memory, and Syscall Stops",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-ptrace-process-tracing exits 0"
+      ],
+      "depends_on": [
+        "rbos-1186"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1188",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-kexec-crashkernel",
+      "title": "Kexec Crashkernel Loading and Panic Handoff",
+      "goal": "Kexec Crashkernel Loading and Panic Handoff",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-kexec-crashkernel exits 0"
+      ],
+      "depends_on": [
+        "rbos-1187"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1189",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-loop-block-device",
+      "title": "Loop Block Device over Regular Files with Status and Autoclear",
+      "goal": "Loop Block Device over Regular Files with Status and Autoclear",
+      "accept": [
+        "ops-core/verify.sh x86-driver-loop-block-device exits 0"
+      ],
+      "depends_on": [
+        "rbos-1188"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1190",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-pcie-aer-recovery",
+      "title": "PCIe AER Error Handling, Containment, and Device Recovery",
+      "goal": "PCIe AER Error Handling, Containment, and Device Recovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pcie-aer-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-1189"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1191",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-mount-propagation-shared-slave",
+      "title": "Shared and Slave Mount Propagation with Peer Groups",
+      "goal": "Shared and Slave Mount Propagation with Peer Groups",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-mount-propagation-shared-slave exits 0"
+      ],
+      "depends_on": [
+        "rbos-1190"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1192",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-reflink-clone-range",
+      "title": "FICLONE and FICLONERANGE Extent-Sharing Reflink Clone",
+      "goal": "FICLONE and FICLONERANGE Extent-Sharing Reflink Clone",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-reflink-clone-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-1191"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1193",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-strace-ptrace-tracer",
+      "title": "Userland strace-Compatible Syscall Tracer over ptrace",
+      "goal": "Userland strace-Compatible Syscall Tracer over ptrace",
+      "accept": [
+        "ops-core/verify.sh x86-userland-strace-ptrace-tracer exits 0"
+      ],
+      "depends_on": [
+        "rbos-1192"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-1194",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-pcie-aer-recovery-harness",
+      "title": "QEMU PCIe AER Injection and Recovery Verification Harness",
+      "goal": "QEMU PCIe AER Injection and Recovery Verification Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-pcie-aer-recovery-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-1193"
       ],
       "status": "pending",
       "timeout_min": 120
