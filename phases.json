@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 2825,
+  "pending": 2852,
   "completed": 29,
   "phases": [
     {
@@ -45764,6 +45764,438 @@
       ],
       "depends_on": [
         "rbos-2853"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2855",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-kfence-alloc-guard",
+      "title": "KFENCE sampled allocation guard pool",
+      "goal": "KFENCE sampled allocation guard pool",
+      "accept": [
+        "ops-core/verify.sh x86-mm-kfence-alloc-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-2854"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2856",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-memfd-seal-fcntl",
+      "title": "memfd_create with file seals and F_ADD_SEALS",
+      "goal": "memfd_create with file seals and F_ADD_SEALS",
+      "accept": [
+        "ops-core/verify.sh x86-memfd-seal-fcntl exits 0"
+      ],
+      "depends_on": [
+        "rbos-2855"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2857",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-ps2-keyboard-scancode-set1",
+      "title": "PS/2 keyboard scancode set 1 decoder",
+      "goal": "PS/2 keyboard scancode set 1 decoder",
+      "accept": [
+        "ops-core/verify.sh driver-ps2-keyboard-scancode-set1 exits 0"
+      ],
+      "depends_on": [
+        "rbos-2856"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2858",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fanotify-event-mark",
+      "title": "fanotify event queues and mount/file marks",
+      "goal": "fanotify event queues and mount/file marks",
+      "accept": [
+        "ops-core/verify.sh vfs-fanotify-event-mark exits 0"
+      ],
+      "depends_on": [
+        "rbos-2857"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2859",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fcntl-posix-record-lock",
+      "title": "POSIX record locking with F_SETLK/F_GETLK and OFD locks",
+      "goal": "POSIX record locking with F_SETLK/F_GETLK and OFD locks",
+      "accept": [
+        "ops-core/verify.sh vfs-fcntl-posix-record-lock exits 0"
+      ],
+      "depends_on": [
+        "rbos-2858"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2860",
+      "tier": 2,
+      "layer": 6,
+      "component": "ul-libc-dynamic-linker-relro",
+      "title": "Userland dynamic linker with RELRO and symbol resolution",
+      "goal": "Userland dynamic linker with RELRO and symbol resolution",
+      "accept": [
+        "ops-core/verify.sh ul-libc-dynamic-linker-relro exits 0"
+      ],
+      "depends_on": [
+        "rbos-2859"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2861",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-sched-cgroup-cpu-quota",
+      "title": "Cgroup CPU bandwidth quota and period throttling",
+      "goal": "Cgroup CPU bandwidth quota and period throttling",
+      "accept": [
+        "ops-core/verify.sh x86-sched-cgroup-cpu-quota exits 0"
+      ],
+      "depends_on": [
+        "rbos-2860"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2862",
+      "tier": 2,
+      "layer": 1,
+      "component": "qemu-x86-64-acpi-shutdown-harness",
+      "title": "QEMU x86-64 ACPI shutdown and reboot harness",
+      "goal": "QEMU x86-64 ACPI shutdown and reboot harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-acpi-shutdown-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2861"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2863",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-acpi-srat-numa-distance",
+      "title": "ACPI SRAT parsing and NUMA distance table",
+      "goal": "ACPI SRAT parsing and NUMA distance table",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-srat-numa-distance exits 0"
+      ],
+      "depends_on": [
+        "rbos-2862"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2864",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-gpu-2d-flush",
+      "title": "Virtio-gpu 2D resource creation and framebuffer flush",
+      "goal": "Virtio-gpu 2D resource creation and framebuffer flush",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-2d-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-2863"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2865",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-timer-hpet-channel",
+      "title": "Program HPET comparator channels for per-CPU periodic ticks",
+      "goal": "Program HPET comparator channels for per-CPU periodic ticks",
+      "accept": [
+        "ops-core/verify.sh x86-timer-hpet-channel exits 0"
+      ],
+      "depends_on": [
+        "rbos-2864"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2866",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-kasan-shadow-init",
+      "title": "Initialize KASAN shadow memory for kernel heap and stack checks",
+      "goal": "Initialize KASAN shadow memory for kernel heap and stack checks",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-kasan-shadow-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-2865"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2867",
+      "tier": 1,
+      "layer": 2,
+      "component": "driver-virtio-net-rx-refill",
+      "title": "Add virtio-net receive buffer refill and interrupt-driven RX path",
+      "goal": "Add virtio-net receive buffer refill and interrupt-driven RX path",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rx-refill exits 0"
+      ],
+      "depends_on": [
+        "rbos-2866"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2868",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-inode-dentry-lru-reclaim",
+      "title": "Reclaim unused dentries and inodes with LRU shrinkers",
+      "goal": "Reclaim unused dentries and inodes with LRU shrinkers",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-dentry-lru-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-2867"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2869",
+      "tier": 2,
+      "layer": 3,
+      "component": "vfs-pipe-splice-page-cache",
+      "title": "Support splice between pipes and file page cache",
+      "goal": "Support splice between pipes and file page cache",
+      "accept": [
+        "ops-core/verify.sh vfs-pipe-splice-page-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-2868"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2870",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-syscall-ptrace-step",
+      "title": "Implement ptrace single-step and syscall-stop tracing",
+      "goal": "Implement ptrace single-step and syscall-stop tracing",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-ptrace-step exits 0"
+      ],
+      "depends_on": [
+        "rbos-2869"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2871",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-uefi-boot-chain",
+      "title": "Boot rbos through QEMU OVMF UEFI firmware into kernel entry",
+      "goal": "Boot rbos through QEMU OVMF UEFI firmware into kernel entry",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-uefi-boot-chain exits 0"
+      ],
+      "depends_on": [
+        "rbos-2870"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2872",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-sched-sched-deadline-migration",
+      "title": "Scheduler: Deadline Task Migration and Push/Pull Balancing",
+      "goal": "Scheduler: Deadline Task Migration and Push/Pull Balancing",
+      "accept": [
+        "ops-core/verify.sh x86-sched-sched-deadline-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-2871"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2873",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-rmap-anon-folio-walk",
+      "title": "MM: Anonymous Large Folio Reverse Mapping Walk",
+      "goal": "MM: Anonymous Large Folio Reverse Mapping Walk",
+      "accept": [
+        "ops-core/verify.sh x86-mm-rmap-anon-folio-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-2872"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2874",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-mempolicy-mbind-migrate",
+      "title": "MM: MPOL_BIND Policy Enforcement and Page Migration",
+      "goal": "MM: MPOL_BIND Policy Enforcement and Page Migration",
+      "accept": [
+        "ops-core/verify.sh x86-mm-mempolicy-mbind-migrate exits 0"
+      ],
+      "depends_on": [
+        "rbos-2873"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2875",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-blk-request-merge",
+      "title": "Virtio-Blk: Request Merging and Descriptor Reuse",
+      "goal": "Virtio-Blk: Request Merging and Descriptor Reuse",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-request-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-2874"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2876",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-irq-msi-vector-domain",
+      "title": "IRQ: MSI Interrupt Vector Domain Allocation",
+      "goal": "IRQ: MSI Interrupt Vector Domain Allocation",
+      "accept": [
+        "ops-core/verify.sh x86-irq-msi-vector-domain exits 0"
+      ],
+      "depends_on": [
+        "rbos-2875"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2877",
+      "tier": 2,
+      "layer": 4,
+      "component": "net-socket-reuseport-hash",
+      "title": "Net: SO_REUSEPORT Listener Hashing and Group Teardown",
+      "goal": "Net: SO_REUSEPORT Listener Hashing and Group Teardown",
+      "accept": [
+        "ops-core/verify.sh net-socket-reuseport-hash exits 0"
+      ],
+      "depends_on": [
+        "rbos-2876"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2878",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fiemap-extent-ioctl",
+      "title": "VFS: FIEMAP Extent Query and Filesystem Callback",
+      "goal": "VFS: FIEMAP Extent Query and Filesystem Callback",
+      "accept": [
+        "ops-core/verify.sh vfs-fiemap-extent-ioctl exits 0"
+      ],
+      "depends_on": [
+        "rbos-2877"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2879",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-landlock-ruleset-enforce",
+      "title": "VFS: Landlock Ruleset Enforcement on Path Access",
+      "goal": "VFS: Landlock Ruleset Enforcement on Path Access",
+      "accept": [
+        "ops-core/verify.sh vfs-landlock-ruleset-enforce exits 0"
+      ],
+      "depends_on": [
+        "rbos-2878"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2880",
+      "tier": 1,
+      "layer": 6,
+      "component": "ul-libc-pthread-rwlock-priority",
+      "title": "Userland: Priority-Aware Pthread Rwlock Implementation",
+      "goal": "Userland: Priority-Aware Pthread Rwlock Implementation",
+      "accept": [
+        "ops-core/verify.sh ul-libc-pthread-rwlock-priority exits 0"
+      ],
+      "depends_on": [
+        "rbos-2879"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2881",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-swtpm-harness",
+      "title": "QEMU x86-64 swtpm Boot and TPM Harness",
+      "goal": "QEMU x86-64 swtpm Boot and TPM Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-swtpm-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2880"
       ],
       "status": "pending",
       "timeout_min": 120
