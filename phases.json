@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 2742,
+  "pending": 2769,
   "completed": 29,
   "phases": [
     {
@@ -44454,6 +44454,438 @@
       ],
       "depends_on": [
         "rbos-2771"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2773",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-gdt-tss-privilege-stack",
+      "title": "Set up GDT, TSS, and per-CPU privilege stacks for ring transitions",
+      "goal": "Set up GDT, TSS, and per-CPU privilege stacks for ring transitions",
+      "accept": [
+        "ops-core/verify.sh x86-gdt-tss-privilege-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-2772"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2774",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-smp-ap-startup-trampoline",
+      "title": "Bring up application processors with INIT-SIPI trampoline and per-CPU init",
+      "goal": "Bring up application processors with INIT-SIPI trampoline and per-CPU init",
+      "accept": [
+        "ops-core/verify.sh x86-smp-ap-startup-trampoline exits 0"
+      ],
+      "depends_on": [
+        "rbos-2773"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2775",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-pci-msix-table-vector-alloc",
+      "title": "Allocate MSI-X vectors and program PCI capability tables per device",
+      "goal": "Allocate MSI-X vectors and program PCI capability tables per device",
+      "accept": [
+        "ops-core/verify.sh x86-pci-msix-table-vector-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-2774"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2776",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dentry-lru-shrinker",
+      "title": "Add an LRU dentry cache shrinker with refcount-safe eviction",
+      "goal": "Add an LRU dentry cache shrinker with refcount-safe eviction",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-lru-shrinker exits 0"
+      ],
+      "depends_on": [
+        "rbos-2775"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2777",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ext2-extent-read-write",
+      "title": "Read and write ext2 inodes using indirect block mapping in the VFS layer",
+      "goal": "Read and write ext2 inodes using indirect block mapping in the VFS layer",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-extent-read-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-2776"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2778",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-futex-wait-wake-hash",
+      "title": "Implement futex wait/wake with hashed wait queues and timeout wakeups",
+      "goal": "Implement futex wait/wake with hashed wait queues and timeout wakeups",
+      "accept": [
+        "ops-core/verify.sh x86-futex-wait-wake-hash exits 0"
+      ],
+      "depends_on": [
+        "rbos-2777"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2779",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-initramfs-boot-smoke-test",
+      "title": "Boot an initramfs userland under QEMU and verify syscall-driven smoke tests",
+      "goal": "Boot an initramfs userland under QEMU and verify syscall-driven smoke tests",
+      "accept": [
+        "ops-core/verify.sh qemu-initramfs-boot-smoke-test exits 0"
+      ],
+      "depends_on": [
+        "rbos-2778"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2780",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-gdt-kernel-gs-percpu",
+      "title": "x86-64 GDT: Per-CPU Kernel GS Base and Segment Descriptors",
+      "goal": "x86-64 GDT: Per-CPU Kernel GS Base and Segment Descriptors",
+      "accept": [
+        "ops-core/verify.sh x86-gdt-kernel-gs-percpu exits 0"
+      ],
+      "depends_on": [
+        "rbos-2779"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2781",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-idt-page-fault-error-code",
+      "title": "x86-64 IDT: Page-Fault Error-Code Decoding and Dispatch",
+      "goal": "x86-64 IDT: Page-Fault Error-Code Decoding and Dispatch",
+      "accept": [
+        "ops-core/verify.sh x86-idt-page-fault-error-code exits 0"
+      ],
+      "depends_on": [
+        "rbos-2780"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2782",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-early-highmap-direct-map",
+      "title": "x86-64 VMM: Early Identity Map and Kernel Higher-Half Direct Map",
+      "goal": "x86-64 VMM: Early Identity Map and Kernel Higher-Half Direct Map",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-early-highmap-direct-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-2781"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2783",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-physmap-buddy-page-alloc",
+      "title": "x86-64 Physical Memory: Buddy Allocator Over Direct Map",
+      "goal": "x86-64 Physical Memory: Buddy Allocator Over Direct Map",
+      "accept": [
+        "ops-core/verify.sh x86-physmap-buddy-page-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-2782"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2784",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-slab-kmem-cache-objsize",
+      "title": "x86-64 Kernel Heap: Size-Class Slab Caches and Shrink",
+      "goal": "x86-64 Kernel Heap: Size-Class Slab Caches and Shrink",
+      "accept": [
+        "ops-core/verify.sh x86-slab-kmem-cache-objsize exits 0"
+      ],
+      "depends_on": [
+        "rbos-2783"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2785",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-apic-lapic-timer-init",
+      "title": "x86 Local APIC: Spurious Vector, EOI and Periodic Timer Setup",
+      "goal": "x86 Local APIC: Spurious Vector, EOI and Periodic Timer Setup",
+      "accept": [
+        "ops-core/verify.sh x86-apic-lapic-timer-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-2784"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2786",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-hpet-clockevent-timers",
+      "title": "x86 HPET: Monotonic Clock and One-Shot Event Timers",
+      "goal": "x86 HPET: Monotonic Clock and One-Shot Event Timers",
+      "accept": [
+        "ops-core/verify.sh x86-hpet-clockevent-timers exits 0"
+      ],
+      "depends_on": [
+        "rbos-2785"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2787",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-rootfs-superblock-mount",
+      "title": "VFS: Root Superblock Registration and Mount Tree Initialization",
+      "goal": "VFS: Root Superblock Registration and Mount Tree Initialization",
+      "accept": [
+        "ops-core/verify.sh vfs-rootfs-superblock-mount exits 0"
+      ],
+      "depends_on": [
+        "rbos-2786"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2788",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-dcache-lookup-create",
+      "title": "VFS: Dentry Cache Lookup, Create and Negative Caching",
+      "goal": "VFS: Dentry Cache Lookup, Create and Negative Caching",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-lookup-create exits 0"
+      ],
+      "depends_on": [
+        "rbos-2787"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2789",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-kernel-elf-load-boot",
+      "title": "QEMU x86-64: Multiboot/ELF Kernel Load and Early Serial Boot Harness",
+      "goal": "QEMU x86-64: Multiboot/ELF Kernel Load and Early Serial Boot Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-kernel-elf-load-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-2788"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2790",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-ksm-page-dedup",
+      "title": "x86 VMM: KSM page deduplication scanner and stable-tree merge",
+      "goal": "x86 VMM: KSM page deduplication scanner and stable-tree merge",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-ksm-page-dedup exits 0"
+      ],
+      "depends_on": [
+        "rbos-2789"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2791",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-mprotect-write-protect",
+      "title": "x86 VMM: mprotect page-table permission and write-protect updates",
+      "goal": "x86 VMM: mprotect page-table permission and write-protect updates",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mprotect-write-protect exits 0"
+      ],
+      "depends_on": [
+        "rbos-2790"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2792",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-syscall-ptrace-single-step",
+      "title": "x86 syscall: ptrace PTRACE_SINGLESTEP trap flag handling",
+      "goal": "x86 syscall: ptrace PTRACE_SINGLESTEP trap flag handling",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-ptrace-single-step exits 0"
+      ],
+      "depends_on": [
+        "rbos-2791"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2793",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-inode-permission-acl-check",
+      "title": "VFS: inode permission and ACL access evaluation",
+      "goal": "VFS: inode permission and ACL access evaluation",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-permission-acl-check exits 0"
+      ],
+      "depends_on": [
+        "rbos-2792"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2794",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-epoll-waitqueue-wakeup",
+      "title": "VFS: epoll interest list and waitqueue wakeup delivery",
+      "goal": "VFS: epoll interest list and waitqueue wakeup delivery",
+      "accept": [
+        "ops-core/verify.sh vfs-epoll-waitqueue-wakeup exits 0"
+      ],
+      "depends_on": [
+        "rbos-2793"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2795",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-ext2-journal-replay-recovery",
+      "title": "ext2 filesystem: journal replay and crash recovery",
+      "goal": "ext2 filesystem: journal replay and crash recovery",
+      "accept": [
+        "ops-core/verify.sh fs-ext2-journal-replay-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-2794"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2796",
+      "tier": 2,
+      "layer": 5,
+      "component": "driver-virtio-net-rx-descriptor-ring",
+      "title": "VirtIO-net: RX descriptor ring replenishment and packet delivery",
+      "goal": "VirtIO-net: RX descriptor ring replenishment and packet delivery",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rx-descriptor-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-2795"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2797",
+      "tier": 2,
+      "layer": 5,
+      "component": "driver-ps2-keyboard-scan-code-set",
+      "title": "PS/2 keyboard driver: scan-code set decoding and key events",
+      "goal": "PS/2 keyboard driver: scan-code set decoding and key events",
+      "accept": [
+        "ops-core/verify.sh driver-ps2-keyboard-scan-code-set exits 0"
+      ],
+      "depends_on": [
+        "rbos-2796"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2798",
+      "tier": 2,
+      "layer": 6,
+      "component": "ul-libc-malloc-arena-free",
+      "title": "Userland libc: malloc arena allocator with coalescing free",
+      "goal": "Userland libc: malloc arena allocator with coalescing free",
+      "accept": [
+        "ops-core/verify.sh ul-libc-malloc-arena-free exits 0"
+      ],
+      "depends_on": [
+        "rbos-2797"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2799",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-acpi-madt-lapic-enumerate",
+      "title": "x86 ACPI: MADT parsing and LAPIC/IOAPIC enumeration",
+      "goal": "x86 ACPI: MADT parsing and LAPIC/IOAPIC enumeration",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-madt-lapic-enumerate exits 0"
+      ],
+      "depends_on": [
+        "rbos-2798"
       ],
       "status": "pending",
       "timeout_min": 120
