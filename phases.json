@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 2987,
+  "pending": 3017,
   "completed": 29,
   "phases": [
     {
@@ -48374,6 +48374,486 @@
       ],
       "depends_on": [
         "rbos-3016"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3018",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-page-table-deferred-free-rcu",
+      "title": "x86 VMM: RCU-Deferred Page-Table Page Reclamation",
+      "goal": "x86 VMM: RCU-Deferred Page-Table Page Reclamation",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-table-deferred-free-rcu exits 0"
+      ],
+      "depends_on": [
+        "rbos-3017"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3019",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-kfence-report-format",
+      "title": "x86 MM: KFENCE Structured Report Formatting and Trace Dump",
+      "goal": "x86 MM: KFENCE Structured Report Formatting and Trace Dump",
+      "accept": [
+        "ops-core/verify.sh x86-mm-kfence-report-format exits 0"
+      ],
+      "depends_on": [
+        "rbos-3018"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3020",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-pelt-schedutil-util",
+      "title": "x86 Scheduler: PELT Utilization Feed into schedutil Frequency Selection",
+      "goal": "x86 Scheduler: PELT Utilization Feed into schedutil Frequency Selection",
+      "accept": [
+        "ops-core/verify.sh x86-sched-pelt-schedutil-util exits 0"
+      ],
+      "depends_on": [
+        "rbos-3019"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3021",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-irq-msix-pba-poll",
+      "title": "x86 IRQ: PCI MSI-X Pending Bit Array Polling and Mask Synchronization",
+      "goal": "x86 IRQ: PCI MSI-X Pending Bit Array Polling and Mask Synchronization",
+      "accept": [
+        "ops-core/verify.sh x86-irq-msix-pba-poll exits 0"
+      ],
+      "depends_on": [
+        "rbos-3020"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3022",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-virtio-gpu-fence-sync",
+      "title": "VirtIO-GPU Driver: Fence Submission and Synchronization",
+      "goal": "VirtIO-GPU Driver: Fence Submission and Synchronization",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-fence-sync exits 0"
+      ],
+      "depends_on": [
+        "rbos-3021"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3023",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-tcp-offload-queue",
+      "title": "NVMe Driver: TCP Transport Offload Queue Pair Bring-Up",
+      "goal": "NVMe Driver: TCP Transport Offload Queue Pair Bring-Up",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-tcp-offload-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-3022"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3024",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-fanotify-permission-response",
+      "title": "VFS: Fanotify Permission Event Response Handling",
+      "goal": "VFS: Fanotify Permission Event Response Handling",
+      "accept": [
+        "ops-core/verify.sh vfs-fanotify-permission-response exits 0"
+      ],
+      "depends_on": [
+        "rbos-3023"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3025",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-io-uring-futex-wait-wake",
+      "title": "VFS: io_uring IORING_OP_FUTEX_WAIT and FUTEX_WAKE",
+      "goal": "VFS: io_uring IORING_OP_FUTEX_WAIT and FUTEX_WAKE",
+      "accept": [
+        "ops-core/verify.sh vfs-io-uring-futex-wait-wake exits 0"
+      ],
+      "depends_on": [
+        "rbos-3024"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3026",
+      "tier": 2,
+      "layer": 6,
+      "component": "ul-libc-getent-netgroup-resolver",
+      "title": "Userland libc: getent netgroup Resolver and Cache",
+      "goal": "Userland libc: getent netgroup Resolver and Cache",
+      "accept": [
+        "ops-core/verify.sh ul-libc-getent-netgroup-resolver exits 0"
+      ],
+      "depends_on": [
+        "rbos-3025"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3027",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-x86-64-virtio-gpu-fence-harness",
+      "title": "QEMU x86-64: VirtIO-GPU Fence Synchronization Boot Harness",
+      "goal": "QEMU x86-64: VirtIO-GPU Fence Synchronization Boot Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-virtio-gpu-fence-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3026"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3028",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-page-table-fork-clone-batch",
+      "title": "x86 MM: Batched Page-Table Cloning for fork()",
+      "goal": "x86 MM: Batched Page-Table Cloning for fork()",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-fork-clone-batch exits 0"
+      ],
+      "depends_on": [
+        "rbos-3027"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3029",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-madvise-free-page-table-reap",
+      "title": "x86 MM: Reap Empty Page-Table Subtree on MADV_DONTNEED",
+      "goal": "x86 MM: Reap Empty Page-Table Subtree on MADV_DONTNEED",
+      "accept": [
+        "ops-core/verify.sh x86-mm-madvise-free-page-table-reap exits 0"
+      ],
+      "depends_on": [
+        "rbos-3028"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3030",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-page-cache-xarray-multiorder",
+      "title": "x86 MM: Multi-Order Page-Cache XArray Lookup and Insert",
+      "goal": "x86 MM: Multi-Order Page-Cache XArray Lookup and Insert",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-cache-xarray-multiorder exits 0"
+      ],
+      "depends_on": [
+        "rbos-3029"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3031",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-sched-core-balance-lazy-push",
+      "title": "x86 Scheduler: Lazy Push Load Balancing Between SMT Siblings",
+      "goal": "x86 Scheduler: Lazy Push Load Balancing Between SMT Siblings",
+      "accept": [
+        "ops-core/verify.sh x86-sched-core-balance-lazy-push exits 0"
+      ],
+      "depends_on": [
+        "rbos-3030"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3032",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-irq-msi-remap-irqdomain-lookup",
+      "title": "x86 IRQ: MSI Remapping IRQ-Domain Lookup and Mapping",
+      "goal": "x86 IRQ: MSI Remapping IRQ-Domain Lookup and Mapping",
+      "accept": [
+        "ops-core/verify.sh x86-irq-msi-remap-irqdomain-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-3031"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3033",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-tcp-host-queue-mapping",
+      "title": "NVMe/TCP Host: Queue-to-Connection Mapping and Reconnect",
+      "goal": "NVMe/TCP Host: Queue-to-Connection Mapping and Reconnect",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-tcp-host-queue-mapping exits 0"
+      ],
+      "depends_on": [
+        "rbos-3032"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3034",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-gpu-fence-wait-queue",
+      "title": "VirtIO-GPU: Fence Wait Queue and Out-of-Order Completion",
+      "goal": "VirtIO-GPU: Fence Wait Queue and Out-of-Order Completion",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-fence-wait-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-3033"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3035",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-io-uring-futex-async-cancel",
+      "title": "VFS: io_uring Futex Async Wait Cancel Semantics",
+      "goal": "VFS: io_uring Futex Async Wait Cancel Semantics",
+      "accept": [
+        "ops-core/verify.sh vfs-io-uring-futex-async-cancel exits 0"
+      ],
+      "depends_on": [
+        "rbos-3034"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3036",
+      "tier": 1,
+      "layer": 6,
+      "component": "ul-libc-getent-netgroup-nss-chain",
+      "title": "Userland libc: getent netgroup NSS Chain Resolver",
+      "goal": "Userland libc: getent netgroup NSS Chain Resolver",
+      "accept": [
+        "ops-core/verify.sh ul-libc-getent-netgroup-nss-chain exits 0"
+      ],
+      "depends_on": [
+        "rbos-3035"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3037",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-virtio-gpu-fence-sync-harness",
+      "title": "QEMU x86-64 VirtIO-GPU Fence Synchronization Test Harness",
+      "goal": "QEMU x86-64 VirtIO-GPU Fence Synchronization Test Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-virtio-gpu-fence-sync-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3036"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3038",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-mm-page-table-batch-zap-range",
+      "title": "x86 MM: batched PTE zap with TLB gather for page-table teardown",
+      "goal": "x86 MM: batched PTE zap with TLB gather for page-table teardown",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-batch-zap-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-3037"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3039",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-mm-zsmalloc-pool-compaction",
+      "title": "x86 MM: zsmalloc pool compaction and movable-page migration",
+      "goal": "x86 MM: zsmalloc pool compaction and movable-page migration",
+      "accept": [
+        "ops-core/verify.sh x86-mm-zsmalloc-pool-compaction exits 0"
+      ],
+      "depends_on": [
+        "rbos-3038"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3040",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-sched-deadline-admission-control",
+      "title": "x86 scheduler: deadline admission control and runtime bandwidth accounting",
+      "goal": "x86 scheduler: deadline admission control and runtime bandwidth accounting",
+      "accept": [
+        "ops-core/verify.sh x86-sched-deadline-admission-control exits 0"
+      ],
+      "depends_on": [
+        "rbos-3039"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3041",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-irq-msix-table-restore-suspend",
+      "title": "x86 IRQ: MSI-X table save/restore across suspend and resume",
+      "goal": "x86 IRQ: MSI-X table save/restore across suspend and resume",
+      "accept": [
+        "ops-core/verify.sh x86-irq-msix-table-restore-suspend exits 0"
+      ],
+      "depends_on": [
+        "rbos-3040"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3042",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-gpu-vram-blob-create",
+      "title": "Virtio GPU driver: VRAM blob resource creation and mapping",
+      "goal": "Virtio GPU driver: VRAM blob resource creation and mapping",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-vram-blob-create exits 0"
+      ],
+      "depends_on": [
+        "rbos-3041"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3043",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-nvme-tcp-controller-reconnect",
+      "title": "NVMe/TCP driver: controller reconnect and queue recovery",
+      "goal": "NVMe/TCP driver: controller reconnect and queue recovery",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-tcp-controller-reconnect exits 0"
+      ],
+      "depends_on": [
+        "rbos-3042"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3044",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-fsnotify-inode-mark-refcount",
+      "title": "VFS: fsnotify inode mark reference counting and teardown",
+      "goal": "VFS: fsnotify inode mark reference counting and teardown",
+      "accept": [
+        "ops-core/verify.sh vfs-fsnotify-inode-mark-refcount exits 0"
+      ],
+      "depends_on": [
+        "rbos-3043"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3045",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-io-uring-fixed-file-update",
+      "title": "VFS: io_uring fixed-file table sparse update and unregister",
+      "goal": "VFS: io_uring fixed-file table sparse update and unregister",
+      "accept": [
+        "ops-core/verify.sh vfs-io-uring-fixed-file-update exits 0"
+      ],
+      "depends_on": [
+        "rbos-3044"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3046",
+      "tier": 1,
+      "layer": 5,
+      "component": "ul-libc-if-nameindex-netlink",
+      "title": "Userland libc: if_nameindex and if_freenameindex via netlink",
+      "goal": "Userland libc: if_nameindex and if_freenameindex via netlink",
+      "accept": [
+        "ops-core/verify.sh ul-libc-if-nameindex-netlink exits 0"
+      ],
+      "depends_on": [
+        "rbos-3045"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3047",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-virtio-gpu-vram-blob-harness",
+      "title": "QEMU x86-64 harness: virtio-gpu VRAM blob create and map validation",
+      "goal": "QEMU x86-64 harness: virtio-gpu VRAM blob create and map validation",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-virtio-gpu-vram-blob-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3046"
       ],
       "status": "pending",
       "timeout_min": 120
