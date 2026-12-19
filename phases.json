@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 2906,
+  "pending": 2934,
   "completed": 29,
   "phases": [
     {
@@ -47060,6 +47060,454 @@
       ],
       "depends_on": [
         "rbos-2934"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2936",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-boot-limine-rsdp-handoff",
+      "title": "Limine boot handoff: ACPI RSDP and HHDM base extraction",
+      "goal": "Limine boot handoff: ACPI RSDP and HHDM base extraction",
+      "accept": [
+        "ops-core/verify.sh x86-boot-limine-rsdp-handoff exits 0"
+      ],
+      "depends_on": [
+        "rbos-2935"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2937",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-percpu-page-drain",
+      "title": "Per-CPU page-list drain and batched buddy free",
+      "goal": "Per-CPU page-list drain and batched buddy free",
+      "accept": [
+        "ops-core/verify.sh x86-mm-percpu-page-drain exits 0"
+      ],
+      "depends_on": [
+        "rbos-2936"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2938",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-slice-credit-accounting",
+      "title": "Scheduler timeslice credits and vruntime debit on wakeup",
+      "goal": "Scheduler timeslice credits and vruntime debit on wakeup",
+      "accept": [
+        "ops-core/verify.sh x86-sched-slice-credit-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-2937"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2939",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-irq-lapic-timer-calibration",
+      "title": "Local APIC timer calibration against TSC and HPET",
+      "goal": "Local APIC timer calibration against TSC and HPET",
+      "accept": [
+        "ops-core/verify.sh x86-irq-lapic-timer-calibration exits 0"
+      ],
+      "depends_on": [
+        "rbos-2938"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2940",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-ahci-ncq-command-list",
+      "title": "AHCI NCQ command list build and completion tracking",
+      "goal": "AHCI NCQ command list build and completion tracking",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ahci-ncq-command-list exits 0"
+      ],
+      "depends_on": [
+        "rbos-2939"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2941",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-blk-discard-write-zeroes",
+      "title": "VirtIO-blk discard and write-zeroes request support",
+      "goal": "VirtIO-blk discard and write-zeroes request support",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-discard-write-zeroes exits 0"
+      ],
+      "depends_on": [
+        "rbos-2940"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2942",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dcache-rename-lock-order",
+      "title": "VFS rename locking order and dcache exchange",
+      "goal": "VFS rename locking order and dcache exchange",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-rename-lock-order exits 0"
+      ],
+      "depends_on": [
+        "rbos-2941"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2943",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-pipe-fasync-notify",
+      "title": "Pipe FASYNC and SIGIO readiness notification",
+      "goal": "Pipe FASYNC and SIGIO readiness notification",
+      "accept": [
+        "ops-core/verify.sh vfs-pipe-fasync-notify exits 0"
+      ],
+      "depends_on": [
+        "rbos-2942"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2944",
+      "tier": 2,
+      "layer": 6,
+      "component": "ul-libc-wide-char-printf",
+      "title": "Userland libc wide-character printf and UTF-8 conversion",
+      "goal": "Userland libc wide-character printf and UTF-8 conversion",
+      "accept": [
+        "ops-core/verify.sh ul-libc-wide-char-printf exits 0"
+      ],
+      "depends_on": [
+        "rbos-2943"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2945",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-rtc-ntp-clock-harness",
+      "title": "QEMU x86-64 RTC and wall-clock synchronization harness",
+      "goal": "QEMU x86-64 RTC and wall-clock synchronization harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-rtc-ntp-clock-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2944"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2946",
+      "tier": 2,
+      "layer": 1,
+      "component": "qemu-x86-64-apei-bert-injection-harness",
+      "title": "QEMU harness injecting ACPI BERT/CPER boot error records",
+      "goal": "QEMU harness injecting ACPI BERT/CPER boot error records",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-apei-bert-injection-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2945"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2947",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-acpi-hmat-memory-latency",
+      "title": "ACPI HMAT parse: NUMA latency/bandwidth locality tables",
+      "goal": "ACPI HMAT parse: NUMA latency/bandwidth locality tables",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-hmat-memory-latency exits 0"
+      ],
+      "depends_on": [
+        "rbos-2946"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2948",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-swapin-readahead-cluster",
+      "title": "Cluster swap-in readahead with per-VMA sequential detection",
+      "goal": "Cluster swap-in readahead with per-VMA sequential detection",
+      "accept": [
+        "ops-core/verify.sh x86-mm-swapin-readahead-cluster exits 0"
+      ],
+      "depends_on": [
+        "rbos-2947"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2949",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-timekeeping-clocksource-watchdog",
+      "title": "Clocksource watchdog demoting unstable TSC to HPET",
+      "goal": "Clocksource watchdog demoting unstable TSC to HPET",
+      "accept": [
+        "ops-core/verify.sh x86-timekeeping-clocksource-watchdog exits 0"
+      ],
+      "depends_on": [
+        "rbos-2948"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2950",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-ahci-hotplug-event",
+      "title": "AHCI port hotplug via PxIS connect-change interrupts",
+      "goal": "AHCI port hotplug via PxIS connect-change interrupts",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ahci-hotplug-event exits 0"
+      ],
+      "depends_on": [
+        "rbos-2949"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2951",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-pcie-aspm-l1-substates",
+      "title": "PCIe ASPM L1/L1.1/L1.2 link power configuration",
+      "goal": "PCIe ASPM L1/L1.1/L1.2 link power configuration",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pcie-aspm-l1-substates exits 0"
+      ],
+      "depends_on": [
+        "rbos-2950"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2952",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-pwritev-vectored-io",
+      "title": "pwritev/pwritev2 vectored writes with RWF flags",
+      "goal": "pwritev/pwritev2 vectored writes with RWF flags",
+      "accept": [
+        "ops-core/verify.sh vfs-pwritev-vectored-io exits 0"
+      ],
+      "depends_on": [
+        "rbos-2951"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2953",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-getdents64-directory-cursor",
+      "title": "getdents64 stable directory cookies and seekdir semantics",
+      "goal": "getdents64 stable directory cookies and seekdir semantics",
+      "accept": [
+        "ops-core/verify.sh vfs-getdents64-directory-cursor exits 0"
+      ],
+      "depends_on": [
+        "rbos-2952"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2954",
+      "tier": 1,
+      "layer": 6,
+      "component": "ul-libc-open-memstream",
+      "title": "open_memstream/open_wmemstream/fmemopen dynamic streams",
+      "goal": "open_memstream/open_wmemstream/fmemopen dynamic streams",
+      "accept": [
+        "ops-core/verify.sh ul-libc-open-memstream exits 0"
+      ],
+      "depends_on": [
+        "rbos-2953"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2955",
+      "tier": 1,
+      "layer": 6,
+      "component": "ul-libc-tzset-localtime",
+      "title": "TZif v2/v3 parser with tzset, localtime_r and mktime",
+      "goal": "TZif v2/v3 parser with tzset, localtime_r and mktime",
+      "accept": [
+        "ops-core/verify.sh ul-libc-tzset-localtime exits 0"
+      ],
+      "depends_on": [
+        "rbos-2954"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2956",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-kaslr-physical-relocation",
+      "title": "Add KASLR physical load-base relocation",
+      "goal": "Add KASLR physical load-base relocation",
+      "accept": [
+        "ops-core/verify.sh x86-mm-kaslr-physical-relocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-2955"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2957",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-sched-wake-affine-idle",
+      "title": "Implement wake-affine idle CPU selection",
+      "goal": "Implement wake-affine idle CPU selection",
+      "accept": [
+        "ops-core/verify.sh x86-sched-wake-affine-idle exits 0"
+      ],
+      "depends_on": [
+        "rbos-2956"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2958",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-irq-msi-remap-entry",
+      "title": "Program MSI remap entries for interrupt controllers",
+      "goal": "Program MSI remap entries for interrupt controllers",
+      "accept": [
+        "ops-core/verify.sh x86-irq-msi-remap-entry exits 0"
+      ],
+      "depends_on": [
+        "rbos-2957"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2959",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-virtio-net-feature-negotiation",
+      "title": "Negotiate VirtIO-net feature set",
+      "goal": "Negotiate VirtIO-net feature set",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-feature-negotiation exits 0"
+      ],
+      "depends_on": [
+        "rbos-2958"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2960",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-epoll-edge-trigger-ready-list",
+      "title": "Add edge-triggered epoll ready-list delivery",
+      "goal": "Add edge-triggered epoll ready-list delivery",
+      "accept": [
+        "ops-core/verify.sh vfs-epoll-edge-trigger-ready-list exits 0"
+      ],
+      "depends_on": [
+        "rbos-2959"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2961",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-syscall-seccomp-filter-bpf",
+      "title": "Execute seccomp BPF syscall filters",
+      "goal": "Execute seccomp BPF syscall filters",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-seccomp-filter-bpf exits 0"
+      ],
+      "depends_on": [
+        "rbos-2960"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2962",
+      "tier": 2,
+      "layer": 6,
+      "component": "ul-libc-getaddrinfo-resolv-conf",
+      "title": "Resolve hostnames using resolv.conf",
+      "goal": "Resolve hostnames using resolv.conf",
+      "accept": [
+        "ops-core/verify.sh ul-libc-getaddrinfo-resolv-conf exits 0"
+      ],
+      "depends_on": [
+        "rbos-2961"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2963",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-smp-tlb-shootdown-harness",
+      "title": "Add SMP TLB shootdown QEMU harness",
+      "goal": "Add SMP TLB shootdown QEMU harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-smp-tlb-shootdown-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2962"
       ],
       "status": "pending",
       "timeout_min": 120
