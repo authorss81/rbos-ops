@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3018,
+  "pending": 3045,
   "completed": 29,
   "phases": [
     {
@@ -48852,6 +48852,438 @@
       ],
       "depends_on": [
         "rbos-3046"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3048",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-rmap-fork-inherit",
+      "title": "Reverse-Mapping Inheritance Across Fork and Exit",
+      "goal": "Reverse-Mapping Inheritance Across Fork and Exit",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-rmap-fork-inherit exits 0"
+      ],
+      "depends_on": [
+        "rbos-3047"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3049",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-iommu-dma-map-api",
+      "title": "IOMMU DMA Mapping and Unmapping API",
+      "goal": "IOMMU DMA Mapping and Unmapping API",
+      "accept": [
+        "ops-core/verify.sh x86-iommu-dma-map-api exits 0"
+      ],
+      "depends_on": [
+        "rbos-3048"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3050",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-nvme-admin-queue",
+      "title": "NVMe Admin Submission and Completion Queue",
+      "goal": "NVMe Admin Submission and Completion Queue",
+      "accept": [
+        "ops-core/verify.sh x86-nvme-admin-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-3049"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3051",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-nvme-io-queue",
+      "title": "NVMe I/O Queue Block Read and Write Path",
+      "goal": "NVMe I/O Queue Block Read and Write Path",
+      "accept": [
+        "ops-core/verify.sh x86-nvme-io-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-3050"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3052",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-ext2-journal-recovery",
+      "title": "ext2 Journal Replay and Clean-Mount Enforcement",
+      "goal": "ext2 Journal Replay and Clean-Mount Enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-ext2-journal-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-3051"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3053",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-page-cache-writeback",
+      "title": "VFS Dirty Page Writeback and Sync",
+      "goal": "VFS Dirty Page Writeback and Sync",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-page-cache-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-3052"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3054",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-elf-dynamic-relocation",
+      "title": "ELF64 Dynamic Loader Relocation and Symbol Resolution",
+      "goal": "ELF64 Dynamic Loader Relocation and Symbol Resolution",
+      "accept": [
+        "ops-core/verify.sh x86-elf-dynamic-relocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-3053"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3055",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-smp-boot-smoke",
+      "title": "QEMU SMP Boot and Cross-CPU Kernel Smoke Test",
+      "goal": "QEMU SMP Boot and Cross-CPU Kernel Smoke Test",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-smp-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-3054"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3056",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-acpi-madt-parse",
+      "title": "ACPI MADT Parse and Interrupt Controller Discovery",
+      "goal": "ACPI MADT Parse and Interrupt Controller Discovery",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-madt-parse exits 0"
+      ],
+      "depends_on": [
+        "rbos-3055"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3057",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-lapic-timer-periodic",
+      "title": "Local APIC Periodic Timer and Tick Interrupts",
+      "goal": "Local APIC Periodic Timer and Tick Interrupts",
+      "accept": [
+        "ops-core/verify.sh x86-lapic-timer-periodic exits 0"
+      ],
+      "depends_on": [
+        "rbos-3056"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3058",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-ioapic-irq-routing",
+      "title": "I/O APIC Redirection and External IRQ Routing",
+      "goal": "I/O APIC Redirection and External IRQ Routing",
+      "accept": [
+        "ops-core/verify.sh x86-ioapic-irq-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-3057"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3059",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-smp-ap-bootstrap",
+      "title": "SMP Application Processor Bootstrap and Per-CPU State",
+      "goal": "SMP Application Processor Bootstrap and Per-CPU State",
+      "accept": [
+        "ops-core/verify.sh x86-smp-ap-bootstrap exits 0"
+      ],
+      "depends_on": [
+        "rbos-3058"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3060",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-virtio-blk-queue",
+      "title": "VirtIO Block Device Queue and Sector I/O",
+      "goal": "VirtIO Block Device Queue and Sector I/O",
+      "accept": [
+        "ops-core/verify.sh x86-virtio-blk-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-3059"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3061",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-virtio-net-rx-tx",
+      "title": "VirtIO Network RX/TX Queues and Packet Framing",
+      "goal": "VirtIO Network RX/TX Queues and Packet Framing",
+      "accept": [
+        "ops-core/verify.sh x86-virtio-net-rx-tx exits 0"
+      ],
+      "depends_on": [
+        "rbos-3060"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3062",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-ps2-keyboard-scancode",
+      "title": "PS/2 Keyboard Scancode Decoder and Input Queue",
+      "goal": "PS/2 Keyboard Scancode Decoder and Input Queue",
+      "accept": [
+        "ops-core/verify.sh x86-ps2-keyboard-scancode exits 0"
+      ],
+      "depends_on": [
+        "rbos-3061"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3063",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-dentry-lookup-cache",
+      "title": "VFS Dentry Lookup Cache and Path Resolution",
+      "goal": "VFS Dentry Lookup Cache and Path Resolution",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-dentry-lookup-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-3062"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3064",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-elf-user-entry-stack",
+      "title": "ELF User Program Loader and Ring-3 Stack Setup",
+      "goal": "ELF User Program Loader and Ring-3 Stack Setup",
+      "accept": [
+        "ops-core/verify.sh x86-elf-user-entry-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-3063"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3065",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-qemu-debugcon-serial-log",
+      "title": "QEMU debugcon early serial log sink",
+      "goal": "QEMU debugcon early serial log sink",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-debugcon-serial-log exits 0"
+      ],
+      "depends_on": [
+        "rbos-3064"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3066",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-acpi-dsdt-aml-walk",
+      "title": "ACPI DSDT AML namespace walker",
+      "goal": "ACPI DSDT AML namespace walker",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-dsdt-aml-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-3065"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3067",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-lapic-ipi-send",
+      "title": "LAPIC inter-processor interrupt delivery",
+      "goal": "LAPIC inter-processor interrupt delivery",
+      "accept": [
+        "ops-core/verify.sh x86-lapic-ipi-send exits 0"
+      ],
+      "depends_on": [
+        "rbos-3066"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3068",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-syscall-args-validate",
+      "title": "Syscall argument validation and user-pointer checks",
+      "goal": "Syscall argument validation and user-pointer checks",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-args-validate exits 0"
+      ],
+      "depends_on": [
+        "rbos-3067"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3069",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-page-fault-demand-zero",
+      "title": "Anonymous demand-zero page fault handling",
+      "goal": "Anonymous demand-zero page fault handling",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-fault-demand-zero exits 0"
+      ],
+      "depends_on": [
+        "rbos-3068"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3070",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-virtio-blk-read-write",
+      "title": "Virtio-blk request completion and sector IO",
+      "goal": "Virtio-blk request completion and sector IO",
+      "accept": [
+        "ops-core/verify.sh x86-virtio-blk-read-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-3069"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3071",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-pci-bar-mmio-map",
+      "title": "PCI BAR discovery and MMIO mapping",
+      "goal": "PCI BAR discovery and MMIO mapping",
+      "accept": [
+        "ops-core/verify.sh x86-pci-bar-mmio-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-3070"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3072",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-inode-permission-check",
+      "title": "VFS inode permission and ownership enforcement",
+      "goal": "VFS inode permission and ownership enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-inode-permission-check exits 0"
+      ],
+      "depends_on": [
+        "rbos-3071"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3073",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-ext2-block-alloc-bitmap",
+      "title": "ext2 block allocation via bitmap",
+      "goal": "ext2 block allocation via bitmap",
+      "accept": [
+        "ops-core/verify.sh x86-ext2-block-alloc-bitmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-3072"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3074",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-elf-auxv-stack-build",
+      "title": "ELF auxv and initial stack construction",
+      "goal": "ELF auxv and initial stack construction",
+      "accept": [
+        "ops-core/verify.sh x86-elf-auxv-stack-build exits 0"
+      ],
+      "depends_on": [
+        "rbos-3073"
       ],
       "status": "pending",
       "timeout_min": 120
