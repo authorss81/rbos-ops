@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3074,
+  "pending": 3101,
   "completed": 29,
   "phases": [
     {
@@ -49748,6 +49748,438 @@
       ],
       "depends_on": [
         "rbos-3102"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3104",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vmm-zswap-compressed-swap",
+      "title": "Zswap Compressed Swap Cache with Per-CPU Pool",
+      "goal": "Zswap Compressed Swap Cache with Per-CPU Pool",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-zswap-compressed-swap exits 0"
+      ],
+      "depends_on": [
+        "rbos-3103"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3105",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-page-table-dirty-accounting",
+      "title": "Per-MM Dirty and Write-Charge Accounting",
+      "goal": "Per-MM Dirty and Write-Charge Accounting",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-table-dirty-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-3104"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3106",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-f2fs-checkpoint-roll",
+      "title": "F2FS Checkpoint Pack and Roll-Forward Recovery",
+      "goal": "F2FS Checkpoint Pack and Roll-Forward Recovery",
+      "accept": [
+        "ops-core/verify.sh vfs-f2fs-checkpoint-roll exits 0"
+      ],
+      "depends_on": [
+        "rbos-3105"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3107",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-net-multiqueue",
+      "title": "VirtIO-Net Multiqueue and XDP Fast Path",
+      "goal": "VirtIO-Net Multiqueue and XDP Fast Path",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-multiqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-3106"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3108",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-nvme-poll-queues",
+      "title": "NVMe Polled I/O Queues and Interrupt Coalescing",
+      "goal": "NVMe Polled I/O Queues and Interrupt Coalescing",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-poll-queues exits 0"
+      ],
+      "depends_on": [
+        "rbos-3107"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3109",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-toybox-coreutils-suite",
+      "title": "Userland Coreutils Suite for POSIX Conformance Smoke Tests",
+      "goal": "Userland Coreutils Suite for POSIX Conformance Smoke Tests",
+      "accept": [
+        "ops-core/verify.sh userland-toybox-coreutils-suite exits 0"
+      ],
+      "depends_on": [
+        "rbos-3108"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3110",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-tcg-icount-replay",
+      "title": "QEMU TCG icount Deterministic Boot Replay",
+      "goal": "QEMU TCG icount Deterministic Boot Replay",
+      "accept": [
+        "ops-core/verify.sh qemu-tcg-icount-replay exits 0"
+      ],
+      "depends_on": [
+        "rbos-3109"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3111",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-acpi-srat-numa-hotplug",
+      "title": "ACPI SRAT Parsing and Memory Node Hotplug",
+      "goal": "ACPI SRAT Parsing and Memory Node Hotplug",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-srat-numa-hotplug exits 0"
+      ],
+      "depends_on": [
+        "rbos-3110"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3112",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-mm-page-table-free-batch-tlb",
+      "title": "Batched Page-Table Page Freeing with Deferred TLB Invalidate",
+      "goal": "Batched Page-Table Page Freeing with Deferred TLB Invalidate",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-free-batch-tlb exits 0"
+      ],
+      "depends_on": [
+        "rbos-3111"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3113",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-mm-zone-reclaim-watermark-kthread",
+      "title": "Per-Zone Watermark Reclaim Daemon and Direct Reclaim Path",
+      "goal": "Per-Zone Watermark Reclaim Daemon and Direct Reclaim Path",
+      "accept": [
+        "ops-core/verify.sh x86-mm-zone-reclaim-watermark-kthread exits 0"
+      ],
+      "depends_on": [
+        "rbos-3112"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3114",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-smp-tlb-shootdown-ipi-batch",
+      "title": "Generation-Counted Batched TLB Shootdown IPIs",
+      "goal": "Generation-Counted Batched TLB Shootdown IPIs",
+      "accept": [
+        "ops-core/verify.sh x86-smp-tlb-shootdown-ipi-batch exits 0"
+      ],
+      "depends_on": [
+        "rbos-3113"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3115",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vfs-superblock-freeze-thaw",
+      "title": "Superblock Freeze/Thaw with FIFREEZE and FITHAW",
+      "goal": "Superblock Freeze/Thaw with FIFREEZE and FITHAW",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-superblock-freeze-thaw exits 0"
+      ],
+      "depends_on": [
+        "rbos-3114"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3116",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vfs-file-lease-fcntl",
+      "title": "POSIX File Leases with F_SETLEASE Break Notification",
+      "goal": "POSIX File Leases with F_SETLEASE Break Notification",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-file-lease-fcntl exits 0"
+      ],
+      "depends_on": [
+        "rbos-3115"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3117",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-ps2-mouse-imps2",
+      "title": "PS/2 Aux Port Mouse with IMPS/2 Wheel Protocol",
+      "goal": "PS/2 Aux Port Mouse with IMPS/2 Wheel Protocol",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ps2-mouse-imps2 exits 0"
+      ],
+      "depends_on": [
+        "rbos-3116"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3118",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-blk-zone-reset-all",
+      "title": "Virtio-Blk Zoned Zone Reset and Reset-All Commands",
+      "goal": "Virtio-Blk Zoned Zone Reset and Reset-All Commands",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-zone-reset-all exits 0"
+      ],
+      "depends_on": [
+        "rbos-3117"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3119",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-syscall-clone3-pidfd",
+      "title": "clone3 with CLONE_PIDFD and Size-Validated Argument Struct",
+      "goal": "clone3 with CLONE_PIDFD and Size-Validated Argument Struct",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-clone3-pidfd exits 0"
+      ],
+      "depends_on": [
+        "rbos-3118"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3120",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-coreutils-stat-touch",
+      "title": "Userland stat and touch Utilities over statx/utimensat",
+      "goal": "Userland stat and touch Utilities over statx/utimensat",
+      "accept": [
+        "ops-core/verify.sh x86-userland-coreutils-stat-touch exits 0"
+      ],
+      "depends_on": [
+        "rbos-3119"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3121",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-tlb-shootdown-smp-harness",
+      "title": "QEMU 4-vCPU TLB Shootdown Stress Harness",
+      "goal": "QEMU 4-vCPU TLB Shootdown Stress Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-tlb-shootdown-smp-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3120"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3122",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-mm-demand-zero-anon-fault",
+      "title": "Demand-zero anonymous page fault path",
+      "goal": "Demand-zero anonymous page fault path",
+      "accept": [
+        "ops-core/verify.sh x86-mm-demand-zero-anon-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-3121"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3123",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-mm-lru-reclaim-scan",
+      "title": "Active/inactive LRU page reclaim scanner",
+      "goal": "Active/inactive LRU page reclaim scanner",
+      "accept": [
+        "ops-core/verify.sh x86-mm-lru-reclaim-scan exits 0"
+      ],
+      "depends_on": [
+        "rbos-3122"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3124",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-smp-cfs-load-balancer",
+      "title": "SMP runqueue load balancing",
+      "goal": "SMP runqueue load balancing",
+      "accept": [
+        "ops-core/verify.sh x86-smp-cfs-load-balancer exits 0"
+      ],
+      "depends_on": [
+        "rbos-3123"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3125",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-driver-pci-msix-vector-alloc",
+      "title": "PCI MSI-X capability and vector allocation",
+      "goal": "PCI MSI-X capability and vector allocation",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-msix-vector-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-3124"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3126",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-driver-nvme-identify-namespace",
+      "title": "NVMe controller and namespace identify flow",
+      "goal": "NVMe controller and namespace identify flow",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-identify-namespace exits 0"
+      ],
+      "depends_on": [
+        "rbos-3125"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3127",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-dentry-negative-cache-shrink",
+      "title": "Dentry negative cache and shrinker",
+      "goal": "Dentry negative cache and shrinker",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-negative-cache-shrink exits 0"
+      ],
+      "depends_on": [
+        "rbos-3126"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3128",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-pipe-ring-blocking-io",
+      "title": "Pipe ring buffer with blocking read/write",
+      "goal": "Pipe ring buffer with blocking read/write",
+      "accept": [
+        "ops-core/verify.sh vfs-pipe-ring-blocking-io exits 0"
+      ],
+      "depends_on": [
+        "rbos-3127"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3129",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-syscall-futex-wait-wake",
+      "title": "Futex wait and wake syscalls",
+      "goal": "Futex wait and wake syscalls",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-futex-wait-wake exits 0"
+      ],
+      "depends_on": [
+        "rbos-3128"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3130",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-elf-tls-tpidr",
+      "title": "ELF TLS initialization and thread pointer setup",
+      "goal": "ELF TLS initialization and thread pointer setup",
+      "accept": [
+        "ops-core/verify.sh x86-userland-elf-tls-tpidr exits 0"
+      ],
+      "depends_on": [
+        "rbos-3129"
       ],
       "status": "pending",
       "timeout_min": 120
