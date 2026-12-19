@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 2933,
+  "pending": 2964,
   "completed": 29,
   "phases": [
     {
@@ -551,20 +551,20 @@
       "layer": 2,
       "component": "ps2-keyboard-irq",
       "title": "PS/2 keyboard interrupt driver",
-      "goal": "Requeued after retirement. Work only inside src/ps2-keyboard-irq/: read src/ and tests/, then WRITE code. Add at least one new edge-case/failure test per public function that tests/ does not already cover, and fix src/ so all tests (old and new) pass. Original goal: Requeued after retirement. Work only inside src/ps2-keyboard-irq/: read src/ and tests/, then WRITE code. Add at least one new edge-case/failure test per public function that tests/ does not already cover, and fix src/ so all tests (old and new) pass. Original goal: PS/2 keyboard interrupt driver [AUTO-REMEDIATED from needs_human: verify existing code with ops-core/verify.sh and fix only remaining blockers/edge-case tests without deleting working code.]",
+      "goal": "Requeued after retirement. Work only inside src/ps2-keyboard-irq/: read src/ and tests/, then WRITE code. Add at least one new edge-case/failure test per public function that tests/ does not already cover, and fix src/ so all tests (old and new) pass. Original goal: Requeued after retirement. Work only inside src/ps2-keyboard-irq/: read src/ and tests/, then WRITE code. Add at least one new edge-case/failure test per public function that tests/ does not already cover, and fix src/ so all tests (old and new) pass. Original goal: Requeued after retirement. Work only inside src/ps2-keyboard-irq/: read src/ and tests/, then WRITE code. Add at least one new edge-case/failure test per public function that tests/ does not already cover, and fix src/ so all tests (old and new) pass. Original goal: PS/2 keyboard interrupt driver [AUTO-REMEDIATED from needs_human: verify existing code with ops-core/verify.sh and fix only remaining blockers/edge-case tests without deleting working code.]",
       "accept": [
         "ops-core/verify.sh ps2-keyboard-irq exits 0"
       ],
       "depends_on": [
         "rbos-029"
       ],
-      "status": "needs_human",
+      "status": "pending",
       "timeout_min": 120,
-      "attempts": 3,
+      "attempts": 0,
       "reopened_count": 0,
-      "deferred_attempts": 8,
+      "deferred_attempts": 0,
       "needs_human_requeued": 1,
-      "requeued_at": "2026-12-18T11:29:55Z"
+      "requeued_at": "2026-12-19T04:53:26Z"
     },
     {
       "id": "rbos-031",
@@ -47508,6 +47508,486 @@
       ],
       "depends_on": [
         "rbos-2962"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2964",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-acpi-aml-dsdt-method-eval",
+      "title": "ACPI AML interpreter for _DSM/_CRS/_STA device methods",
+      "goal": "ACPI AML interpreter for _DSM/_CRS/_STA device methods",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-aml-dsdt-method-eval exits 0"
+      ],
+      "depends_on": [
+        "rbos-2963"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2965",
+      "tier": 2,
+      "layer": 1,
+      "component": "qemu-x86-64-tpm2-crb-harness",
+      "title": "QEMU TPM 2.0 CRB command/response harness",
+      "goal": "QEMU TPM 2.0 CRB command/response harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-tpm2-crb-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2964"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2966",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-kfence-sampling-alloc",
+      "title": "KFENCE sampling allocator with quarantine and canary checks",
+      "goal": "KFENCE sampling allocator with quarantine and canary checks",
+      "accept": [
+        "ops-core/verify.sh x86-mm-kfence-sampling-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-2965"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2967",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-numa-mbind-range-migrate",
+      "title": "NUMA mbind range policy with lazy and eager migration",
+      "goal": "NUMA mbind range policy with lazy and eager migration",
+      "accept": [
+        "ops-core/verify.sh x86-mm-numa-mbind-range-migrate exits 0"
+      ],
+      "depends_on": [
+        "rbos-2966"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2968",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-irq-ioapic-rte-mask",
+      "title": "IOAPIC redirection entry mask/unmask with delivery-state tracking",
+      "goal": "IOAPIC redirection entry mask/unmask with delivery-state tracking",
+      "accept": [
+        "ops-core/verify.sh x86-irq-ioapic-rte-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-2967"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2969",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-timekeeping-ptp-clocksource",
+      "title": "PTP hardware clock registered as a timekeeping clocksource",
+      "goal": "PTP hardware clock registered as a timekeeping clocksource",
+      "accept": [
+        "ops-core/verify.sh x86-timekeeping-ptp-clocksource exits 0"
+      ],
+      "depends_on": [
+        "rbos-2968"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2970",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-io-queue-depth",
+      "title": "NVMe I/O submission/completion queue pair bring-up",
+      "goal": "NVMe I/O submission/completion queue pair bring-up",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-io-queue-depth exits 0"
+      ],
+      "depends_on": [
+        "rbos-2969"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2971",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-usb-xhci-endpoint-ring",
+      "title": "xHCI endpoint transfer ring and TRB scheduling",
+      "goal": "xHCI endpoint transfer ring and TRB scheduling",
+      "accept": [
+        "ops-core/verify.sh driver-usb-xhci-endpoint-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-2970"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2972",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-lease-fcntl-break",
+      "title": "fcntl file leases with SIGIO break and downgrade",
+      "goal": "fcntl file leases with SIGIO break and downgrade",
+      "accept": [
+        "ops-core/verify.sh vfs-lease-fcntl-break exits 0"
+      ],
+      "depends_on": [
+        "rbos-2971"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2973",
+      "tier": 2,
+      "layer": 6,
+      "component": "ul-libc-iconv-gb18030",
+      "title": "libc iconv conversion for GB18030 and UTF-16/UTF-8",
+      "goal": "libc iconv conversion for GB18030 and UTF-16/UTF-8",
+      "accept": [
+        "ops-core/verify.sh ul-libc-iconv-gb18030 exits 0"
+      ],
+      "depends_on": [
+        "rbos-2972"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2974",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-damon-sysfs-scheme-tune",
+      "title": "DAMON sysfs scheme tuning and quota enforcement",
+      "goal": "DAMON sysfs scheme tuning and quota enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-mm-damon-sysfs-scheme-tune exits 0"
+      ],
+      "depends_on": [
+        "rbos-2973"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2975",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-timekeeping-steal-time-accounting",
+      "title": "Paravirtual steal-time accounting",
+      "goal": "Paravirtual steal-time accounting",
+      "accept": [
+        "ops-core/verify.sh x86-timekeeping-steal-time-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-2974"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2976",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-usb-xhci-port-power",
+      "title": "xHCI port power and link-state management",
+      "goal": "xHCI port power and link-state management",
+      "accept": [
+        "ops-core/verify.sh driver-usb-xhci-port-power exits 0"
+      ],
+      "depends_on": [
+        "rbos-2975"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2977",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-blk-zoned-zone-append",
+      "title": "Virtio-blk zoned device zone append and zone management",
+      "goal": "Virtio-blk zoned device zone append and zone management",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-zoned-zone-append exits 0"
+      ],
+      "depends_on": [
+        "rbos-2976"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2978",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-io-uring-msg-ring",
+      "title": "io_uring inter-ring MSG_RING messaging",
+      "goal": "io_uring inter-ring MSG_RING messaging",
+      "accept": [
+        "ops-core/verify.sh vfs-io-uring-msg-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-2977"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2979",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-io-uring-socket-op",
+      "title": "io_uring IORING_OP_SOCKET creation",
+      "goal": "io_uring IORING_OP_SOCKET creation",
+      "accept": [
+        "ops-core/verify.sh vfs-io-uring-socket-op exits 0"
+      ],
+      "depends_on": [
+        "rbos-2978"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2980",
+      "tier": 1,
+      "layer": 6,
+      "component": "ul-libc-strptime-reentrant",
+      "title": "Reentrant strptime with timezone offsets",
+      "goal": "Reentrant strptime with timezone offsets",
+      "accept": [
+        "ops-core/verify.sh ul-libc-strptime-reentrant exits 0"
+      ],
+      "depends_on": [
+        "rbos-2979"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2981",
+      "tier": 1,
+      "layer": 6,
+      "component": "ul-libc-posix-regex",
+      "title": "POSIX regcomp and regexec engine",
+      "goal": "POSIX regcomp and regexec engine",
+      "accept": [
+        "ops-core/verify.sh ul-libc-posix-regex exits 0"
+      ],
+      "depends_on": [
+        "rbos-2980"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2982",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-vhost-user-vsock-harness",
+      "title": "QEMU x86-64 vhost-user-vsock guest connectivity harness",
+      "goal": "QEMU x86-64 vhost-user-vsock guest connectivity harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-vhost-user-vsock-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2981"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2983",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-virtio-blk-zoned-harness",
+      "title": "QEMU x86-64 virtio-blk zoned device harness",
+      "goal": "QEMU x86-64 virtio-blk zoned device harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-virtio-blk-zoned-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2982"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2984",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-syscall-ptrace-syscall-trace",
+      "title": "Emit ptrace syscall-enter-exit stops around syscall dispatch",
+      "goal": "Emit ptrace syscall-enter-exit stops around syscall dispatch",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-ptrace-syscall-trace exits 0"
+      ],
+      "depends_on": [
+        "rbos-2983"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2985",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-page-table-reclaim-batch",
+      "title": "Batch TLB flushes while freeing page-table pages",
+      "goal": "Batch TLB flushes while freeing page-table pages",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-reclaim-batch exits 0"
+      ],
+      "depends_on": [
+        "rbos-2984"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2986",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-khugepaged-collapse-scan",
+      "title": "Add khugepaged background scan and collapse path",
+      "goal": "Add khugepaged background scan and collapse path",
+      "accept": [
+        "ops-core/verify.sh x86-mm-khugepaged-collapse-scan exits 0"
+      ],
+      "depends_on": [
+        "rbos-2985"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2987",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-sched-cfs-bandwidth-throttle",
+      "title": "Enforce CFS bandwidth quota per task group",
+      "goal": "Enforce CFS bandwidth quota per task group",
+      "accept": [
+        "ops-core/verify.sh x86-sched-cfs-bandwidth-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-2986"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2988",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-irq-pci-msix-mask-unmask",
+      "title": "Support PCI MSI-X vector masking and per-vector enable",
+      "goal": "Support PCI MSI-X vector masking and per-vector enable",
+      "accept": [
+        "ops-core/verify.sh x86-irq-pci-msix-mask-unmask exits 0"
+      ],
+      "depends_on": [
+        "rbos-2987"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2989",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-virtio-scsi-tagged-queue",
+      "title": "Add VirtIO-SCSI request queue with tagged command completion",
+      "goal": "Add VirtIO-SCSI request queue with tagged command completion",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-scsi-tagged-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-2988"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2990",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-sgl-prp-list",
+      "title": "Build scatter-gather PRP lists for multi-page NVMe transfers",
+      "goal": "Build scatter-gather PRP lists for multi-page NVMe transfers",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-sgl-prp-list exits 0"
+      ],
+      "depends_on": [
+        "rbos-2989"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2991",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-io-uring-provided-buffer-ring",
+      "title": "Implement provided-buffer rings for io_uring recv/send",
+      "goal": "Implement provided-buffer rings for io_uring recv/send",
+      "accept": [
+        "ops-core/verify.sh vfs-io-uring-provided-buffer-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-2990"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2992",
+      "tier": 1,
+      "layer": 6,
+      "component": "ul-libc-qsort-r-reentrant",
+      "title": "Add qsort_r and reentrant qsort implementation",
+      "goal": "Add qsort_r and reentrant qsort implementation",
+      "accept": [
+        "ops-core/verify.sh ul-libc-qsort-r-reentrant exits 0"
+      ],
+      "depends_on": [
+        "rbos-2991"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2993",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-virtio-scsi-harness",
+      "title": "Add QEMU x86-64 VirtIO-SCSI boot and I/O harness",
+      "goal": "Add QEMU x86-64 VirtIO-SCSI boot and I/O harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-virtio-scsi-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2992"
       ],
       "status": "pending",
       "timeout_min": 120
