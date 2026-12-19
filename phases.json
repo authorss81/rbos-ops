@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 2964,
+  "pending": 2988,
   "completed": 29,
   "phases": [
     {
@@ -47988,6 +47988,390 @@
       ],
       "depends_on": [
         "rbos-2992"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2994",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-rmap-reverse-mapping-batch",
+      "title": "Reverse-Map Chain Walk and Batched PTE Unmap",
+      "goal": "Reverse-Map Chain Walk and Batched PTE Unmap",
+      "accept": [
+        "ops-core/verify.sh x86-mm-rmap-reverse-mapping-batch exits 0"
+      ],
+      "depends_on": [
+        "rbos-2993"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2995",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-zswap-writeback-batch",
+      "title": "zswap Pool Writeback and Shrinker Batching",
+      "goal": "zswap Pool Writeback and Shrinker Batching",
+      "accept": [
+        "ops-core/verify.sh x86-mm-zswap-writeback-batch exits 0"
+      ],
+      "depends_on": [
+        "rbos-2994"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2996",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-irq-softirq-napi-budget",
+      "title": "Softirq NAPI Budget and Deferred Net RX Polling",
+      "goal": "Softirq NAPI Budget and Deferred Net RX Polling",
+      "accept": [
+        "ops-core/verify.sh x86-irq-softirq-napi-budget exits 0"
+      ],
+      "depends_on": [
+        "rbos-2995"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2997",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-usb-xhci-hub-debounce",
+      "title": "xHCI Hub Port Debounce and Device Enumeration",
+      "goal": "xHCI Hub Port Debounce and Device Enumeration",
+      "accept": [
+        "ops-core/verify.sh driver-usb-xhci-hub-debounce exits 0"
+      ],
+      "depends_on": [
+        "rbos-2996"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2998",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-inode-i-version-revalidate",
+      "title": "Inode i_version Change Detection for NFS Revalidation",
+      "goal": "Inode i_version Change Detection for NFS Revalidation",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-i-version-revalidate exits 0"
+      ],
+      "depends_on": [
+        "rbos-2997"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-2999",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-nvme-zns-harness",
+      "title": "QEMU x86-64 NVMe ZNS Boot Harness",
+      "goal": "QEMU x86-64 NVMe ZNS Boot Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-nvme-zns-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-2998"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3000",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-paging-pcid-tlb-flush-batch",
+      "title": "PCID-aware batched TLB flushes",
+      "goal": "PCID-aware batched TLB flushes",
+      "accept": [
+        "ops-core/verify.sh x86-paging-pcid-tlb-flush-batch exits 0"
+      ],
+      "depends_on": [
+        "rbos-2999"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3001",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-mm-memory-cgroup-oom-reclaim",
+      "title": "Memory cgroup charge accounting and OOM reclaim",
+      "goal": "Memory cgroup charge accounting and OOM reclaim",
+      "accept": [
+        "ops-core/verify.sh x86-mm-memory-cgroup-oom-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-3000"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3002",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-irq-msi-x-vector-allocator",
+      "title": "MSI-X table and vector allocator",
+      "goal": "MSI-X table and vector allocator",
+      "accept": [
+        "ops-core/verify.sh x86-irq-msi-x-vector-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-3001"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3003",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-pci-aer-error-recovery",
+      "title": "PCIe AER error capture and recovery",
+      "goal": "PCIe AER error capture and recovery",
+      "accept": [
+        "ops-core/verify.sh driver-pci-aer-error-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-3002"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3004",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-nvme-multipath-failover",
+      "title": "NVMe multipath namespace failover",
+      "goal": "NVMe multipath namespace failover",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-multipath-failover exits 0"
+      ],
+      "depends_on": [
+        "rbos-3003"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3005",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-usb-xhci-ring-expansion",
+      "title": "xHCI transfer ring expansion",
+      "goal": "xHCI transfer ring expansion",
+      "accept": [
+        "ops-core/verify.sh driver-usb-xhci-ring-expansion exits 0"
+      ],
+      "depends_on": [
+        "rbos-3004"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3006",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-dcache-shrinker-lru",
+      "title": "Dentry cache shrinker with LRU eviction",
+      "goal": "Dentry cache shrinker with LRU eviction",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-shrinker-lru exits 0"
+      ],
+      "depends_on": [
+        "rbos-3005"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3007",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-fsync-range-writeback",
+      "title": "Range-scoped fsync writeback",
+      "goal": "Range-scoped fsync writeback",
+      "accept": [
+        "ops-core/verify.sh vfs-fsync-range-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-3006"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3008",
+      "tier": 2,
+      "layer": 5,
+      "component": "ul-libc-posix-spinlock-robust",
+      "title": "Robust POSIX spinlocks in userland libc",
+      "goal": "Robust POSIX spinlocks in userland libc",
+      "accept": [
+        "ops-core/verify.sh ul-libc-posix-spinlock-robust exits 0"
+      ],
+      "depends_on": [
+        "rbos-3007"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3009",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-x86-64-pci-aer-fault-harness",
+      "title": "QEMU PCIe AER fault injection harness",
+      "goal": "QEMU PCIe AER fault injection harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-pci-aer-fault-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3008"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3010",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-page-poison-on-free",
+      "title": "x86 MM: Page Poisoning on Free and Allocation Verification",
+      "goal": "x86 MM: Page Poisoning on Free and Allocation Verification",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-poison-on-free exits 0"
+      ],
+      "depends_on": [
+        "rbos-3009"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3011",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-vma-mlock-populate",
+      "title": "x86 VMM: mlock/mlock2 Population and Locked Memory Accounting",
+      "goal": "x86 VMM: mlock/mlock2 Population and Locked Memory Accounting",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-mlock-populate exits 0"
+      ],
+      "depends_on": [
+        "rbos-3010"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3012",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-sched-smt-core-scheduling",
+      "title": "x86 Scheduler: SMT Core-Aware Task Placement",
+      "goal": "x86 Scheduler: SMT Core-Aware Task Placement",
+      "accept": [
+        "ops-core/verify.sh x86-sched-smt-core-scheduling exits 0"
+      ],
+      "depends_on": [
+        "rbos-3011"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3013",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-irq-ioapic-affinity-balance",
+      "title": "x86 IRQ: IOAPIC Redirection Entry Affinity Balancing",
+      "goal": "x86 IRQ: IOAPIC Redirection Entry Affinity Balancing",
+      "accept": [
+        "ops-core/verify.sh x86-irq-ioapic-affinity-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-3012"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3014",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-pci-sriov-vf-enable",
+      "title": "PCI Driver: SR-IOV Virtual Function Enablement",
+      "goal": "PCI Driver: SR-IOV Virtual Function Enablement",
+      "accept": [
+        "ops-core/verify.sh driver-pci-sriov-vf-enable exits 0"
+      ],
+      "depends_on": [
+        "rbos-3013"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3015",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-usb-xhci-scatter-gather",
+      "title": "USB xHCI Driver: Scatter-Gather Transfer Ring Support",
+      "goal": "USB xHCI Driver: Scatter-Gather Transfer Ring Support",
+      "accept": [
+        "ops-core/verify.sh driver-usb-xhci-scatter-gather exits 0"
+      ],
+      "depends_on": [
+        "rbos-3014"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3016",
+      "tier": 1,
+      "layer": 6,
+      "component": "ul-libc-fnmatch-bracket-escape",
+      "title": "Userland libc: fnmatch Bracket Classes and Escape Handling",
+      "goal": "Userland libc: fnmatch Bracket Classes and Escape Handling",
+      "accept": [
+        "ops-core/verify.sh ul-libc-fnmatch-bracket-escape exits 0"
+      ],
+      "depends_on": [
+        "rbos-3015"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3017",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-ioapic-msi-routing-harness",
+      "title": "QEMU x86-64: IOAPIC and MSI Routing Test Harness",
+      "goal": "QEMU x86-64: IOAPIC and MSI Routing Test Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-ioapic-msi-routing-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3016"
       ],
       "status": "pending",
       "timeout_min": 120
