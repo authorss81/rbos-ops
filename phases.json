@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3045,
+  "pending": 3074,
   "completed": 29,
   "phases": [
     {
@@ -49284,6 +49284,470 @@
       ],
       "depends_on": [
         "rbos-3073"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3075",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-ext2-inode-alloc-bitmap",
+      "title": "ext2 inode allocation via bitmap",
+      "goal": "ext2 inode allocation via bitmap",
+      "accept": [
+        "ops-core/verify.sh x86-ext2-inode-alloc-bitmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-3074"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3076",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-ext2-directory-entry-create",
+      "title": "ext2 directory entry creation and unlink",
+      "goal": "ext2 directory entry creation and unlink",
+      "accept": [
+        "ops-core/verify.sh x86-ext2-directory-entry-create exits 0"
+      ],
+      "depends_on": [
+        "rbos-3075"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3077",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-ext2-file-truncate",
+      "title": "ext2 inode truncate and block free",
+      "goal": "ext2 inode truncate and block free",
+      "accept": [
+        "ops-core/verify.sh x86-ext2-file-truncate exits 0"
+      ],
+      "depends_on": [
+        "rbos-3076"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3078",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-writeback-dirty-list",
+      "title": "VFS dirty page writeback list",
+      "goal": "VFS dirty page writeback list",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-writeback-dirty-list exits 0"
+      ],
+      "depends_on": [
+        "rbos-3077"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3079",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-fd-file-descriptor-table",
+      "title": "Per-process file descriptor table",
+      "goal": "Per-process file descriptor table",
+      "accept": [
+        "ops-core/verify.sh x86-fd-file-descriptor-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-3078"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3080",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-execve-argv-envp-copy",
+      "title": "execve argument and environment copy",
+      "goal": "execve argument and environment copy",
+      "accept": [
+        "ops-core/verify.sh x86-execve-argv-envp-copy exits 0"
+      ],
+      "depends_on": [
+        "rbos-3079"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3081",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-syscall-wait4-child",
+      "title": "wait4 child reaping",
+      "goal": "wait4 child reaping",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-wait4-child exits 0"
+      ],
+      "depends_on": [
+        "rbos-3080"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3082",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-signal-frame-delivery",
+      "title": "User signal frame delivery and sigreturn",
+      "goal": "User signal frame delivery and sigreturn",
+      "accept": [
+        "ops-core/verify.sh x86-signal-frame-delivery exits 0"
+      ],
+      "depends_on": [
+        "rbos-3081"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3083",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-9p-host-share",
+      "title": "QEMU virtio-9p host share mount",
+      "goal": "QEMU virtio-9p host share mount",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-9p-host-share exits 0"
+      ],
+      "depends_on": [
+        "rbos-3082"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3084",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-acpi-srat-numa-topology",
+      "title": "ACPI SRAT Parsing and NUMA Node Topology Discovery",
+      "goal": "ACPI SRAT Parsing and NUMA Node Topology Discovery",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-srat-numa-topology exits 0"
+      ],
+      "depends_on": [
+        "rbos-3083"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3085",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-hpet-clocksource",
+      "title": "HPET Monotonic Clocksource and TSC Calibration",
+      "goal": "HPET Monotonic Clocksource and TSC Calibration",
+      "accept": [
+        "ops-core/verify.sh x86-hpet-clocksource exits 0"
+      ],
+      "depends_on": [
+        "rbos-3084"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3086",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-cow-anonymous-fork",
+      "title": "Copy-on-Write Anonymous Fork and Write-Fault Break",
+      "goal": "Copy-on-Write Anonymous Fork and Write-Fault Break",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-cow-anonymous-fork exits 0"
+      ],
+      "depends_on": [
+        "rbos-3085"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3087",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-madvise-dontneed-reclaim",
+      "title": "MADV_DONTNEED Anonymous Range Reclaim and TLB Shootdown",
+      "goal": "MADV_DONTNEED Anonymous Range Reclaim and TLB Shootdown",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-madvise-dontneed-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-3086"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3088",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-nvme-namespace-capacity-discovery",
+      "title": "NVMe Namespace Identify and Block Capacity Discovery",
+      "goal": "NVMe Namespace Identify and Block Capacity Discovery",
+      "accept": [
+        "ops-core/verify.sh x86-nvme-namespace-capacity-discovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-3087"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3089",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-virtio-net-control-mac-filter",
+      "title": "VirtIO Net Control Queue MAC Filtering and Promiscuous Mode",
+      "goal": "VirtIO Net Control Queue MAC Filtering and Promiscuous Mode",
+      "accept": [
+        "ops-core/verify.sh x86-virtio-net-control-mac-filter exits 0"
+      ],
+      "depends_on": [
+        "rbos-3088"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3090",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-ext2-superblock-group-desc-cache",
+      "title": "ext2 Superblock and Block Group Descriptor Caching",
+      "goal": "ext2 Superblock and Block Group Descriptor Caching",
+      "accept": [
+        "ops-core/verify.sh x86-ext2-superblock-group-desc-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-3089"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3091",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-symlink-path-walk-loop-guard",
+      "title": "VFS Path Walk Symlink Expansion and Loop Detection",
+      "goal": "VFS Path Walk Symlink Expansion and Loop Detection",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-symlink-path-walk-loop-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-3090"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3092",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-libc-dlfcn-loader",
+      "title": "Userland libc Dynamic Loader dlopen/dlsym/dlclose",
+      "goal": "Userland libc Dynamic Loader dlopen/dlsym/dlclose",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-dlfcn-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-3091"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3093",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-numa-srat-boot-harness",
+      "title": "QEMU SRAT NUMA Topology Boot Harness",
+      "goal": "QEMU SRAT NUMA Topology Boot Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-numa-srat-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3092"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3094",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-pmm-buddy-zone-watermark-reclaim",
+      "title": "Per-Zone Buddy Allocator with Watermarks and Direct Reclaim",
+      "goal": "Per-Zone Buddy Allocator with Watermarks and Direct Reclaim",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-buddy-zone-watermark-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-3093"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3095",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-slab-percpu-magazine-reaper",
+      "title": "Per-CPU Slab Magazines with Periodic Reaper Drain",
+      "goal": "Per-CPU Slab Magazines with Periodic Reaper Drain",
+      "accept": [
+        "ops-core/verify.sh x86-slab-percpu-magazine-reaper exits 0"
+      ],
+      "depends_on": [
+        "rbos-3094"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3096",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vfs-dentry-inode-lru-shrinker",
+      "title": "Dentry/Inode LRU Lists with Memory-Pressure Shrinker",
+      "goal": "Dentry/Inode LRU Lists with Memory-Pressure Shrinker",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-dentry-inode-lru-shrinker exits 0"
+      ],
+      "depends_on": [
+        "rbos-3095"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3097",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vfs-posix-fcntl-record-locks",
+      "title": "POSIX/OFD Byte-Range Advisory File Locks",
+      "goal": "POSIX/OFD Byte-Range Advisory File Locks",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-posix-fcntl-record-locks exits 0"
+      ],
+      "depends_on": [
+        "rbos-3096"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3098",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vfs-openat-resolve-dirfd",
+      "title": "openat/openat2 Directory-FD Resolution and Path Flags",
+      "goal": "openat/openat2 Directory-FD Resolution and Path Flags",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-openat-resolve-dirfd exits 0"
+      ],
+      "depends_on": [
+        "rbos-3097"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3099",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-splice-pipe-page-move",
+      "title": "Pipe-Backed splice/sendfile Zero-Copy Page Transfer",
+      "goal": "Pipe-Backed splice/sendfile Zero-Copy Page Transfer",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-splice-pipe-page-move exits 0"
+      ],
+      "depends_on": [
+        "rbos-3098"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3100",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-ps2-kbd-scancode-set",
+      "title": "PS/2 Keyboard Controller with Scancode Set 1/2 Translation",
+      "goal": "PS/2 Keyboard Controller with Scancode Set 1/2 Translation",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ps2-kbd-scancode-set exits 0"
+      ],
+      "depends_on": [
+        "rbos-3099"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3101",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-blk-vring-chain",
+      "title": "Virtio-Blk Split Virtqueue with Chained Request Descriptors",
+      "goal": "Virtio-Blk Split Virtqueue with Chained Request Descriptors",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-vring-chain exits 0"
+      ],
+      "depends_on": [
+        "rbos-3100"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3102",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-syscall-clone-thread-tls",
+      "title": "clone() Thread Creation with Shared VM and TLS Alignment",
+      "goal": "clone() Thread Creation with Shared VM and TLS Alignment",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-clone-thread-tls exits 0"
+      ],
+      "depends_on": [
+        "rbos-3101"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3103",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-signal-rt-queue-sigwaitinfo",
+      "title": "Realtime Signal Queueing and sigwaitinfo/sigtimedwait",
+      "goal": "Realtime Signal Queueing and sigwaitinfo/sigtimedwait",
+      "accept": [
+        "ops-core/verify.sh x86-signal-rt-queue-sigwaitinfo exits 0"
+      ],
+      "depends_on": [
+        "rbos-3102"
       ],
       "status": "pending",
       "timeout_min": 120
