@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3100,
+  "pending": 3126,
   "completed": 29,
   "phases": [
     {
@@ -50182,6 +50182,422 @@
       ],
       "depends_on": [
         "rbos-3129"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3131",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-percpu-smp-ap-bringup",
+      "title": "Per-CPU areas and SMP application-processor bring-up",
+      "goal": "Per-CPU areas and SMP application-processor bring-up",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-percpu-smp-ap-bringup exits 0"
+      ],
+      "depends_on": [
+        "rbos-3130"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3132",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-driver-nvme-io-queue-submit",
+      "title": "NVMe I/O submission and completion queues",
+      "goal": "NVMe I/O submission and completion queues",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-io-queue-submit exits 0"
+      ],
+      "depends_on": [
+        "rbos-3131"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3133",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-page-cache-readahead-writeback",
+      "title": "Page cache with readahead and dirty writeback",
+      "goal": "Page cache with readahead and dirty writeback",
+      "accept": [
+        "ops-core/verify.sh vfs-page-cache-readahead-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-3132"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3134",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-epoll-edge-trigger-waitqueue",
+      "title": "epoll edge-triggered and oneshot semantics",
+      "goal": "epoll edge-triggered and oneshot semantics",
+      "accept": [
+        "ops-core/verify.sh vfs-epoll-edge-trigger-waitqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-3133"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3135",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-syscall-mmap-file-shared-writeback",
+      "title": "Shared file-backed mmap with msync writeback",
+      "goal": "Shared file-backed mmap with msync writeback",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-mmap-file-shared-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-3134"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3136",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-syscall-signal-frame-delivery",
+      "title": "Signal frame construction and sigreturn",
+      "goal": "Signal frame construction and sigreturn",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-signal-frame-delivery exits 0"
+      ],
+      "depends_on": [
+        "rbos-3135"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3137",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-elf-dynamic-linker-reloc",
+      "title": "ELF dynamic linker relocation and lazy binding",
+      "goal": "ELF dynamic linker relocation and lazy binding",
+      "accept": [
+        "ops-core/verify.sh x86-userland-elf-dynamic-linker-reloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-3136"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3138",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-nvme-rootfs-boot-smoke",
+      "title": "QEMU NVMe root filesystem boot smoke test",
+      "goal": "QEMU NVMe root filesystem boot smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-nvme-rootfs-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-3137"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3139",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-mm-ksm-page-merge-scan",
+      "title": "Kernel Samepage Merging scan and COW unmerge",
+      "goal": "Kernel Samepage Merging scan and COW unmerge",
+      "accept": [
+        "ops-core/verify.sh x86-mm-ksm-page-merge-scan exits 0"
+      ],
+      "depends_on": [
+        "rbos-3138"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3140",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-driver-nvme-async-event-recovery",
+      "title": "NVMe asynchronous event request and controller recovery",
+      "goal": "NVMe asynchronous event request and controller recovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-async-event-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-3139"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3141",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-fanotify-permission-events",
+      "title": "Fanotify permission events with allow/deny responses",
+      "goal": "Fanotify permission events with allow/deny responses",
+      "accept": [
+        "ops-core/verify.sh vfs-fanotify-permission-events exits 0"
+      ],
+      "depends_on": [
+        "rbos-3140"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3142",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-syscall-close-range",
+      "title": "close_range syscall with CLOEXEC and UNSHARE flags",
+      "goal": "close_range syscall with CLOEXEC and UNSHARE flags",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-close-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-3141"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3143",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-pthread-mutex-condvar",
+      "title": "pthread mutex and condition variable over futex",
+      "goal": "pthread mutex and condition variable over futex",
+      "accept": [
+        "ops-core/verify.sh x86-userland-pthread-mutex-condvar exits 0"
+      ],
+      "depends_on": [
+        "rbos-3142"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3144",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-nvme-aer-recovery-harness",
+      "title": "QEMU NVMe AER and recovery boot harness",
+      "goal": "QEMU NVMe AER and recovery boot harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-nvme-aer-recovery-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3143"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3145",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-mm-memcg-page-charge-reclaim",
+      "title": "Memory cgroup page charging and reclaim",
+      "goal": "Memory cgroup page charging and reclaim",
+      "accept": [
+        "ops-core/verify.sh x86-mm-memcg-page-charge-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-3144"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3146",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-driver-virtio-net-mergeable-rx",
+      "title": "Virtio-net mergeable RX buffers",
+      "goal": "Virtio-net mergeable RX buffers",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-net-mergeable-rx exits 0"
+      ],
+      "depends_on": [
+        "rbos-3145"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3147",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-posix-acl-xattr-enforce",
+      "title": "POSIX ACL xattr storage and permission enforcement",
+      "goal": "POSIX ACL xattr storage and permission enforcement",
+      "accept": [
+        "ops-core/verify.sh vfs-posix-acl-xattr-enforce exits 0"
+      ],
+      "depends_on": [
+        "rbos-3146"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3148",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-syscall-io-uring-provided-buffer-ring",
+      "title": "io_uring provided buffer ring and BUFFER_SELECT",
+      "goal": "io_uring provided buffer ring and BUFFER_SELECT",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-io-uring-provided-buffer-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-3147"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3149",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-page-fault-demand-zero-fill",
+      "title": "Anonymous demand paging with zero-fill-on-demand",
+      "goal": "Anonymous demand paging with zero-fill-on-demand",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-fault-demand-zero-fill exits 0"
+      ],
+      "depends_on": [
+        "rbos-3148"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3150",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-slab-percpu-cache-reap",
+      "title": "Per-CPU slab caches with shrinker reaping",
+      "goal": "Per-CPU slab caches with shrinker reaping",
+      "accept": [
+        "ops-core/verify.sh x86-mm-slab-percpu-cache-reap exits 0"
+      ],
+      "depends_on": [
+        "rbos-3149"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3151",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-nvme-admin-queue-create",
+      "title": "NVMe admin queue bring-up and identify",
+      "goal": "NVMe admin queue bring-up and identify",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-admin-queue-create exits 0"
+      ],
+      "depends_on": [
+        "rbos-3150"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3152",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-virtio-blk-descriptor-chain",
+      "title": "Virtio-blk split virtqueue descriptor chaining",
+      "goal": "Virtio-blk split virtqueue descriptor chaining",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-descriptor-chain exits 0"
+      ],
+      "depends_on": [
+        "rbos-3151"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3153",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-dcache-inode-lookup-cache",
+      "title": "Dentry cache with negative entries and LRU reclaim",
+      "goal": "Dentry cache with negative entries and LRU reclaim",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-inode-lookup-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-3152"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3154",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-inode-dirty-writeback-flush",
+      "title": "Dirty inode writeback with periodic flush",
+      "goal": "Dirty inode writeback with periodic flush",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-dirty-writeback-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-3153"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3155",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-elf-tls-tcb-setup",
+      "title": "ELF TLS block and thread control block setup",
+      "goal": "ELF TLS block and thread control block setup",
+      "accept": [
+        "ops-core/verify.sh x86-userland-elf-tls-tcb-setup exits 0"
+      ],
+      "depends_on": [
+        "rbos-3154"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3156",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-blk-rootfs-mount-smoke",
+      "title": "QEMU virtio-blk rootfs mount smoke test",
+      "goal": "QEMU virtio-blk rootfs mount smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-blk-rootfs-mount-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-3155"
       ],
       "status": "pending",
       "timeout_min": 120
