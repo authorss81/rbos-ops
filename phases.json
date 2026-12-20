@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3214,
+  "pending": 3242,
   "completed": 29,
   "phases": [
     {
@@ -51988,6 +51988,454 @@
       ],
       "depends_on": [
         "rbos-3242"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3244",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-kpti-page-table-isolation",
+      "title": "x86-64 KPTI User/Kernel Page-Table Isolation",
+      "goal": "x86-64 KPTI User/Kernel Page-Table Isolation",
+      "accept": [
+        "ops-core/verify.sh x86-arch-kpti-page-table-isolation exits 0"
+      ],
+      "depends_on": [
+        "rbos-3243"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3245",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-page-table-soft-dirty",
+      "title": "Soft-Dirty PTE Tracking and Clear-Refs",
+      "goal": "Soft-Dirty PTE Tracking and Clear-Refs",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-soft-dirty exits 0"
+      ],
+      "depends_on": [
+        "rbos-3244"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3246",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-psi-pressure-stall",
+      "title": "PSI CPU/Memory/IO Pressure Stall Accounting",
+      "goal": "PSI CPU/Memory/IO Pressure Stall Accounting",
+      "accept": [
+        "ops-core/verify.sh x86-sched-psi-pressure-stall exits 0"
+      ],
+      "depends_on": [
+        "rbos-3245"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3247",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-uclamp-util-clamp",
+      "title": "Scheduler Utilization Clamping (uclamp)",
+      "goal": "Scheduler Utilization Clamping (uclamp)",
+      "accept": [
+        "ops-core/verify.sh x86-sched-uclamp-util-clamp exits 0"
+      ],
+      "depends_on": [
+        "rbos-3246"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3248",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-pci-aspm-l1-power",
+      "title": "PCIe ASPM and L1 Link Power Management",
+      "goal": "PCIe ASPM and L1 Link Power Management",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-aspm-l1-power exits 0"
+      ],
+      "depends_on": [
+        "rbos-3247"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3249",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-mount-propagation-shared",
+      "title": "Shared/Subtree Mount Propagation and Peer Groups",
+      "goal": "Shared/Subtree Mount Propagation and Peer Groups",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-mount-propagation-shared exits 0"
+      ],
+      "depends_on": [
+        "rbos-3248"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3250",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-ldso-tls-dtv",
+      "title": "Dynamic Linker TLS DTV Allocation and Module Slots",
+      "goal": "Dynamic Linker TLS DTV Allocation and Module Slots",
+      "accept": [
+        "ops-core/verify.sh x86-userland-ldso-tls-dtv exits 0"
+      ],
+      "depends_on": [
+        "rbos-3249"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3251",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-kpti-psi-boot-harness",
+      "title": "QEMU KPTI and Pressure Stall Boot Validation Harness",
+      "goal": "QEMU KPTI and Pressure Stall Boot Validation Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-kpti-psi-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3250"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3252",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-arch-fpu-avx512-state",
+      "title": "x86 Arch: AVX-512 Extended Register State Save and Restore",
+      "goal": "x86 Arch: AVX-512 Extended Register State Save and Restore",
+      "accept": [
+        "ops-core/verify.sh x86-arch-fpu-avx512-state exits 0"
+      ],
+      "depends_on": [
+        "rbos-3251"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3253",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-arch-smap-smep-enforce",
+      "title": "x86 Arch: SMAP/SMEP Enforcement with Explicit User-Access Windows",
+      "goal": "x86 Arch: SMAP/SMEP Enforcement with Explicit User-Access Windows",
+      "accept": [
+        "ops-core/verify.sh x86-arch-smap-smep-enforce exits 0"
+      ],
+      "depends_on": [
+        "rbos-3252"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3254",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-khugepaged-collapse-daemon",
+      "title": "x86 MM: khugepaged Transparent Huge Page Collapse Daemon",
+      "goal": "x86 MM: khugepaged Transparent Huge Page Collapse Daemon",
+      "accept": [
+        "ops-core/verify.sh x86-mm-khugepaged-collapse-daemon exits 0"
+      ],
+      "depends_on": [
+        "rbos-3253"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3255",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-memcg-oom-kill-select",
+      "title": "x86 MM: memcg OOM Killer Victim Selection and Charging",
+      "goal": "x86 MM: memcg OOM Killer Victim Selection and Charging",
+      "accept": [
+        "ops-core/verify.sh x86-mm-memcg-oom-kill-select exits 0"
+      ],
+      "depends_on": [
+        "rbos-3254"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3256",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-page-migration-numa-hint",
+      "title": "x86 MM: Page Migration with NUMA Hinting Faults",
+      "goal": "x86 MM: Page Migration with NUMA Hinting Faults",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-migration-numa-hint exits 0"
+      ],
+      "depends_on": [
+        "rbos-3255"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3257",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-fs-ext4-extent-tree-split",
+      "title": "ext4: Extent Tree Insert, Split and Depth Growth",
+      "goal": "ext4: Extent Tree Insert, Split and Depth Growth",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext4-extent-tree-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-3256"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3258",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-nvme-sq-cq-poll",
+      "title": "NVMe Driver: Submission/Completion Queue Pair and Polled I/O",
+      "goal": "NVMe Driver: Submission/Completion Queue Pair and Polled I/O",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-sq-cq-poll exits 0"
+      ],
+      "depends_on": [
+        "rbos-3257"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3259",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-net-tcp-sack-loss-recovery",
+      "title": "TCP: SACK Scoreboard and Fast Retransmit Recovery",
+      "goal": "TCP: SACK Scoreboard and Fast Retransmit Recovery",
+      "accept": [
+        "ops-core/verify.sh x86-net-tcp-sack-loss-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-3258"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3260",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-ipc-posix-mqueue-priority",
+      "title": "POSIX Message Queues: Priority Ordering and mq_notify",
+      "goal": "POSIX Message Queues: Priority Ordering and mq_notify",
+      "accept": [
+        "ops-core/verify.sh x86-ipc-posix-mqueue-priority exits 0"
+      ],
+      "depends_on": [
+        "rbos-3259"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3261",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-acpi-dsdt-hotplug",
+      "title": "QEMU Harness: ACPI DSDT Parsing and Device Hotplug Events",
+      "goal": "QEMU Harness: ACPI DSDT Parsing and Device Hotplug Events",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-acpi-dsdt-hotplug exits 0"
+      ],
+      "depends_on": [
+        "rbos-3260"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3262",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-x2apic-ipi-broadcast",
+      "title": "x86 Arch: x2APIC MSR IPI Broadcast & Cluster Targeting",
+      "goal": "x86 Arch: x2APIC MSR IPI Broadcast & Cluster Targeting",
+      "accept": [
+        "ops-core/verify.sh x86-arch-x2apic-ipi-broadcast exits 0"
+      ],
+      "depends_on": [
+        "rbos-3261"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3263",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-memory-tiers-demotion",
+      "title": "x86 MM: Memory Tier Demotion on Allocation Pressure",
+      "goal": "x86 MM: Memory Tier Demotion on Allocation Pressure",
+      "accept": [
+        "ops-core/verify.sh x86-mm-memory-tiers-demotion exits 0"
+      ],
+      "depends_on": [
+        "rbos-3262"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3264",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-sched-deadline-cbs-bandwidth",
+      "title": "x86 Sched: Deadline Server CBS Bandwidth Throttling",
+      "goal": "x86 Sched: Deadline Server CBS Bandwidth Throttling",
+      "accept": [
+        "ops-core/verify.sh x86-sched-deadline-cbs-bandwidth exits 0"
+      ],
+      "depends_on": [
+        "rbos-3263"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3265",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-sdhci-emmc-block",
+      "title": "x86 Driver: SDHCI eMMC Block Device with ADMA2",
+      "goal": "x86 Driver: SDHCI eMMC Block Device with ADMA2",
+      "accept": [
+        "ops-core/verify.sh x86-driver-sdhci-emmc-block exits 0"
+      ],
+      "depends_on": [
+        "rbos-3264"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3266",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-net-ipv6-ndp-router-advert",
+      "title": "x86 Net: IPv6 NDP Router Advertisement & SLAAC Address Formation",
+      "goal": "x86 Net: IPv6 NDP Router Advertisement & SLAAC Address Formation",
+      "accept": [
+        "ops-core/verify.sh x86-net-ipv6-ndp-router-advert exits 0"
+      ],
+      "depends_on": [
+        "rbos-3265"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3267",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-fs-xfs-btree-alloc",
+      "title": "x86 FS: XFS Free-Space Btree Allocation & AG Selection",
+      "goal": "x86 FS: XFS Free-Space Btree Allocation & AG Selection",
+      "accept": [
+        "ops-core/verify.sh x86-fs-xfs-btree-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-3266"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3268",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-fuse-readdirplus",
+      "title": "x86 VFS: FUSE READDIRPLUS with Lookup Caching",
+      "goal": "x86 VFS: FUSE READDIRPLUS with Lookup Caching",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fuse-readdirplus exits 0"
+      ],
+      "depends_on": [
+        "rbos-3267"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3269",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-ipc-epoll-edge-trigger",
+      "title": "x86 IPC: epoll Edge-Triggered & Oneshot Interest Semantics",
+      "goal": "x86 IPC: epoll Edge-Triggered & Oneshot Interest Semantics",
+      "accept": [
+        "ops-core/verify.sh x86-ipc-epoll-edge-trigger exits 0"
+      ],
+      "depends_on": [
+        "rbos-3268"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3270",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-tar-gzip-stream",
+      "title": "x86 Userland: Streaming tar with gzip Decompression",
+      "goal": "x86 Userland: Streaming tar with gzip Decompression",
+      "accept": [
+        "ops-core/verify.sh x86-userland-tar-gzip-stream exits 0"
+      ],
+      "depends_on": [
+        "rbos-3269"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3271",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-ivshmem-bar-region",
+      "title": "x86 QEMU: ivshmem Shared BAR Region & Doorbell Interrupts",
+      "goal": "x86 QEMU: ivshmem Shared BAR Region & Doorbell Interrupts",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-ivshmem-bar-region exits 0"
+      ],
+      "depends_on": [
+        "rbos-3270"
       ],
       "status": "pending",
       "timeout_min": 120
