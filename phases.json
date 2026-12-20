@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3299,
+  "pending": 3329,
   "completed": 29,
   "phases": [
     {
@@ -53348,6 +53348,486 @@
       ],
       "depends_on": [
         "rbos-3327"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3329",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-fred-event-delivery",
+      "title": "x86-64 FRED Event Delivery and MSR State Switch",
+      "goal": "x86-64 FRED Event Delivery and MSR State Switch",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-fred-event-delivery exits 0"
+      ],
+      "depends_on": [
+        "rbos-3328"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3330",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-memory-failure-soft-offline",
+      "title": "Memory Failure Soft-Offline and Page Poison Isolation",
+      "goal": "Memory Failure Soft-Offline and Page Poison Isolation",
+      "accept": [
+        "ops-core/verify.sh mm-memory-failure-soft-offline exits 0"
+      ],
+      "depends_on": [
+        "rbos-3329"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3331",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-rcu-tasks-trace",
+      "title": "RCU Tasks Trace Grace Periods for Sleepable Readers",
+      "goal": "RCU Tasks Trace Grace Periods for Sleepable Readers",
+      "accept": [
+        "ops-core/verify.sh kernel-rcu-tasks-trace exits 0"
+      ],
+      "depends_on": [
+        "rbos-3330"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3332",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-io-uring-timeout-linked-request",
+      "title": "io_uring Linked Timeout and Request Cancellation Chains",
+      "goal": "io_uring Linked Timeout and Request Cancellation Chains",
+      "accept": [
+        "ops-core/verify.sh kernel-io-uring-timeout-linked-request exits 0"
+      ],
+      "depends_on": [
+        "rbos-3331"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3333",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-snd-pcm-playback",
+      "title": "VirtIO Sound PCM Playback Driver",
+      "goal": "VirtIO Sound PCM Playback Driver",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-snd-pcm-playback exits 0"
+      ],
+      "depends_on": [
+        "rbos-3332"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3334",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-usb-xhci-isochronous-endpoint",
+      "title": "USB xHCI Isochronous Endpoint Scheduling",
+      "goal": "USB xHCI Isochronous Endpoint Scheduling",
+      "accept": [
+        "ops-core/verify.sh driver-usb-xhci-isochronous-endpoint exits 0"
+      ],
+      "depends_on": [
+        "rbos-3333"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3335",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-btrfs-cow-write",
+      "title": "Btrfs Copy-on-Write Data and Metadata Write Path",
+      "goal": "Btrfs Copy-on-Write Data and Metadata Write Path",
+      "accept": [
+        "ops-core/verify.sh fs-btrfs-cow-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-3334"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3336",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-ldso-gnu-hash-ifunc",
+      "title": "Dynamic Linker GNU Hash Lookup and IFUNC Resolution",
+      "goal": "Dynamic Linker GNU Hash Lookup and IFUNC Resolution",
+      "accept": [
+        "ops-core/verify.sh x86-userland-ldso-gnu-hash-ifunc exits 0"
+      ],
+      "depends_on": [
+        "rbos-3335"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3337",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-sshd-authorized-keys-auth",
+      "title": "SSH Daemon Public-Key Authentication and Session Shell",
+      "goal": "SSH Daemon Public-Key Authentication and Session Shell",
+      "accept": [
+        "ops-core/verify.sh x86-userland-sshd-authorized-keys-auth exits 0"
+      ],
+      "depends_on": [
+        "rbos-3336"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3338",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-snd-boot-harness",
+      "title": "QEMU VirtIO Sound Boot and Playback Smoke Harness",
+      "goal": "QEMU VirtIO Sound Boot and Playback Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-snd-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3337"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3339",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-tsc-sync-smp",
+      "title": "Cross-CPU invariant TSC calibration and monotonic clocksource sync",
+      "goal": "Cross-CPU invariant TSC calibration and monotonic clocksource sync",
+      "accept": [
+        "ops-core/verify.sh x86-arch-tsc-sync-smp exits 0"
+      ],
+      "depends_on": [
+        "rbos-3338"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3340",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-slab-memcg-accounting",
+      "title": "Per-memory-cgroup slab charging with reclaimable shrinker integration",
+      "goal": "Per-memory-cgroup slab charging with reclaimable shrinker integration",
+      "accept": [
+        "ops-core/verify.sh x86-mm-slab-memcg-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-3339"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3341",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-signal-sigaltstack-restart",
+      "title": "Alternate signal stack and restartable syscall semantics",
+      "goal": "Alternate signal stack and restartable syscall semantics",
+      "accept": [
+        "ops-core/verify.sh x86-signal-sigaltstack-restart exits 0"
+      ],
+      "depends_on": [
+        "rbos-3340"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3342",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-net-socket-fd-bridge",
+      "title": "AF_INET socket syscalls integrated with the VFS file-descriptor table",
+      "goal": "AF_INET socket syscalls integrated with the VFS file-descriptor table",
+      "accept": [
+        "ops-core/verify.sh x86-net-socket-fd-bridge exits 0"
+      ],
+      "depends_on": [
+        "rbos-3341"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3343",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-ps2-keyboard-leds",
+      "title": "PS/2 keyboard LED, typematic, and scancode-set control via i8042",
+      "goal": "PS/2 keyboard LED, typematic, and scancode-set control via i8042",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ps2-keyboard-leds exits 0"
+      ],
+      "depends_on": [
+        "rbos-3342"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3344",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-nvme-controller-reset",
+      "title": "NVMe controller reset, readiness polling, and queue reinitialization",
+      "goal": "NVMe controller reset, readiness polling, and queue reinitialization",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-controller-reset exits 0"
+      ],
+      "depends_on": [
+        "rbos-3343"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3345",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-syncfs-umount-drain",
+      "title": "syncfs and umount dirty-state drain with busy-reference checks",
+      "goal": "syncfs and umount dirty-state drain with busy-reference checks",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-syncfs-umount-drain exits 0"
+      ],
+      "depends_on": [
+        "rbos-3344"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3346",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-ext2-symlink-hardlink-read",
+      "title": "Read-only ext2 symlink and hard-link metadata resolution",
+      "goal": "Read-only ext2 symlink and hard-link metadata resolution",
+      "accept": [
+        "ops-core/verify.sh x86-ext2-symlink-hardlink-read exits 0"
+      ],
+      "depends_on": [
+        "rbos-3345"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3347",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-shell-script-interpreter",
+      "title": "Shell script execution with shebang dispatch, variables, and exit status",
+      "goal": "Shell script execution with shebang dispatch, variables, and exit status",
+      "accept": [
+        "ops-core/verify.sh x86-userland-shell-script-interpreter exits 0"
+      ],
+      "depends_on": [
+        "rbos-3346"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3348",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-net-socket-fd-harness",
+      "title": "QEMU virtio-net userland socket file-descriptor boot harness",
+      "goal": "QEMU virtio-net userland socket file-descriptor boot harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-net-socket-fd-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3347"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3349",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-entry-sysret-canonical-check",
+      "title": "x86-64 SYSRET Canonical Address Validation and Safe Return Stub",
+      "goal": "x86-64 SYSRET Canonical Address Validation and Safe Return Stub",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-entry-sysret-canonical-check exits 0"
+      ],
+      "depends_on": [
+        "rbos-3348"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3350",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-driver-ahci-ncq-command-issue",
+      "title": "AHCI NCQ Command Issue and Completion Tracking",
+      "goal": "AHCI NCQ Command Issue and Completion Tracking",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ahci-ncq-command-issue exits 0"
+      ],
+      "depends_on": [
+        "rbos-3349"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3351",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-e1000-rx-descriptor-reclaim",
+      "title": "e1000 Receive Ring Descriptor Reclaim and Refill",
+      "goal": "e1000 Receive Ring Descriptor Reclaim and Refill",
+      "accept": [
+        "ops-core/verify.sh x86-driver-e1000-rx-descriptor-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-3350"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3352",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-block-elevator-merge-rearm",
+      "title": "Block Elevator Request Merge and Timer Rearm",
+      "goal": "Block Elevator Request Merge and Timer Rearm",
+      "accept": [
+        "ops-core/verify.sh x86-block-elevator-merge-rearm exits 0"
+      ],
+      "depends_on": [
+        "rbos-3351"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3353",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-dnotify-rename-deliver",
+      "title": "VFS dnotify Rename Event Delivery",
+      "goal": "VFS dnotify Rename Event Delivery",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-dnotify-rename-deliver exits 0"
+      ],
+      "depends_on": [
+        "rbos-3352"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3354",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-fs-ext4-journal-checkpoint-commit",
+      "title": "ext4 Journal Checkpoint Commit and Recovery Tail Advance",
+      "goal": "ext4 Journal Checkpoint Commit and Recovery Tail Advance",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext4-journal-checkpoint-commit exits 0"
+      ],
+      "depends_on": [
+        "rbos-3353"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3355",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-net-tcp-retransmit-rto-backoff",
+      "title": "TCP Retransmission Timer RTO Backoff and Karn Enforcement",
+      "goal": "TCP Retransmission Timer RTO Backoff and Karn Enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-net-tcp-retransmit-rto-backoff exits 0"
+      ],
+      "depends_on": [
+        "rbos-3354"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3356",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-ldso-symbolic-reloc",
+      "title": "Userland Dynamic Loader Symbolic Relocation Resolution",
+      "goal": "Userland Dynamic Loader Symbolic Relocation Resolution",
+      "accept": [
+        "ops-core/verify.sh x86-userland-ldso-symbolic-reloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-3355"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3357",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-ssh-client-known-hosts",
+      "title": "Userland SSH Client known_hosts Verification",
+      "goal": "Userland SSH Client known_hosts Verification",
+      "accept": [
+        "ops-core/verify.sh x86-userland-ssh-client-known-hosts exits 0"
+      ],
+      "depends_on": [
+        "rbos-3356"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3358",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-ahci-ncq-boot-harness",
+      "title": "QEMU rbos AHCI NCQ Boot and I/O Harness",
+      "goal": "QEMU rbos AHCI NCQ Boot and I/O Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-ahci-ncq-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3357"
       ],
       "status": "pending",
       "timeout_min": 120
