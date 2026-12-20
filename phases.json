@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3329,
+  "pending": 3358,
   "completed": 29,
   "phases": [
     {
@@ -53828,6 +53828,470 @@
       ],
       "depends_on": [
         "rbos-3357"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3359",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-arch-fsgsbase-swapgs-user-access",
+      "title": "FSGSBASE User Base Access and SWAPGS Discipline",
+      "goal": "FSGSBASE User Base Access and SWAPGS Discipline",
+      "accept": [
+        "ops-core/verify.sh x86-arch-fsgsbase-swapgs-user-access exits 0"
+      ],
+      "depends_on": [
+        "rbos-3358"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3360",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-memory-hotplug-section-online",
+      "title": "Memory Hotplug Section Online and Zone Registration",
+      "goal": "Memory Hotplug Section Online and Zone Registration",
+      "accept": [
+        "ops-core/verify.sh x86-mm-memory-hotplug-section-online exits 0"
+      ],
+      "depends_on": [
+        "rbos-3359"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3361",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-sched-workqueue-flush-barrier",
+      "title": "Workqueue Flush Barriers and Reentrant Drain Semantics",
+      "goal": "Workqueue Flush Barriers and Reentrant Drain Semantics",
+      "accept": [
+        "ops-core/verify.sh x86-sched-workqueue-flush-barrier exits 0"
+      ],
+      "depends_on": [
+        "rbos-3360"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3362",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-msix-mask-table-sync",
+      "title": "MSI-X Vector Mask Bit Synchronization",
+      "goal": "MSI-X Vector Mask Bit Synchronization",
+      "accept": [
+        "ops-core/verify.sh x86-driver-msix-mask-table-sync exits 0"
+      ],
+      "depends_on": [
+        "rbos-3361"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3363",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-blk-request-timeout",
+      "title": "VirtIO Block Request Timeout and Abort Recovery",
+      "goal": "VirtIO Block Request Timeout and Abort Recovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-request-timeout exits 0"
+      ],
+      "depends_on": [
+        "rbos-3362"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3364",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-inotify-overflow-queue",
+      "title": "VFS inotify Overflow Event Queue Handling",
+      "goal": "VFS inotify Overflow Event Queue Handling",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-inotify-overflow-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-3363"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3365",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-net-tcp-window-zero-probe",
+      "title": "TCP Zero-Window Probe and Persist Timer Handling",
+      "goal": "TCP Zero-Window Probe and Persist Timer Handling",
+      "accept": [
+        "ops-core/verify.sh x86-net-tcp-window-zero-probe exits 0"
+      ],
+      "depends_on": [
+        "rbos-3364"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3366",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-fs-ext4-orphan-list-recovery",
+      "title": "ext4 Orphan List Commit and Mount Recovery",
+      "goal": "ext4 Orphan List Commit and Mount Recovery",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext4-orphan-list-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-3365"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3367",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-ldso-tls-module-init",
+      "title": "Dynamic Loader TLS Module Initialization and DTV Growth",
+      "goal": "Dynamic Loader TLS Module Initialization and DTV Growth",
+      "accept": [
+        "ops-core/verify.sh x86-userland-ldso-tls-module-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-3366"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3368",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-kpti-pcid-boot-harness",
+      "title": "QEMU KPTI and PCID Boot Verification Harness",
+      "goal": "QEMU KPTI and PCID Boot Verification Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-kpti-pcid-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3367"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3369",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-arch-vmx-ept-execute-only",
+      "title": "EPT execute-only page permissions for VMX guests",
+      "goal": "EPT execute-only page permissions for VMX guests",
+      "accept": [
+        "ops-core/verify.sh x86-arch-vmx-ept-execute-only exits 0"
+      ],
+      "depends_on": [
+        "rbos-3368"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3370",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-page-table-lockless-walk",
+      "title": "Lockless page-table walk with seqlock validation",
+      "goal": "Lockless page-table walk with seqlock validation",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-lockless-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-3369"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3371",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-shmem-madvise-remove",
+      "title": "MADV_REMOVE hole punching for shared memory",
+      "goal": "MADV_REMOVE hole punching for shared memory",
+      "accept": [
+        "ops-core/verify.sh x86-mm-shmem-madvise-remove exits 0"
+      ],
+      "depends_on": [
+        "rbos-3370"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3372",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-sched-rt-runtime-deadline-inherit",
+      "title": "RT runtime inheritance across priority-inheriting mutexes",
+      "goal": "RT runtime inheritance across priority-inheriting mutexes",
+      "accept": [
+        "ops-core/verify.sh x86-sched-rt-runtime-deadline-inherit exits 0"
+      ],
+      "depends_on": [
+        "rbos-3371"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3373",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-ipc-pipe-multibuffer-splice",
+      "title": "Multi-buffer pipe splice with zero-copy page handoff",
+      "goal": "Multi-buffer pipe splice with zero-copy page handoff",
+      "accept": [
+        "ops-core/verify.sh x86-ipc-pipe-multibuffer-splice exits 0"
+      ],
+      "depends_on": [
+        "rbos-3372"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3374",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-driver-virtio-blk-zone-append-flush",
+      "title": "Virtio-blk zoned append request and flush ordering",
+      "goal": "Virtio-blk zoned append request and flush ordering",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-zone-append-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-3373"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3375",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-nvme-zns-zone-reset",
+      "title": "NVMe ZNS zone management reset and open limits",
+      "goal": "NVMe ZNS zone management reset and open limits",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-zns-zone-reset exits 0"
+      ],
+      "depends_on": [
+        "rbos-3374"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3376",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-vfs-dcache-mount-revalidate",
+      "title": "VFS dcache revalidation across mount namespace changes",
+      "goal": "VFS dcache revalidation across mount namespace changes",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-dcache-mount-revalidate exits 0"
+      ],
+      "depends_on": [
+        "rbos-3375"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3377",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-ldso-audit-rtld-debug",
+      "title": "Dynamic loader audit hooks and RTLD_DEBUG tracing",
+      "goal": "Dynamic loader audit hooks and RTLD_DEBUG tracing",
+      "accept": [
+        "ops-core/verify.sh x86-userland-ldso-audit-rtld-debug exits 0"
+      ],
+      "depends_on": [
+        "rbos-3376"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3378",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-fastboot-trace-harness",
+      "title": "QEMU fastboot serial and instruction trace regression harness",
+      "goal": "QEMU fastboot serial and instruction trace regression harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-fastboot-trace-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3377"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3379",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-arch-syscall-ptrace-single-step",
+      "title": "x86 syscall and signal-delivery ptrace single-step support",
+      "goal": "x86 syscall and signal-delivery ptrace single-step support",
+      "accept": [
+        "ops-core/verify.sh x86-arch-syscall-ptrace-single-step exits 0"
+      ],
+      "depends_on": [
+        "rbos-3378"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3380",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-page-cache-readahead-window",
+      "title": "Adaptive page-cache readahead window tracking",
+      "goal": "Adaptive page-cache readahead window tracking",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-cache-readahead-window exits 0"
+      ],
+      "depends_on": [
+        "rbos-3379"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3381",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-irq-msi-vector-allocator",
+      "title": "MSI/MSI-X vector allocator with affinity and remap",
+      "goal": "MSI/MSI-X vector allocator with affinity and remap",
+      "accept": [
+        "ops-core/verify.sh x86-irq-msi-vector-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-3380"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3382",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-driver-virtio-net-rx-coalesce",
+      "title": "Virtio-net RX interrupt coalescing and buffer refill",
+      "goal": "Virtio-net RX interrupt coalescing and buffer refill",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-net-rx-coalesce exits 0"
+      ],
+      "depends_on": [
+        "rbos-3381"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3383",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-driver-nvme-admin-identify-ns",
+      "title": "NVMe admin identify namespace discovery and capacity parsing",
+      "goal": "NVMe admin identify namespace discovery and capacity parsing",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-admin-identify-ns exits 0"
+      ],
+      "depends_on": [
+        "rbos-3382"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3384",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-vfs-openat2-resolve-no-symfollow",
+      "title": "openat2 resolve flags with NO_SYMLINKS and BENEATH enforcement",
+      "goal": "openat2 resolve flags with NO_SYMLINKS and BENEATH enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-openat2-resolve-no-symfollow exits 0"
+      ],
+      "depends_on": [
+        "rbos-3383"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3385",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-ipc-eventfd-semaphore-wake",
+      "title": "eventfd semaphore mode, EFD_NONBLOCK and poll wakeups",
+      "goal": "eventfd semaphore mode, EFD_NONBLOCK and poll wakeups",
+      "accept": [
+        "ops-core/verify.sh x86-ipc-eventfd-semaphore-wake exits 0"
+      ],
+      "depends_on": [
+        "rbos-3384"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3386",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-libc-getaddrinfo-nss-cache",
+      "title": "libc getaddrinfo NSS cache with TTL and negative caching",
+      "goal": "libc getaddrinfo NSS cache with TTL and negative caching",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-getaddrinfo-nss-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-3385"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3387",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-smp-ipi-tlb-shootdown-harness",
+      "title": "QEMU SMP IPI TLB shootdown boot and stress harness",
+      "goal": "QEMU SMP IPI TLB shootdown boot and stress harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-smp-ipi-tlb-shootdown-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3386"
       ],
       "status": "pending",
       "timeout_min": 120
