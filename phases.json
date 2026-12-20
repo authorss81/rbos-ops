@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3242,
+  "pending": 3271,
   "completed": 29,
   "phases": [
     {
@@ -52436,6 +52436,470 @@
       ],
       "depends_on": [
         "rbos-3270"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3272",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-sched-cfs-load-balance",
+      "title": "x86 Scheduler: CFS Runqueue Load Balancing Across CPUs",
+      "goal": "x86 Scheduler: CFS Runqueue Load Balancing Across CPUs",
+      "accept": [
+        "ops-core/verify.sh x86-sched-cfs-load-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-3271"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3273",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-mem-pcp-percpu-pageset-drain",
+      "title": "x86 Memory: Per-CPU Pageset Drain & Batch Refill",
+      "goal": "x86 Memory: Per-CPU Pageset Drain & Batch Refill",
+      "accept": [
+        "ops-core/verify.sh x86-mem-pcp-percpu-pageset-drain exits 0"
+      ],
+      "depends_on": [
+        "rbos-3272"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3274",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-irq-msi-x-vector-mask",
+      "title": "x86 IRQ: MSI-X Table Programming & Vector Masking",
+      "goal": "x86 IRQ: MSI-X Table Programming & Vector Masking",
+      "accept": [
+        "ops-core/verify.sh x86-irq-msi-x-vector-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-3273"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3275",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-drv-nvme-sq-cq-doorbell",
+      "title": "x86 Driver: NVMe Submission/Completion Queue Doorbell Rings",
+      "goal": "x86 Driver: NVMe Submission/Completion Queue Doorbell Rings",
+      "accept": [
+        "ops-core/verify.sh x86-drv-nvme-sq-cq-doorbell exits 0"
+      ],
+      "depends_on": [
+        "rbos-3274"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3276",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-drv-xhci-trbsc-ring",
+      "title": "x86 Driver: xHCI Transfer Ring Block with Short Packet Completion",
+      "goal": "x86 Driver: xHCI Transfer Ring Block with Short Packet Completion",
+      "accept": [
+        "ops-core/verify.sh x86-drv-xhci-trbsc-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-3275"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3277",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-net-tcp-sack-retransmit",
+      "title": "x86 Net: TCP SACK Scoreboard & Selective Retransmission",
+      "goal": "x86 Net: TCP SACK Scoreboard & Selective Retransmission",
+      "accept": [
+        "ops-core/verify.sh x86-net-tcp-sack-retransmit exits 0"
+      ],
+      "depends_on": [
+        "rbos-3276"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3278",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-inode-writeback-dirtytime",
+      "title": "x86 VFS: Dirty Inode Writeback with ctime/mtime Tracking",
+      "goal": "x86 VFS: Dirty Inode Writeback with ctime/mtime Tracking",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-inode-writeback-dirtytime exits 0"
+      ],
+      "depends_on": [
+        "rbos-3277"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3279",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-ext4-extent-split-merge",
+      "title": "x86 VFS: ext4 Extent Tree Split & Merge Operations",
+      "goal": "x86 VFS: ext4 Extent Tree Split & Merge Operations",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext4-extent-split-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-3278"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3280",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-pthread-rwlock",
+      "title": "x86 Userland: POSIX pthread Read-Write Lock with Writer Preference",
+      "goal": "x86 Userland: POSIX pthread Read-Write Lock with Writer Preference",
+      "accept": [
+        "ops-core/verify.sh x86-userland-pthread-rwlock exits 0"
+      ],
+      "depends_on": [
+        "rbos-3279"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3281",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-virtio-gpu-3d-blob",
+      "title": "x86 QEMU: virtio-gpu 3D Blob Resource Mapping",
+      "goal": "x86 QEMU: virtio-gpu 3D Blob Resource Mapping",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-virtio-gpu-3d-blob exits 0"
+      ],
+      "depends_on": [
+        "rbos-3280"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3282",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mem-buddy-order-split-merge",
+      "title": "Buddy allocator order split/merge",
+      "goal": "Buddy allocator order split/merge",
+      "accept": [
+        "ops-core/verify.sh x86-mem-buddy-order-split-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-3281"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3283",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-irq-ioapic-redirection-table",
+      "title": "IOAPIC redirection table programming",
+      "goal": "IOAPIC redirection table programming",
+      "accept": [
+        "ops-core/verify.sh x86-irq-ioapic-redirection-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-3282"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3284",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-sched-rq-priority-fair",
+      "title": "Runqueue priority-fair scheduling",
+      "goal": "Runqueue priority-fair scheduling",
+      "accept": [
+        "ops-core/verify.sh x86-sched-rq-priority-fair exits 0"
+      ],
+      "depends_on": [
+        "rbos-3283"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3285",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-drv-virtio-blk-req-queue",
+      "title": "VirtIO block request queue",
+      "goal": "VirtIO block request queue",
+      "accept": [
+        "ops-core/verify.sh x86-drv-virtio-blk-req-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-3284"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3286",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-net-virtio-net-rx-refill",
+      "title": "VirtIO net RX buffer refill",
+      "goal": "VirtIO net RX buffer refill",
+      "accept": [
+        "ops-core/verify.sh x86-net-virtio-net-rx-refill exits 0"
+      ],
+      "depends_on": [
+        "rbos-3285"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3287",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-vfs-dcache-lru-shrink",
+      "title": "Dentry cache LRU shrinker",
+      "goal": "Dentry cache LRU shrinker",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-dcache-lru-shrink exits 0"
+      ],
+      "depends_on": [
+        "rbos-3286"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3288",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-vfs-tmpfs-page-cache",
+      "title": "tmpfs page cache and truncate",
+      "goal": "tmpfs page cache and truncate",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-tmpfs-page-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-3287"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3289",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-futex-wait-wake",
+      "title": "Futex wait and wake syscalls",
+      "goal": "Futex wait and wake syscalls",
+      "accept": [
+        "ops-core/verify.sh x86-userland-futex-wait-wake exits 0"
+      ],
+      "depends_on": [
+        "rbos-3288"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3290",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-virtio-9p-dir-cache",
+      "title": "VirtIO 9P directory cache",
+      "goal": "VirtIO 9P directory cache",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-virtio-9p-dir-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-3289"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3291",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-tss-ist-nested-fault-guard",
+      "title": "x86-64 TSS IST Stacks for Nested Faults, NMI and Machine Check",
+      "goal": "x86-64 TSS IST Stacks for Nested Faults, NMI and Machine Check",
+      "accept": [
+        "ops-core/verify.sh x86-arch-tss-ist-nested-fault-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-3290"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3292",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-pcid-invpcid-asid-recycle",
+      "title": "x86-64 PCID/INVPCID Address-Space Tagging and ASID Recycling",
+      "goal": "x86-64 PCID/INVPCID Address-Space Tagging and ASID Recycling",
+      "accept": [
+        "ops-core/verify.sh x86-mm-pcid-invpcid-asid-recycle exits 0"
+      ],
+      "depends_on": [
+        "rbos-3291"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3293",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-oom-badness-victim-reap",
+      "title": "OOM Victim Selection, Badness Scoring and Reclaim Retry",
+      "goal": "OOM Victim Selection, Badness Scoring and Reclaim Retry",
+      "accept": [
+        "ops-core/verify.sh x86-mm-oom-badness-victim-reap exits 0"
+      ],
+      "depends_on": [
+        "rbos-3292"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3294",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-ipc-futex-waitv-clock-deadline",
+      "title": "futex_waitv Multi-Futex Wait with Absolute Clock Deadlines",
+      "goal": "futex_waitv Multi-Futex Wait with Absolute Clock Deadlines",
+      "accept": [
+        "ops-core/verify.sh x86-ipc-futex-waitv-clock-deadline exits 0"
+      ],
+      "depends_on": [
+        "rbos-3293"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3295",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-ipc-pidfd-open-send-exit-poll",
+      "title": "pidfd_open, pidfd_send_signal and Exit-Readiness Polling",
+      "goal": "pidfd_open, pidfd_send_signal and Exit-Readiness Polling",
+      "accept": [
+        "ops-core/verify.sh x86-ipc-pidfd-open-send-exit-poll exits 0"
+      ],
+      "depends_on": [
+        "rbos-3294"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3296",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-drv-nvme-write-zeroes-deallocate",
+      "title": "NVMe Write Zeroes, Dataset Deallocate and FUA Flush Semantics",
+      "goal": "NVMe Write Zeroes, Dataset Deallocate and FUA Flush Semantics",
+      "accept": [
+        "ops-core/verify.sh x86-drv-nvme-write-zeroes-deallocate exits 0"
+      ],
+      "depends_on": [
+        "rbos-3295"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3297",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-drv-virtio-gpu-cursor-edid-hotplug",
+      "title": "VirtIO-GPU Cursor Queues, EDID Parsing and Display Hotplug",
+      "goal": "VirtIO-GPU Cursor Queues, EDID Parsing and Display Hotplug",
+      "accept": [
+        "ops-core/verify.sh x86-drv-virtio-gpu-cursor-edid-hotplug exits 0"
+      ],
+      "depends_on": [
+        "rbos-3296"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3298",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-renameat2-exchange-noreplace",
+      "title": "renameat2 Atomic RENAME_EXCHANGE and RENAME_NOREPLACE",
+      "goal": "renameat2 Atomic RENAME_EXCHANGE and RENAME_NOREPLACE",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-renameat2-exchange-noreplace exits 0"
+      ],
+      "depends_on": [
+        "rbos-3297"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3299",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-posix-spawn-file-actions",
+      "title": "posix_spawn File Actions, Attributes and Exec Error Pipe",
+      "goal": "posix_spawn File Actions, Attributes and Exec Error Pipe",
+      "accept": [
+        "ops-core/verify.sh x86-userland-posix-spawn-file-actions exits 0"
+      ],
+      "depends_on": [
+        "rbos-3298"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3300",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-smp-spawn-futex-waitv-harness",
+      "title": "QEMU 4-vCPU Harness for futex_waitv, pidfd and posix_spawn Stress",
+      "goal": "QEMU 4-vCPU Harness for futex_waitv, pidfd and posix_spawn Stress",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-smp-spawn-futex-waitv-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3299"
       ],
       "status": "pending",
       "timeout_min": 120
