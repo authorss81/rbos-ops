@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3127,
+  "pending": 3155,
   "completed": 29,
   "phases": [
     {
@@ -50596,6 +50596,454 @@
       ],
       "depends_on": [
         "rbos-3155"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3157",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-mm-gup-fast-pin-walk",
+      "title": "x86 MM: lockless fast GUP walk and COW-break fallback",
+      "goal": "x86 MM: lockless fast GUP walk and COW-break fallback",
+      "accept": [
+        "ops-core/verify.sh x86-mm-gup-fast-pin-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-3156"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3158",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-mm-dma-heap-system-pool",
+      "title": "x86 MM: system DMA-BUF heap with scatter-gather export",
+      "goal": "x86 MM: system DMA-BUF heap with scatter-gather export",
+      "accept": [
+        "ops-core/verify.sh x86-mm-dma-heap-system-pool exits 0"
+      ],
+      "depends_on": [
+        "rbos-3157"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3159",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-smp-full-dynticks-context-tracking",
+      "title": "x86 SMP: adaptive-ticks context tracking and RCU extended quiescent state",
+      "goal": "x86 SMP: adaptive-ticks context tracking and RCU extended quiescent state",
+      "accept": [
+        "ops-core/verify.sh x86-smp-full-dynticks-context-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-3158"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3160",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-sched-dl-server-replenish",
+      "title": "x86 scheduler: SCHED_DEADLINE server replenishment",
+      "goal": "x86 scheduler: SCHED_DEADLINE server replenishment",
+      "accept": [
+        "ops-core/verify.sh x86-sched-dl-server-replenish exits 0"
+      ],
+      "depends_on": [
+        "rbos-3159"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3161",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-virtio-gpio-line-controller",
+      "title": "VirtIO GPIO line controller driver",
+      "goal": "VirtIO GPIO line controller driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-gpio-line-controller exits 0"
+      ],
+      "depends_on": [
+        "rbos-3160"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3162",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-watchdog-reset",
+      "title": "VirtIO watchdog driver with pretimeout and reset action",
+      "goal": "VirtIO watchdog driver with pretimeout and reset action",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-watchdog-reset exits 0"
+      ],
+      "depends_on": [
+        "rbos-3161"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3163",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-xfs-journal-recovery",
+      "title": "XFS: log journal replay and clean-unmount enforcement",
+      "goal": "XFS: log journal replay and clean-unmount enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-xfs-journal-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-3162"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3164",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-fallocate-zero-range",
+      "title": "VFS: FALLOC_FL_ZERO_RANGE with partial-block zeroing",
+      "goal": "VFS: FALLOC_FL_ZERO_RANGE with partial-block zeroing",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fallocate-zero-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-3163"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3165",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-libc-vfscanf-format",
+      "title": "Userland libc: vfscanf/scanf conversion engine",
+      "goal": "Userland libc: vfscanf/scanf conversion engine",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-vfscanf-format exits 0"
+      ],
+      "depends_on": [
+        "rbos-3164"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3166",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-dma-buf-heap-smoke",
+      "title": "QEMU x86-64 DMA-BUF heap allocation and mmap smoke harness",
+      "goal": "QEMU x86-64 DMA-BUF heap allocation and mmap smoke harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-dma-buf-heap-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-3165"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3167",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-amx-tile-context-switch",
+      "title": "AMX tile state save/restore across context switch",
+      "goal": "AMX tile state save/restore across context switch",
+      "accept": [
+        "ops-core/verify.sh x86-arch-amx-tile-context-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-3166"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3168",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-khugepaged-collapse",
+      "title": "khugepaged anonymous THP collapse with PT lock retry",
+      "goal": "khugepaged anonymous THP collapse with PT lock retry",
+      "accept": [
+        "ops-core/verify.sh x86-mm-khugepaged-collapse exits 0"
+      ],
+      "depends_on": [
+        "rbos-3167"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3169",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-numa-page-migration",
+      "title": "NUMA page migration with reverse mapping and TLB flush",
+      "goal": "NUMA page migration with reverse mapping and TLB flush",
+      "accept": [
+        "ops-core/verify.sh x86-mm-numa-page-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-3168"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3170",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-nvme-sgl-prp-mapping",
+      "title": "NVMe scatter-gather list and PRP list construction",
+      "goal": "NVMe scatter-gather list and PRP list construction",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-sgl-prp-mapping exits 0"
+      ],
+      "depends_on": [
+        "rbos-3169"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3171",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-iommu-attach",
+      "title": "virtio-iommu domain attach and map/unmap",
+      "goal": "virtio-iommu domain attach and map/unmap",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-iommu-attach exits 0"
+      ],
+      "depends_on": [
+        "rbos-3170"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3172",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-fiemap-extent-report",
+      "title": "FIEMAP extent reporting for block filesystems",
+      "goal": "FIEMAP extent reporting for block filesystems",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fiemap-extent-report exits 0"
+      ],
+      "depends_on": [
+        "rbos-3171"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3173",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-fanotify-mount-mark",
+      "title": "fanotify mount and filesystem marks with permission events",
+      "goal": "fanotify mount and filesystem marks with permission events",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fanotify-mount-mark exits 0"
+      ],
+      "depends_on": [
+        "rbos-3172"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3174",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-libc-getaddrinfo-resolver",
+      "title": "libc getaddrinfo with /etc/hosts and DNS fallback",
+      "goal": "libc getaddrinfo with /etc/hosts and DNS fallback",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-getaddrinfo-resolver exits 0"
+      ],
+      "depends_on": [
+        "rbos-3173"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3175",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-qemu-virtio-9p-mount-smoke",
+      "title": "QEMU virtio-9p mount and file I/O smoke test",
+      "goal": "QEMU virtio-9p mount and file I/O smoke test",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-virtio-9p-mount-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-3174"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3176",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-madvise-cold-pageout",
+      "title": "VMM: MADV_COLD and MADV_PAGEOUT Reclaim Hints",
+      "goal": "VMM: MADV_COLD and MADV_PAGEOUT Reclaim Hints",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-madvise-cold-pageout exits 0"
+      ],
+      "depends_on": [
+        "rbos-3175"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3177",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-shmem-seal-enforce",
+      "title": "VMM: memfd Seal Enforcement on Write, Truncate and Fallocate",
+      "goal": "VMM: memfd Seal Enforcement on Write, Truncate and Fallocate",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-shmem-seal-enforce exits 0"
+      ],
+      "depends_on": [
+        "rbos-3176"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3178",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-lru-gen-reclaim",
+      "title": "MM: Multi-Generation LRU Reclaim Promotion and Demotion",
+      "goal": "MM: Multi-Generation LRU Reclaim Promotion and Demotion",
+      "accept": [
+        "ops-core/verify.sh x86-mm-lru-gen-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-3177"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3179",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-sched-rt-runtime-throttle",
+      "title": "Scheduler: RT Runtime Throttling and Bandwidth Replenishment",
+      "goal": "Scheduler: RT Runtime Throttling and Bandwidth Replenishment",
+      "accept": [
+        "ops-core/verify.sh x86-sched-rt-runtime-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-3178"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3180",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-nvme-admin-identify",
+      "title": "Driver: NVMe Admin Identify, Queue Creation and Features",
+      "goal": "Driver: NVMe Admin Identify, Queue Creation and Features",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-admin-identify exits 0"
+      ],
+      "depends_on": [
+        "rbos-3179"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3181",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-gpu-2d-resource",
+      "title": "Driver: VirtIO GPU 2D Resource Creation, Transfer and Flush",
+      "goal": "Driver: VirtIO GPU 2D Resource Creation, Transfer and Flush",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-gpu-2d-resource exits 0"
+      ],
+      "depends_on": [
+        "rbos-3180"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3182",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-fsverity-digest-verify",
+      "title": "VFS: fs-verity Merkle Tree Enable and Read Verification",
+      "goal": "VFS: fs-verity Merkle Tree Enable and Read Verification",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fsverity-digest-verify exits 0"
+      ],
+      "depends_on": [
+        "rbos-3181"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3183",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-libc-robust-mutex",
+      "title": "Userland: libc Robust Mutex and Futex OWNER_DIED Recovery",
+      "goal": "Userland: libc Robust Mutex and Futex OWNER_DIED Recovery",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-robust-mutex exits 0"
+      ],
+      "depends_on": [
+        "rbos-3182"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3184",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-virtio-scsi-boot-smoke",
+      "title": "QEMU: VirtIO-SCSI Boot and Persistent Block Smoke Test",
+      "goal": "QEMU: VirtIO-SCSI Boot and Persistent Block Smoke Test",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-virtio-scsi-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-3183"
       ],
       "status": "pending",
       "timeout_min": 120
