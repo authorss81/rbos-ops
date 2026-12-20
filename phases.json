@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3155,
+  "pending": 3184,
   "completed": 29,
   "phases": [
     {
@@ -51044,6 +51044,470 @@
       ],
       "depends_on": [
         "rbos-3183"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3185",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-gdt-tss-load",
+      "title": "Kernel GDT/TSS Load and Ring Transition Setup",
+      "goal": "Kernel GDT/TSS Load and Ring Transition Setup",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-gdt-tss-load exits 0"
+      ],
+      "depends_on": [
+        "rbos-3184"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3186",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-idt-exception-gate",
+      "title": "Kernel IDT Exception Gates and Handler Dispatch",
+      "goal": "Kernel IDT Exception Gates and Handler Dispatch",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-idt-exception-gate exits 0"
+      ],
+      "depends_on": [
+        "rbos-3185"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3187",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-pfn-buddy-allocator",
+      "title": "PFN Buddy Allocator with Split and Coalesce",
+      "goal": "PFN Buddy Allocator with Split and Coalesce",
+      "accept": [
+        "ops-core/verify.sh x86-mm-pfn-buddy-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-3186"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3188",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-slab-cache-free",
+      "title": "Kernel Slab Cache Allocate and Free",
+      "goal": "Kernel Slab Cache Allocate and Free",
+      "accept": [
+        "ops-core/verify.sh x86-mm-slab-cache-free exits 0"
+      ],
+      "depends_on": [
+        "rbos-3187"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3189",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-sched-cfs-pick-next",
+      "title": "CFS Pick-Next and vruntime Accounting",
+      "goal": "CFS Pick-Next and vruntime Accounting",
+      "accept": [
+        "ops-core/verify.sh x86-sched-cfs-pick-next exits 0"
+      ],
+      "depends_on": [
+        "rbos-3188"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3190",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-driver-pci-config-enum",
+      "title": "PCI Configuration Space Enumeration",
+      "goal": "PCI Configuration Space Enumeration",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-config-enum exits 0"
+      ],
+      "depends_on": [
+        "rbos-3189"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3191",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-driver-virtio-blk-vring",
+      "title": "Virtio-blk Split Virtqueue Request Ring",
+      "goal": "Virtio-blk Split Virtqueue Request Ring",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-vring exits 0"
+      ],
+      "depends_on": [
+        "rbos-3190"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3192",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-dentry-hash-lookup",
+      "title": "VFS Dentry Hash Lookup and Refcounting",
+      "goal": "VFS Dentry Hash Lookup and Refcounting",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-hash-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-3191"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3193",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-elf-argv-stack",
+      "title": "ELF Userland Loader with argv/envp Stack",
+      "goal": "ELF Userland Loader with argv/envp Stack",
+      "accept": [
+        "ops-core/verify.sh x86-userland-elf-argv-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-3192"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3194",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-multiboot2-serial-smoke",
+      "title": "QEMU Multiboot2 Serial Boot Smoke Test",
+      "goal": "QEMU Multiboot2 Serial Boot Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-multiboot2-serial-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-3193"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3195",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-pfn-zone-alloc",
+      "title": "Zone-aware physical page allocator",
+      "goal": "Zone-aware physical page allocator",
+      "accept": [
+        "ops-core/verify.sh x86-mm-pfn-zone-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-3194"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3196",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-slab-cache-alloc",
+      "title": "Slab cache allocation and reuse",
+      "goal": "Slab cache allocation and reuse",
+      "accept": [
+        "ops-core/verify.sh x86-mm-slab-cache-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-3195"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3197",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-vma-mprotect",
+      "title": "VMA mprotect permission update",
+      "goal": "VMA mprotect permission update",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-mprotect exits 0"
+      ],
+      "depends_on": [
+        "rbos-3196"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3198",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-page-fault-cow",
+      "title": "Copy-on-write anonymous page fault",
+      "goal": "Copy-on-write anonymous page fault",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-fault-cow exits 0"
+      ],
+      "depends_on": [
+        "rbos-3197"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3199",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-userfaultfd-move",
+      "title": "Userfaultfd UFFDIO_MOVE and copy events",
+      "goal": "Userfaultfd UFFDIO_MOVE and copy events",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-userfaultfd-move exits 0"
+      ],
+      "depends_on": [
+        "rbos-3198"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3200",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-sched-cfs-enqueue",
+      "title": "Runqueue enqueue and vruntime accounting",
+      "goal": "Runqueue enqueue and vruntime accounting",
+      "accept": [
+        "ops-core/verify.sh x86-sched-cfs-enqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-3199"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3201",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-driver-virtio-blk-request",
+      "title": "Virtio-blk request submission and completion",
+      "goal": "Virtio-blk request submission and completion",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-request exits 0"
+      ],
+      "depends_on": [
+        "rbos-3200"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3202",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-dcache-path-walk",
+      "title": "Dentry cache path resolution",
+      "goal": "Dentry cache path resolution",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-path-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-3201"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3203",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-elf-auxv",
+      "title": "ELF loader auxiliary vector and envp",
+      "goal": "ELF loader auxiliary vector and envp",
+      "accept": [
+        "ops-core/verify.sh x86-userland-elf-auxv exits 0"
+      ],
+      "depends_on": [
+        "rbos-3202"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3204",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-virt-virtio-net-smoke",
+      "title": "QEMU virt virtio-net smoke boot",
+      "goal": "QEMU virt virtio-net smoke boot",
+      "accept": [
+        "ops-core/verify.sh qemu-virt-virtio-net-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-3203"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3205",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-page-table-map",
+      "title": "x86_64 Page Table Mapping & TLB Flush",
+      "goal": "x86_64 Page Table Mapping & TLB Flush",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-3204"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3206",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-slab-cache-reclaim",
+      "title": "Slab Cache Reclaim & Object Destructors",
+      "goal": "Slab Cache Reclaim & Object Destructors",
+      "accept": [
+        "ops-core/verify.sh x86-mm-slab-cache-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-3205"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3207",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-cfs-preempt-tick",
+      "title": "CFS Preemption Tick & Reschedule IPI",
+      "goal": "CFS Preemption Tick & Reschedule IPI",
+      "accept": [
+        "ops-core/verify.sh x86-sched-cfs-preempt-tick exits 0"
+      ],
+      "depends_on": [
+        "rbos-3206"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3208",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-blk-interrupt",
+      "title": "VirtIO Block Interrupt Completion & Queue Reclaim",
+      "goal": "VirtIO Block Interrupt Completion & Queue Reclaim",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-interrupt exits 0"
+      ],
+      "depends_on": [
+        "rbos-3207"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3209",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-pci-msi-x",
+      "title": "PCI MSI-X Table Programming & Vector Allocation",
+      "goal": "PCI MSI-X Table Programming & Vector Allocation",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-msi-x exits 0"
+      ],
+      "depends_on": [
+        "rbos-3208"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3210",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-irq-gsi-routing",
+      "title": "IOAPIC GSI Routing & IRQ Descriptor Table",
+      "goal": "IOAPIC GSI Routing & IRQ Descriptor Table",
+      "accept": [
+        "ops-core/verify.sh x86-irq-gsi-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-3209"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3211",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-mount-root-fs",
+      "title": "VFS Mount Tree & Root Filesystem Bootstrap",
+      "goal": "VFS Mount Tree & Root Filesystem Bootstrap",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-root-fs exits 0"
+      ],
+      "depends_on": [
+        "rbos-3210"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3212",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-userland-elf-load-segments",
+      "title": "ELF64 Program Segment Loader & User Stack Setup",
+      "goal": "ELF64 Program Segment Loader & User Stack Setup",
+      "accept": [
+        "ops-core/verify.sh x86-userland-elf-load-segments exits 0"
+      ],
+      "depends_on": [
+        "rbos-3211"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3213",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-uefi-boot-serial-init",
+      "title": "QEMU Bare-Metal Boot, Serial Init & Smoke Harness",
+      "goal": "QEMU Bare-Metal Boot, Serial Init & Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-uefi-boot-serial-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-3212"
       ],
       "status": "pending",
       "timeout_min": 120
