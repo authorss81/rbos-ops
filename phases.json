@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3271,
+  "pending": 3299,
   "completed": 29,
   "phases": [
     {
@@ -52900,6 +52900,454 @@
       ],
       "depends_on": [
         "rbos-3299"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3301",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-arch-smap-smep-stac-clac-guard",
+      "title": "SMAP/SMEP Enforcement with STAC/CLAC User-Access Windows",
+      "goal": "SMAP/SMEP Enforcement with STAC/CLAC User-Access Windows",
+      "accept": [
+        "ops-core/verify.sh x86-arch-smap-smep-stac-clac-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-3300"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3302",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-thp-khugepaged-collapse-split",
+      "title": "Transparent Huge Page Collapse, Split and khugepaged Scan",
+      "goal": "Transparent Huge Page Collapse, Split and khugepaged Scan",
+      "accept": [
+        "ops-core/verify.sh x86-mm-thp-khugepaged-collapse-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-3301"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3303",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-eevdf-lag-slice",
+      "title": "EEVDF Eligibility, Lag Tracking and Slice Refill",
+      "goal": "EEVDF Eligibility, Lag Tracking and Slice Refill",
+      "accept": [
+        "ops-core/verify.sh x86-sched-eevdf-lag-slice exits 0"
+      ],
+      "depends_on": [
+        "rbos-3302"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3304",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-drv-ahci-ncq-command-fis",
+      "title": "AHCI Native Command Queuing with Command FIS and Tag Reclaim",
+      "goal": "AHCI Native Command Queuing with Command FIS and Tag Reclaim",
+      "accept": [
+        "ops-core/verify.sh x86-drv-ahci-ncq-command-fis exits 0"
+      ],
+      "depends_on": [
+        "rbos-3303"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3305",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-net-udp-gro-segment",
+      "title": "UDP GRO Coalescing and GSO Segment on Transmit",
+      "goal": "UDP GRO Coalescing and GSO Segment on Transmit",
+      "accept": [
+        "ops-core/verify.sh x86-net-udp-gro-segment exits 0"
+      ],
+      "depends_on": [
+        "rbos-3304"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3306",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-io-uring-fixed-buffer-register",
+      "title": "io_uring Registered Buffers, Files and Provided Buffer Rings",
+      "goal": "io_uring Registered Buffers, Files and Provided Buffer Rings",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-io-uring-fixed-buffer-register exits 0"
+      ],
+      "depends_on": [
+        "rbos-3305"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3307",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-ipc-signalfd-timerfd-readiness",
+      "title": "signalfd and timerfd Readiness Integration with epoll and poll",
+      "goal": "signalfd and timerfd Readiness Integration with epoll and poll",
+      "accept": [
+        "ops-core/verify.sh x86-ipc-signalfd-timerfd-readiness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3306"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3308",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-smp-eevdf-ncq-io-uring-harness",
+      "title": "QEMU 4-vCPU Harness for EEVDF, AHCI NCQ and io_uring Fixed Buffers",
+      "goal": "QEMU 4-vCPU Harness for EEVDF, AHCI NCQ and io_uring Fixed Buffers",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-smp-eevdf-ncq-io-uring-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3307"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3309",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-arch-fsgsbase-shadow-stack",
+      "title": "FSGSBASE User Segment Access, CET Shadow Stack and WRSS Guard",
+      "goal": "FSGSBASE User Segment Access, CET Shadow Stack and WRSS Guard",
+      "accept": [
+        "ops-core/verify.sh x86-arch-fsgsbase-shadow-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-3308"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3310",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-numa-mbind-auto-migrate",
+      "title": "NUMA Mempolicy, mbind Migration and Automatic Page Demotion",
+      "goal": "NUMA Mempolicy, mbind Migration and Automatic Page Demotion",
+      "accept": [
+        "ops-core/verify.sh x86-mm-numa-mbind-auto-migrate exits 0"
+      ],
+      "depends_on": [
+        "rbos-3309"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3311",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-hwpoison-memory-failure",
+      "title": "Hardware Memory Poisoning, Page Offlining and SIGBUS Delivery",
+      "goal": "Hardware Memory Poisoning, Page Offlining and SIGBUS Delivery",
+      "accept": [
+        "ops-core/verify.sh x86-mm-hwpoison-memory-failure exits 0"
+      ],
+      "depends_on": [
+        "rbos-3310"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3312",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-cgroup-cpu-bandwidth-throttle",
+      "title": "CFS Bandwidth Control, Runtime Throttling and cgroup v2 cpu.max",
+      "goal": "CFS Bandwidth Control, Runtime Throttling and cgroup v2 cpu.max",
+      "accept": [
+        "ops-core/verify.sh x86-sched-cgroup-cpu-bandwidth-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-3311"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3313",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-ipc-mqueue-priority-notify",
+      "title": "POSIX Message Queues: Priorities, mq_notify and RLIMIT_MSGQUEUE",
+      "goal": "POSIX Message Queues: Priorities, mq_notify and RLIMIT_MSGQUEUE",
+      "accept": [
+        "ops-core/verify.sh x86-ipc-mqueue-priority-notify exits 0"
+      ],
+      "depends_on": [
+        "rbos-3312"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3314",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-drv-xhci-tr-deq-event-ring",
+      "title": "xHCI Transfer Rings, Event Ring DEQ and Endpoint Stall Recovery",
+      "goal": "xHCI Transfer Rings, Event Ring DEQ and Endpoint Stall Recovery",
+      "accept": [
+        "ops-core/verify.sh x86-drv-xhci-tr-deq-event-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-3313"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3315",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-net-tcp-sack-recovery",
+      "title": "TCP SACK Scoreboard, Loss Recovery and RACK Retransmission",
+      "goal": "TCP SACK Scoreboard, Loss Recovery and RACK Retransmission",
+      "accept": [
+        "ops-core/verify.sh x86-net-tcp-sack-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-3314"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3316",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-fanotify-event-queue",
+      "title": "fanotify Permission Events, Marks and Event Queue Semantics",
+      "goal": "fanotify Permission Events, Marks and Event Queue Semantics",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fanotify-event-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-3315"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3317",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-dlopen-tlsdesc",
+      "title": "dlopen/dlclose, TLS Descriptors and Lazy Symbol Binding",
+      "goal": "dlopen/dlclose, TLS Descriptors and Lazy Symbol Binding",
+      "accept": [
+        "ops-core/verify.sh x86-userland-dlopen-tlsdesc exits 0"
+      ],
+      "depends_on": [
+        "rbos-3316"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3318",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-smp-numa-fanotify-tls-harness",
+      "title": "QEMU 4-vCPU NUMA Harness for Mempolicy, fanotify and dlopen TLS Stress",
+      "goal": "QEMU 4-vCPU NUMA Harness for Mempolicy, fanotify and dlopen TLS Stress",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-smp-numa-fanotify-tls-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3317"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3319",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-arch-pcid-tlb-context",
+      "title": "PCID-tagged address-space switches and TLB shootdowns",
+      "goal": "PCID-tagged address-space switches and TLB shootdowns",
+      "accept": [
+        "ops-core/verify.sh x86-arch-pcid-tlb-context exits 0"
+      ],
+      "depends_on": [
+        "rbos-3318"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3320",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-percpu-page-list-reclaim",
+      "title": "Per-CPU page lists with watermarks and reclaim drain",
+      "goal": "Per-CPU page lists with watermarks and reclaim drain",
+      "accept": [
+        "ops-core/verify.sh x86-mm-percpu-page-list-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-3319"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3321",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-sched-rtmutex-pi-chain",
+      "title": "RT-mutex priority inheritance with waiter chain walk",
+      "goal": "RT-mutex priority inheritance with waiter chain walk",
+      "accept": [
+        "ops-core/verify.sh x86-sched-rtmutex-pi-chain exits 0"
+      ],
+      "depends_on": [
+        "rbos-3320"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3322",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-drv-pci-msix-vector-alloc",
+      "title": "PCI MSI-X table setup and per-device vector allocation",
+      "goal": "PCI MSI-X table setup and per-device vector allocation",
+      "accept": [
+        "ops-core/verify.sh x86-drv-pci-msix-vector-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-3321"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3323",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-drv-nvme-admin-io-queue-pair",
+      "title": "NVMe admin and I/O queue pair bring-up",
+      "goal": "NVMe admin and I/O queue pair bring-up",
+      "accept": [
+        "ops-core/verify.sh x86-drv-nvme-admin-io-queue-pair exits 0"
+      ],
+      "depends_on": [
+        "rbos-3322"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3324",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-epoll-edge-triggered-wakeup",
+      "title": "epoll edge-triggered and one-shot wakeup semantics",
+      "goal": "epoll edge-triggered and one-shot wakeup semantics",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-epoll-edge-triggered-wakeup exits 0"
+      ],
+      "depends_on": [
+        "rbos-3323"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3325",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-fs-tmpfs-hole-punch-fallocate",
+      "title": "tmpfs hole punch and fallocate range operations",
+      "goal": "tmpfs hole punch and fallocate range operations",
+      "accept": [
+        "ops-core/verify.sh x86-fs-tmpfs-hole-punch-fallocate exits 0"
+      ],
+      "depends_on": [
+        "rbos-3324"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3326",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-net-virtio-net-multiqueue",
+      "title": "virtio-net multiqueue receive and transmit polling",
+      "goal": "virtio-net multiqueue receive and transmit polling",
+      "accept": [
+        "ops-core/verify.sh x86-net-virtio-net-multiqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-3325"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3327",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-elf-pie-relocation",
+      "title": "PIE ELF loading and dynamic relocation processing",
+      "goal": "PIE ELF loading and dynamic relocation processing",
+      "accept": [
+        "ops-core/verify.sh x86-userland-elf-pie-relocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-3326"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3328",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-smp-nvme-msix-epoll-harness",
+      "title": "QEMU SMP harness for NVMe MSI-X and epoll workloads",
+      "goal": "QEMU SMP harness for NVMe MSI-X and epoll workloads",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-smp-nvme-msix-epoll-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3327"
       ],
       "status": "pending",
       "timeout_min": 120
