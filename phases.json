@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3184,
+  "pending": 3214,
   "completed": 29,
   "phases": [
     {
@@ -51508,6 +51508,486 @@
       ],
       "depends_on": [
         "rbos-3212"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3214",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-vma-dirty-writeback",
+      "title": "Per-VMA Dirty Bit Tracking and msync Writeback",
+      "goal": "Per-VMA Dirty Bit Tracking and msync Writeback",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-dirty-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-3213"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3215",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-numa-mempolicy-mbind",
+      "title": "NUMA Mempolicy mbind and Interleave Allocation",
+      "goal": "NUMA Mempolicy mbind and Interleave Allocation",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-numa-mempolicy-mbind exits 0"
+      ],
+      "depends_on": [
+        "rbos-3214"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3216",
+      "tier": 2,
+      "layer": 3,
+      "component": "vfs-dcache-shrinker",
+      "title": "Dentry and Inode Cache Shrinker with LRU Reclaim",
+      "goal": "Dentry and Inode Cache Shrinker with LRU Reclaim",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-shrinker exits 0"
+      ],
+      "depends_on": [
+        "rbos-3215"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3217",
+      "tier": 2,
+      "layer": 3,
+      "component": "vfs-io-uring-sqpoll",
+      "title": "io_uring SQPOLL Kernel Thread Submission",
+      "goal": "io_uring SQPOLL Kernel Thread Submission",
+      "accept": [
+        "ops-core/verify.sh vfs-io-uring-sqpoll exits 0"
+      ],
+      "depends_on": [
+        "rbos-3216"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3218",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-x86-iommu-dma-remap",
+      "title": "IOMMU-Backed DMA Remap Domain per Device",
+      "goal": "IOMMU-Backed DMA Remap Domain per Device",
+      "accept": [
+        "ops-core/verify.sh driver-x86-iommu-dma-remap exits 0"
+      ],
+      "depends_on": [
+        "rbos-3217"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3219",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-apic-msi-remap",
+      "title": "MSI/MSI-X Interrupt Remapping with Vector Allocation",
+      "goal": "MSI/MSI-X Interrupt Remapping with Vector Allocation",
+      "accept": [
+        "ops-core/verify.sh x86-apic-msi-remap exits 0"
+      ],
+      "depends_on": [
+        "rbos-3218"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3220",
+      "tier": 2,
+      "layer": 5,
+      "component": "qemu-rbos-virtio-9p-root",
+      "title": "QEMU virtio-9p Shared Root Mount Path",
+      "goal": "QEMU virtio-9p Shared Root Mount Path",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-9p-root exits 0"
+      ],
+      "depends_on": [
+        "rbos-3219"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3221",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-musl-dynamic-loader",
+      "title": "Dynamic ELF Loader with musl ld.so Relocation",
+      "goal": "Dynamic ELF Loader with musl ld.so Relocation",
+      "accept": [
+        "ops-core/verify.sh userland-musl-dynamic-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-3220"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3222",
+      "tier": 2,
+      "layer": 1,
+      "component": "kernel-srcu-callback-batch",
+      "title": "Sleepable RCU with Batched Callback Invocation",
+      "goal": "Sleepable RCU with Batched Callback Invocation",
+      "accept": [
+        "ops-core/verify.sh kernel-srcu-callback-batch exits 0"
+      ],
+      "depends_on": [
+        "rbos-3221"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3223",
+      "tier": 2,
+      "layer": 5,
+      "component": "qemu-rbos-acpi-hotplug-cpu",
+      "title": "QEMU ACPI CPU Hotplug via MADT and SCI",
+      "goal": "QEMU ACPI CPU Hotplug via MADT and SCI",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-acpi-hotplug-cpu exits 0"
+      ],
+      "depends_on": [
+        "rbos-3222"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3224",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-lam-u57-enable",
+      "title": "x86-64 LAM_U57 Linear Address Masking Enablement",
+      "goal": "x86-64 LAM_U57 Linear Address Masking Enablement",
+      "accept": [
+        "ops-core/verify.sh x86-arch-lam-u57-enable exits 0"
+      ],
+      "depends_on": [
+        "rbos-3223"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3225",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-folio-split-migration",
+      "title": "Large Folio Split and PTE Migration Coordination",
+      "goal": "Large Folio Split and PTE Migration Coordination",
+      "accept": [
+        "ops-core/verify.sh x86-mm-folio-split-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-3224"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3226",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-rmap-write-protect-fork",
+      "title": "Anonymous Rmap Write-Protect and Fork PTE Batching",
+      "goal": "Anonymous Rmap Write-Protect and Fork PTE Batching",
+      "accept": [
+        "ops-core/verify.sh x86-mm-rmap-write-protect-fork exits 0"
+      ],
+      "depends_on": [
+        "rbos-3225"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3227",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-autogroup-session",
+      "title": "Scheduler Autogroup Session Fairness Groups",
+      "goal": "Scheduler Autogroup Session Fairness Groups",
+      "accept": [
+        "ops-core/verify.sh x86-sched-autogroup-session exits 0"
+      ],
+      "depends_on": [
+        "rbos-3226"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3228",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-pci-p2p-dma-window",
+      "title": "PCI Peer-to-Peer DMA Window Mapping",
+      "goal": "PCI Peer-to-Peer DMA Window Mapping",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-p2p-dma-window exits 0"
+      ],
+      "depends_on": [
+        "rbos-3227"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3229",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-vmd-pcie-domain-bridge",
+      "title": "Intel VMD PCIe Domain Bridge Enumeration",
+      "goal": "Intel VMD PCIe Domain Bridge Enumeration",
+      "accept": [
+        "ops-core/verify.sh x86-driver-vmd-pcie-domain-bridge exits 0"
+      ],
+      "depends_on": [
+        "rbos-3228"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3230",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dentry-d-invalidate",
+      "title": "Dentry Invalidation and d_invalidate Semantics",
+      "goal": "Dentry Invalidation and d_invalidate Semantics",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-d-invalidate exits 0"
+      ],
+      "depends_on": [
+        "rbos-3229"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3231",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-page-cache-invalidate-range",
+      "title": "Page Cache Range Invalidation and Truncate Coordination",
+      "goal": "Page Cache Range Invalidation and Truncate Coordination",
+      "accept": [
+        "ops-core/verify.sh vfs-page-cache-invalidate-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-3230"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3232",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-wordexp-command-sub",
+      "title": "libc wordexp Command Substitution and Field Splitting",
+      "goal": "libc wordexp Command Substitution and Field Splitting",
+      "accept": [
+        "ops-core/verify.sh userland-libc-wordexp-command-sub exits 0"
+      ],
+      "depends_on": [
+        "rbos-3231"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3233",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-pci-p2p-dma-harness",
+      "title": "QEMU PCI P2P DMA Window Validation Harness",
+      "goal": "QEMU PCI P2P DMA Window Validation Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-pci-p2p-dma-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3232"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3234",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-slab-kmem-cache-merge",
+      "title": "Kernel Slab Allocator: Cache Merge and Per-CPU Magazine Reclaim",
+      "goal": "Kernel Slab Allocator: Cache Merge and Per-CPU Magazine Reclaim",
+      "accept": [
+        "ops-core/verify.sh kernel-slab-kmem-cache-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-3233"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3235",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-thp-khugepaged-collapse",
+      "title": "x86-64 Transparent Huge Pages: khugepaged Collapse and Split Fallback",
+      "goal": "x86-64 Transparent Huge Pages: khugepaged Collapse and Split Fallback",
+      "accept": [
+        "ops-core/verify.sh x86-mm-thp-khugepaged-collapse exits 0"
+      ],
+      "depends_on": [
+        "rbos-3234"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3236",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-cgroup-cpu-bandwidth",
+      "title": "Scheduler: cgroup v2 CPU Bandwidth Quota and Throttling",
+      "goal": "Scheduler: cgroup v2 CPU Bandwidth Quota and Throttling",
+      "accept": [
+        "ops-core/verify.sh x86-sched-cgroup-cpu-bandwidth exits 0"
+      ],
+      "depends_on": [
+        "rbos-3235"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3237",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-x86-nvme-poll-queues",
+      "title": "NVMe Driver: Polled I/O Completion Queues and Irq Affinity",
+      "goal": "NVMe Driver: Polled I/O Completion Queues and Irq Affinity",
+      "accept": [
+        "ops-core/verify.sh driver-x86-nvme-poll-queues exits 0"
+      ],
+      "depends_on": [
+        "rbos-3236"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3238",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-io-uring-fixed-buffers",
+      "title": "VFS io_uring: Registered Fixed Buffers and Buffer Rings",
+      "goal": "VFS io_uring: Registered Fixed Buffers and Buffer Rings",
+      "accept": [
+        "ops-core/verify.sh vfs-io-uring-fixed-buffers exits 0"
+      ],
+      "depends_on": [
+        "rbos-3237"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3239",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fanotify-event-mask",
+      "title": "VFS Fanotify: Event Masks, Permission Events and Mark Groups",
+      "goal": "VFS Fanotify: Event Masks, Permission Events and Mark Groups",
+      "accept": [
+        "ops-core/verify.sh vfs-fanotify-event-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-3238"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3240",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-fs-dax",
+      "title": "QEMU Harness: virtio-fs DAX Window Mapping and Shared Directory Boot",
+      "goal": "QEMU Harness: virtio-fs DAX Window Mapping and Shared Directory Boot",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-fs-dax exits 0"
+      ],
+      "depends_on": [
+        "rbos-3239"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3241",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-net-vhost",
+      "title": "QEMU Harness: virtio-net vhost Backend and Packet Path Verification",
+      "goal": "QEMU Harness: virtio-net vhost Backend and Packet Path Verification",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-net-vhost exits 0"
+      ],
+      "depends_on": [
+        "rbos-3240"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3242",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-coreutils-sha256sum",
+      "title": "Userland coreutils: sha256sum and shasum Verification Commands",
+      "goal": "Userland coreutils: sha256sum and shasum Verification Commands",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-sha256sum exits 0"
+      ],
+      "depends_on": [
+        "rbos-3241"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3243",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-busybox-awk",
+      "title": "Userland BusyBox: POSIX awk Interpreter with Field and Regex Support",
+      "goal": "Userland BusyBox: POSIX awk Interpreter with Field and Regex Support",
+      "accept": [
+        "ops-core/verify.sh userland-busybox-awk exits 0"
+      ],
+      "depends_on": [
+        "rbos-3242"
       ],
       "status": "pending",
       "timeout_min": 120
