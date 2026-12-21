@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3519,
+  "pending": 3547,
   "completed": 29,
   "phases": [
     {
@@ -56868,6 +56868,454 @@
       ],
       "depends_on": [
         "rbos-3547"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3549",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-irq-apic-eoi-ipi",
+      "title": "Local APIC EOI, IPI Delivery, and Spurious-Vector Handling",
+      "goal": "Local APIC EOI, IPI Delivery, and Spurious-Vector Handling",
+      "accept": [
+        "ops-core/verify.sh x86-irq-apic-eoi-ipi exits 0"
+      ],
+      "depends_on": [
+        "rbos-3548"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3550",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-cow-fault",
+      "title": "Copy-on-Write Anonymous Page Fault and Reference Counting",
+      "goal": "Copy-on-Write Anonymous Page Fault and Reference Counting",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-cow-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-3549"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3551",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-slab-kmem-poison-redzone",
+      "title": "Slab Redzone and Poisoning Debug Checks",
+      "goal": "Slab Redzone and Poisoning Debug Checks",
+      "accept": [
+        "ops-core/verify.sh kernel-slab-kmem-poison-redzone exits 0"
+      ],
+      "depends_on": [
+        "rbos-3550"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3552",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-sched-smp-runqueue-balance",
+      "title": "SMP Run-Queue Load Counter and Periodic Task Balancing",
+      "goal": "SMP Run-Queue Load Counter and Periodic Task Balancing",
+      "accept": [
+        "ops-core/verify.sh x86-sched-smp-runqueue-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-3551"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3553",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-nvme-io-queue",
+      "title": "NVMe Admin Queue Setup and I/O Completion Queue Pair",
+      "goal": "NVMe Admin Queue Setup and I/O Completion Queue Pair",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-io-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-3552"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3554",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-fiemap-extents",
+      "title": "VFS FIEMAP Extent Reporting for File-Backed Inodes",
+      "goal": "VFS FIEMAP Extent Reporting for File-Backed Inodes",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fiemap-extents exits 0"
+      ],
+      "depends_on": [
+        "rbos-3553"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3555",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-net-udp-rx-checksum",
+      "title": "UDP Receive Checksum Validation and Pseudo-Header Hashing",
+      "goal": "UDP Receive Checksum Validation and Pseudo-Header Hashing",
+      "accept": [
+        "ops-core/verify.sh x86-net-udp-rx-checksum exits 0"
+      ],
+      "depends_on": [
+        "rbos-3554"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3556",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-fs-ext2-inode-allocation",
+      "title": "Ext2 Block and Inode Bitmap Allocation with Free Accounting",
+      "goal": "Ext2 Block and Inode Bitmap Allocation with Free Accounting",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext2-inode-allocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-3555"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3557",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-coreutils-sha256sum-stream",
+      "title": "Streaming SHA-256 Checksum Utility with Check Mode",
+      "goal": "Streaming SHA-256 Checksum Utility with Check Mode",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-sha256sum-stream exits 0"
+      ],
+      "depends_on": [
+        "rbos-3556"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3558",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-nvme-io-queue-boot-harness",
+      "title": "QEMU NVMe I/O Queue Boot and Data-Integrity Harness",
+      "goal": "QEMU NVMe I/O Queue Boot and Data-Integrity Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-nvme-io-queue-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3557"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3559",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-irq-msix-vector-alloc",
+      "title": "x86 MSI-X Vector Allocation and Table Programming",
+      "goal": "x86 MSI-X Vector Allocation and Table Programming",
+      "accept": [
+        "ops-core/verify.sh x86-irq-msix-vector-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-3558"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3560",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-page-table-dirty-bit-track",
+      "title": "x86 Page Table Dirty-Bit Tracking and Write-Fault Accounting",
+      "goal": "x86 Page Table Dirty-Bit Tracking and Write-Fault Accounting",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-dirty-bit-track exits 0"
+      ],
+      "depends_on": [
+        "rbos-3559"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3561",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-slab-kmem-cgroup-accounting",
+      "title": "Slab Allocator Per-Cgroup Memory Accounting",
+      "goal": "Slab Allocator Per-Cgroup Memory Accounting",
+      "accept": [
+        "ops-core/verify.sh kernel-slab-kmem-cgroup-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-3560"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3562",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-sched-eevdf-eligibility-slice",
+      "title": "x86 EEVDF Eligible-VRuntime Slice Selection",
+      "goal": "x86 EEVDF Eligible-VRuntime Slice Selection",
+      "accept": [
+        "ops-core/verify.sh x86-sched-eevdf-eligibility-slice exits 0"
+      ],
+      "depends_on": [
+        "rbos-3561"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3563",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-dcache-invalidate-inode",
+      "title": "VFS Dcache Inode Invalidation and Alias Cleanup",
+      "goal": "VFS Dcache Inode Invalidation and Alias Cleanup",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-dcache-invalidate-inode exits 0"
+      ],
+      "depends_on": [
+        "rbos-3562"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3564",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-fs-ext2-journal-replay-check",
+      "title": "ext2 Journal Replay and Metadata Consistency Check",
+      "goal": "ext2 Journal Replay and Metadata Consistency Check",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext2-journal-replay-check exits 0"
+      ],
+      "depends_on": [
+        "rbos-3563"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3565",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-coreutils-cp-sparse-extents",
+      "title": "Coreutils Sparse File Copy and Hole Preservation",
+      "goal": "Coreutils Sparse File Copy and Hole Preservation",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-cp-sparse-extents exits 0"
+      ],
+      "depends_on": [
+        "rbos-3564"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3566",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-ext2-journal-replay-harness",
+      "title": "QEMU Boot Harness for ext2 Journal Replay Verification",
+      "goal": "QEMU Boot Harness for ext2 Journal Replay Verification",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-ext2-journal-replay-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3565"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3567",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-page-table-write-protect-user",
+      "title": "User page-table write-protect and COW break handling",
+      "goal": "User page-table write-protect and COW break handling",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-write-protect-user exits 0"
+      ],
+      "depends_on": [
+        "rbos-3566"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3568",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-irq-apic-timer-tick",
+      "title": "Local APIC timer periodic tick and per-CPU scheduling interrupt",
+      "goal": "Local APIC timer periodic tick and per-CPU scheduling interrupt",
+      "accept": [
+        "ops-core/verify.sh x86-irq-apic-timer-tick exits 0"
+      ],
+      "depends_on": [
+        "rbos-3567"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3569",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-slab-kmem-debug-leak-trace",
+      "title": "Slab leak tracking with allocation call-site traces",
+      "goal": "Slab leak tracking with allocation call-site traces",
+      "accept": [
+        "ops-core/verify.sh kernel-slab-kmem-debug-leak-trace exits 0"
+      ],
+      "depends_on": [
+        "rbos-3568"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3570",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-deadline-migration",
+      "title": "Deadline task migration and per-CPU timer affinity",
+      "goal": "Deadline task migration and per-CPU timer affinity",
+      "accept": [
+        "ops-core/verify.sh x86-sched-deadline-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-3569"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3571",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-balloon-page-hint",
+      "title": "VirtIO balloon page-hint inflate and deflate driver",
+      "goal": "VirtIO balloon page-hint inflate and deflate driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-balloon-page-hint exits 0"
+      ],
+      "depends_on": [
+        "rbos-3570"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3572",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-inotify-event-merge",
+      "title": "Inotify event coalescing and queue overflow handling",
+      "goal": "Inotify event coalescing and queue overflow handling",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-inotify-event-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-3571"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3573",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-fs-ext2-dir-htree-lookup",
+      "title": "Ext2 indexed directory htree lookup and validation",
+      "goal": "Ext2 indexed directory htree lookup and validation",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext2-dir-htree-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-3572"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3574",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-net-arp-neighbor-gc",
+      "title": "ARP neighbor table garbage collection and reachability aging",
+      "goal": "ARP neighbor table garbage collection and reachability aging",
+      "accept": [
+        "ops-core/verify.sh x86-net-arp-neighbor-gc exits 0"
+      ],
+      "depends_on": [
+        "rbos-3573"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3575",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-coreutils-tail-follow-rotate",
+      "title": "tail -f follow mode with log rotation detection",
+      "goal": "tail -f follow mode with log rotation detection",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-tail-follow-rotate exits 0"
+      ],
+      "depends_on": [
+        "rbos-3574"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3576",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-console-boot-harness",
+      "title": "QEMU virtio-console boot and multi-port output harness",
+      "goal": "QEMU virtio-console boot and multi-port output harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-console-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3575"
       ],
       "status": "pending",
       "timeout_min": 120
