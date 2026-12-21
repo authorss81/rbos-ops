@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3702,
+  "pending": 3732,
   "completed": 29,
   "phases": [
     {
@@ -59796,6 +59796,486 @@
       ],
       "depends_on": [
         "rbos-3730"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3732",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-pmm-buddy-watermark-kswapd-wake",
+      "title": "Buddy allocator watermark tracking and kswapd wakeup",
+      "goal": "Buddy allocator watermark tracking and kswapd wakeup",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-buddy-watermark-kswapd-wake exits 0"
+      ],
+      "depends_on": [
+        "rbos-3731"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3733",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-arch-ibrs-retpoline-switch",
+      "title": "IBRS/retpoline speculation barrier switch",
+      "goal": "IBRS/retpoline speculation barrier switch",
+      "accept": [
+        "ops-core/verify.sh x86-arch-ibrs-retpoline-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-3732"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3734",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-pcie-dpc-containment",
+      "title": "PCIe Downstream Port Containment error isolation",
+      "goal": "PCIe Downstream Port Containment error isolation",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pcie-dpc-containment exits 0"
+      ],
+      "depends_on": [
+        "rbos-3733"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3735",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-virtio-rng-seed-crng",
+      "title": "Virtio RNG entropy seeding for kernel CRNG",
+      "goal": "Virtio RNG entropy seeding for kernel CRNG",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-rng-seed-crng exits 0"
+      ],
+      "depends_on": [
+        "rbos-3734"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3736",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-ext4-fscrypt-keyring",
+      "title": "Ext4 fscrypt keyring lookup and key removal",
+      "goal": "Ext4 fscrypt keyring lookup and key removal",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext4-fscrypt-keyring exits 0"
+      ],
+      "depends_on": [
+        "rbos-3735"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3737",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-sysfs-pci-resource-export",
+      "title": "Sysfs PCI device resource and capability export",
+      "goal": "Sysfs PCI device resource and capability export",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-sysfs-pci-resource-export exits 0"
+      ],
+      "depends_on": [
+        "rbos-3736"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3738",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-sched-eevdf-lag-preserve",
+      "title": "EEVDF scheduler lag preservation across sleep and wakeup",
+      "goal": "EEVDF scheduler lag preservation across sleep and wakeup",
+      "accept": [
+        "ops-core/verify.sh x86-sched-eevdf-lag-preserve exits 0"
+      ],
+      "depends_on": [
+        "rbos-3737"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3739",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-libc-resolver-getaddrinfo",
+      "title": "Userland libc getaddrinfo resolver with /etc/hosts and DNS fallback",
+      "goal": "Userland libc getaddrinfo resolver with /etc/hosts and DNS fallback",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-resolver-getaddrinfo exits 0"
+      ],
+      "depends_on": [
+        "rbos-3738"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3740",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-pthread-cond-clock-wait",
+      "title": "pthread condvar clock selection and timed wait",
+      "goal": "pthread condvar clock selection and timed wait",
+      "accept": [
+        "ops-core/verify.sh x86-userland-pthread-cond-clock-wait exits 0"
+      ],
+      "depends_on": [
+        "rbos-3739"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3741",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-virtio-fs-dax-reflink-harness",
+      "title": "QEMU virtio-fs DAX reflink and copy-range integration harness",
+      "goal": "QEMU virtio-fs DAX reflink and copy-range integration harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-virtio-fs-dax-reflink-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3740"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3742",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-pmm-folio-refcount-saturation",
+      "title": "x86 PMM: Folio Refcount Saturation and Speculative Pin Guard",
+      "goal": "x86 PMM: Folio Refcount Saturation and Speculative Pin Guard",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-folio-refcount-saturation exits 0"
+      ],
+      "depends_on": [
+        "rbos-3741"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3743",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-mremap-shrink-move",
+      "title": "x86 VMM: mremap Shrink and Move-Page VMA Relocation",
+      "goal": "x86 VMM: mremap Shrink and Move-Page VMA Relocation",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mremap-shrink-move exits 0"
+      ],
+      "depends_on": [
+        "rbos-3742"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3744",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-irq-msi-mask-unmask-ops",
+      "title": "x86 IRQ: MSI Mask/Unmask Operations and Pending-Bit Drain",
+      "goal": "x86 IRQ: MSI Mask/Unmask Operations and Pending-Bit Drain",
+      "accept": [
+        "ops-core/verify.sh x86-irq-msi-mask-unmask-ops exits 0"
+      ],
+      "depends_on": [
+        "rbos-3743"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3745",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-blk-zoned-append",
+      "title": "x86 Driver: VirtIO-blk Zoned Append and Zone Reset Handling",
+      "goal": "x86 Driver: VirtIO-blk Zoned Append and Zone Reset Handling",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-zoned-append exits 0"
+      ],
+      "depends_on": [
+        "rbos-3744"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3746",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-efivarfs-rw",
+      "title": "x86 VFS: efivarfs Read/Write Variable Filesystem",
+      "goal": "x86 VFS: efivarfs Read/Write Variable Filesystem",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-efivarfs-rw exits 0"
+      ],
+      "depends_on": [
+        "rbos-3745"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3747",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-pstore-ramoops",
+      "title": "x86 VFS: pstore Ramoops Backend and Persistent Record Files",
+      "goal": "x86 VFS: pstore Ramoops Backend and Persistent Record Files",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-pstore-ramoops exits 0"
+      ],
+      "depends_on": [
+        "rbos-3746"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3748",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-syscall-rseq-register",
+      "title": "x86 Syscall: rseq(2) Registration and Critical-Section Abort",
+      "goal": "x86 Syscall: rseq(2) Registration and Critical-Section Abort",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-rseq-register exits 0"
+      ],
+      "depends_on": [
+        "rbos-3747"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3749",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-ldso-tunables",
+      "title": "x86 Userland: Dynamic Loader GLIBC_TUNABLES Parsing",
+      "goal": "x86 Userland: Dynamic Loader GLIBC_TUNABLES Parsing",
+      "accept": [
+        "ops-core/verify.sh x86-userland-ldso-tunables exits 0"
+      ],
+      "depends_on": [
+        "rbos-3748"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3750",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-glibc-malloc-tcache",
+      "title": "x86 Userland: Per-Thread malloc Tcache Bins and Safe-Linking",
+      "goal": "x86 Userland: Per-Thread malloc Tcache Bins and Safe-Linking",
+      "accept": [
+        "ops-core/verify.sh x86-userland-glibc-malloc-tcache exits 0"
+      ],
+      "depends_on": [
+        "rbos-3749"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3751",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-virtio-scsi-mq-harness",
+      "title": "QEMU Harness: VirtIO-scsi Multi-Queue Boot and I/O Verification",
+      "goal": "QEMU Harness: VirtIO-scsi Multi-Queue Boot and I/O Verification",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-virtio-scsi-mq-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3750"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3752",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-arch-cet-shadow-stack",
+      "title": "Intel CET shadow stack bring-up for kernel and user threads",
+      "goal": "Intel CET shadow stack bring-up for kernel and user threads",
+      "accept": [
+        "ops-core/verify.sh x86-arch-cet-shadow-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-3751"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3753",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-pmm-hugetlb-1g-reserve",
+      "title": "1 GiB hugetlb pool reservation and allocation",
+      "goal": "1 GiB hugetlb pool reservation and allocation",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-hugetlb-1g-reserve exits 0"
+      ],
+      "depends_on": [
+        "rbos-3752"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3754",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-kvm-clock-pvclock",
+      "title": "KVM pvclock and kvm-clock timekeeping source",
+      "goal": "KVM pvclock and kvm-clock timekeeping source",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-kvm-clock-pvclock exits 0"
+      ],
+      "depends_on": [
+        "rbos-3753"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3755",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-iommu-sva-bind",
+      "title": "IOMMU shared virtual addressing bind for user processes",
+      "goal": "IOMMU shared virtual addressing bind for user processes",
+      "accept": [
+        "ops-core/verify.sh x86-driver-iommu-sva-bind exits 0"
+      ],
+      "depends_on": [
+        "rbos-3754"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3756",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-net-rss-mq",
+      "title": "Virtio-net multi-queue receive-side scaling",
+      "goal": "Virtio-net multi-queue receive-side scaling",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-net-rss-mq exits 0"
+      ],
+      "depends_on": [
+        "rbos-3755"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3757",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-acpi-ec-battery",
+      "title": "ACPI embedded controller and battery/power supply driver",
+      "goal": "ACPI embedded controller and battery/power supply driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-acpi-ec-battery exits 0"
+      ],
+      "depends_on": [
+        "rbos-3756"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3758",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-fuse-passthrough",
+      "title": "FUSE passthrough mode for direct backing-file IO",
+      "goal": "FUSE passthrough mode for direct backing-file IO",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fuse-passthrough exits 0"
+      ],
+      "depends_on": [
+        "rbos-3757"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3759",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-syscall-io-uring-sqpoll",
+      "title": "io_uring SQPOLL kernel submission thread",
+      "goal": "io_uring SQPOLL kernel submission thread",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-io-uring-sqpoll exits 0"
+      ],
+      "depends_on": [
+        "rbos-3758"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3760",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-musl-static-pie",
+      "title": "musl static-PIE toolchain and self-relocating userland",
+      "goal": "musl static-PIE toolchain and self-relocating userland",
+      "accept": [
+        "ops-core/verify.sh x86-userland-musl-static-pie exits 0"
+      ],
+      "depends_on": [
+        "rbos-3759"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3761",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-kvm-nested-vmx-harness",
+      "title": "QEMU KVM nested-VMX boot and VMX instruction harness",
+      "goal": "QEMU KVM nested-VMX boot and VMX instruction harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-kvm-nested-vmx-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3760"
       ],
       "status": "pending",
       "timeout_min": 120
