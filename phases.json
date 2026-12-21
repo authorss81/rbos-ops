@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3656,
+  "pending": 3682,
   "completed": 29,
   "phases": [
     {
@@ -59060,6 +59060,422 @@
       ],
       "depends_on": [
         "rbos-3684"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3686",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-arch-cet-ibt-shadow-stack",
+      "title": "x86 Arch: CET IBT Endbr Enforcement and Shadow Stack Fault Handling",
+      "goal": "x86 Arch: CET IBT Endbr Enforcement and Shadow Stack Fault Handling",
+      "accept": [
+        "ops-core/verify.sh x86-arch-cet-ibt-shadow-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-3685"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3687",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-mm-numa-tiered-migration",
+      "title": "x86 MM: NUMA Tiered Memory Demotion and Promotion with Per-Node Watermarks",
+      "goal": "x86 MM: NUMA Tiered Memory Demotion and Promotion with Per-Node Watermarks",
+      "accept": [
+        "ops-core/verify.sh x86-mm-numa-tiered-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-3686"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3688",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-drv-nvme-tcp-transport",
+      "title": "x86 Driver: NVMe/TCP Host Transport with PDU Queue and Reconnect",
+      "goal": "x86 Driver: NVMe/TCP Host Transport with PDU Queue and Reconnect",
+      "accept": [
+        "ops-core/verify.sh x86-drv-nvme-tcp-transport exits 0"
+      ],
+      "depends_on": [
+        "rbos-3687"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3689",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-drv-xhci-usb-hid-boot-protocol",
+      "title": "x86 Driver: xHCI USB HID Boot Protocol Keyboard and Mouse Enumeration",
+      "goal": "x86 Driver: xHCI USB HID Boot Protocol Keyboard and Mouse Enumeration",
+      "accept": [
+        "ops-core/verify.sh x86-drv-xhci-usb-hid-boot-protocol exits 0"
+      ],
+      "depends_on": [
+        "rbos-3688"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3690",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vfs-overlayfs-metacopy-upcall",
+      "title": "x86 VFS: OverlayFS Metacopy with Lazy Data Copy-Up and Index Dir",
+      "goal": "x86 VFS: OverlayFS Metacopy with Lazy Data Copy-Up and Index Dir",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-overlayfs-metacopy-upcall exits 0"
+      ],
+      "depends_on": [
+        "rbos-3689"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3691",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vfs-fuse-io-uring-passthrough",
+      "title": "x86 VFS: FUSE io_uring Command Passthrough and Zero-Copy Ring",
+      "goal": "x86 VFS: FUSE io_uring Command Passthrough and Zero-Copy Ring",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fuse-io-uring-passthrough exits 0"
+      ],
+      "depends_on": [
+        "rbos-3690"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3692",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-net-mptcp-subflow-scheduler",
+      "title": "x86 Net: MPTCP Subflow Creation, Scheduler and Path Manager",
+      "goal": "x86 Net: MPTCP Subflow Creation, Scheduler and Path Manager",
+      "accept": [
+        "ops-core/verify.sh x86-net-mptcp-subflow-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-3691"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3693",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-ipc-pidfd-namespace",
+      "title": "x86 IPC: pidfd Namespace Awareness, pidfd_getfd and Process Exit Poll",
+      "goal": "x86 IPC: pidfd Namespace Awareness, pidfd_getfd and Process Exit Poll",
+      "accept": [
+        "ops-core/verify.sh x86-ipc-pidfd-namespace exits 0"
+      ],
+      "depends_on": [
+        "rbos-3692"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3694",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-systemd-sd-notify-activation",
+      "title": "x86 Userland: sd_notify Protocol and Socket-Activation Service Manager",
+      "goal": "x86 Userland: sd_notify Protocol and Socket-Activation Service Manager",
+      "accept": [
+        "ops-core/verify.sh x86-userland-systemd-sd-notify-activation exits 0"
+      ],
+      "depends_on": [
+        "rbos-3693"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3695",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-cet-shadow-stack-harness",
+      "title": "QEMU Harness: CET IBT and Shadow Stack Boot, ROP Block and Signal Test",
+      "goal": "QEMU Harness: CET IBT and Shadow Stack Boot, ROP Block and Signal Test",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-cet-shadow-stack-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3694"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3696",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-pmm-per-cpu-pagecache-drain",
+      "title": "x86 PMM: Per-CPU Page Lists with Batched Drain and Watermark Reclaim",
+      "goal": "x86 PMM: Per-CPU Page Lists with Batched Drain and Watermark Reclaim",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-per-cpu-pagecache-drain exits 0"
+      ],
+      "depends_on": [
+        "rbos-3695"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3697",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-irq-genirq-affinity-notifier",
+      "title": "x86 IRQ: Managed IRQ Affinity Notifier Chain for CPU Hotplug Migration",
+      "goal": "x86 IRQ: Managed IRQ Affinity Notifier Chain for CPU Hotplug Migration",
+      "accept": [
+        "ops-core/verify.sh x86-irq-genirq-affinity-notifier exits 0"
+      ],
+      "depends_on": [
+        "rbos-3696"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3698",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-pelt-util-est-tracking",
+      "title": "x86 Scheduler: PELT Utilization and Load Tracking with Clock-Pinned Decay",
+      "goal": "x86 Scheduler: PELT Utilization and Load Tracking with Clock-Pinned Decay",
+      "accept": [
+        "ops-core/verify.sh x86-sched-pelt-util-est-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-3697"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3699",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vmm-page-migration-compaction",
+      "title": "x86 VMM: Page Migration for Compaction with PTE Remap and Folio Split",
+      "goal": "x86 VMM: Page Migration for Compaction with PTE Remap and Folio Split",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-migration-compaction exits 0"
+      ],
+      "depends_on": [
+        "rbos-3698"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3700",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-nvme-sriov-vf-enable",
+      "title": "x86 Driver: NVMe SR-IOV Virtual Function Enablement and Queue Pair Provisioning",
+      "goal": "x86 Driver: NVMe SR-IOV Virtual Function Enablement and Queue Pair Provisioning",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-sriov-vf-enable exits 0"
+      ],
+      "depends_on": [
+        "rbos-3699"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3701",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-iomap-buffered-write-back",
+      "title": "x86 VFS: iomap Buffered Write Path with Delayed Allocation and Writeback",
+      "goal": "x86 VFS: iomap Buffered Write Path with Delayed Allocation and Writeback",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-iomap-buffered-write-back exits 0"
+      ],
+      "depends_on": [
+        "rbos-3700"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3702",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-iommu-nested-harness",
+      "title": "QEMU Harness: virtio-iommu Probe, MAP/UNMAP and Nested Domain Boot Test",
+      "goal": "QEMU Harness: virtio-iommu Probe, MAP/UNMAP and Nested Domain Boot Test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-iommu-nested-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3701"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3703",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-mm-failslab-fault-injection",
+      "title": "x86 MM: Failslab Slab Allocation Fault Injection",
+      "goal": "x86 MM: Failslab Slab Allocation Fault Injection",
+      "accept": [
+        "ops-core/verify.sh x86-mm-failslab-fault-injection exits 0"
+      ],
+      "depends_on": [
+        "rbos-3702"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3704",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-cgroup-freezer",
+      "title": "x86 Kernel: Cgroup v2 Freezer Control",
+      "goal": "x86 Kernel: Cgroup v2 Freezer Control",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-cgroup-freezer exits 0"
+      ],
+      "depends_on": [
+        "rbos-3703"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3705",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-generic-netlink-family",
+      "title": "x86 Kernel: Generic Netlink Family Bus",
+      "goal": "x86 Kernel: Generic Netlink Family Bus",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-generic-netlink-family exits 0"
+      ],
+      "depends_on": [
+        "rbos-3704"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3706",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-pci-flr-reset",
+      "title": "x86 Driver: PCIe Function Level Reset",
+      "goal": "x86 Driver: PCIe Function Level Reset",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-flr-reset exits 0"
+      ],
+      "depends_on": [
+        "rbos-3705"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3707",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-fsconfig-mount-parameter",
+      "title": "x86 VFS: fsconfig Mount Parameter Service",
+      "goal": "x86 VFS: fsconfig Mount Parameter Service",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fsconfig-mount-parameter exits 0"
+      ],
+      "depends_on": [
+        "rbos-3706"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3708",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-quota-quotactl-syscall",
+      "title": "x86 VFS: Quota quotactl Syscall Path",
+      "goal": "x86 VFS: Quota quotactl Syscall Path",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-quota-quotactl-syscall exits 0"
+      ],
+      "depends_on": [
+        "rbos-3707"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3709",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-pstorefs-panic-log-filesystem",
+      "title": "x86 VFS: pstorefs Persistent Panic-Log Filesystem",
+      "goal": "x86 VFS: pstorefs Persistent Panic-Log Filesystem",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-pstorefs-panic-log-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-3708"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3710",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-bpftrace-bpf-tracing",
+      "title": "x86 Userland: bpftrace-style BPF Tracing Frontend",
+      "goal": "x86 Userland: bpftrace-style BPF Tracing Frontend",
+      "accept": [
+        "ops-core/verify.sh x86-userland-bpftrace-bpf-tracing exits 0"
+      ],
+      "depends_on": [
+        "rbos-3709"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3711",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-fsconfig-pstorefs-quota-harness",
+      "title": "QEMU Harness: fsconfig Mount, pstorefs Panic Log & Quota Boot Test",
+      "goal": "QEMU Harness: fsconfig Mount, pstorefs Panic Log & Quota Boot Test",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-fsconfig-pstorefs-quota-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3710"
       ],
       "status": "pending",
       "timeout_min": 120
