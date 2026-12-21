@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3358,
+  "pending": 3386,
   "completed": 29,
   "phases": [
     {
@@ -54292,6 +54292,454 @@
       ],
       "depends_on": [
         "rbos-3386"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3388",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vtd-dmar-rmrr-reserve",
+      "title": "x86 VT-d: RMRR Reserved Memory Region Reporting",
+      "goal": "x86 VT-d: RMRR Reserved Memory Region Reporting",
+      "accept": [
+        "ops-core/verify.sh x86-vtd-dmar-rmrr-reserve exits 0"
+      ],
+      "depends_on": [
+        "rbos-3387"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3389",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vtd-dmar-ats-capability",
+      "title": "x86 VT-d: ATS Capability Discovery & Device Table Flags",
+      "goal": "x86 VT-d: ATS Capability Discovery & Device Table Flags",
+      "accept": [
+        "ops-core/verify.sh x86-vtd-dmar-ats-capability exits 0"
+      ],
+      "depends_on": [
+        "rbos-3388"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3390",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vtd-dmar-pasid-table",
+      "title": "x86 VT-d: PASID Table Allocation & Descriptor Encoding",
+      "goal": "x86 VT-d: PASID Table Allocation & Descriptor Encoding",
+      "accept": [
+        "ops-core/verify.sh x86-vtd-dmar-pasid-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-3389"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3391",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vtd-dmar-nested-translation",
+      "title": "x86 VT-d: Nested Translation Context Setup",
+      "goal": "x86 VT-d: Nested Translation Context Setup",
+      "accept": [
+        "ops-core/verify.sh x86-vtd-dmar-nested-translation exits 0"
+      ],
+      "depends_on": [
+        "rbos-3390"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3392",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vtd-dmar-invalidation-queue-timeout",
+      "title": "x86 VT-d: Queued Invalidation Timeout & Recovery",
+      "goal": "x86 VT-d: Queued Invalidation Timeout & Recovery",
+      "accept": [
+        "ops-core/verify.sh x86-vtd-dmar-invalidation-queue-timeout exits 0"
+      ],
+      "depends_on": [
+        "rbos-3391"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3393",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-inode-dentry-cache-reclaim",
+      "title": "VFS: Inode and Dentry Cache Reclaim Under Pressure",
+      "goal": "VFS: Inode and Dentry Cache Reclaim Under Pressure",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-dentry-cache-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-3392"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3394",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-path-walk-permission-check",
+      "title": "VFS: Component-Wise Path Walk Permission Enforcement",
+      "goal": "VFS: Component-Wise Path Walk Permission Enforcement",
+      "accept": [
+        "ops-core/verify.sh vfs-path-walk-permission-check exits 0"
+      ],
+      "depends_on": [
+        "rbos-3393"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3395",
+      "tier": 1,
+      "layer": 4,
+      "component": "kernel-ramfs-writeback-dirty-tracking",
+      "title": "Kernel: RAMFS Dirty Page Tracking & Flush Coordination",
+      "goal": "Kernel: RAMFS Dirty Page Tracking & Flush Coordination",
+      "accept": [
+        "ops-core/verify.sh kernel-ramfs-writeback-dirty-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-3394"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3396",
+      "tier": 1,
+      "layer": 4,
+      "component": "drivers-virtio-blk-request-coalescing",
+      "title": "VirtIO Block Driver: Request Coalescing & Queue Backpressure",
+      "goal": "VirtIO Block Driver: Request Coalescing & Queue Backpressure",
+      "accept": [
+        "ops-core/verify.sh drivers-virtio-blk-request-coalescing exits 0"
+      ],
+      "depends_on": [
+        "rbos-3395"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3397",
+      "tier": 2,
+      "layer": 5,
+      "component": "qemu-smp-boot-ap-startup-handshake",
+      "title": "QEMU SMP: Application Processor Startup Handshake",
+      "goal": "QEMU SMP: Application Processor Startup Handshake",
+      "accept": [
+        "ops-core/verify.sh qemu-smp-boot-ap-startup-handshake exits 0"
+      ],
+      "depends_on": [
+        "rbos-3396"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3398",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-vmm-vma-anon-fork-cow",
+      "title": "Anonymous VMA fork with copy-on-write page table duplication",
+      "goal": "Anonymous VMA fork with copy-on-write page table duplication",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-anon-fork-cow exits 0"
+      ],
+      "depends_on": [
+        "rbos-3397"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3399",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-slab-percpu-cache-drain",
+      "title": "Per-CPU slab magazine drain and reclaim under memory pressure",
+      "goal": "Per-CPU slab magazine drain and reclaim under memory pressure",
+      "accept": [
+        "ops-core/verify.sh kernel-slab-percpu-cache-drain exits 0"
+      ],
+      "depends_on": [
+        "rbos-3398"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3400",
+      "tier": 1,
+      "layer": 2,
+      "component": "drivers-virtio-net-rx-mergeable-buffers",
+      "title": "Virtio-net receive path with mergeable buffers and header splitting",
+      "goal": "Virtio-net receive path with mergeable buffers and header splitting",
+      "accept": [
+        "ops-core/verify.sh drivers-virtio-net-rx-mergeable-buffers exits 0"
+      ],
+      "depends_on": [
+        "rbos-3399"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3401",
+      "tier": 1,
+      "layer": 2,
+      "component": "drivers-nvme-io-queue-pair-alloc",
+      "title": "NVMe I/O queue pair allocation with interrupt vector affinity",
+      "goal": "NVMe I/O queue pair allocation with interrupt vector affinity",
+      "accept": [
+        "ops-core/verify.sh drivers-nvme-io-queue-pair-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-3400"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3402",
+      "tier": 2,
+      "layer": 3,
+      "component": "vfs-dentry-negative-lookup-invalidate",
+      "title": "Negative dentry caching with targeted invalidation on create",
+      "goal": "Negative dentry caching with targeted invalidation on create",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-negative-lookup-invalidate exits 0"
+      ],
+      "depends_on": [
+        "rbos-3401"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3403",
+      "tier": 2,
+      "layer": 3,
+      "component": "vfs-rename-exchange-atomic",
+      "title": "Atomic rename exchange of two existing paths",
+      "goal": "Atomic rename exchange of two existing paths",
+      "accept": [
+        "ops-core/verify.sh vfs-rename-exchange-atomic exits 0"
+      ],
+      "depends_on": [
+        "rbos-3402"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3404",
+      "tier": 2,
+      "layer": 4,
+      "component": "userland-coreutils-statx-birthtime",
+      "title": "statx userland tool exposing birth time and mount id",
+      "goal": "statx userland tool exposing birth time and mount id",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-statx-birthtime exits 0"
+      ],
+      "depends_on": [
+        "rbos-3403"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3405",
+      "tier": 2,
+      "layer": 4,
+      "component": "userland-dynamic-loader-tls-relro",
+      "title": "Dynamic loader static TLS block and RELRO finalization",
+      "goal": "Dynamic loader static TLS block and RELRO finalization",
+      "accept": [
+        "ops-core/verify.sh userland-dynamic-loader-tls-relro exits 0"
+      ],
+      "depends_on": [
+        "rbos-3404"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3406",
+      "tier": 2,
+      "layer": 5,
+      "component": "qemu-virtio-iommu-boot-probe",
+      "title": "QEMU virtio-iommu device probe and identity domain bring-up",
+      "goal": "QEMU virtio-iommu device probe and identity domain bring-up",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-iommu-boot-probe exits 0"
+      ],
+      "depends_on": [
+        "rbos-3405"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3407",
+      "tier": 2,
+      "layer": 5,
+      "component": "qemu-acpi-srat-numa-topology",
+      "title": "QEMU SRAT NUMA topology generation and guest parse",
+      "goal": "QEMU SRAT NUMA topology generation and guest parse",
+      "accept": [
+        "ops-core/verify.sh qemu-acpi-srat-numa-topology exits 0"
+      ],
+      "depends_on": [
+        "rbos-3406"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3408",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-ist-double-fault-stack",
+      "title": "x86-64 IDT IST Stacks for Double Fault, NMI, and Machine Check",
+      "goal": "x86-64 IDT IST Stacks for Double Fault, NMI, and Machine Check",
+      "accept": [
+        "ops-core/verify.sh x86-arch-ist-double-fault-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-3407"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3409",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-page-table-soft-dirty-scan",
+      "title": "x86-64 Page-Table Soft-Dirty Tracking and Write-Protected Scan",
+      "goal": "x86-64 Page-Table Soft-Dirty Tracking and Write-Protected Scan",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-soft-dirty-scan exits 0"
+      ],
+      "depends_on": [
+        "rbos-3408"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3410",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-runqueue-load-balance",
+      "title": "SMP Runqueue Load Balancing with Idle Pull and Periodic Rebalance",
+      "goal": "SMP Runqueue Load Balancing with Idle Pull and Periodic Rebalance",
+      "accept": [
+        "ops-core/verify.sh x86-sched-runqueue-load-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-3409"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3411",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-ipc-pipe-splice-page-cache",
+      "title": "Zero-Copy Pipe-to-File and File-to-Pipe splice(2) with Page-Cache Handoff",
+      "goal": "Zero-Copy Pipe-to-File and File-to-Pipe splice(2) with Page-Cache Handoff",
+      "accept": [
+        "ops-core/verify.sh x86-ipc-pipe-splice-page-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-3410"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3412",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-blk-multiqueue-vring",
+      "title": "VirtIO-Block Multiqueue Virtqueue Setup and Per-CPU Request Dispatch",
+      "goal": "VirtIO-Block Multiqueue Virtqueue Setup and Per-CPU Request Dispatch",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-multiqueue-vring exits 0"
+      ],
+      "depends_on": [
+        "rbos-3411"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3413",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-fs-tmpfs-xattr-extended-attributes",
+      "title": "tmpfs Extended Attribute Storage and Namespace Operations",
+      "goal": "tmpfs Extended Attribute Storage and Namespace Operations",
+      "accept": [
+        "ops-core/verify.sh x86-fs-tmpfs-xattr-extended-attributes exits 0"
+      ],
+      "depends_on": [
+        "rbos-3412"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3414",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-dcache-shrink-lru-reclaim",
+      "title": "VFS Dentry Cache LRU Shrinker with Mount-Safe Reclaim",
+      "goal": "VFS Dentry Cache LRU Shrinker with Mount-Safe Reclaim",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-dcache-shrink-lru-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-3413"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3415",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-coreutils-tar-archive-extract",
+      "title": "Userland tar Utility with Safe Archive Extraction and Metadata Preservation",
+      "goal": "Userland tar Utility with Safe Archive Extraction and Metadata Preservation",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-tar-archive-extract exits 0"
+      ],
+      "depends_on": [
+        "rbos-3414"
       ],
       "status": "pending",
       "timeout_min": 120
