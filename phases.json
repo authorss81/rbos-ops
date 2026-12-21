@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3413,
+  "pending": 3440,
   "completed": 29,
   "phases": [
     {
@@ -55172,6 +55172,438 @@
       ],
       "depends_on": [
         "rbos-3441"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3443",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-uhid-hid-device-emulation",
+      "title": "UHID Character Device for Userspace HID Device Emulation",
+      "goal": "UHID Character Device for Userspace HID Device Emulation",
+      "accept": [
+        "ops-core/verify.sh x86-driver-uhid-hid-device-emulation exits 0"
+      ],
+      "depends_on": [
+        "rbos-3442"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3444",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-snd-pcm-capture",
+      "title": "VirtIO Sound PCM Capture Stream and Period Queueing",
+      "goal": "VirtIO Sound PCM Capture Stream and Period Queueing",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-snd-pcm-capture exits 0"
+      ],
+      "depends_on": [
+        "rbos-3443"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3445",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-atkbd-scancode-translate",
+      "title": "AT/PS2 Keyboard Scancode Set Translation and LED Control",
+      "goal": "AT/PS2 Keyboard Scancode Set Translation and LED Control",
+      "accept": [
+        "ops-core/verify.sh x86-driver-atkbd-scancode-translate exits 0"
+      ],
+      "depends_on": [
+        "rbos-3444"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3446",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-net-tcp-repair-socket-state",
+      "title": "TCP_REPAIR Socket State Save and Restore",
+      "goal": "TCP_REPAIR Socket State Save and Restore",
+      "accept": [
+        "ops-core/verify.sh x86-net-tcp-repair-socket-state exits 0"
+      ],
+      "depends_on": [
+        "rbos-3445"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3447",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-net-tproxy-socket-redirect",
+      "title": "Transparent Proxy Socket Marking and TPROXY Redirect",
+      "goal": "Transparent Proxy Socket Marking and TPROXY Redirect",
+      "accept": [
+        "ops-core/verify.sh x86-net-tproxy-socket-redirect exits 0"
+      ],
+      "depends_on": [
+        "rbos-3446"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3448",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-net-pppoe-session-negotiation",
+      "title": "PPPoE Discovery, Session Establishment and PPP Framing",
+      "goal": "PPPoE Discovery, Session Establishment and PPP Framing",
+      "accept": [
+        "ops-core/verify.sh x86-net-pppoe-session-negotiation exits 0"
+      ],
+      "depends_on": [
+        "rbos-3447"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3449",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vfs-mount-setattr-reconfigure",
+      "title": "mount_setattr Syscall for Mount Reconfiguration and Idmapped Remount",
+      "goal": "mount_setattr Syscall for Mount Reconfiguration and Idmapped Remount",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-mount-setattr-reconfigure exits 0"
+      ],
+      "depends_on": [
+        "rbos-3448"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3450",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-coreutils-dd-conv-fdatasync",
+      "title": "Coreutils dd Conversion Flags, Direct I/O and Progress Status",
+      "goal": "Coreutils dd Conversion Flags, Direct I/O and Progress Status",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-dd-conv-fdatasync exits 0"
+      ],
+      "depends_on": [
+        "rbos-3449"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3451",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-coreutils-shuf-reservoir-shuffle",
+      "title": "Coreutils shuf Sampling, Line Shuffling and Range Generation",
+      "goal": "Coreutils shuf Sampling, Line Shuffling and Range Generation",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-shuf-reservoir-shuffle exits 0"
+      ],
+      "depends_on": [
+        "rbos-3450"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3452",
+      "tier": 2,
+      "layer": 4,
+      "component": "qemu-virtio-snd-capture-harness",
+      "title": "QEMU Boot Harness for VirtIO Sound Capture and HID Emulation",
+      "goal": "QEMU Boot Harness for VirtIO Sound Capture and HID Emulation",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-snd-capture-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3451"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3453",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-vma-userfaultfd-register",
+      "title": "x86 VMM: Userfaultfd Registration and Missing-Page Notification",
+      "goal": "x86 VMM: Userfaultfd Registration and Missing-Page Notification",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-userfaultfd-register exits 0"
+      ],
+      "depends_on": [
+        "rbos-3452"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3454",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-irq-msi-msix-vector-alloc",
+      "title": "x86 IRQ: MSI/MSI-X Vector Allocation and Per-CPU Delivery",
+      "goal": "x86 IRQ: MSI/MSI-X Vector Allocation and Per-CPU Delivery",
+      "accept": [
+        "ops-core/verify.sh x86-irq-msi-msix-vector-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-3453"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3455",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-eevdf-lag-vruntime",
+      "title": "x86 Scheduler: EEVDF Lag Accounting and Eligible-VRuntime Selection",
+      "goal": "x86 Scheduler: EEVDF Lag Accounting and Eligible-VRuntime Selection",
+      "accept": [
+        "ops-core/verify.sh x86-sched-eevdf-lag-vruntime exits 0"
+      ],
+      "depends_on": [
+        "rbos-3454"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3456",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-syscall-io-uring-submit-poll",
+      "title": "x86 Syscall: io_uring Submission Queue Polling and Completion Reaping",
+      "goal": "x86 Syscall: io_uring Submission Queue Polling and Completion Reaping",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-io-uring-submit-poll exits 0"
+      ],
+      "depends_on": [
+        "rbos-3455"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3457",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-atomic-write-rename",
+      "title": "x86 VFS: Atomic Temp-Write and Rename Publication",
+      "goal": "x86 VFS: Atomic Temp-Write and Rename Publication",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-atomic-write-rename exits 0"
+      ],
+      "depends_on": [
+        "rbos-3456"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3458",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-coreutils-sort-external-merge",
+      "title": "Userland Coreutils: External Merge Sort with Stable Chunk Spilling",
+      "goal": "Userland Coreutils: External Merge Sort with Stable Chunk Spilling",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-sort-external-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-3457"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3459",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-virtio-net-multiqueue-harness",
+      "title": "QEMU Harness: VirtIO-Net Multiqueue Guest Traffic Validation",
+      "goal": "QEMU Harness: VirtIO-Net Multiqueue Guest Traffic Validation",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-net-multiqueue-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3458"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3460",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-vmalloc-ioremap",
+      "title": "Kernel vmalloc/vmap virtual address allocator and ioremap",
+      "goal": "Kernel vmalloc/vmap virtual address allocator and ioremap",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vmalloc-ioremap exits 0"
+      ],
+      "depends_on": [
+        "rbos-3459"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3461",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-irq-threaded-irq-handler",
+      "title": "Threaded IRQ handlers with hardirq top-half and IRQ threads",
+      "goal": "Threaded IRQ handlers with hardirq top-half and IRQ threads",
+      "accept": [
+        "ops-core/verify.sh x86-irq-threaded-irq-handler exits 0"
+      ],
+      "depends_on": [
+        "rbos-3460"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3462",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-rtl8169-pci-nic",
+      "title": "Realtek RTL8169/8168 PCIe gigabit NIC driver",
+      "goal": "Realtek RTL8169/8168 PCIe gigabit NIC driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-rtl8169-pci-nic exits 0"
+      ],
+      "depends_on": [
+        "rbos-3461"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3463",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-dwc2-usb-gadget",
+      "title": "DesignWare USB 2.0 device controller gadget mode",
+      "goal": "DesignWare USB 2.0 device controller gadget mode",
+      "accept": [
+        "ops-core/verify.sh x86-driver-dwc2-usb-gadget exits 0"
+      ],
+      "depends_on": [
+        "rbos-3462"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3464",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-aio-iocb-submit",
+      "title": "Legacy POSIX AIO IOCB submission and completion ring",
+      "goal": "Legacy POSIX AIO IOCB submission and completion ring",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-aio-iocb-submit exits 0"
+      ],
+      "depends_on": [
+        "rbos-3463"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3465",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-mqueue-filesystem",
+      "title": "POSIX message queue filesystem with priority ordering",
+      "goal": "POSIX message queue filesystem with priority ordering",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-mqueue-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-3464"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3466",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-timerfd-clock-timer",
+      "title": "timerfd clock timers with abs/relative and cancel-on-set",
+      "goal": "timerfd clock timers with abs/relative and cancel-on-set",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-timerfd-clock-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-3465"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3467",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-coreutils-split-chunking",
+      "title": "split(1) line, byte, and chunked file splitting",
+      "goal": "split(1) line, byte, and chunked file splitting",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-split-chunking exits 0"
+      ],
+      "depends_on": [
+        "rbos-3466"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3468",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-procps-vmstat-render",
+      "title": "vmstat memory, process, and CPU sampling renderer",
+      "goal": "vmstat memory, process, and CPU sampling renderer",
+      "accept": [
+        "ops-core/verify.sh userland-procps-vmstat-render exits 0"
+      ],
+      "depends_on": [
+        "rbos-3467"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3469",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-crypto-aead-harness",
+      "title": "QEMU virtio-crypto AEAD and cipher boot harness",
+      "goal": "QEMU virtio-crypto AEAD and cipher boot harness",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-crypto-aead-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3468"
       ],
       "status": "pending",
       "timeout_min": 120
