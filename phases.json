@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3629,
+  "pending": 3656,
   "completed": 29,
   "phases": [
     {
@@ -58628,6 +58628,438 @@
       ],
       "depends_on": [
         "rbos-3657"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3659",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-pmm-zone-watermark-kcompact",
+      "title": "Zone watermark compaction and reclaim trigger policy",
+      "goal": "Zone watermark compaction and reclaim trigger policy",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-zone-watermark-kcompact exits 0"
+      ],
+      "depends_on": [
+        "rbos-3658"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3660",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-vma-lock-per-vma",
+      "title": "Per-VMA locking for page-fault and mmap traversal",
+      "goal": "Per-VMA locking for page-fault and mmap traversal",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-lock-per-vma exits 0"
+      ],
+      "depends_on": [
+        "rbos-3659"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3661",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-stop-machine-cpu-hotplug",
+      "title": "Stop-machine coordination for CPU hotplug offline",
+      "goal": "Stop-machine coordination for CPU hotplug offline",
+      "accept": [
+        "ops-core/verify.sh x86-sched-stop-machine-cpu-hotplug exits 0"
+      ],
+      "depends_on": [
+        "rbos-3660"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3662",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-irq-vector-alloc-cpumask-spread",
+      "title": "Managed IRQ affinity spread across CPUs",
+      "goal": "Managed IRQ affinity spread across CPUs",
+      "accept": [
+        "ops-core/verify.sh x86-irq-vector-alloc-cpumask-spread exits 0"
+      ],
+      "depends_on": [
+        "rbos-3661"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3663",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-nvme-zone-append",
+      "title": "NVMe ZNS zone append command emission",
+      "goal": "NVMe ZNS zone append command emission",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-zone-append exits 0"
+      ],
+      "depends_on": [
+        "rbos-3662"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3664",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-inotify-fsnotify-event-queue",
+      "title": "inotify watch descriptors and bounded event queue",
+      "goal": "inotify watch descriptors and bounded event queue",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-inotify-fsnotify-event-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-3663"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3665",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-coreutils-cp-reflink",
+      "title": "Coreutils cp reflink and sparse copy modes",
+      "goal": "Coreutils cp reflink and sparse copy modes",
+      "accept": [
+        "ops-core/verify.sh x86-userland-coreutils-cp-reflink exits 0"
+      ],
+      "depends_on": [
+        "rbos-3664"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3666",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-pthread-rwlock-write-prefer",
+      "title": "Writer-preferring pthread rwlock implementation",
+      "goal": "Writer-preferring pthread rwlock implementation",
+      "accept": [
+        "ops-core/verify.sh x86-userland-pthread-rwlock-write-prefer exits 0"
+      ],
+      "depends_on": [
+        "rbos-3665"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3667",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-s3-suspend-resume-harness",
+      "title": "QEMU ACPI S3 suspend and resume boot harness",
+      "goal": "QEMU ACPI S3 suspend and resume boot harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-s3-suspend-resume-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3666"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3668",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-pmm-buddy-page-owner-tracking",
+      "title": "Per-page owner and refcount tracking in the buddy allocator",
+      "goal": "Per-page owner and refcount tracking in the buddy allocator",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-buddy-page-owner-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-3667"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3669",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-irq-msi-x-multi-vector-mask",
+      "title": "MSI-X table programming with per-vector masking and affinity",
+      "goal": "MSI-X table programming with per-vector masking and affinity",
+      "accept": [
+        "ops-core/verify.sh x86-irq-msi-x-multi-vector-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-3668"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3670",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-net-mq-xdp",
+      "title": "Multi-queue virtio-net with XDP hook and per-queue steering",
+      "goal": "Multi-queue virtio-net with XDP hook and per-queue steering",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-net-mq-xdp exits 0"
+      ],
+      "depends_on": [
+        "rbos-3669"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3671",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-nvme-tcp-transport",
+      "title": "NVMe over TCP host transport with in-capsule and H2C data",
+      "goal": "NVMe over TCP host transport with in-capsule and H2C data",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-tcp-transport exits 0"
+      ],
+      "depends_on": [
+        "rbos-3670"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3672",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-io-uring-fixed-file-registry",
+      "title": "Registered file table for io_uring fixed-file operations",
+      "goal": "Registered file table for io_uring fixed-file operations",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-io-uring-fixed-file-registry exits 0"
+      ],
+      "depends_on": [
+        "rbos-3671"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3673",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-overlayfs-copy-up-whiteout",
+      "title": "Overlay copy-up with whiteouts and opaque directory handling",
+      "goal": "Overlay copy-up with whiteouts and opaque directory handling",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-overlayfs-copy-up-whiteout exits 0"
+      ],
+      "depends_on": [
+        "rbos-3672"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3674",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-coreutils-tar-sparse-extract",
+      "title": "Sparse-aware tar extraction with hole preservation",
+      "goal": "Sparse-aware tar extraction with hole preservation",
+      "accept": [
+        "ops-core/verify.sh x86-userland-coreutils-tar-sparse-extract exits 0"
+      ],
+      "depends_on": [
+        "rbos-3673"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3675",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-tcg-vs-kvm-boot-parity",
+      "title": "Boot parity harness comparing TCG and KVM under QEMU",
+      "goal": "Boot parity harness comparing TCG and KVM under QEMU",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-tcg-vs-kvm-boot-parity exits 0"
+      ],
+      "depends_on": [
+        "rbos-3674"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3676",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-fsgsbase",
+      "title": "x86 Arch: FSGSBASE User Segment Base Read/Write",
+      "goal": "x86 Arch: FSGSBASE User Segment Base Read/Write",
+      "accept": [
+        "ops-core/verify.sh x86-arch-fsgsbase exits 0"
+      ],
+      "depends_on": [
+        "rbos-3675"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3677",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-pmm-page-migrate-type",
+      "title": "x86 PMM: Page Type Isolation & Migration Between MIGRATE_CMA/UNMOVABLE",
+      "goal": "x86 PMM: Page Type Isolation & Migration Between MIGRATE_CMA/UNMOVABLE",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-page-migrate-type exits 0"
+      ],
+      "depends_on": [
+        "rbos-3676"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3678",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-irq-vector-alloc",
+      "title": "x86 IRQ: Dynamic IDT Vector Allocator with Reserved-Range Bitmap",
+      "goal": "x86 IRQ: Dynamic IDT Vector Allocator with Reserved-Range Bitmap",
+      "accept": [
+        "ops-core/verify.sh x86-irq-vector-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-3677"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3679",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vmm-page-fault-wp",
+      "title": "x86 VMM: Write-Protect Fault Handling & Dirty-Bit Tracking",
+      "goal": "x86 VMM: Write-Protect Fault Handling & Dirty-Bit Tracking",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-fault-wp exits 0"
+      ],
+      "depends_on": [
+        "rbos-3678"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3680",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-cfs-bandwidth",
+      "title": "x86 Scheduler: CFS CPU Bandwidth Throttling Per Task Group",
+      "goal": "x86 Scheduler: CFS CPU Bandwidth Throttling Per Task Group",
+      "accept": [
+        "ops-core/verify.sh x86-sched-cfs-bandwidth exits 0"
+      ],
+      "depends_on": [
+        "rbos-3679"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3681",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-scsi",
+      "title": "x86 Driver: VirtIO-SCSI Adapter with Request Queue & LUN Discovery",
+      "goal": "x86 Driver: VirtIO-SCSI Adapter with Request Queue & LUN Discovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-scsi exits 0"
+      ],
+      "depends_on": [
+        "rbos-3680"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3682",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-fs-dax",
+      "title": "x86 Driver: VirtIO-FS DAX Window Mapping & FUSE Request Transport",
+      "goal": "x86 Driver: VirtIO-FS DAX Window Mapping & FUSE Request Transport",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-fs-dax exits 0"
+      ],
+      "depends_on": [
+        "rbos-3681"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3683",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-fiemap",
+      "title": "x86 VFS: FIEMAP Extent Query ioctl Across Filesystems",
+      "goal": "x86 VFS: FIEMAP Extent Query ioctl Across Filesystems",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fiemap exits 0"
+      ],
+      "depends_on": [
+        "rbos-3682"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3684",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-glibc-nss",
+      "title": "x86 Userland: glibc NSS Module Loading & getpwnam/getgrnam Resolution",
+      "goal": "x86 Userland: glibc NSS Module Loading & getpwnam/getgrnam Resolution",
+      "accept": [
+        "ops-core/verify.sh x86-userland-glibc-nss exits 0"
+      ],
+      "depends_on": [
+        "rbos-3683"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3685",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-smp-ipi-harness",
+      "title": "QEMU Harness: SMP IPI Delivery, TLB Shootdown & Cross-CPU Barrier Boot Test",
+      "goal": "QEMU Harness: SMP IPI Delivery, TLB Shootdown & Cross-CPU Barrier Boot Test",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-smp-ipi-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3684"
       ],
       "status": "pending",
       "timeout_min": 120
