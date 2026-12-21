@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3386,
+  "pending": 3413,
   "completed": 29,
   "phases": [
     {
@@ -54740,6 +54740,438 @@
       ],
       "depends_on": [
         "rbos-3414"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3416",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-rcu-stall-detector-trace",
+      "title": "RCU Stall Detector with Grace-Period Trace Dump",
+      "goal": "RCU Stall Detector with Grace-Period Trace Dump",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-rcu-stall-detector-trace exits 0"
+      ],
+      "depends_on": [
+        "rbos-3415"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3417",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-seccomp-user-notify-addfd",
+      "title": "Seccomp User Notification with Listener FD Injection",
+      "goal": "Seccomp User Notification with Listener FD Injection",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-seccomp-user-notify-addfd exits 0"
+      ],
+      "depends_on": [
+        "rbos-3416"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3418",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-protnone-migration-entry",
+      "title": "PROTNONE Migration Entries for Non-Blocking Page Migration",
+      "goal": "PROTNONE Migration Entries for Non-Blocking Page Migration",
+      "accept": [
+        "ops-core/verify.sh x86-mm-protnone-migration-entry exits 0"
+      ],
+      "depends_on": [
+        "rbos-3417"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3419",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-zsmalloc-obj-migration",
+      "title": "Zsmalloc Object Migration Between Size Classes",
+      "goal": "Zsmalloc Object Migration Between Size Classes",
+      "accept": [
+        "ops-core/verify.sh x86-mm-zsmalloc-obj-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-3418"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3420",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-tpm2-pcr-extend-command",
+      "title": "TPM 2.0 PCR Extend Command Submission",
+      "goal": "TPM 2.0 PCR Extend Command Submission",
+      "accept": [
+        "ops-core/verify.sh x86-driver-tpm2-pcr-extend-command exits 0"
+      ],
+      "depends_on": [
+        "rbos-3419"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3421",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-net-xfrm-esp-offload-state",
+      "title": "XFRM ESP State with Hardware Offload Flags",
+      "goal": "XFRM ESP State with Hardware Offload Flags",
+      "accept": [
+        "ops-core/verify.sh x86-net-xfrm-esp-offload-state exits 0"
+      ],
+      "depends_on": [
+        "rbos-3420"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3422",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-fsverity-merkle-tree-verify",
+      "title": "fs-verity Merkle Tree Verification on File Open",
+      "goal": "fs-verity Merkle Tree Verification on File Open",
+      "accept": [
+        "ops-core/verify.sh vfs-fsverity-merkle-tree-verify exits 0"
+      ],
+      "depends_on": [
+        "rbos-3421"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3423",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-directory-lease-break-notify",
+      "title": "Directory Leases with Break Notification and Downgrade",
+      "goal": "Directory Leases with Break Notification and Downgrade",
+      "accept": [
+        "ops-core/verify.sh vfs-directory-lease-break-notify exits 0"
+      ],
+      "depends_on": [
+        "rbos-3422"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3424",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-coreutils-install-mode-preserve",
+      "title": "install Utility with Mode, Ownership, and Timestamp Preservation",
+      "goal": "install Utility with Mode, Ownership, and Timestamp Preservation",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-install-mode-preserve exits 0"
+      ],
+      "depends_on": [
+        "rbos-3423"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3425",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-pcie-aer-error-injection",
+      "title": "QEMU PCIe AER Error Injection Harness",
+      "goal": "QEMU PCIe AER Error Injection Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-pcie-aer-error-injection exits 0"
+      ],
+      "depends_on": [
+        "rbos-3424"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3426",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-hugepage-split-collapse",
+      "title": "Huge Page Split/Collapse with PMD Migration Entry Locking",
+      "goal": "Huge Page Split/Collapse with PMD Migration Entry Locking",
+      "accept": [
+        "ops-core/verify.sh x86-mm-hugepage-split-collapse exits 0"
+      ],
+      "depends_on": [
+        "rbos-3425"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3427",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-uffd-write-protect",
+      "title": "Userfaultfd Write-Protect Mode and Minor Fault Delivery",
+      "goal": "Userfaultfd Write-Protect Mode and Minor Fault Delivery",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-uffd-write-protect exits 0"
+      ],
+      "depends_on": [
+        "rbos-3426"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3428",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-smp-tlb-shootdown-ipi",
+      "title": "SMP TLB Shootdown via Targeted IPI and Ack Batching",
+      "goal": "SMP TLB Shootdown via Targeted IPI and Ack Batching",
+      "accept": [
+        "ops-core/verify.sh x86-smp-tlb-shootdown-ipi exits 0"
+      ],
+      "depends_on": [
+        "rbos-3427"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3429",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-ftrace-ring-buffer",
+      "title": "ftrace Per-CPU Ring Buffer with Function Graph Tracing",
+      "goal": "ftrace Per-CPU Ring Buffer with Function Graph Tracing",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-ftrace-ring-buffer exits 0"
+      ],
+      "depends_on": [
+        "rbos-3428"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3430",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-nvme-prp-sgl-queue",
+      "title": "NVMe Queue Pair Setup with PRP/SGL DMA Mapping",
+      "goal": "NVMe Queue Pair Setup with PRP/SGL DMA Mapping",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-prp-sgl-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-3429"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3431",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-extent-map-writeback",
+      "title": "Delayed Allocation Extent Writeback with Journaled Metadata",
+      "goal": "Delayed Allocation Extent Writeback with Journaled Metadata",
+      "accept": [
+        "ops-core/verify.sh vfs-extent-map-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-3430"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3432",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-libc-getrandom-arc4random",
+      "title": "libc getrandom/arc4random with vDSO Fast Path and Fork Safety",
+      "goal": "libc getrandom/arc4random with vDSO Fast Path and Fork Safety",
+      "accept": [
+        "ops-core/verify.sh userland-libc-getrandom-arc4random exits 0"
+      ],
+      "depends_on": [
+        "rbos-3431"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3433",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-virtio-9p-cache-modes",
+      "title": "QEMU virtio-9p Cache Mode Conformance and mmap Coherence",
+      "goal": "QEMU virtio-9p Cache Mode Conformance and mmap Coherence",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-9p-cache-modes exits 0"
+      ],
+      "depends_on": [
+        "rbos-3432"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3434",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-acpi-madt-gicc-parse",
+      "title": "ACPI MADT Parsing for GICC, GICD and Interrupt Overrides",
+      "goal": "ACPI MADT Parsing for GICC, GICD and Interrupt Overrides",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-madt-gicc-parse exits 0"
+      ],
+      "depends_on": [
+        "rbos-3433"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3435",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-apic-ioapic-msi-remap-entry",
+      "title": "IOAPIC MSI remap entry programming",
+      "goal": "IOAPIC MSI remap entry programming",
+      "accept": [
+        "ops-core/verify.sh x86-apic-ioapic-msi-remap-entry exits 0"
+      ],
+      "depends_on": [
+        "rbos-3434"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3436",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-ahci-ncq-fis-issue",
+      "title": "AHCI NCQ command FIS submission",
+      "goal": "AHCI NCQ command FIS submission",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ahci-ncq-fis-issue exits 0"
+      ],
+      "depends_on": [
+        "rbos-3435"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3437",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-xhci-transfer-ring",
+      "title": "xHCI transfer ring and endpoint doorbell",
+      "goal": "xHCI transfer ring and endpoint doorbell",
+      "accept": [
+        "ops-core/verify.sh x86-driver-xhci-transfer-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-3436"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3438",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-kcov-pc-guard-trace",
+      "title": "KCOV PC-guard coverage collection",
+      "goal": "KCOV PC-guard coverage collection",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-kcov-pc-guard-trace exits 0"
+      ],
+      "depends_on": [
+        "rbos-3437"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3439",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-posix-acl-default-inherit",
+      "title": "POSIX ACL default inheritance on create",
+      "goal": "POSIX ACL default inheritance on create",
+      "accept": [
+        "ops-core/verify.sh vfs-posix-acl-default-inherit exits 0"
+      ],
+      "depends_on": [
+        "rbos-3438"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3440",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-procps-ps-tree-render",
+      "title": "procps ps tree and sorting renderer",
+      "goal": "procps ps tree and sorting renderer",
+      "accept": [
+        "ops-core/verify.sh userland-procps-ps-tree-render exits 0"
+      ],
+      "depends_on": [
+        "rbos-3439"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3441",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-i2c-hid-report-descriptor",
+      "title": "I2C-HID report descriptor parsing",
+      "goal": "I2C-HID report descriptor parsing",
+      "accept": [
+        "ops-core/verify.sh x86-driver-i2c-hid-report-descriptor exits 0"
+      ],
+      "depends_on": [
+        "rbos-3440"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3442",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-net-multiqueue-steering",
+      "title": "Virtio-net multiqueue RX steering",
+      "goal": "Virtio-net multiqueue RX steering",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-net-multiqueue-steering exits 0"
+      ],
+      "depends_on": [
+        "rbos-3441"
       ],
       "status": "pending",
       "timeout_min": 120
