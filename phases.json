@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3463,
+  "pending": 3493,
   "completed": 29,
   "phases": [
     {
@@ -55990,6 +55990,486 @@
       ],
       "depends_on": [
         "rbos-3492"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3494",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-gpu-2d-command",
+      "title": "VirtIO-GPU 2D Command Submission and Resource Flush",
+      "goal": "VirtIO-GPU 2D Command Submission and Resource Flush",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-gpu-2d-command exits 0"
+      ],
+      "depends_on": [
+        "rbos-3493"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3495",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-usb-hid-boot-keyboard",
+      "title": "USB HID Boot Protocol Keyboard Driver over xHCI",
+      "goal": "USB HID Boot Protocol Keyboard Driver over xHCI",
+      "accept": [
+        "ops-core/verify.sh x86-driver-usb-hid-boot-keyboard exits 0"
+      ],
+      "depends_on": [
+        "rbos-3494"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3496",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-io-uring-opendir-getdents",
+      "title": "io_uring opendir and getdents Request Support",
+      "goal": "io_uring opendir and getdents Request Support",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-io-uring-opendir-getdents exits 0"
+      ],
+      "depends_on": [
+        "rbos-3495"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3497",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-inotify-watch-limit",
+      "title": "Per-User inotify Watch and Instance Quotas",
+      "goal": "Per-User inotify Watch and Instance Quotas",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-inotify-watch-limit exits 0"
+      ],
+      "depends_on": [
+        "rbos-3496"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3498",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-net-ipv6-neighbor-discovery",
+      "title": "IPv6 Neighbor Discovery and Address Resolution",
+      "goal": "IPv6 Neighbor Discovery and Address Resolution",
+      "accept": [
+        "ops-core/verify.sh x86-net-ipv6-neighbor-discovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-3497"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3499",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-pci-dpc-downstream-recovery",
+      "title": "PCI Downstream Port Containment and Link Recovery",
+      "goal": "PCI Downstream Port Containment and Link Recovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-dpc-downstream-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-3498"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3500",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-coreutils-sha256sum-sha512sum",
+      "title": "Coreutils sha256sum and sha512sum Digest Utilities",
+      "goal": "Coreutils sha256sum and sha512sum Digest Utilities",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-sha256sum-sha512sum exits 0"
+      ],
+      "depends_on": [
+        "rbos-3499"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3501",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-virtio-gpu-boot-harness",
+      "title": "QEMU VirtIO-GPU Boot and Framebuffer Smoke Harness",
+      "goal": "QEMU VirtIO-GPU Boot and Framebuffer Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-gpu-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3500"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3502",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-sound-pcm-playback",
+      "title": "VirtIO-Sound PCM Playback Stream",
+      "goal": "VirtIO-Sound PCM Playback Stream",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-sound-pcm-playback exits 0"
+      ],
+      "depends_on": [
+        "rbos-3501"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3503",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-acpi-ec-region-access",
+      "title": "ACPI Embedded Controller Region and Event Handling",
+      "goal": "ACPI Embedded Controller Region and Event Handling",
+      "accept": [
+        "ops-core/verify.sh x86-driver-acpi-ec-region-access exits 0"
+      ],
+      "depends_on": [
+        "rbos-3502"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3504",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-acpi-cppc-cpc-psd",
+      "title": "ACPI CPPC v3 _CPC/_PSD Parsing and CPU Performance Domains",
+      "goal": "ACPI CPPC v3 _CPC/_PSD Parsing and CPU Performance Domains",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-cppc-cpc-psd exits 0"
+      ],
+      "depends_on": [
+        "rbos-3503"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3505",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-damon-access-monitor",
+      "title": "DAMON Sampling-Based Virtual Address Access Monitor",
+      "goal": "DAMON Sampling-Based Virtual Address Access Monitor",
+      "accept": [
+        "ops-core/verify.sh x86-mm-damon-access-monitor exits 0"
+      ],
+      "depends_on": [
+        "rbos-3504"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3506",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-tpm-crb-fifo",
+      "title": "TPM 2.0 CRB FIFO Driver with Localities and Command Timeouts",
+      "goal": "TPM 2.0 CRB FIFO Driver with Localities and Command Timeouts",
+      "accept": [
+        "ops-core/verify.sh x86-driver-tpm-crb-fifo exits 0"
+      ],
+      "depends_on": [
+        "rbos-3505"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3507",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-usb-xhci-hub-port-reset",
+      "title": "xHCI USB Hub Port Reset and Link-State Recovery",
+      "goal": "xHCI USB Hub Port Reset and Link-State Recovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-usb-xhci-hub-port-reset exits 0"
+      ],
+      "depends_on": [
+        "rbos-3506"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3508",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-statmount-listmount",
+      "title": "statmount/listmount Mount-Information Syscalls",
+      "goal": "statmount/listmount Mount-Information Syscalls",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-statmount-listmount exits 0"
+      ],
+      "depends_on": [
+        "rbos-3507"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3509",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-fsverity-merkle-tree",
+      "title": "fs-verity Merkle Tree, Root Hash, and Verified Reads",
+      "goal": "fs-verity Merkle Tree, Root Hash, and Verified Reads",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fsverity-merkle-tree exits 0"
+      ],
+      "depends_on": [
+        "rbos-3508"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3510",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-net-mptcp-path-manager",
+      "title": "MPTCP Path Manager with ADD_ADDR, Backup, and Subflow Limits",
+      "goal": "MPTCP Path Manager with ADD_ADDR, Backup, and Subflow Limits",
+      "accept": [
+        "ops-core/verify.sh x86-net-mptcp-path-manager exits 0"
+      ],
+      "depends_on": [
+        "rbos-3509"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3511",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-procps-top-batch",
+      "title": "procps-compatible top Batch Mode and Stable Process Rendering",
+      "goal": "procps-compatible top Batch Mode and Stable Process Rendering",
+      "accept": [
+        "ops-core/verify.sh userland-procps-top-batch exits 0"
+      ],
+      "depends_on": [
+        "rbos-3510"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3512",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-tpm-crb-boot-harness",
+      "title": "QEMU tpm-crb plus swtpm Boot and TPM Command Harness",
+      "goal": "QEMU tpm-crb plus swtpm Boot and TPM Command Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-tpm-crb-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3511"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3513",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-usb-xhci-hub-boot-harness",
+      "title": "QEMU xHCI Hub Hotplug and Port-Reset Boot Harness",
+      "goal": "QEMU xHCI Hub Hotplug and Port-Reset Boot Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-usb-xhci-hub-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3512"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3514",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vmm-vma-pagemap-walk",
+      "title": "VMA Pagemap Walk and Present/Bitmap Encoding",
+      "goal": "VMA Pagemap Walk and Present/Bitmap Encoding",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-pagemap-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-3513"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3515",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vmm-vma-madvise-free-reclaim",
+      "title": "VMA MADVISE_FREE Reclaim and Zero-Range Accounting",
+      "goal": "VMA MADVISE_FREE Reclaim and Zero-Range Accounting",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-madvise-free-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-3514"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3516",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vtd-irst-interrupt-remapping",
+      "title": "VT-d Interrupt Remapping Table and MSI Translation",
+      "goal": "VT-d Interrupt Remapping Table and MSI Translation",
+      "accept": [
+        "ops-core/verify.sh x86-vtd-irst-interrupt-remapping exits 0"
+      ],
+      "depends_on": [
+        "rbos-3515"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3517",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-nvme-admin-identify-controller",
+      "title": "NVMe Admin Identify Controller and Namespace Discovery",
+      "goal": "NVMe Admin Identify Controller and Namespace Discovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-admin-identify-controller exits 0"
+      ],
+      "depends_on": [
+        "rbos-3516"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3518",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-ahci-ncq-slot-command",
+      "title": "AHCI NCQ Slot Allocation and Command List Management",
+      "goal": "AHCI NCQ Slot Allocation and Command List Management",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ahci-ncq-slot-command exits 0"
+      ],
+      "depends_on": [
+        "rbos-3517"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3519",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-openat2-resolve-flags",
+      "title": "openat2 RESOLVE Flags and Beneath/No-symlink Containment",
+      "goal": "openat2 RESOLVE Flags and Beneath/No-symlink Containment",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-openat2-resolve-flags exits 0"
+      ],
+      "depends_on": [
+        "rbos-3518"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3520",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-fanotify-group-mark",
+      "title": "fanotify Group Marks, Permission Events and Response Queue",
+      "goal": "fanotify Group Marks, Permission Events and Response Queue",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fanotify-group-mark exits 0"
+      ],
+      "depends_on": [
+        "rbos-3519"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3521",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-net-ipv6-srh-segment-routing",
+      "title": "IPv6 Segment Routing Header Processing and Local SRH Delivery",
+      "goal": "IPv6 Segment Routing Header Processing and Local SRH Delivery",
+      "accept": [
+        "ops-core/verify.sh x86-net-ipv6-srh-segment-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-3520"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3522",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-procps-pgrep-signal-select",
+      "title": "procps pgrep/pkill Pattern, Session and Signal Selection",
+      "goal": "procps pgrep/pkill Pattern, Session and Signal Selection",
+      "accept": [
+        "ops-core/verify.sh userland-procps-pgrep-signal-select exits 0"
+      ],
+      "depends_on": [
+        "rbos-3521"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3523",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-nvme-admin-identify-harness",
+      "title": "QEMU NVMe Admin Identify and Namespace Probe Harness",
+      "goal": "QEMU NVMe Admin Identify and Namespace Probe Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-nvme-admin-identify-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3522"
       ],
       "status": "pending",
       "timeout_min": 120
