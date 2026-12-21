@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3604,
+  "pending": 3629,
   "completed": 29,
   "phases": [
     {
@@ -58228,6 +58228,406 @@
       ],
       "depends_on": [
         "rbos-3632"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3634",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-cet-ibt-shstk-enable",
+      "title": "Enable x86 CET IBT and shadow stacks for kernel and user tasks",
+      "goal": "Enable x86 CET IBT and shadow stacks for kernel and user tasks",
+      "accept": [
+        "ops-core/verify.sh x86-arch-cet-ibt-shstk-enable exits 0"
+      ],
+      "depends_on": [
+        "rbos-3633"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3635",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-arch-pkru-pkey-mprotect",
+      "title": "Support memory protection keys with per-thread PKRU state",
+      "goal": "Support memory protection keys with per-thread PKRU state",
+      "accept": [
+        "ops-core/verify.sh x86-arch-pkru-pkey-mprotect exits 0"
+      ],
+      "depends_on": [
+        "rbos-3634"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3636",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-kfence-slab-guard",
+      "title": "Add KFENCE guarded allocation sampling for slab and page allocators",
+      "goal": "Add KFENCE guarded allocation sampling for slab and page allocators",
+      "accept": [
+        "ops-core/verify.sh x86-mm-kfence-slab-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-3635"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3637",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-idle-cpu-pull",
+      "title": "Implement idle-CPU runqueue pulling with load and affinity checks",
+      "goal": "Implement idle-CPU runqueue pulling with load and affinity checks",
+      "accept": [
+        "ops-core/verify.sh x86-sched-idle-cpu-pull exits 0"
+      ],
+      "depends_on": [
+        "rbos-3636"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3638",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-irq-msi-hierarchy-domain",
+      "title": "Build hierarchical MSI and MSI-X IRQ domains with affinity propagation",
+      "goal": "Build hierarchical MSI and MSI-X IRQ domains with affinity propagation",
+      "accept": [
+        "ops-core/verify.sh x86-irq-msi-hierarchy-domain exits 0"
+      ],
+      "depends_on": [
+        "rbos-3637"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3639",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-iommu-batch-unmap",
+      "title": "Batch VirtIO-IOMMU unmap and IOTLB invalidation requests",
+      "goal": "Batch VirtIO-IOMMU unmap and IOTLB invalidation requests",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-iommu-batch-unmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-3638"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3640",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-nvme-cmb-window",
+      "title": "Map NVMe controller memory buffer for queues and PRP lists",
+      "goal": "Map NVMe controller memory buffer for queues and PRP lists",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-cmb-window exits 0"
+      ],
+      "depends_on": [
+        "rbos-3639"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3641",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-erofs-compressed-chunk-decomp",
+      "title": "Support EROFS compressed chunk reads with page-cache decompression",
+      "goal": "Support EROFS compressed chunk reads with page-cache decompression",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-erofs-compressed-chunk-decomp exits 0"
+      ],
+      "depends_on": [
+        "rbos-3640"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3642",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-alsa-lib-pcm-mixer",
+      "title": "Provide ALSA userland PCM and mixer support over /dev/snd",
+      "goal": "Provide ALSA userland PCM and mixer support over /dev/snd",
+      "accept": [
+        "ops-core/verify.sh x86-userland-alsa-lib-pcm-mixer exits 0"
+      ],
+      "depends_on": [
+        "rbos-3641"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3643",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-pkru-pkey-mprotect-harness",
+      "title": "Add QEMU harness validating PKRU isolation across threads and faults",
+      "goal": "Add QEMU harness validating PKRU isolation across threads and faults",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-pkru-pkey-mprotect-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3642"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3644",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-pmm-numa-node-freelist",
+      "title": "Per-NUMA-Node Buddy Freelists with Migrate-Type Fallback",
+      "goal": "Per-NUMA-Node Buddy Freelists with Migrate-Type Fallback",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-numa-node-freelist exits 0"
+      ],
+      "depends_on": [
+        "rbos-3643"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3645",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-ahci-port-multiplier",
+      "title": "AHCI Port Multiplier Enumeration and Per-PMP FIS Routing",
+      "goal": "AHCI Port Multiplier Enumeration and Per-PMP FIS Routing",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ahci-port-multiplier exits 0"
+      ],
+      "depends_on": [
+        "rbos-3644"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3646",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-irq-ioapic-level-eoi",
+      "title": "IOAPIC Level-Triggered EOI Propagation to LAPIC and PIC",
+      "goal": "IOAPIC Level-Triggered EOI Propagation to LAPIC and PIC",
+      "accept": [
+        "ops-core/verify.sh x86-irq-ioapic-level-eoi exits 0"
+      ],
+      "depends_on": [
+        "rbos-3645"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3647",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-sched-numa-load-balance",
+      "title": "NUMA-Aware Periodic Load Balancer with Task Migration Cost Model",
+      "goal": "NUMA-Aware Periodic Load Balancer with Task Migration Cost Model",
+      "accept": [
+        "ops-core/verify.sh x86-sched-numa-load-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-3646"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3648",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-overlayfs-copyup-whiteout",
+      "title": "Overlayfs Copy-Up, Whiteout and Opaque Directory Semantics",
+      "goal": "Overlayfs Copy-Up, Whiteout and Opaque Directory Semantics",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-overlayfs-copyup-whiteout exits 0"
+      ],
+      "depends_on": [
+        "rbos-3647"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3649",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-musl-tls-static-init",
+      "title": "musl Static TLS Block Setup and __init_tls for Dynamically Linked Binaries",
+      "goal": "musl Static TLS Block Setup and __init_tls for Dynamically Linked Binaries",
+      "accept": [
+        "ops-core/verify.sh x86-userland-musl-tls-static-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-3648"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3650",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-virtio-net-multiqueue-harness",
+      "title": "QEMU Harness for Virtio-Net Multiqueue, Steering and MSI-X Vectors",
+      "goal": "QEMU Harness for Virtio-Net Multiqueue, Steering and MSI-X Vectors",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-virtio-net-multiqueue-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3649"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3651",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-pmm-buddy-coalesce",
+      "title": "Physical page buddy allocator free-list coalescing",
+      "goal": "Physical page buddy allocator free-list coalescing",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-buddy-coalesce exits 0"
+      ],
+      "depends_on": [
+        "rbos-3650"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3652",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-irq-msi-xtrigger",
+      "title": "MSI-X flexible interrupt vector remapping on CPU hotplug",
+      "goal": "MSI-X flexible interrupt vector remapping on CPU hotplug",
+      "accept": [
+        "ops-core/verify.sh x86-irq-msi-xtrigger exits 0"
+      ],
+      "depends_on": [
+        "rbos-3651"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3653",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-xhci-ring",
+      "title": "xHCI transfer ring and event segment processing",
+      "goal": "xHCI transfer ring and event segment processing",
+      "accept": [
+        "ops-core/verify.sh x86-driver-xhci-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-3652"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3654",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-ahci-dma-coalesce",
+      "title": "AHCI DMA scatter-gather PRDT coalescing and error recovery",
+      "goal": "AHCI DMA scatter-gather PRDT coalescing and error recovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ahci-dma-coalesce exits 0"
+      ],
+      "depends_on": [
+        "rbos-3653"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3655",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-dentry-negative-cache",
+      "title": "VFS negative dentry cache with invalidation on create",
+      "goal": "VFS negative dentry cache with invalidation on create",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-dentry-negative-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-3654"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3656",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-journal-replay",
+      "title": "Ext2/ext4 journal transaction commit and replay",
+      "goal": "Ext2/ext4 journal transaction commit and replay",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-journal-replay exits 0"
+      ],
+      "depends_on": [
+        "rbos-3655"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3657",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-dynamic-linker",
+      "title": "ELF64 dynamic linker with GOT/PLT relocation and lazy binding",
+      "goal": "ELF64 dynamic linker with GOT/PLT relocation and lazy binding",
+      "accept": [
+        "ops-core/verify.sh x86-userland-dynamic-linker exits 0"
+      ],
+      "depends_on": [
+        "rbos-3656"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3658",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-journal-replay-harness",
+      "title": "QEMU journal power-loss replay integration harness",
+      "goal": "QEMU journal power-loss replay integration harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-journal-replay-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3657"
       ],
       "status": "pending",
       "timeout_min": 120
