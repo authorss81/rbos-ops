@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3547,
+  "pending": 3577,
   "completed": 29,
   "phases": [
     {
@@ -57316,6 +57316,486 @@
       ],
       "depends_on": [
         "rbos-3575"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3577",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-tsc-clocksource-monotonic",
+      "title": "TSC Clocksource: Invariant-TSC Calibration, Watchdog and Monotonic Read",
+      "goal": "TSC Clocksource: Invariant-TSC Calibration, Watchdog and Monotonic Read",
+      "accept": [
+        "ops-core/verify.sh x86-tsc-clocksource-monotonic exits 0"
+      ],
+      "depends_on": [
+        "rbos-3576"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3578",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-acpi-hmat-numa-latency",
+      "title": "ACPI HMAT Parsing: NUMA Memory Latency/Bandwidth Attributes",
+      "goal": "ACPI HMAT Parsing: NUMA Memory Latency/Bandwidth Attributes",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-hmat-numa-latency exits 0"
+      ],
+      "depends_on": [
+        "rbos-3577"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3579",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-kaslr-boot-relocate",
+      "title": "KASLR Kernel Image Relocation with Physical/Virtual Entropy",
+      "goal": "KASLR Kernel Image Relocation with Physical/Virtual Entropy",
+      "accept": [
+        "ops-core/verify.sh x86-mm-kaslr-boot-relocate exits 0"
+      ],
+      "depends_on": [
+        "rbos-3578"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3580",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-printk-ring-lockless",
+      "title": "Lockless printk Ring Buffer with Per-CPU Descriptors",
+      "goal": "Lockless printk Ring Buffer with Per-CPU Descriptors",
+      "accept": [
+        "ops-core/verify.sh kernel-printk-ring-lockless exits 0"
+      ],
+      "depends_on": [
+        "rbos-3579"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3581",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-io-uring-submit-ring",
+      "title": "io_uring Submission/Completion Rings with SQPOLL Thread",
+      "goal": "io_uring Submission/Completion Rings with SQPOLL Thread",
+      "accept": [
+        "ops-core/verify.sh kernel-io-uring-submit-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-3580"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3582",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-iomap-direct-io-align",
+      "title": "Direct I/O iomap Path with Alignment and Unaligned Tail Handling",
+      "goal": "Direct I/O iomap Path with Alignment and Unaligned Tail Handling",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-iomap-direct-io-align exits 0"
+      ],
+      "depends_on": [
+        "rbos-3581"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3583",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-fanotify-mark-mask",
+      "title": "fanotify Mark Masks, Permission Events and Ignore Filters",
+      "goal": "fanotify Mark Masks, Permission Events and Ignore Filters",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fanotify-mark-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-3582"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3584",
+      "tier": 2,
+      "layer": 5,
+      "component": "kernel-elf-core-dump-notes",
+      "title": "ELF Core Dump with NT_PRSTATUS, NT_FILE and NT_AUXV Notes",
+      "goal": "ELF Core Dump with NT_PRSTATUS, NT_FILE and NT_AUXV Notes",
+      "accept": [
+        "ops-core/verify.sh kernel-elf-core-dump-notes exits 0"
+      ],
+      "depends_on": [
+        "rbos-3583"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3585",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-coreutils-od-hexdump",
+      "title": "coreutils od/hexdump with Endianness, Formats and Skip/Count",
+      "goal": "coreutils od/hexdump with Endianness, Formats and Skip/Count",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-od-hexdump exits 0"
+      ],
+      "depends_on": [
+        "rbos-3584"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3586",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-io-uring-boot-harness",
+      "title": "QEMU Boot Harness for io_uring and Direct I/O Round-Trip",
+      "goal": "QEMU Boot Harness for io_uring and Direct I/O Round-Trip",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-io-uring-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3585"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3587",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-page-table-soft-dirty-clear",
+      "title": "x86-64 Page Table Soft-Dirty Bit Clearing and Write-Protect Sweep",
+      "goal": "x86-64 Page Table Soft-Dirty Bit Clearing and Write-Protect Sweep",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-soft-dirty-clear exits 0"
+      ],
+      "depends_on": [
+        "rbos-3586"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3588",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-sched-runqueue-load-balance",
+      "title": "SMP Scheduler Runqueue Load Balancing and Idle Pull",
+      "goal": "SMP Scheduler Runqueue Load Balancing and Idle Pull",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-runqueue-load-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-3587"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3589",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-apic-ioapic-vector-remap",
+      "title": "IOAPIC Vector Remapping and Per-IRQ Affinity Programming",
+      "goal": "IOAPIC Vector Remapping and Per-IRQ Affinity Programming",
+      "accept": [
+        "ops-core/verify.sh x86-apic-ioapic-vector-remap exits 0"
+      ],
+      "depends_on": [
+        "rbos-3588"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3590",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-net-rx-zerocopy",
+      "title": "Virtio-Net RX Zero-Copy Buffer Handoff and Descriptor Reclaim",
+      "goal": "Virtio-Net RX Zero-Copy Buffer Handoff and Descriptor Reclaim",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-net-rx-zerocopy exits 0"
+      ],
+      "depends_on": [
+        "rbos-3589"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3591",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-dcache-shrink-lru",
+      "title": "VFS Dentry Cache LRU Shrink and Reclaim Accounting",
+      "goal": "VFS Dentry Cache LRU Shrink and Reclaim Accounting",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-dcache-shrink-lru exits 0"
+      ],
+      "depends_on": [
+        "rbos-3590"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3592",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-fs-ext2-xattr-inline",
+      "title": "Ext2 Extended Attribute Storage in Inode Inline Area",
+      "goal": "Ext2 Extended Attribute Storage in Inode Inline Area",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext2-xattr-inline exits 0"
+      ],
+      "depends_on": [
+        "rbos-3591"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3593",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-coreutils-sort-merge-temp",
+      "title": "Coreutils Sort External Merge and Temporary File Cleanup",
+      "goal": "Coreutils Sort External Merge and Temporary File Cleanup",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-sort-merge-temp exits 0"
+      ],
+      "depends_on": [
+        "rbos-3592"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3594",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-coreutils-dd-status-progress",
+      "title": "Coreutils dd Status Progress and Signal-Safe Reporting",
+      "goal": "Coreutils dd Status Progress and Signal-Safe Reporting",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-dd-status-progress exits 0"
+      ],
+      "depends_on": [
+        "rbos-3593"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3595",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-pci-msix-route-harness",
+      "title": "QEMU PCI MSI-X Routing and Multi-Vector Boot Harness",
+      "goal": "QEMU PCI MSI-X Routing and Multi-Vector Boot Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-pci-msix-route-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3594"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3596",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-block-cache-coherency-harness",
+      "title": "QEMU Block Cache Writeback and Coherency Harness",
+      "goal": "QEMU Block Cache Writeback and Coherency Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-block-cache-coherency-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3595"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3597",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-acpi-srat-numa-node-map",
+      "title": "ACPI SRAT/SLIT parser publishing NUMA node map and distance matrix",
+      "goal": "ACPI SRAT/SLIT parser publishing NUMA node map and distance matrix",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-srat-numa-node-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-3596"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3598",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-page-table-idle-reclaim",
+      "title": "Idle-page page-table reclamation with refcounted pmd/pte freeing",
+      "goal": "Idle-page page-table reclamation with refcounted pmd/pte freeing",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-idle-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-3597"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3599",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-sched-edf-deadline-class",
+      "title": "Earliest-deadline-first scheduling class with admission control",
+      "goal": "Earliest-deadline-first scheduling class with admission control",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-edf-deadline-class exits 0"
+      ],
+      "depends_on": [
+        "rbos-3598"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3600",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-vfs-path-walk-rcu",
+      "title": "RCU-protected VFS path walk with rename-safe dentry sequence validation",
+      "goal": "RCU-protected VFS path walk with rename-safe dentry sequence validation",
+      "accept": [
+        "ops-core/verify.sh kernel-vfs-path-walk-rcu exits 0"
+      ],
+      "depends_on": [
+        "rbos-3599"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3601",
+      "tier": 1,
+      "layer": 3,
+      "component": "sim-vfs-inode-cache-lru",
+      "title": "Simulator inode and dentry LRU cache with shrinker accounting",
+      "goal": "Simulator inode and dentry LRU cache with shrinker accounting",
+      "accept": [
+        "ops-core/verify.sh sim-vfs-inode-cache-lru exits 0"
+      ],
+      "depends_on": [
+        "rbos-3600"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3602",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-ahci-ncq-port-alloc",
+      "title": "AHCI NCQ command slot allocation and port reset recovery",
+      "goal": "AHCI NCQ command slot allocation and port reset recovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ahci-ncq-port-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-3601"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3603",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-e1000-tx-descriptor-reclaim",
+      "title": "e1000/e1000e transmit ring with descriptor reclaim and TX stall watchdog",
+      "goal": "e1000/e1000e transmit ring with descriptor reclaim and TX stall watchdog",
+      "accept": [
+        "ops-core/verify.sh x86-driver-e1000-tx-descriptor-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-3602"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3604",
+      "tier": 2,
+      "layer": 4,
+      "component": "kernel-ipc-unix-dgram-socketpair",
+      "title": "AF_UNIX SOCK_DGRAM and socketpair with per-socket receive queue limits",
+      "goal": "AF_UNIX SOCK_DGRAM and socketpair with per-socket receive queue limits",
+      "accept": [
+        "ops-core/verify.sh kernel-ipc-unix-dgram-socketpair exits 0"
+      ],
+      "depends_on": [
+        "rbos-3603"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3605",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-coreutils-stat-format",
+      "title": "coreutils stat with --format specifiers and filesystem status",
+      "goal": "coreutils stat with --format specifiers and filesystem status",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-stat-format exits 0"
+      ],
+      "depends_on": [
+        "rbos-3604"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3606",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-smp-boot-smoke-harness",
+      "title": "QEMU SMP boot smoke harness with per-CPU online and IPI verification",
+      "goal": "QEMU SMP boot smoke harness with per-CPU online and IPI verification",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-smp-boot-smoke-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3605"
       ],
       "status": "pending",
       "timeout_min": 120
