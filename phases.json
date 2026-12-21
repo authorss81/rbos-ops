@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3682,
+  "pending": 3702,
   "completed": 29,
   "phases": [
     {
@@ -59476,6 +59476,326 @@
       ],
       "depends_on": [
         "rbos-3710"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3712",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-xsaves-avx512-state",
+      "title": "x86 Arch: XSAVE/XRSTOR AVX-512 and AMX State Switching",
+      "goal": "x86 Arch: XSAVE/XRSTOR AVX-512 and AMX State Switching",
+      "accept": [
+        "ops-core/verify.sh x86-arch-xsaves-avx512-state exits 0"
+      ],
+      "depends_on": [
+        "rbos-3711"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3713",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-pmm-damon-adaptive-reclaim",
+      "title": "x86 PMM: DAMON-Style Adaptive Region Monitoring and Reclaim",
+      "goal": "x86 PMM: DAMON-Style Adaptive Region Monitoring and Reclaim",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-damon-adaptive-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-3712"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3714",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-userfaultfd-wp",
+      "title": "x86 VMM: Userfaultfd Write-Protect Missing and Minor Faults",
+      "goal": "x86 VMM: Userfaultfd Write-Protect Missing and Minor Faults",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-userfaultfd-wp exits 0"
+      ],
+      "depends_on": [
+        "rbos-3713"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3715",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-irq-ims-interrupt-message-store",
+      "title": "x86 IRQ: Interrupt Message Store for Scalable Device Queues",
+      "goal": "x86 IRQ: Interrupt Message Store for Scalable Device Queues",
+      "accept": [
+        "ops-core/verify.sh x86-irq-ims-interrupt-message-store exits 0"
+      ],
+      "depends_on": [
+        "rbos-3714"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3716",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-nfs-client-rpc-mount",
+      "title": "x86 VFS: NFSv3 Client RPC Transport and Mount Protocol",
+      "goal": "x86 VFS: NFSv3 Client RPC Transport and Mount Protocol",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-nfs-client-rpc-mount exits 0"
+      ],
+      "depends_on": [
+        "rbos-3715"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3717",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-pkg-config-solver",
+      "title": "x86 Userland: Package Dependency Resolver with Version Constraints",
+      "goal": "x86 Userland: Package Dependency Resolver with Version Constraints",
+      "accept": [
+        "ops-core/verify.sh x86-userland-pkg-config-solver exits 0"
+      ],
+      "depends_on": [
+        "rbos-3716"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3718",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-pcie-aer-virtio-gpu-harness",
+      "title": "QEMU Harness: PCIe AER Injection and VirtIO-GPU VirGL Boot Test",
+      "goal": "QEMU Harness: PCIe AER Injection and VirtIO-GPU VirGL Boot Test",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-pcie-aer-virtio-gpu-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3717"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3719",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-idmapped-mount-overlay",
+      "title": "x86 VFS: IDMapped Mounts & Overlay Attribute Translation",
+      "goal": "x86 VFS: IDMapped Mounts & Overlay Attribute Translation",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-idmapped-mount-overlay exits 0"
+      ],
+      "depends_on": [
+        "rbos-3718"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3720",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-fscrypt-inline-content-encryption",
+      "title": "x86 VFS: fscrypt Inline Directory & Content Encryption",
+      "goal": "x86 VFS: fscrypt Inline Directory & Content Encryption",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fscrypt-inline-content-encryption exits 0"
+      ],
+      "depends_on": [
+        "rbos-3719"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3721",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-dcache-rcu-walk-revalidation",
+      "title": "x86 VFS: RCU Path Walk & Dcache Revalidation",
+      "goal": "x86 VFS: RCU Path Walk & Dcache Revalidation",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-dcache-rcu-walk-revalidation exits 0"
+      ],
+      "depends_on": [
+        "rbos-3720"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3722",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-thp-folio-split-remap",
+      "title": "x86 MM: Folio Split/Remap for Transparent Huge Pages",
+      "goal": "x86 MM: Folio Split/Remap for Transparent Huge Pages",
+      "accept": [
+        "ops-core/verify.sh x86-mm-thp-folio-split-remap exits 0"
+      ],
+      "depends_on": [
+        "rbos-3721"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3723",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-usb-xhci-isoc-transfer",
+      "title": "x86 Driver: xHCI Isochronous Transfer Ring",
+      "goal": "x86 Driver: xHCI Isochronous Transfer Ring",
+      "accept": [
+        "ops-core/verify.sh x86-driver-usb-xhci-isoc-transfer exits 0"
+      ],
+      "depends_on": [
+        "rbos-3722"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3724",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-seccomp-bpf-filter-notify",
+      "title": "x86 Userland: Seccomp BPF Filter Chains & USER_NOTIF",
+      "goal": "x86 Userland: Seccomp BPF Filter Chains & USER_NOTIF",
+      "accept": [
+        "ops-core/verify.sh x86-userland-seccomp-bpf-filter-notify exits 0"
+      ],
+      "depends_on": [
+        "rbos-3723"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3725",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-seccomp-nvme-tcp-bbr-harness",
+      "title": "QEMU Harness: Seccomp Notify, NVMe/TCP & BBR Boot Test",
+      "goal": "QEMU Harness: Seccomp Notify, NVMe/TCP & BBR Boot Test",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-seccomp-nvme-tcp-bbr-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3724"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3726",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-pmm-folio-order-buddy",
+      "title": "Ordered folio buddy allocator with compaction fallback",
+      "goal": "Ordered folio buddy allocator with compaction fallback",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-folio-order-buddy exits 0"
+      ],
+      "depends_on": [
+        "rbos-3725"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3727",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-pmm-slab-percpu-cache",
+      "title": "Per-CPU slab caches with remote free batching",
+      "goal": "Per-CPU slab caches with remote free batching",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-slab-percpu-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-3726"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3728",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-virtio-net-rx-refill",
+      "title": "Virtio-net RX refill and NAPI-style polling",
+      "goal": "Virtio-net RX refill and NAPI-style polling",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-net-rx-refill exits 0"
+      ],
+      "depends_on": [
+        "rbos-3727"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3729",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-pcie-msi-capability-enable",
+      "title": "PCIe MSI capability discovery and enablement",
+      "goal": "PCIe MSI capability discovery and enablement",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pcie-msi-capability-enable exits 0"
+      ],
+      "depends_on": [
+        "rbos-3728"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3730",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-tmpfs-splice-read",
+      "title": "Tmpfs splice and sendfile zero-copy reads",
+      "goal": "Tmpfs splice and sendfile zero-copy reads",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-tmpfs-splice-read exits 0"
+      ],
+      "depends_on": [
+        "rbos-3729"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3731",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-multiqueue-block-net-harness",
+      "title": "QEMU multi-queue block and network integration harness",
+      "goal": "QEMU multi-queue block and network integration harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-multiqueue-block-net-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3730"
       ],
       "status": "pending",
       "timeout_min": 120
