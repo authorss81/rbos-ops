@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3577,
+  "pending": 3604,
   "completed": 29,
   "phases": [
     {
@@ -57796,6 +57796,438 @@
       ],
       "depends_on": [
         "rbos-3605"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3607",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-boot-acpi-srat-hmat-numa-map",
+      "title": "Boot-time SRAT/HMAT NUMA topology and memory-latency map",
+      "goal": "Boot-time SRAT/HMAT NUMA topology and memory-latency map",
+      "accept": [
+        "ops-core/verify.sh x86-boot-acpi-srat-hmat-numa-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-3606"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3608",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-pmm-buddy-pcp-watermark-tune",
+      "title": "Per-CPU page-list buddy allocator with watermark and drain policy",
+      "goal": "Per-CPU page-list buddy allocator with watermark and drain policy",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-buddy-pcp-watermark-tune exits 0"
+      ],
+      "depends_on": [
+        "rbos-3607"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3609",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-folio-migration-rmap-walk",
+      "title": "Folio migration with reverse-map walk and PTE rewrite",
+      "goal": "Folio migration with reverse-map walk and PTE rewrite",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-folio-migration-rmap-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-3608"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3610",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-irq-vector-domain-affinity-spread",
+      "title": "IRQ vector domain allocation with per-CPU affinity spreading",
+      "goal": "IRQ vector domain allocation with per-CPU affinity spreading",
+      "accept": [
+        "ops-core/verify.sh x86-irq-vector-domain-affinity-spread exits 0"
+      ],
+      "depends_on": [
+        "rbos-3609"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3611",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-sched-eevdf-lag-clamp",
+      "title": "EEVDF scheduler lag clamping and eligibility enforcement",
+      "goal": "EEVDF scheduler lag clamping and eligibility enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-sched-eevdf-lag-clamp exits 0"
+      ],
+      "depends_on": [
+        "rbos-3610"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3612",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-driver-nvme-fabrics-tcp",
+      "title": "NVMe over TCP fabrics controller and I/O queue bring-up",
+      "goal": "NVMe over TCP fabrics controller and I/O queue bring-up",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-fabrics-tcp exits 0"
+      ],
+      "depends_on": [
+        "rbos-3611"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3613",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-gpu-virgl-fence",
+      "title": "VirtIO-GPU VirGL context submission with fence completion",
+      "goal": "VirtIO-GPU VirGL context submission with fence completion",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-gpu-virgl-fence exits 0"
+      ],
+      "depends_on": [
+        "rbos-3612"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3614",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-vfs-ext4-fast-commit",
+      "title": "ext4 fast-commit journal replay and recovery",
+      "goal": "ext4 fast-commit journal replay and recovery",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext4-fast-commit exits 0"
+      ],
+      "depends_on": [
+        "rbos-3613"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3615",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-pthread-robust-futex",
+      "title": "Userland POSIX threads robust mutex and futex integration",
+      "goal": "Userland POSIX threads robust mutex and futex integration",
+      "accept": [
+        "ops-core/verify.sh x86-userland-pthread-robust-futex exits 0"
+      ],
+      "depends_on": [
+        "rbos-3614"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3616",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-smp-virtio-iommu-harness",
+      "title": "QEMU SMP VirtIO-IOMMU end-to-end validation harness",
+      "goal": "QEMU SMP VirtIO-IOMMU end-to-end validation harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-smp-virtio-iommu-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3615"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3617",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-pmm-page-owner-tracking",
+      "title": "Track page ownership and allocation sites in the physical memory manager",
+      "goal": "Track page ownership and allocation sites in the physical memory manager",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-page-owner-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-3616"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3618",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-arch-syscall-ptrace-singlestep",
+      "title": "Implement ptrace single-step and syscall tracing traps",
+      "goal": "Implement ptrace single-step and syscall tracing traps",
+      "accept": [
+        "ops-core/verify.sh x86-arch-syscall-ptrace-singlestep exits 0"
+      ],
+      "depends_on": [
+        "rbos-3617"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3619",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-irq-msix-vector-masking",
+      "title": "Add per-vector MSI-X masking and pending-state handling",
+      "goal": "Add per-vector MSI-X masking and pending-state handling",
+      "accept": [
+        "ops-core/verify.sh x86-irq-msix-vector-masking exits 0"
+      ],
+      "depends_on": [
+        "rbos-3618"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3620",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-sched-deadline-throttle",
+      "title": "Add deadline-task bandwidth throttling and replenishment",
+      "goal": "Add deadline-task bandwidth throttling and replenishment",
+      "accept": [
+        "ops-core/verify.sh x86-sched-deadline-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-3619"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3621",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-vmm-kaslr-kernel-image-randomization",
+      "title": "Randomize kernel image and direct-map placement at boot",
+      "goal": "Randomize kernel image and direct-map placement at boot",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-kaslr-kernel-image-randomization exits 0"
+      ],
+      "depends_on": [
+        "rbos-3620"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3622",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-procfs-pid-maps",
+      "title": "Expose per-process virtual memory maps through procfs",
+      "goal": "Expose per-process virtual memory maps through procfs",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-procfs-pid-maps exits 0"
+      ],
+      "depends_on": [
+        "rbos-3621"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3623",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-nvme-iommu-dma-harness",
+      "title": "Add a QEMU NVMe plus IOMMU DMA isolation harness",
+      "goal": "Add a QEMU NVMe plus IOMMU DMA isolation harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-nvme-iommu-dma-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3622"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3624",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-pmm-page-migrate-cma",
+      "title": "Physical page migration with CMA and page-owner tracking",
+      "goal": "Physical page migration with CMA and page-owner tracking",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-page-migrate-cma exits 0"
+      ],
+      "depends_on": [
+        "rbos-3623"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3625",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vmm-page-fault-nonpresent",
+      "title": "Non-present page fault resolution for swap and file-backed mappings",
+      "goal": "Non-present page fault resolution for swap and file-backed mappings",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-fault-nonpresent exits 0"
+      ],
+      "depends_on": [
+        "rbos-3624"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3626",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-rt-priority-inheritance",
+      "title": "Real-time scheduler priority inheritance for contended futexes",
+      "goal": "Real-time scheduler priority inheritance for contended futexes",
+      "accept": [
+        "ops-core/verify.sh x86-sched-rt-priority-inheritance exits 0"
+      ],
+      "depends_on": [
+        "rbos-3625"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3627",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-irq-msi-x-interrupt-remap",
+      "title": "MSI-X table programming and per-vector interrupt remapping",
+      "goal": "MSI-X table programming and per-vector interrupt remapping",
+      "accept": [
+        "ops-core/verify.sh x86-irq-msi-x-interrupt-remap exits 0"
+      ],
+      "depends_on": [
+        "rbos-3626"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3628",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-nvme-reset-recovery",
+      "title": "NVMe controller reset and timeout recovery with queue teardown",
+      "goal": "NVMe controller reset and timeout recovery with queue teardown",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-reset-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-3627"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3629",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-tmpfs-fallocate",
+      "title": "tmpfs fallocate with hole punch and shared-memory accounting",
+      "goal": "tmpfs fallocate with hole punch and shared-memory accounting",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-tmpfs-fallocate exits 0"
+      ],
+      "depends_on": [
+        "rbos-3628"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3630",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-dynamic-linker-tls",
+      "title": "Dynamic linker thread-local storage initialization and relocation",
+      "goal": "Dynamic linker thread-local storage initialization and relocation",
+      "accept": [
+        "ops-core/verify.sh x86-userland-dynamic-linker-tls exits 0"
+      ],
+      "depends_on": [
+        "rbos-3629"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3631",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-glibc-malloc-arena",
+      "title": "Userland malloc arena management with thread-cache bins",
+      "goal": "Userland malloc arena management with thread-cache bins",
+      "accept": [
+        "ops-core/verify.sh x86-userland-glibc-malloc-arena exits 0"
+      ],
+      "depends_on": [
+        "rbos-3630"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3632",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-virtio-mmio-modern-harness",
+      "title": "QEMU virtio-mmio modern device boot and feature negotiation harness",
+      "goal": "QEMU virtio-mmio modern device boot and feature negotiation harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-virtio-mmio-modern-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3631"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3633",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-ahci-ncq-harness",
+      "title": "QEMU AHCI native command queuing and hotplug harness",
+      "goal": "QEMU AHCI native command queuing and hotplug harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-ahci-ncq-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3632"
       ],
       "status": "pending",
       "timeout_min": 120
