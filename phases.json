@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3494,
+  "pending": 3519,
   "completed": 29,
   "phases": [
     {
@@ -56468,6 +56468,406 @@
       ],
       "depends_on": [
         "rbos-3522"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3524",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-irq-ioapic-routing-mask",
+      "title": "x86 IOAPIC redirection entry routing and per-IRQ mask state",
+      "goal": "x86 IOAPIC redirection entry routing and per-IRQ mask state",
+      "accept": [
+        "ops-core/verify.sh x86-irq-ioapic-routing-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-3523"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3525",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-page-table-accessed-bit-reclaim",
+      "title": "x86 page-table accessed-bit aging and reclaim candidate selection",
+      "goal": "x86 page-table accessed-bit aging and reclaim candidate selection",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-accessed-bit-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-3524"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3526",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-slab-kmem-cache-merge-sysfs",
+      "title": "Kernel slab cache merge eligibility and sysfs cache controls",
+      "goal": "Kernel slab cache merge eligibility and sysfs cache controls",
+      "accept": [
+        "ops-core/verify.sh kernel-slab-kmem-cache-merge-sysfs exits 0"
+      ],
+      "depends_on": [
+        "rbos-3525"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3527",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-virtio-rng-entropy-device",
+      "title": "Virtio RNG entropy device probe and request queue",
+      "goal": "Virtio RNG entropy device probe and request queue",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-rng-entropy-device exits 0"
+      ],
+      "depends_on": [
+        "rbos-3526"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3528",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-sched-cfs-nice-load-weight",
+      "title": "CFS nice-to-load weight mapping and vruntime accounting",
+      "goal": "CFS nice-to-load weight mapping and vruntime accounting",
+      "accept": [
+        "ops-core/verify.sh x86-sched-cfs-nice-load-weight exits 0"
+      ],
+      "depends_on": [
+        "rbos-3527"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3529",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-dcache-negative-dentry-reap",
+      "title": "VFS negative dentry shrinking and parent LRU accounting",
+      "goal": "VFS negative dentry shrinking and parent LRU accounting",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-dcache-negative-dentry-reap exits 0"
+      ],
+      "depends_on": [
+        "rbos-3528"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3530",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-pipe-kiocb-nonblock-wake",
+      "title": "Pipe kiocb nonblocking read/write wait and wake integration",
+      "goal": "Pipe kiocb nonblocking read/write wait and wake integration",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-pipe-kiocb-nonblock-wake exits 0"
+      ],
+      "depends_on": [
+        "rbos-3529"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3531",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-net-tcp-timestamps-paws-check",
+      "title": "TCP PAWS timestamp validation and wrap-safe ordering",
+      "goal": "TCP PAWS timestamp validation and wrap-safe ordering",
+      "accept": [
+        "ops-core/verify.sh x86-net-tcp-timestamps-paws-check exits 0"
+      ],
+      "depends_on": [
+        "rbos-3530"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3532",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-coreutils-truncate-io-blocks",
+      "title": "coreutils truncate size parsing and block-device safety checks",
+      "goal": "coreutils truncate size parsing and block-device safety checks",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-truncate-io-blocks exits 0"
+      ],
+      "depends_on": [
+        "rbos-3531"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3533",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-rng-boot-harness",
+      "title": "QEMU boot harness for virtio-rng entropy probe and self-test",
+      "goal": "QEMU boot harness for virtio-rng entropy probe and self-test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-rng-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3532"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3534",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-page-table-isolation-audit",
+      "title": "Audit and enforce user/kernel page-table isolation",
+      "goal": "Audit and enforce user/kernel page-table isolation",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-table-isolation-audit exits 0"
+      ],
+      "depends_on": [
+        "rbos-3533"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3535",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-dcache-lru-shrinker",
+      "title": "Implement LRU dentry shrinking under memory pressure",
+      "goal": "Implement LRU dentry shrinking under memory pressure",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-dcache-lru-shrinker exits 0"
+      ],
+      "depends_on": [
+        "rbos-3534"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3536",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-fs-ext2-readdir-cursor",
+      "title": "Add resumable ext2 directory iteration",
+      "goal": "Add resumable ext2 directory iteration",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext2-readdir-cursor exits 0"
+      ],
+      "depends_on": [
+        "rbos-3535"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3537",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-sched-priority-inheritance-mutex",
+      "title": "Add priority inheritance to kernel mutexes",
+      "goal": "Add priority inheritance to kernel mutexes",
+      "accept": [
+        "ops-core/verify.sh x86-sched-priority-inheritance-mutex exits 0"
+      ],
+      "depends_on": [
+        "rbos-3536"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3538",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-ps2-keyboard-scancode-map",
+      "title": "Support configurable PS/2 keyboard scancode maps",
+      "goal": "Support configurable PS/2 keyboard scancode maps",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ps2-keyboard-scancode-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-3537"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3539",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-coreutils-ls-long-format",
+      "title": "Implement long-format listing in userland ls",
+      "goal": "Implement long-format listing in userland ls",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-ls-long-format exits 0"
+      ],
+      "depends_on": [
+        "rbos-3538"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3540",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-smp-futex-stress-harness",
+      "title": "Add QEMU SMP futex stress boot harness",
+      "goal": "Add QEMU SMP futex stress boot harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-smp-futex-stress-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3539"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3541",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-rmap-anon-reverse-mapping",
+      "title": "Anonymous VMA reverse mapping (rmap) index",
+      "goal": "Anonymous VMA reverse mapping (rmap) index",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-rmap-anon-reverse-mapping exits 0"
+      ],
+      "depends_on": [
+        "rbos-3540"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3542",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-vma-anon-hugepage-collapse",
+      "title": "Transparent anon hugepage collapse for 2MiB-aligned VMAs",
+      "goal": "Transparent anon hugepage collapse for 2MiB-aligned VMAs",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-anon-hugepage-collapse exits 0"
+      ],
+      "depends_on": [
+        "rbos-3541"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3543",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-vtd-dmar-context-cache-flush",
+      "title": "VT-d context-cache and IOTLB coherent invalidation on domain switch",
+      "goal": "VT-d context-cache and IOTLB coherent invalidation on domain switch",
+      "accept": [
+        "ops-core/verify.sh x86-vtd-dmar-context-cache-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-3542"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3544",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-irq-msix-table-mask",
+      "title": "MSI-X vector table masking and per-entry unmask",
+      "goal": "MSI-X vector table masking and per-entry unmask",
+      "accept": [
+        "ops-core/verify.sh x86-irq-msix-table-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-3543"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3545",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-slab-per-cpu-partial-lists",
+      "title": "Per-CPU partial slab lists with NUMA-aware refill",
+      "goal": "Per-CPU partial slab lists with NUMA-aware refill",
+      "accept": [
+        "ops-core/verify.sh kernel-slab-per-cpu-partial-lists exits 0"
+      ],
+      "depends_on": [
+        "rbos-3544"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3546",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-dcache-rename-exchange",
+      "title": "RENAME_EXCHANGE atomic dentry swap in dcache",
+      "goal": "RENAME_EXCHANGE atomic dentry swap in dcache",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-dcache-rename-exchange exits 0"
+      ],
+      "depends_on": [
+        "rbos-3545"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3547",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-coreutils-stat-filesystem",
+      "title": "stat(1) filesystem block and mount reporting",
+      "goal": "stat(1) filesystem block and mount reporting",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-stat-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-3546"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3548",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-net-smp-harness",
+      "title": "QEMU SMP virtio-net throughput and IRQ affinity harness",
+      "goal": "QEMU SMP virtio-net throughput and IRQ affinity harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-net-smp-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3547"
       ],
       "status": "pending",
       "timeout_min": 120
