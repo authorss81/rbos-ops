@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3440,
+  "pending": 3464,
   "completed": 29,
   "phases": [
     {
@@ -55604,6 +55604,390 @@
       ],
       "depends_on": [
         "rbos-3468"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3470",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-net-tcp-bbr-congestion-control",
+      "title": "x86 Network: TCP BBR Congestion Control with Bottleneck Bandwidth and RTprop Estimation",
+      "goal": "x86 Network: TCP BBR Congestion Control with Bottleneck Bandwidth and RTprop Estimation",
+      "accept": [
+        "ops-core/verify.sh x86-net-tcp-bbr-congestion-control exits 0"
+      ],
+      "depends_on": [
+        "rbos-3469"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3471",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-crypto-aead",
+      "title": "VirtIO Crypto Driver: AEAD and Symmetric Cipher Request Queues",
+      "goal": "VirtIO Crypto Driver: AEAD and Symmetric Cipher Request Queues",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-crypto-aead exits 0"
+      ],
+      "depends_on": [
+        "rbos-3470"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3472",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-pidfd-getfd-handle",
+      "title": "x86 VFS: pidfd_getfd File Descriptor Duplication Across Processes",
+      "goal": "x86 VFS: pidfd_getfd File Descriptor Duplication Across Processes",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-pidfd-getfd-handle exits 0"
+      ],
+      "depends_on": [
+        "rbos-3471"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3473",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-ipc-pipe-resize-capacity",
+      "title": "x86 IPC: Pipe Capacity Resizing via F_SETPIPE_SZ and F_GETPIPE_SZ",
+      "goal": "x86 IPC: Pipe Capacity Resizing via F_SETPIPE_SZ and F_GETPIPE_SZ",
+      "accept": [
+        "ops-core/verify.sh x86-ipc-pipe-resize-capacity exits 0"
+      ],
+      "depends_on": [
+        "rbos-3472"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3474",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-coreutils-base64-codec",
+      "title": "Userland Coreutils: Base64 Encode and Decode with Streaming and Ignore-Garbage Modes",
+      "goal": "Userland Coreutils: Base64 Encode and Decode with Streaming and Ignore-Garbage Modes",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-base64-codec exits 0"
+      ],
+      "depends_on": [
+        "rbos-3473"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3475",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-coreutils-paste-join",
+      "title": "Userland Coreutils: paste Column Merging and join Relational Field Matching",
+      "goal": "Userland Coreutils: paste Column Merging and join Relational Field Matching",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-paste-join exits 0"
+      ],
+      "depends_on": [
+        "rbos-3474"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3476",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-pmem-nvdimm",
+      "title": "VirtIO PMEM Driver: Persistent Memory Namespace and DAX Window Discovery",
+      "goal": "VirtIO PMEM Driver: Persistent Memory Namespace and DAX Window Discovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-pmem-nvdimm exits 0"
+      ],
+      "depends_on": [
+        "rbos-3475"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3477",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-fadvise-pageout-drop",
+      "title": "x86 VFS: fadvise POSIX_FADV_DONTNEED and WILLNEED Page Cache Control",
+      "goal": "x86 VFS: fadvise POSIX_FADV_DONTNEED and WILLNEED Page Cache Control",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fadvise-pageout-drop exits 0"
+      ],
+      "depends_on": [
+        "rbos-3476"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3478",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-crypto-cipher-harness",
+      "title": "QEMU Harness: VirtIO Crypto Cipher and Hash Request Validation",
+      "goal": "QEMU Harness: VirtIO Crypto Cipher and Hash Request Validation",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-crypto-cipher-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3477"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3479",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-syscall-sched-setattr-reset-on-fork",
+      "title": "x86 Syscall: sched_setattr SCHED_FLAG_RESET_ON_FORK Attribute Handling",
+      "goal": "x86 Syscall: sched_setattr SCHED_FLAG_RESET_ON_FORK Attribute Handling",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-sched-setattr-reset-on-fork exits 0"
+      ],
+      "depends_on": [
+        "rbos-3478"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3480",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-mm-numa-mempolicy-mbind",
+      "title": "NUMA mempolicy MPOL_BIND and MPOL_PREFERRED with mbind/migrate_pages",
+      "goal": "NUMA mempolicy MPOL_BIND and MPOL_PREFERRED with mbind/migrate_pages",
+      "accept": [
+        "ops-core/verify.sh x86-mm-numa-mempolicy-mbind exits 0"
+      ],
+      "depends_on": [
+        "rbos-3479"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3481",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-virtio-gpu-resource-blob",
+      "title": "virtio-gpu resource create, blob, and transfer submission",
+      "goal": "virtio-gpu resource create, blob, and transfer submission",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-gpu-resource-blob exits 0"
+      ],
+      "depends_on": [
+        "rbos-3480"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3482",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-net-tcp-sack-reneging-detect",
+      "title": "TCP SACK scoreboard with DSACK and reneging detection",
+      "goal": "TCP SACK scoreboard with DSACK and reneging detection",
+      "accept": [
+        "ops-core/verify.sh x86-net-tcp-sack-reneging-detect exits 0"
+      ],
+      "depends_on": [
+        "rbos-3481"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3483",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-util-linux-mount-loopback",
+      "title": "mount(8) loop device attach, options parsing, and fstab resolution",
+      "goal": "mount(8) loop device attach, options parsing, and fstab resolution",
+      "accept": [
+        "ops-core/verify.sh userland-util-linux-mount-loopback exits 0"
+      ],
+      "depends_on": [
+        "rbos-3482"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3484",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-nvme-multiqueue-boot-harness",
+      "title": "QEMU NVMe multi-queue boot and IO stress harness",
+      "goal": "QEMU NVMe multi-queue boot and IO stress harness",
+      "accept": [
+        "ops-core/verify.sh qemu-nvme-multiqueue-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3483"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3485",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-acpi-srat-hmat-memory-topology",
+      "title": "ACPI SRAT and HMAT Memory Topology Parsing",
+      "goal": "ACPI SRAT and HMAT Memory Topology Parsing",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-srat-hmat-memory-topology exits 0"
+      ],
+      "depends_on": [
+        "rbos-3484"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3486",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-page-idle-tracking-bitmap",
+      "title": "Per-Page Idle Tracking Bitmap and Refault Accounting",
+      "goal": "Per-Page Idle Tracking Bitmap and Refault Accounting",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-idle-tracking-bitmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-3485"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3487",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-mglru-generation-reclaim",
+      "title": "Multi-Gen LRU Generation-Based Page Reclaim",
+      "goal": "Multi-Gen LRU Generation-Based Page Reclaim",
+      "accept": [
+        "ops-core/verify.sh x86-mm-mglru-generation-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-3486"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3488",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-iommu-device-table",
+      "title": "VirtIO-IOMMU Device Table and Domain Programming",
+      "goal": "VirtIO-IOMMU Device Table and Domain Programming",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-iommu-device-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-3487"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3489",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-usb-xhci-isochronous-ring",
+      "title": "xHCI Isochronous Transfer Ring and Frame Scheduling",
+      "goal": "xHCI Isochronous Transfer Ring and Frame Scheduling",
+      "accept": [
+        "ops-core/verify.sh x86-driver-usb-xhci-isochronous-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-3488"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3490",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-fanotify-fsid-event-filter",
+      "title": "fanotify FSID Event Filtering and Mount Mark Support",
+      "goal": "fanotify FSID Event Filtering and Mount Mark Support",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fanotify-fsid-event-filter exits 0"
+      ],
+      "depends_on": [
+        "rbos-3489"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3491",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-net-tcp-thin-streams-skip-policy",
+      "title": "TCP Thin-Streams Loss Recovery with Tail Loss Probe",
+      "goal": "TCP Thin-Streams Loss Recovery with Tail Loss Probe",
+      "accept": [
+        "ops-core/verify.sh x86-net-tcp-thin-streams-skip-policy exits 0"
+      ],
+      "depends_on": [
+        "rbos-3490"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3492",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-coreutils-od-hexdump-format",
+      "title": "Coreutils od and Hex Dump Formatting Pipeline",
+      "goal": "Coreutils od and Hex Dump Formatting Pipeline",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-od-hexdump-format exits 0"
+      ],
+      "depends_on": [
+        "rbos-3491"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3493",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-virtio-iommu-boot-harness",
+      "title": "QEMU VirtIO-IOMMU Probe and DMA Boot Harness",
+      "goal": "QEMU VirtIO-IOMMU Probe and DMA Boot Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-iommu-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3492"
       ],
       "status": "pending",
       "timeout_min": 120
