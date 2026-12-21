@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3732,
+  "pending": 3756,
   "completed": 29,
   "phases": [
     {
@@ -60276,6 +60276,390 @@
       ],
       "depends_on": [
         "rbos-3760"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3762",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-vma-mremap",
+      "title": "Implement VMA mremap with move and in-place expansion",
+      "goal": "Implement VMA mremap with move and in-place expansion",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-mremap exits 0"
+      ],
+      "depends_on": [
+        "rbos-3761"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3763",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-vma-madvise",
+      "title": "Implement VMA madvise modes and page-table actions",
+      "goal": "Implement VMA madvise modes and page-table actions",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-madvise exits 0"
+      ],
+      "depends_on": [
+        "rbos-3762"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3764",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-vma-uffd-wp",
+      "title": "Add userfaultfd write-protect registration and fault delivery",
+      "goal": "Add userfaultfd write-protect registration and fault delivery",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-uffd-wp exits 0"
+      ],
+      "depends_on": [
+        "rbos-3763"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3765",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-vma-numa-policy",
+      "title": "Add per-VMA NUMA memory policy and mbind support",
+      "goal": "Add per-VMA NUMA memory policy and mbind support",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-numa-policy exits 0"
+      ],
+      "depends_on": [
+        "rbos-3764"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3766",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-vtd-dmar-queue-invalidation",
+      "title": "Implement VT-d queued invalidation completion waiting",
+      "goal": "Implement VT-d queued invalidation completion waiting",
+      "accept": [
+        "ops-core/verify.sh x86-vtd-dmar-queue-invalidation exits 0"
+      ],
+      "depends_on": [
+        "rbos-3765"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3767",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-vtd-dmar-device-domain",
+      "title": "Attach PCI devices to VT-d domains with identity and DMA remapping",
+      "goal": "Attach PCI devices to VT-d domains with identity and DMA remapping",
+      "accept": [
+        "ops-core/verify.sh x86-vtd-dmar-device-domain exits 0"
+      ],
+      "depends_on": [
+        "rbos-3766"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3768",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-writeback-flusher",
+      "title": "Add periodic dirty-page writeback and syncfs support",
+      "goal": "Add periodic dirty-page writeback and syncfs support",
+      "accept": [
+        "ops-core/verify.sh vfs-writeback-flusher exits 0"
+      ],
+      "depends_on": [
+        "rbos-3767"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3769",
+      "tier": 1,
+      "layer": 4,
+      "component": "drivers-nvme-admin-queue",
+      "title": "Bring up NVMe admin queue and controller initialization",
+      "goal": "Bring up NVMe admin queue and controller initialization",
+      "accept": [
+        "ops-core/verify.sh drivers-nvme-admin-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-3768"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3770",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-vmm-vma-fork-cow",
+      "title": "Copy-on-write VMA fork isolation",
+      "goal": "Copy-on-write VMA fork isolation",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-fork-cow exits 0"
+      ],
+      "depends_on": [
+        "rbos-3769"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3771",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-vmm-vma-munmap",
+      "title": "Range-based VMA munmap teardown",
+      "goal": "Range-based VMA munmap teardown",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-munmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-3770"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3772",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-idt-interrupt-gate-stack-switch",
+      "title": "IST-backed interrupt gate stack switching",
+      "goal": "IST-backed interrupt gate stack switching",
+      "accept": [
+        "ops-core/verify.sh x86-idt-interrupt-gate-stack-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-3771"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3773",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-vma-mremap-extend",
+      "title": "VMA range remapping with move semantics",
+      "goal": "VMA range remapping with move semantics",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-mremap-extend exits 0"
+      ],
+      "depends_on": [
+        "rbos-3772"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3774",
+      "tier": 1,
+      "layer": 2,
+      "component": "sched-runqueue-load-balance",
+      "title": "Per-CPU runqueue load balancing",
+      "goal": "Per-CPU runqueue load balancing",
+      "accept": [
+        "ops-core/verify.sh sched-runqueue-load-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-3773"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3775",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-inode-dirty-writeback-queue",
+      "title": "Dirty inode writeback queue",
+      "goal": "Dirty inode writeback queue",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-dirty-writeback-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-3774"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3776",
+      "tier": 1,
+      "layer": 4,
+      "component": "drivers-virtio-blk-request-queue",
+      "title": "Virtio block request queue",
+      "goal": "Virtio block request queue",
+      "accept": [
+        "ops-core/verify.sh drivers-virtio-blk-request-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-3775"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3777",
+      "tier": 2,
+      "layer": 4,
+      "component": "drivers-virtio-net-rx-ring",
+      "title": "Virtio network receive ring",
+      "goal": "Virtio network receive ring",
+      "accept": [
+        "ops-core/verify.sh drivers-virtio-net-rx-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-3776"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3778",
+      "tier": 2,
+      "layer": 5,
+      "component": "qemu-fw-cfg-smbios-discovery",
+      "title": "QEMU fw_cfg and SMBIOS discovery",
+      "goal": "QEMU fw_cfg and SMBIOS discovery",
+      "accept": [
+        "ops-core/verify.sh qemu-fw-cfg-smbios-discovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-3777"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3779",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-gdt-tss-ring3-transition",
+      "title": "GDT, TSS, and ring-3 transition support",
+      "goal": "GDT, TSS, and ring-3 transition support",
+      "accept": [
+        "ops-core/verify.sh x86-gdt-tss-ring3-transition exits 0"
+      ],
+      "depends_on": [
+        "rbos-3778"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3780",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-apic-timer-tick",
+      "title": "Local APIC timer periodic tick",
+      "goal": "Local APIC timer periodic tick",
+      "accept": [
+        "ops-core/verify.sh x86-apic-timer-tick exits 0"
+      ],
+      "depends_on": [
+        "rbos-3779"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3781",
+      "tier": 1,
+      "layer": 3,
+      "component": "mm-kmalloc-slab-cache",
+      "title": "Kernel slab allocator for small objects",
+      "goal": "Kernel slab allocator for small objects",
+      "accept": [
+        "ops-core/verify.sh mm-kmalloc-slab-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-3780"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3782",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-cfs-rbtree-pick",
+      "title": "CFS runqueue with red-black tree selection",
+      "goal": "CFS runqueue with red-black tree selection",
+      "accept": [
+        "ops-core/verify.sh sched-cfs-rbtree-pick exits 0"
+      ],
+      "depends_on": [
+        "rbos-3781"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3783",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-dentry-parent-walk",
+      "title": "Dentry parent traversal and path assembly",
+      "goal": "Dentry parent traversal and path assembly",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-parent-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-3782"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3784",
+      "tier": 2,
+      "layer": 4,
+      "component": "drivers-pci-bar-mmio-map",
+      "title": "PCI BAR discovery and MMIO mapping",
+      "goal": "PCI BAR discovery and MMIO mapping",
+      "accept": [
+        "ops-core/verify.sh drivers-pci-bar-mmio-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-3783"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3785",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-pci-bar-probe",
+      "title": "QEMU virtio-pci device BAR probe",
+      "goal": "QEMU virtio-pci device BAR probe",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-pci-bar-probe exits 0"
+      ],
+      "depends_on": [
+        "rbos-3784"
       ],
       "status": "pending",
       "timeout_min": 120
