@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3922,
+  "pending": 3949,
   "completed": 29,
   "phases": [
     {
@@ -63316,6 +63316,438 @@
       ],
       "depends_on": [
         "rbos-3950"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3952",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-sched-percpu-runqueue",
+      "title": "Per-CPU scheduler runqueues with wakeup preemption",
+      "goal": "Per-CPU scheduler runqueues with wakeup preemption",
+      "accept": [
+        "ops-core/verify.sh x86-sched-percpu-runqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-3951"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3953",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-vma-mremap-move",
+      "title": "Atomic VMA move and mremap expansion",
+      "goal": "Atomic VMA move and mremap expansion",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-mremap-move exits 0"
+      ],
+      "depends_on": [
+        "rbos-3952"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3954",
+      "tier": 2,
+      "layer": 3,
+      "component": "block-virtio-blk-mq",
+      "title": "Virtio-blk multi-queue request submission",
+      "goal": "Virtio-blk multi-queue request submission",
+      "accept": [
+        "ops-core/verify.sh block-virtio-blk-mq exits 0"
+      ],
+      "depends_on": [
+        "rbos-3953"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3955",
+      "tier": 2,
+      "layer": 3,
+      "component": "pci-msix-vector-alloc",
+      "title": "PCI MSI-X table allocation and affinity routing",
+      "goal": "PCI MSI-X table allocation and affinity routing",
+      "accept": [
+        "ops-core/verify.sh pci-msix-vector-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-3954"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3956",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-dcache-shrink-reclaim",
+      "title": "Dentry cache shrinker and reclaim accounting",
+      "goal": "Dentry cache shrinker and reclaim accounting",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-shrink-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-3955"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3957",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-ext4-journal-replay",
+      "title": "ext4 journal replay during read-write mount",
+      "goal": "ext4 journal replay during read-write mount",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-journal-replay exits 0"
+      ],
+      "depends_on": [
+        "rbos-3956"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3958",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-init-subreaper",
+      "title": "Init orphan adoption and subreaper handling",
+      "goal": "Init orphan adoption and subreaper handling",
+      "accept": [
+        "ops-core/verify.sh userland-init-subreaper exits 0"
+      ],
+      "depends_on": [
+        "rbos-3957"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3959",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-idt-exception-stub-table",
+      "title": "IDT Exception Stub Table and Register Frame Dispatch",
+      "goal": "IDT Exception Stub Table and Register Frame Dispatch",
+      "accept": [
+        "ops-core/verify.sh x86-idt-exception-stub-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-3958"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3960",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-pmm-buddy-zone-coalesce",
+      "title": "Physical Page Buddy Allocator with Zone Coalescing",
+      "goal": "Physical Page Buddy Allocator with Zone Coalescing",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-buddy-zone-coalesce exits 0"
+      ],
+      "depends_on": [
+        "rbos-3959"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3961",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-tlb-shootdown-ipi",
+      "title": "Cross-CPU TLB Shootdown with IPI Acknowledgements",
+      "goal": "Cross-CPU TLB Shootdown with IPI Acknowledgements",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-tlb-shootdown-ipi exits 0"
+      ],
+      "depends_on": [
+        "rbos-3960"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3962",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-apic-timer-periodic-mode",
+      "title": "Local APIC Timer Periodic Tick Mode",
+      "goal": "Local APIC Timer Periodic Tick Mode",
+      "accept": [
+        "ops-core/verify.sh x86-apic-timer-periodic-mode exits 0"
+      ],
+      "depends_on": [
+        "rbos-3961"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3963",
+      "tier": 2,
+      "layer": 3,
+      "component": "pci-msix-mask-pending-bit",
+      "title": "PCI MSI-X Vector Mask and Pending Bit Handling",
+      "goal": "PCI MSI-X Vector Mask and Pending Bit Handling",
+      "accept": [
+        "ops-core/verify.sh pci-msix-mask-pending-bit exits 0"
+      ],
+      "depends_on": [
+        "rbos-3962"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3964",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-block-bio-segment-merge",
+      "title": "Block I/O Bio Segment Merge and Request Coalescing",
+      "goal": "Block I/O Bio Segment Merge and Request Coalescing",
+      "accept": [
+        "ops-core/verify.sh x86-block-bio-segment-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-3963"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3965",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-mount-namespace-propagation",
+      "title": "VFS Mount Namespace Propagation and Shared Subtrees",
+      "goal": "VFS Mount Namespace Propagation and Shared Subtrees",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-namespace-propagation exits 0"
+      ],
+      "depends_on": [
+        "rbos-3964"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3966",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-fs-ext4-extent-tree-read",
+      "title": "ext4 Extent Tree Read Path",
+      "goal": "ext4 Extent Tree Read Path",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext4-extent-tree-read exits 0"
+      ],
+      "depends_on": [
+        "rbos-3965"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3967",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-posix-pipe-dup2-redirect",
+      "title": "Userland POSIX Pipe and dup2 Output Redirection",
+      "goal": "Userland POSIX Pipe and dup2 Output Redirection",
+      "accept": [
+        "ops-core/verify.sh userland-posix-pipe-dup2-redirect exits 0"
+      ],
+      "depends_on": [
+        "rbos-3966"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3968",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-smp-tlb-shootdown-harness",
+      "title": "QEMU SMP TLB Shootdown Integration Harness",
+      "goal": "QEMU SMP TLB Shootdown Integration Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-smp-tlb-shootdown-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3967"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3969",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-serial-16550-irq-ring",
+      "title": "16550 UART IRQ-Driven RX/TX Ring and Panic Console",
+      "goal": "16550 UART IRQ-Driven RX/TX Ring and Panic Console",
+      "accept": [
+        "ops-core/verify.sh x86-serial-16550-irq-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-3968"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3970",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-pmm-zone-watermark-guard",
+      "title": "Buddy Allocator Zone Watermarks and Low-Memory Fallback",
+      "goal": "Buddy Allocator Zone Watermarks and Low-Memory Fallback",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-zone-watermark-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-3969"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3971",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-pte-softdirty-track",
+      "title": "PTE Accessed/Dirty Tracking and Soft-Dirty Emulation",
+      "goal": "PTE Accessed/Dirty Tracking and Soft-Dirty Emulation",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-pte-softdirty-track exits 0"
+      ],
+      "depends_on": [
+        "rbos-3970"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3972",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-irq-vector-spurious-vector",
+      "title": "IDT Vector Allocation, Spurious IRQ Detection and EOI Safety",
+      "goal": "IDT Vector Allocation, Spurious IRQ Detection and EOI Safety",
+      "accept": [
+        "ops-core/verify.sh x86-irq-vector-spurious-vector exits 0"
+      ],
+      "depends_on": [
+        "rbos-3971"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3973",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-wakeup-preempt-boost",
+      "title": "Scheduler Wakeup Preemption and Idle-CPU Pull Balance",
+      "goal": "Scheduler Wakeup Preemption and Idle-CPU Pull Balance",
+      "accept": [
+        "ops-core/verify.sh x86-sched-wakeup-preempt-boost exits 0"
+      ],
+      "depends_on": [
+        "rbos-3972"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3974",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-block-bio-integrity-check",
+      "title": "Block I/O Request Validation and Bounce-Buffer Fallback",
+      "goal": "Block I/O Request Validation and Bounce-Buffer Fallback",
+      "accept": [
+        "ops-core/verify.sh x86-block-bio-integrity-check exits 0"
+      ],
+      "depends_on": [
+        "rbos-3973"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3975",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-blk-mq-ring-reset",
+      "title": "VirtIO-BlK Multi-Queue Ring Reset and Error Recovery",
+      "goal": "VirtIO-BlK Multi-Queue Ring Reset and Error Recovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-mq-ring-reset exits 0"
+      ],
+      "depends_on": [
+        "rbos-3974"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3976",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-dentry-lru-prune",
+      "title": "VFS Dentry LRU Shrink and Negative-Entry Invalidation",
+      "goal": "VFS Dentry LRU Shrink and Negative-Entry Invalidation",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-dentry-lru-prune exits 0"
+      ],
+      "depends_on": [
+        "rbos-3975"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3977",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-tmpfs-hole-punch-splice",
+      "title": "Tmpfs Sparse Hole Punch and Zero-Copy Splice Reads",
+      "goal": "Tmpfs Sparse Hole Punch and Zero-Copy Splice Reads",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-tmpfs-hole-punch-splice exits 0"
+      ],
+      "depends_on": [
+        "rbos-3976"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3978",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-pid1-service-restart-harness",
+      "title": "QEMU PID 1 Service Supervision and Restart Integration Harness",
+      "goal": "QEMU PID 1 Service Supervision and Restart Integration Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-pid1-service-restart-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3977"
       ],
       "status": "pending",
       "timeout_min": 120
