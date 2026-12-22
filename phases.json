@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3756,
+  "pending": 3782,
   "completed": 29,
   "phases": [
     {
@@ -60660,6 +60660,422 @@
       ],
       "depends_on": [
         "rbos-3784"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3786",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-lapic-timer-calibration",
+      "title": "Local APIC Timer Calibration Against PIT/HPET Reference",
+      "goal": "Local APIC Timer Calibration Against PIT/HPET Reference",
+      "accept": [
+        "ops-core/verify.sh x86-lapic-timer-calibration exits 0"
+      ],
+      "depends_on": [
+        "rbos-3785"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3787",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-pmm-buddy-allocator",
+      "title": "Physical Memory Buddy Allocator with Zone Free Lists",
+      "goal": "Physical Memory Buddy Allocator with Zone Free Lists",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-buddy-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-3786"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3788",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-smp-ipi-tlb-shootdown",
+      "title": "SMP IPI Delivery and TLB Shootdown Protocol",
+      "goal": "SMP IPI Delivery and TLB Shootdown Protocol",
+      "accept": [
+        "ops-core/verify.sh x86-smp-ipi-tlb-shootdown exits 0"
+      ],
+      "depends_on": [
+        "rbos-3787"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3789",
+      "tier": 2,
+      "layer": 2,
+      "component": "uart-16550-interrupt-driver",
+      "title": "16550 UART Interrupt-Driven RX/TX Ring Driver",
+      "goal": "16550 UART Interrupt-Driven RX/TX Ring Driver",
+      "accept": [
+        "ops-core/verify.sh uart-16550-interrupt-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-3788"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3790",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-pci-msi-x-vector-allocation",
+      "title": "PCI MSI-X Table Programming and Vector Allocation",
+      "goal": "PCI MSI-X Table Programming and Vector Allocation",
+      "accept": [
+        "ops-core/verify.sh x86-pci-msi-x-vector-allocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-3789"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3791",
+      "tier": 2,
+      "layer": 2,
+      "component": "ahci-port-dma",
+      "title": "AHCI SATA Port DMA Command Engine",
+      "goal": "AHCI SATA Port DMA Command Engine",
+      "accept": [
+        "ops-core/verify.sh ahci-port-dma exits 0"
+      ],
+      "depends_on": [
+        "rbos-3790"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3792",
+      "tier": 2,
+      "layer": 2,
+      "component": "virtio-net-rx-ring",
+      "title": "Virtio-Net RX/TX Virtqueue Driver with NAPI-Style Polling",
+      "goal": "Virtio-Net RX/TX Virtqueue Driver with NAPI-Style Polling",
+      "accept": [
+        "ops-core/verify.sh virtio-net-rx-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-3791"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3793",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-path-lookup-cache",
+      "title": "VFS Path Lookup with Dentry Cache and RCU-Style Reclaim",
+      "goal": "VFS Path Lookup with Dentry Cache and RCU-Style Reclaim",
+      "accept": [
+        "ops-core/verify.sh vfs-path-lookup-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-3792"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3794",
+      "tier": 1,
+      "layer": 3,
+      "component": "ext2-inode-reader",
+      "title": "ext2 Inode and Block Mapping Reader",
+      "goal": "ext2 Inode and Block Mapping Reader",
+      "accept": [
+        "ops-core/verify.sh ext2-inode-reader exits 0"
+      ],
+      "depends_on": [
+        "rbos-3793"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3795",
+      "tier": 1,
+      "layer": 5,
+      "component": "posix-fork-execve",
+      "title": "POSIX fork/execve with Copy-on-Write Address Space",
+      "goal": "POSIX fork/execve with Copy-on-Write Address Space",
+      "accept": [
+        "ops-core/verify.sh posix-fork-execve exits 0"
+      ],
+      "depends_on": [
+        "rbos-3794"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3796",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-gdt-tss-privilege-transition",
+      "title": "64-bit GDT/TSS ring-3 transition setup",
+      "goal": "64-bit GDT/TSS ring-3 transition setup",
+      "accept": [
+        "ops-core/verify.sh x86-gdt-tss-privilege-transition exits 0"
+      ],
+      "depends_on": [
+        "rbos-3795"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3797",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-apic-ioapic-routing-table",
+      "title": "IOAPIC pin routing and IRQ redirection",
+      "goal": "IOAPIC pin routing and IRQ redirection",
+      "accept": [
+        "ops-core/verify.sh x86-apic-ioapic-routing-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-3796"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3798",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-pci-ecam-config-access",
+      "title": "PCIe ECAM configuration space enumeration",
+      "goal": "PCIe ECAM configuration space enumeration",
+      "accept": [
+        "ops-core/verify.sh x86-pci-ecam-config-access exits 0"
+      ],
+      "depends_on": [
+        "rbos-3797"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3799",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-pci-bar-resource-allocation",
+      "title": "PCI BAR sizing and resource assignment",
+      "goal": "PCI BAR sizing and resource assignment",
+      "accept": [
+        "ops-core/verify.sh x86-pci-bar-resource-allocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-3798"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3800",
+      "tier": 2,
+      "layer": 4,
+      "component": "ext2-directory-lookup-iterate",
+      "title": "Ext2 directory entry lookup and iteration",
+      "goal": "Ext2 directory entry lookup and iteration",
+      "accept": [
+        "ops-core/verify.sh ext2-directory-lookup-iterate exits 0"
+      ],
+      "depends_on": [
+        "rbos-3799"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3801",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-posix-spawn-argv-envp",
+      "title": "Userland spawn with argv/environment and ELF loading",
+      "goal": "Userland spawn with argv/environment and ELF loading",
+      "accept": [
+        "ops-core/verify.sh userland-posix-spawn-argv-envp exits 0"
+      ],
+      "depends_on": [
+        "rbos-3800"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3802",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-fdt-device-description-export",
+      "title": "QEMU boot FDT/device description export path",
+      "goal": "QEMU boot FDT/device description export path",
+      "accept": [
+        "ops-core/verify.sh qemu-fdt-device-description-export exits 0"
+      ],
+      "depends_on": [
+        "rbos-3801"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3803",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-idt-exception-vector-table",
+      "title": "Install IDT and CPU exception stubs",
+      "goal": "Install IDT and CPU exception stubs",
+      "accept": [
+        "ops-core/verify.sh x86-idt-exception-vector-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-3802"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3804",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-slab-allocator",
+      "title": "Size-class slab allocator for kernel objects",
+      "goal": "Size-class slab allocator for kernel objects",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-slab-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-3803"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3805",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-pit-timer-tick",
+      "title": "Program PIT channel 0 as periodic IRQ0 tick",
+      "goal": "Program PIT channel 0 as periodic IRQ0 tick",
+      "accept": [
+        "ops-core/verify.sh x86-pit-timer-tick exits 0"
+      ],
+      "depends_on": [
+        "rbos-3804"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3806",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-ps2-keyboard-input",
+      "title": "Polled PS/2 keyboard driver with scancode decoding",
+      "goal": "Polled PS/2 keyboard driver with scancode decoding",
+      "accept": [
+        "ops-core/verify.sh x86-ps2-keyboard-input exits 0"
+      ],
+      "depends_on": [
+        "rbos-3805"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3807",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-pci-device-enumeration",
+      "title": "Legacy PCI bus enumeration and config access",
+      "goal": "Legacy PCI bus enumeration and config access",
+      "accept": [
+        "ops-core/verify.sh x86-pci-device-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-3806"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3808",
+      "tier": 1,
+      "layer": 4,
+      "component": "virtio-pci-transport-probe",
+      "title": "Probe modern virtio-pci transport and capabilities",
+      "goal": "Probe modern virtio-pci transport and capabilities",
+      "accept": [
+        "ops-core/verify.sh virtio-pci-transport-probe exits 0"
+      ],
+      "depends_on": [
+        "rbos-3807"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3809",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-superblock-mount-table",
+      "title": "Superblock, mount table, and VFS path resolution",
+      "goal": "Superblock, mount table, and VFS path resolution",
+      "accept": [
+        "ops-core/verify.sh vfs-superblock-mount-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-3808"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3810",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-block-map-io",
+      "title": "Ext2 block mapping and file data I/O",
+      "goal": "Ext2 block mapping and file data I/O",
+      "accept": [
+        "ops-core/verify.sh ext2-block-map-io exits 0"
+      ],
+      "depends_on": [
+        "rbos-3809"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3811",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-elf64-static-loader",
+      "title": "Load and enter static ELF64 user programs",
+      "goal": "Load and enter static ELF64 user programs",
+      "accept": [
+        "ops-core/verify.sh userland-elf64-static-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-3810"
       ],
       "status": "pending",
       "timeout_min": 120
