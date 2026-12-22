@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3879,
+  "pending": 3903,
   "completed": 29,
   "phases": [
     {
@@ -62628,6 +62628,390 @@
       ],
       "depends_on": [
         "rbos-3907"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3909",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-acpi-madt-ioapic-parse",
+      "title": "Parse ACPI MADT into interrupt controller topology",
+      "goal": "Parse ACPI MADT into interrupt controller topology",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-madt-ioapic-parse exits 0"
+      ],
+      "depends_on": [
+        "rbos-3908"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3910",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-slab-percpu-magazine",
+      "title": "Per-CPU slab magazines with remote free batching",
+      "goal": "Per-CPU slab magazines with remote free batching",
+      "accept": [
+        "ops-core/verify.sh x86-slab-percpu-magazine exits 0"
+      ],
+      "depends_on": [
+        "rbos-3909"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3911",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-virtio-blk-mq-multiqueue",
+      "title": "Multi-queue virtio-blk with per-queue MSI-X vectors",
+      "goal": "Multi-queue virtio-blk with per-queue MSI-X vectors",
+      "accept": [
+        "ops-core/verify.sh x86-virtio-blk-mq-multiqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-3910"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3912",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-nvme-sq-cq-pairing",
+      "title": "NVMe submission/completion queue pairing and doorbell batching",
+      "goal": "NVMe submission/completion queue pairing and doorbell batching",
+      "accept": [
+        "ops-core/verify.sh x86-nvme-sq-cq-pairing exits 0"
+      ],
+      "depends_on": [
+        "rbos-3911"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3913",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-dcache-rcu-lookup",
+      "title": "RCU-protected dentry cache lookup path",
+      "goal": "RCU-protected dentry cache lookup path",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-rcu-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-3912"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3914",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-page-cache-writeback-throttle",
+      "title": "Dirty page writeback throttling and balance_dirty_pages",
+      "goal": "Dirty page writeback throttling and balance_dirty_pages",
+      "accept": [
+        "ops-core/verify.sh vfs-page-cache-writeback-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-3913"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3915",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-page-fault-not-present",
+      "title": "Demand Zero-Fill and File-Backed Not-Present Fault Resolution",
+      "goal": "Demand Zero-Fill and File-Backed Not-Present Fault Resolution",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-fault-not-present exits 0"
+      ],
+      "depends_on": [
+        "rbos-3914"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3916",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-cow-fault-break",
+      "title": "Copy-on-Write Fault Break with Reference-Count Accounting",
+      "goal": "Copy-on-Write Fault Break with Reference-Count Accounting",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-cow-fault-break exits 0"
+      ],
+      "depends_on": [
+        "rbos-3915"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3917",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-tlb-flush-range",
+      "title": "Range-Based TLB Shootdown and PCID-Aware Local Flush",
+      "goal": "Range-Based TLB Shootdown and PCID-Aware Local Flush",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-tlb-flush-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-3916"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3918",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-slab-reclaim-shrinker",
+      "title": "Slab Cache Shrinker and Reclaimable Object Eviction",
+      "goal": "Slab Cache Shrinker and Reclaimable Object Eviction",
+      "accept": [
+        "ops-core/verify.sh x86-slab-reclaim-shrinker exits 0"
+      ],
+      "depends_on": [
+        "rbos-3917"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3919",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-block-request-scheduler",
+      "title": "Block Request Merging and Fair I/O Scheduler",
+      "goal": "Block Request Merging and Fair I/O Scheduler",
+      "accept": [
+        "ops-core/verify.sh x86-block-request-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-3918"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3920",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-dentry-invalidate-shrink",
+      "title": "Dentry Invalidation and Negative-Cache Reclaim",
+      "goal": "Dentry Invalidation and Negative-Cache Reclaim",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-invalidate-shrink exits 0"
+      ],
+      "depends_on": [
+        "rbos-3919"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3921",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-file-lock-posix",
+      "title": "POSIX Advisory File-Lock Table and Conflict Detection",
+      "goal": "POSIX Advisory File-Lock Table and Conflict Detection",
+      "accept": [
+        "ops-core/verify.sh vfs-file-lock-posix exits 0"
+      ],
+      "depends_on": [
+        "rbos-3920"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3922",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-net-rings",
+      "title": "Virtio-Net RX/TX Virtqueue Initialization and Packet Pump",
+      "goal": "Virtio-Net RX/TX Virtqueue Initialization and Packet Pump",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-net-rings exits 0"
+      ],
+      "depends_on": [
+        "rbos-3921"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3923",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-acpi-dsdt-probe",
+      "title": "QEMU ACPI DSDT Parsing and Platform Device Enumeration",
+      "goal": "QEMU ACPI DSDT Parsing and Platform Device Enumeration",
+      "accept": [
+        "ops-core/verify.sh qemu-acpi-dsdt-probe exits 0"
+      ],
+      "depends_on": [
+        "rbos-3922"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3924",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-mmu-gather-stale-tlb",
+      "title": "MMU Gather Stale TLB Validation",
+      "goal": "MMU Gather Stale TLB Validation",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mmu-gather-stale-tlb exits 0"
+      ],
+      "depends_on": [
+        "rbos-3923"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3925",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-page-table-reclaim-shootdown",
+      "title": "Page Table Reclaim with Remote Shootdown",
+      "goal": "Page Table Reclaim with Remote Shootdown",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-table-reclaim-shootdown exits 0"
+      ],
+      "depends_on": [
+        "rbos-3924"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3926",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vtd-page-request-drain",
+      "title": "VT-d Page Request Drain Loop",
+      "goal": "VT-d Page Request Drain Loop",
+      "accept": [
+        "ops-core/verify.sh x86-vtd-page-request-drain exits 0"
+      ],
+      "depends_on": [
+        "rbos-3925"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3927",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-nvme-completion-poll-batching",
+      "title": "NVMe Completion Poll Batching",
+      "goal": "NVMe Completion Poll Batching",
+      "accept": [
+        "ops-core/verify.sh x86-nvme-completion-poll-batching exits 0"
+      ],
+      "depends_on": [
+        "rbos-3926"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3928",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-virtio-blk-mq-ring-reset",
+      "title": "VirtIO-BlK MQ Ring Reset Recovery",
+      "goal": "VirtIO-BlK MQ Ring Reset Recovery",
+      "accept": [
+        "ops-core/verify.sh x86-virtio-blk-mq-ring-reset exits 0"
+      ],
+      "depends_on": [
+        "rbos-3927"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3929",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-dentry-shrink-scan-lru",
+      "title": "Dentry Shrink Scan and LRU Eviction",
+      "goal": "Dentry Shrink Scan and LRU Eviction",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-shrink-scan-lru exits 0"
+      ],
+      "depends_on": [
+        "rbos-3928"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3930",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-page-cache-direct-io",
+      "title": "Direct I/O Bypass for Page Cache",
+      "goal": "Direct I/O Bypass for Page Cache",
+      "accept": [
+        "ops-core/verify.sh vfs-page-cache-direct-io exits 0"
+      ],
+      "depends_on": [
+        "rbos-3929"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3931",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-posix-spawn-fd-actions",
+      "title": "POSIX Spawn File Descriptor Actions",
+      "goal": "POSIX Spawn File Descriptor Actions",
+      "accept": [
+        "ops-core/verify.sh userland-posix-spawn-fd-actions exits 0"
+      ],
+      "depends_on": [
+        "rbos-3930"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3932",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-apic-msix-vector-alloc",
+      "title": "MSI-X Vector Allocation and Routing",
+      "goal": "MSI-X Vector Allocation and Routing",
+      "accept": [
+        "ops-core/verify.sh x86-apic-msix-vector-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-3931"
       ],
       "status": "pending",
       "timeout_min": 120
