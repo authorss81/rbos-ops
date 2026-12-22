@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3808,
+  "pending": 3831,
   "completed": 29,
   "phases": [
     {
@@ -61492,6 +61492,374 @@
       ],
       "depends_on": [
         "rbos-3836"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3838",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-pmm-pcp-watermark-drain",
+      "title": "Per-CPU Page Lists with Watermark Drain to Buddy Allocator",
+      "goal": "Per-CPU Page Lists with Watermark Drain to Buddy Allocator",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-pcp-watermark-drain exits 0"
+      ],
+      "depends_on": [
+        "rbos-3837"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3839",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-smp-cpu-hotplug-stop-ipi",
+      "title": "SMP CPU Hotplug Stop-Machine IPI Handshake",
+      "goal": "SMP CPU Hotplug Stop-Machine IPI Handshake",
+      "accept": [
+        "ops-core/verify.sh x86-smp-cpu-hotplug-stop-ipi exits 0"
+      ],
+      "depends_on": [
+        "rbos-3838"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3840",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-irq-threaded-oneshot-defer",
+      "title": "Threaded IRQ Handlers with One-Shot Deferred EOI",
+      "goal": "Threaded IRQ Handlers with One-Shot Deferred EOI",
+      "accept": [
+        "ops-core/verify.sh x86-irq-threaded-oneshot-defer exits 0"
+      ],
+      "depends_on": [
+        "rbos-3839"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3841",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-virtio-scsi-reset-recovery",
+      "title": "VirtIO-SCSI Controller Reset and Request Recovery",
+      "goal": "VirtIO-SCSI Controller Reset and Request Recovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-scsi-reset-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-3840"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3842",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-net-rx-hash-rss",
+      "title": "VirtIO-Net Receive-Side Scaling Hash Steering",
+      "goal": "VirtIO-Net Receive-Side Scaling Hash Steering",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-net-rx-hash-rss exits 0"
+      ],
+      "depends_on": [
+        "rbos-3841"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3843",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-ext4-fsync-error-remount-ro",
+      "title": "Ext4 Fsync Error Propagation and Remount-Read-Only Recovery",
+      "goal": "Ext4 Fsync Error Propagation and Remount-Read-Only Recovery",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext4-fsync-error-remount-ro exits 0"
+      ],
+      "depends_on": [
+        "rbos-3842"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3844",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-overlayfs-rename-copyup-whiteout",
+      "title": "OverlayFS Rename with Copy-Up, Whiteout, and Opaque Directories",
+      "goal": "OverlayFS Rename with Copy-Up, Whiteout, and Opaque Directories",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-overlayfs-rename-copyup-whiteout exits 0"
+      ],
+      "depends_on": [
+        "rbos-3843"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3845",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-ldso-gnu-unique-binding",
+      "title": "Dynamic Linker GNU_UNIQUE Symbol Binding and Finalization",
+      "goal": "Dynamic Linker GNU_UNIQUE Symbol Binding and Finalization",
+      "accept": [
+        "ops-core/verify.sh x86-userland-ldso-gnu-unique-binding exits 0"
+      ],
+      "depends_on": [
+        "rbos-3844"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3846",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-libc-resolver-search-rotate",
+      "title": "libc Resolver Search-Domain Rotation and Retry Policy",
+      "goal": "libc Resolver Search-Domain Rotation and Retry Policy",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-resolver-search-rotate exits 0"
+      ],
+      "depends_on": [
+        "rbos-3845"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3847",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-anon-vma-rmap-reclaim",
+      "title": "Anonymous VMA Reverse Mapping and Reclaim",
+      "goal": "Anonymous VMA Reverse Mapping and Reclaim",
+      "accept": [
+        "ops-core/verify.sh x86-mm-anon-vma-rmap-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-3846"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3848",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-nvme-admin-identify-cns",
+      "title": "NVMe Admin Identify Controller and Namespace Discovery",
+      "goal": "NVMe Admin Identify Controller and Namespace Discovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-admin-identify-cns exits 0"
+      ],
+      "depends_on": [
+        "rbos-3847"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3849",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-fs-ext2-directory-htree-lookup",
+      "title": "ext2 Hash-Tree Directory Lookup",
+      "goal": "ext2 Hash-Tree Directory Lookup",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext2-directory-htree-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-3848"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3850",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-ext2-truncate-reclaim-blocks",
+      "title": "ext2 Truncate Block and Indirect-Tree Reclamation",
+      "goal": "ext2 Truncate Block and Indirect-Tree Reclamation",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext2-truncate-reclaim-blocks exits 0"
+      ],
+      "depends_on": [
+        "rbos-3849"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3851",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-path-mount-crossing-lookup",
+      "title": "VFS Mount-Crossing Path Lookup and Root Escape Prevention",
+      "goal": "VFS Mount-Crossing Path Lookup and Root Escape Prevention",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-path-mount-crossing-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-3850"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3852",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-ipc-eventfd-epoll-wakeup",
+      "title": "eventfd and epoll Wakeup Integration",
+      "goal": "eventfd and epoll Wakeup Integration",
+      "accept": [
+        "ops-core/verify.sh x86-ipc-eventfd-epoll-wakeup exits 0"
+      ],
+      "depends_on": [
+        "rbos-3851"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3853",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-libc-malloc-arena-coalesce",
+      "title": "Userland libc Arena Allocator with Coalescing and mmap Threshold",
+      "goal": "Userland libc Arena Allocator with Coalescing and mmap Threshold",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-malloc-arena-coalesce exits 0"
+      ],
+      "depends_on": [
+        "rbos-3852"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3854",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-ldso-symbol-version-need",
+      "title": "Dynamic Linker Symbol Versioning and DT_NEEDED Loading",
+      "goal": "Dynamic Linker Symbol Versioning and DT_NEEDED Loading",
+      "accept": [
+        "ops-core/verify.sh x86-userland-ldso-symbol-version-need exits 0"
+      ],
+      "depends_on": [
+        "rbos-3853"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3855",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-rmap-file-mapped-unmap",
+      "title": "Reverse-unmap file-backed PTEs on truncate and unmap",
+      "goal": "Reverse-unmap file-backed PTEs on truncate and unmap",
+      "accept": [
+        "ops-core/verify.sh x86-mm-rmap-file-mapped-unmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-3854"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3856",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-irq-ioapic-vector-migration",
+      "title": "Migrate IOAPIC IRQ vectors and destinations at runtime",
+      "goal": "Migrate IOAPIC IRQ vectors and destinations at runtime",
+      "accept": [
+        "ops-core/verify.sh x86-irq-ioapic-vector-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-3855"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3857",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-ext2-dirent-delete-compaction",
+      "title": "Compact Ext2 directory entries on unlink and rmdir",
+      "goal": "Compact Ext2 directory entries on unlink and rmdir",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext2-dirent-delete-compaction exits 0"
+      ],
+      "depends_on": [
+        "rbos-3856"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3858",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-ext2-block-group-desc-writeback",
+      "title": "Write back Ext2 block group descriptors and superblock",
+      "goal": "Write back Ext2 block group descriptors and superblock",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext2-block-group-desc-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-3857"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3859",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-libc-malloc-arena-trim",
+      "title": "Trim free allocator arena tails back to the kernel",
+      "goal": "Trim free allocator arena tails back to the kernel",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-malloc-arena-trim exits 0"
+      ],
+      "depends_on": [
+        "rbos-3858"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3860",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-ext2-unlink-fsync-crash-harness",
+      "title": "QEMU Ext2 unlink, fsync, and crash-consistency harness",
+      "goal": "QEMU Ext2 unlink, fsync, and crash-consistency harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-ext2-unlink-fsync-crash-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3859"
       ],
       "status": "pending",
       "timeout_min": 120
