@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3782,
+  "pending": 3808,
   "completed": 29,
   "phases": [
     {
@@ -61076,6 +61076,422 @@
       ],
       "depends_on": [
         "rbos-3810"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3812",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-rmap-anon-write-protect",
+      "title": "Anonymous VMA reverse-mapping and write-protect walker",
+      "goal": "Anonymous VMA reverse-mapping and write-protect walker",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-rmap-anon-write-protect exits 0"
+      ],
+      "depends_on": [
+        "rbos-3811"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3813",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-mlock-resident-range",
+      "title": "mlock/munlock resident page pinning with RLIMIT_MEMLOCK",
+      "goal": "mlock/munlock resident page pinning with RLIMIT_MEMLOCK",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mlock-resident-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-3812"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3814",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-page-table-reclaim-walker",
+      "title": "Empty page-table reclamation walker with TLB batching",
+      "goal": "Empty page-table reclamation walker with TLB batching",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-table-reclaim-walker exits 0"
+      ],
+      "depends_on": [
+        "rbos-3813"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3815",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-fd-close-range-race",
+      "title": "Race-safe close_range and descriptor-table teardown",
+      "goal": "Race-safe close_range and descriptor-table teardown",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-fd-close-range-race exits 0"
+      ],
+      "depends_on": [
+        "rbos-3814"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3816",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-process-session-controlling-tty",
+      "title": "Process groups, sessions, and controlling terminal job control",
+      "goal": "Process groups, sessions, and controlling terminal job control",
+      "accept": [
+        "ops-core/verify.sh x86-process-session-controlling-tty exits 0"
+      ],
+      "depends_on": [
+        "rbos-3815"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3817",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-console-hvc0-tty",
+      "title": "VirtIO-console multi-port driver bridged to TTY core",
+      "goal": "VirtIO-console multi-port driver bridged to TTY core",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-console-hvc0-tty exits 0"
+      ],
+      "depends_on": [
+        "rbos-3816"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3818",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-openat2-dirfd-pathwalk",
+      "title": "openat2 RESOLVE_* constraints and dirfd-relative pathwalk",
+      "goal": "openat2 RESOLVE_* constraints and dirfd-relative pathwalk",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-openat2-dirfd-pathwalk exits 0"
+      ],
+      "depends_on": [
+        "rbos-3817"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3819",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-fallocate-hole-punch-ext2",
+      "title": "Ext2 fallocate allocation modes and sparse hole punching",
+      "goal": "Ext2 fallocate allocation modes and sparse hole punching",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fallocate-hole-punch-ext2 exits 0"
+      ],
+      "depends_on": [
+        "rbos-3818"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3820",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-init-orphan-reaper",
+      "title": "PID 1 orphan reaper and zombie-safe service supervision",
+      "goal": "PID 1 orphan reaper and zombie-safe service supervision",
+      "accept": [
+        "ops-core/verify.sh x86-userland-init-orphan-reaper exits 0"
+      ],
+      "depends_on": [
+        "rbos-3819"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3821",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-nvme-ext2-root-boot-harness",
+      "title": "QEMU NVMe Ext2 rootfs boot and persistence harness",
+      "goal": "QEMU NVMe Ext2 rootfs boot and persistence harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-nvme-ext2-root-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3820"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3822",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-cgroup-v2-memory-high",
+      "title": "cgroup v2 memory.high throttling and reclaim",
+      "goal": "cgroup v2 memory.high throttling and reclaim",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-cgroup-v2-memory-high exits 0"
+      ],
+      "depends_on": [
+        "rbos-3821"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3823",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-gpu-virgl-cmd-submit",
+      "title": "virtio-gpu virgl command submission ring",
+      "goal": "virtio-gpu virgl command submission ring",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-gpu-virgl-cmd-submit exits 0"
+      ],
+      "depends_on": [
+        "rbos-3822"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3824",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-nvme-io-sq-poll",
+      "title": "NVMe I/O submission queue polling mode",
+      "goal": "NVMe I/O submission queue polling mode",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-io-sq-poll exits 0"
+      ],
+      "depends_on": [
+        "rbos-3823"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3825",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-inotify-recursive-watch",
+      "title": "inotify recursive directory watch",
+      "goal": "inotify recursive directory watch",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-inotify-recursive-watch exits 0"
+      ],
+      "depends_on": [
+        "rbos-3824"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3826",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-dynamic-linker-relro-bind",
+      "title": "userland ELF dynamic linker with RELRO and lazy binding",
+      "goal": "userland ELF dynamic linker with RELRO and lazy binding",
+      "accept": [
+        "ops-core/verify.sh x86-userland-dynamic-linker-relro-bind exits 0"
+      ],
+      "depends_on": [
+        "rbos-3825"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3827",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-qemu-blockdev-virtio-blk-mq-harness",
+      "title": "QEMU virtio-blk multiqueue boot harness",
+      "goal": "QEMU virtio-blk multiqueue boot harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-blockdev-virtio-blk-mq-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3826"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3828",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-page-dirty-writeback-track",
+      "title": "Track Dirty Pages Through Writeback Lifecycle",
+      "goal": "Track Dirty Pages Through Writeback Lifecycle",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-dirty-writeback-track exits 0"
+      ],
+      "depends_on": [
+        "rbos-3827"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3829",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-fs-ext2-block-bitmap-alloc",
+      "title": "Ext2 Block Bitmap Allocation and Freeing",
+      "goal": "Ext2 Block Bitmap Allocation and Freeing",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext2-block-bitmap-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-3828"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3830",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-fs-ext2-inode-bitmap-alloc",
+      "title": "Ext2 Inode Bitmap Allocation and Deallocation",
+      "goal": "Ext2 Inode Bitmap Allocation and Deallocation",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext2-inode-bitmap-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-3829"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3831",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-ext2-writeback-inode",
+      "title": "Ext2 Inode Writeback and Dirty Metadata Sync",
+      "goal": "Ext2 Inode Writeback and Dirty Metadata Sync",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext2-writeback-inode exits 0"
+      ],
+      "depends_on": [
+        "rbos-3830"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3832",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-blk-flush-writeback",
+      "title": "VirtIO Block Flush Request and Writeback Barrier",
+      "goal": "VirtIO Block Flush Request and Writeback Barrier",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-flush-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-3831"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3833",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-dentry-invalidate-rename",
+      "title": "Dentry Cache Invalidation Across Rename and Unlink",
+      "goal": "Dentry Cache Invalidation Across Rename and Unlink",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-dentry-invalidate-rename exits 0"
+      ],
+      "depends_on": [
+        "rbos-3832"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3834",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-ipc-pipe-splice-to-file",
+      "title": "Splice Pipe Data Directly to File Descriptor",
+      "goal": "Splice Pipe Data Directly to File Descriptor",
+      "accept": [
+        "ops-core/verify.sh x86-ipc-pipe-splice-to-file exits 0"
+      ],
+      "depends_on": [
+        "rbos-3833"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3835",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-futex-requeue-pi-chain",
+      "title": "Futex Requeue and Priority-Inheritance Chain Maintenance",
+      "goal": "Futex Requeue and Priority-Inheritance Chain Maintenance",
+      "accept": [
+        "ops-core/verify.sh x86-sched-futex-requeue-pi-chain exits 0"
+      ],
+      "depends_on": [
+        "rbos-3834"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3836",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-mount-ext2-image-tool",
+      "title": "Userland Ext2 Image Mount and Write Test Utility",
+      "goal": "Userland Ext2 Image Mount and Write Test Utility",
+      "accept": [
+        "ops-core/verify.sh x86-userland-mount-ext2-image-tool exits 0"
+      ],
+      "depends_on": [
+        "rbos-3835"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3837",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-ext2-write-fsync-harness",
+      "title": "QEMU Writable Ext2 Boot and Fsync Harness",
+      "goal": "QEMU Writable Ext2 Boot and Fsync Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-ext2-write-fsync-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3836"
       ],
       "status": "pending",
       "timeout_min": 120
