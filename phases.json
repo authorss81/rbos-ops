@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3903,
+  "pending": 3922,
   "completed": 29,
   "phases": [
     {
@@ -63012,6 +63012,310 @@
       ],
       "depends_on": [
         "rbos-3931"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3933",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-gdt-tss-bootstrap",
+      "title": "GDT and TSS bootstrap",
+      "goal": "GDT and TSS bootstrap",
+      "accept": [
+        "ops-core/verify.sh x86-gdt-tss-bootstrap exits 0"
+      ],
+      "depends_on": [
+        "rbos-3932"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3934",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-pit-irq-tick",
+      "title": "PIT timer IRQ tick driver",
+      "goal": "PIT timer IRQ tick driver",
+      "accept": [
+        "ops-core/verify.sh x86-pit-irq-tick exits 0"
+      ],
+      "depends_on": [
+        "rbos-3933"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3935",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-pmm-bitmap-allocator",
+      "title": "Physical memory bitmap allocator",
+      "goal": "Physical memory bitmap allocator",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-bitmap-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-3934"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3936",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-heap-slab",
+      "title": "Kernel heap slab allocator",
+      "goal": "Kernel heap slab allocator",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-heap-slab exits 0"
+      ],
+      "depends_on": [
+        "rbos-3935"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3937",
+      "tier": 1,
+      "layer": 3,
+      "component": "ksyscall-dispatch-table",
+      "title": "Syscall dispatch table and ABI",
+      "goal": "Syscall dispatch table and ABI",
+      "accept": [
+        "ops-core/verify.sh ksyscall-dispatch-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-3936"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3938",
+      "tier": 1,
+      "layer": 3,
+      "component": "proc-scheduler-round-robin",
+      "title": "Round-robin preemptive scheduler",
+      "goal": "Round-robin preemptive scheduler",
+      "accept": [
+        "ops-core/verify.sh proc-scheduler-round-robin exits 0"
+      ],
+      "depends_on": [
+        "rbos-3937"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3939",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-ramfs-core",
+      "title": "VFS core and ramfs mount",
+      "goal": "VFS core and ramfs mount",
+      "accept": [
+        "ops-core/verify.sh vfs-ramfs-core exits 0"
+      ],
+      "depends_on": [
+        "rbos-3938"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3940",
+      "tier": 2,
+      "layer": 5,
+      "component": "virtio-console-tty-driver",
+      "title": "Virtio-console TTY driver",
+      "goal": "Virtio-console TTY driver",
+      "accept": [
+        "ops-core/verify.sh virtio-console-tty-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-3939"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3941",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-userland-init-smoke",
+      "title": "QEMU userland init smoke test",
+      "goal": "QEMU userland init smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-userland-init-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-3940"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3942",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-module-vermagic-taint",
+      "title": "Kernel Module Vermagic Validation and Taint Tracking",
+      "goal": "Kernel Module Vermagic Validation and Taint Tracking",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-module-vermagic-taint exits 0"
+      ],
+      "depends_on": [
+        "rbos-3941"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3943",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-process-vm-rw-remote",
+      "title": "Cross-Process process_vm_readv and process_vm_writev Memory Access",
+      "goal": "Cross-Process process_vm_readv and process_vm_writev Memory Access",
+      "accept": [
+        "ops-core/verify.sh x86-mm-process-vm-rw-remote exits 0"
+      ],
+      "depends_on": [
+        "rbos-3942"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3944",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-swapoff-discard-free",
+      "title": "Swapoff Page Migration and Swap Slot Discard",
+      "goal": "Swapoff Page Migration and Swap Slot Discard",
+      "accept": [
+        "ops-core/verify.sh x86-mm-swapoff-discard-free exits 0"
+      ],
+      "depends_on": [
+        "rbos-3943"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3945",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-acpi-apei-einj-error-inject",
+      "title": "ACPI APEI EINJ Firmware Error Injection Interface",
+      "goal": "ACPI APEI EINJ Firmware Error Injection Interface",
+      "accept": [
+        "ops-core/verify.sh x86-driver-acpi-apei-einj-error-inject exits 0"
+      ],
+      "depends_on": [
+        "rbos-3944"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3946",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-net-icmpv6-echo-reply",
+      "title": "ICMPv6 Echo Request and Reply Handling with Checksum Validation",
+      "goal": "ICMPv6 Echo Request and Reply Handling with Checksum Validation",
+      "accept": [
+        "ops-core/verify.sh x86-net-icmpv6-echo-reply exits 0"
+      ],
+      "depends_on": [
+        "rbos-3945"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3947",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-fs-fat32-lfn-directory-write",
+      "title": "FAT32 VFAT Long File Name Directory Entry Write Support",
+      "goal": "FAT32 VFAT Long File Name Directory Entry Write Support",
+      "accept": [
+        "ops-core/verify.sh x86-fs-fat32-lfn-directory-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-3946"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3948",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-pty-winsize-ioctl",
+      "title": "PTY Window Size TIOCGWINSZ and TIOCSWINSZ with SIGWINCH",
+      "goal": "PTY Window Size TIOCGWINSZ and TIOCSWINSZ with SIGWINCH",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-pty-winsize-ioctl exits 0"
+      ],
+      "depends_on": [
+        "rbos-3947"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3949",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-pipe-fasync-sigio",
+      "title": "Pipe Asynchronous I/O Ownership and SIGIO/SIGPOLL Notification",
+      "goal": "Pipe Asynchronous I/O Ownership and SIGIO/SIGPOLL Notification",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-pipe-fasync-sigio exits 0"
+      ],
+      "depends_on": [
+        "rbos-3948"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3950",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-coreutils-md5sum-sha1sum",
+      "title": "Userland md5sum and sha1sum Streaming Checksum Utilities",
+      "goal": "Userland md5sum and sha1sum Streaming Checksum Utilities",
+      "accept": [
+        "ops-core/verify.sh x86-userland-coreutils-md5sum-sha1sum exits 0"
+      ],
+      "depends_on": [
+        "rbos-3949"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3951",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-pty-winsize-sigwinch-harness",
+      "title": "QEMU Integration Harness for PTY Window Size and SIGWINCH Flow",
+      "goal": "QEMU Integration Harness for PTY Window Size and SIGWINCH Flow",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-pty-winsize-sigwinch-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3950"
       ],
       "status": "pending",
       "timeout_min": 120
