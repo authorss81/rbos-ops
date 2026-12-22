@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4002,
+  "pending": 4027,
   "completed": 29,
   "phases": [
     {
@@ -64596,6 +64596,406 @@
       ],
       "depends_on": [
         "rbos-4030"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4032",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-arch-fsgsbase-swapgs-usercopy",
+      "title": "FSGSBASE Enablement, GS Base Switching and User Access",
+      "goal": "FSGSBASE Enablement, GS Base Switching and User Access",
+      "accept": [
+        "ops-core/verify.sh x86-arch-fsgsbase-swapgs-usercopy exits 0"
+      ],
+      "depends_on": [
+        "rbos-4031"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4033",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-mglru-folio-aging",
+      "title": "Multi-Gen LRU Folio Aging and Eviction",
+      "goal": "Multi-Gen LRU Folio Aging and Eviction",
+      "accept": [
+        "ops-core/verify.sh x86-mm-mglru-folio-aging exits 0"
+      ],
+      "depends_on": [
+        "rbos-4032"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4034",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-kreclaim-memcg-watermark",
+      "title": "Memory Cgroup Reclaim Watermarks and Charge Throttling",
+      "goal": "Memory Cgroup Reclaim Watermarks and Charge Throttling",
+      "accept": [
+        "ops-core/verify.sh x86-mm-kreclaim-memcg-watermark exits 0"
+      ],
+      "depends_on": [
+        "rbos-4033"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4035",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-irq-ipi-call-function-single",
+      "title": "Reschedule and Call-Function Single IPI Dispatch",
+      "goal": "Reschedule and Call-Function Single IPI Dispatch",
+      "accept": [
+        "ops-core/verify.sh x86-irq-ipi-call-function-single exits 0"
+      ],
+      "depends_on": [
+        "rbos-4034"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4036",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-pci-aer-firmware-first",
+      "title": "PCIe AER Firmware-First and Nonfatal Error Recovery",
+      "goal": "PCIe AER Firmware-First and Nonfatal Error Recovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-aer-firmware-first exits 0"
+      ],
+      "depends_on": [
+        "rbos-4035"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4037",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-driver-virtio-pmem-dax-window",
+      "title": "VirtIO-PMEM DAX Window and Direct Access",
+      "goal": "VirtIO-PMEM DAX Window and Direct Access",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-pmem-dax-window exits 0"
+      ],
+      "depends_on": [
+        "rbos-4036"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4038",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-statmount-listmount-proc",
+      "title": "statmount/listmount Procfs Interface and Mount IDs",
+      "goal": "statmount/listmount Procfs Interface and Mount IDs",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-statmount-listmount-proc exits 0"
+      ],
+      "depends_on": [
+        "rbos-4037"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4039",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-pipe-splice-ring-accounting",
+      "title": "Pipe Ring Accounting and Zero-Copy Splice Limits",
+      "goal": "Pipe Ring Accounting and Zero-Copy Splice Limits",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-pipe-splice-ring-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-4038"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4040",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-lsof-proc-fd-inspect",
+      "title": "lsof-Compatible Procfs File Descriptor Inspector",
+      "goal": "lsof-Compatible Procfs File Descriptor Inspector",
+      "accept": [
+        "ops-core/verify.sh x86-userland-lsof-proc-fd-inspect exits 0"
+      ],
+      "depends_on": [
+        "rbos-4039"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4041",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-mglru-reclaim-harness",
+      "title": "QEMU Multi-Gen LRU Reclaim Integration Harness",
+      "goal": "QEMU Multi-Gen LRU Reclaim Integration Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-mglru-reclaim-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4040"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4042",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-pks-supervisor-pkey",
+      "title": "Supervisor Protection Keys (PKS) and PKRS Domain Enforcement",
+      "goal": "Supervisor Protection Keys (PKS) and PKRS Domain Enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-arch-pks-supervisor-pkey exits 0"
+      ],
+      "depends_on": [
+        "rbos-4041"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4043",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-pagevec-batch-free-drain",
+      "title": "Per-CPU Pagevec Batching and Buddy Drain for Order-0 Frees",
+      "goal": "Per-CPU Pagevec Batching and Buddy Drain for Order-0 Frees",
+      "accept": [
+        "ops-core/verify.sh x86-mm-pagevec-batch-free-drain exits 0"
+      ],
+      "depends_on": [
+        "rbos-4042"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4044",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-pin-user-pages-foll-pin",
+      "title": "Long-Term Page Pinning with FOLL_PIN Accounting",
+      "goal": "Long-Term Page Pinning with FOLL_PIN Accounting",
+      "accept": [
+        "ops-core/verify.sh x86-mm-pin-user-pages-foll-pin exits 0"
+      ],
+      "depends_on": [
+        "rbos-4043"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4045",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-isolcpus-housekeeping",
+      "title": "CPU Isolation, Housekeeping Masks and Unbound Workqueue Affinity",
+      "goal": "CPU Isolation, Housekeeping Masks and Unbound Workqueue Affinity",
+      "accept": [
+        "ops-core/verify.sh x86-sched-isolcpus-housekeeping exits 0"
+      ],
+      "depends_on": [
+        "rbos-4044"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4046",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-net-rps-rfs-flow-steering",
+      "title": "Receive Packet Steering (RPS) and Receive Flow Steering (RFS)",
+      "goal": "Receive Packet Steering (RPS) and Receive Flow Steering (RFS)",
+      "accept": [
+        "ops-core/verify.sh x86-net-rps-rfs-flow-steering exits 0"
+      ],
+      "depends_on": [
+        "rbos-4045"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4047",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-udmabuf-memfd-dmabuf",
+      "title": "UDMABUF memfd-to-dma-buf Export and Scatterlist Mapping",
+      "goal": "UDMABUF memfd-to-dma-buf Export and Scatterlist Mapping",
+      "accept": [
+        "ops-core/verify.sh x86-driver-udmabuf-memfd-dmabuf exits 0"
+      ],
+      "depends_on": [
+        "rbos-4046"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4048",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-watch-queue-keyring-notify",
+      "title": "Watch Queue Notification Pipes and Keyring Watch Delivery",
+      "goal": "Watch Queue Notification Pipes and Keyring Watch Delivery",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-watch-queue-keyring-notify exits 0"
+      ],
+      "depends_on": [
+        "rbos-4047"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4049",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-nfsd-exportfs-filehandle",
+      "title": "Kernel NFSv3 Server with exportfs Filehandle Resolution",
+      "goal": "Kernel NFSv3 Server with exportfs Filehandle Resolution",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-nfsd-exportfs-filehandle exits 0"
+      ],
+      "depends_on": [
+        "rbos-4048"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4050",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-fexecve-execveat-loader",
+      "title": "fexecve and execveat File-Descriptor Execution in libc",
+      "goal": "fexecve and execveat File-Descriptor Execution in libc",
+      "accept": [
+        "ops-core/verify.sh x86-userland-fexecve-execveat-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-4049"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4051",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-rps-rfs-smp-net-harness",
+      "title": "QEMU SMP RPS/RFS Network Steering Integration Harness",
+      "goal": "QEMU SMP RPS/RFS Network Steering Integration Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-rps-rfs-smp-net-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4050"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4052",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-mm-hugepage-split-deferred",
+      "title": "Deferred hugepage split queue",
+      "goal": "Deferred hugepage split queue",
+      "accept": [
+        "ops-core/verify.sh x86-mm-hugepage-split-deferred exits 0"
+      ],
+      "depends_on": [
+        "rbos-4051"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4053",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-driver-nvme-admin-queue-reset",
+      "title": "NVMe controller reset and admin queue recovery",
+      "goal": "NVMe controller reset and admin queue recovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-admin-queue-reset exits 0"
+      ],
+      "depends_on": [
+        "rbos-4052"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4054",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-proc-cgroup-stats",
+      "title": "Procfs per-cgroup resource stats",
+      "goal": "Procfs per-cgroup resource stats",
+      "accept": [
+        "ops-core/verify.sh x86-userland-proc-cgroup-stats exits 0"
+      ],
+      "depends_on": [
+        "rbos-4053"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4055",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-nvme-reset-recovery-harness",
+      "title": "QEMU NVMe reset recovery harness",
+      "goal": "QEMU NVMe reset recovery harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-nvme-reset-recovery-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4054"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4056",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-gpu-fence-harness",
+      "title": "QEMU virtio-gpu fence harness",
+      "goal": "QEMU virtio-gpu fence harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-gpu-fence-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4055"
       ],
       "status": "pending",
       "timeout_min": 120
