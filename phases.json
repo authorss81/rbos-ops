@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3855,
+  "pending": 3879,
   "completed": 29,
   "phases": [
     {
@@ -62244,6 +62244,390 @@
       ],
       "depends_on": [
         "rbos-3883"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3885",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-vmm-vma-accounting-overcommit",
+      "title": "Per-Address-Space VMA Accounting and Overcommit Policy",
+      "goal": "Per-Address-Space VMA Accounting and Overcommit Policy",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-accounting-overcommit exits 0"
+      ],
+      "depends_on": [
+        "rbos-3884"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3886",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-mm-ksm-page-merge",
+      "title": "Kernel Samepage Merging Scanner and Write-Protect COW",
+      "goal": "Kernel Samepage Merging Scanner and Write-Protect COW",
+      "accept": [
+        "ops-core/verify.sh x86-mm-ksm-page-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-3885"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3887",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-mem-plug-unplug",
+      "title": "Virtio Memory Device Plug and Unplug Support",
+      "goal": "Virtio Memory Device Plug and Unplug Support",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-mem-plug-unplug exits 0"
+      ],
+      "depends_on": [
+        "rbos-3886"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3888",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-ext2-xattr-support",
+      "title": "Ext2 Extended Attribute Storage and VFS xattr Handlers",
+      "goal": "Ext2 Extended Attribute Storage and VFS xattr Handlers",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext2-xattr-support exits 0"
+      ],
+      "depends_on": [
+        "rbos-3887"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3889",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-coreutils-stat-xattr",
+      "title": "Userland getfattr/setfattr Compatible xattr Utility",
+      "goal": "Userland getfattr/setfattr Compatible xattr Utility",
+      "accept": [
+        "ops-core/verify.sh x86-userland-coreutils-stat-xattr exits 0"
+      ],
+      "depends_on": [
+        "rbos-3888"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3890",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-fanotify-mark-mount",
+      "title": "Fanotify Mount Marks and Permission Events",
+      "goal": "Fanotify Mount Marks and Permission Events",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fanotify-mark-mount exits 0"
+      ],
+      "depends_on": [
+        "rbos-3889"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3891",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-ipc-memfd-seal-fcntl",
+      "title": "memfd_create Seals and F_ADD_SEALS Enforcement",
+      "goal": "memfd_create Seals and F_ADD_SEALS Enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-ipc-memfd-seal-fcntl exits 0"
+      ],
+      "depends_on": [
+        "rbos-3890"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3892",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-libc-pthread-rwlock-pi",
+      "title": "libc Reader-Writer Lock with Priority Inheritance",
+      "goal": "libc Reader-Writer Lock with Priority Inheritance",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-pthread-rwlock-pi exits 0"
+      ],
+      "depends_on": [
+        "rbos-3891"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3893",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-qemu-virtio-fs-shared-root-harness",
+      "title": "QEMU virtio-fs Shared Root Filesystem Harness",
+      "goal": "QEMU virtio-fs Shared Root Filesystem Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-virtio-fs-shared-root-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3892"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3894",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-pmm-buddy-order-fragmentation-guard",
+      "title": "PMM Buddy Allocator: Per-Order Fragmentation Guard & Low-Watermark Fallback",
+      "goal": "PMM Buddy Allocator: Per-Order Fragmentation Guard & Low-Watermark Fallback",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-buddy-order-fragmentation-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-3893"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3895",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-pgtable-quicklist-refill",
+      "title": "Page-Table Quicklist: Batched PTE Page Refill & Per-CPU Drain",
+      "goal": "Page-Table Quicklist: Batched PTE Page Refill & Per-CPU Drain",
+      "accept": [
+        "ops-core/verify.sh x86-mm-pgtable-quicklist-refill exits 0"
+      ],
+      "depends_on": [
+        "rbos-3894"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3896",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-vma-anon-faultahead-window",
+      "title": "Anonymous VMA Fault-Around: Bounded Sliding-Window Faultahead",
+      "goal": "Anonymous VMA Fault-Around: Bounded Sliding-Window Faultahead",
+      "accept": [
+        "ops-core/verify.sh x86-mm-vma-anon-faultahead-window exits 0"
+      ],
+      "depends_on": [
+        "rbos-3895"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3897",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-net-rx-coalesce-intr",
+      "title": "VirtIO Net: RX Interrupt Coalescing & Adaptive Moderation",
+      "goal": "VirtIO Net: RX Interrupt Coalescing & Adaptive Moderation",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-net-rx-coalesce-intr exits 0"
+      ],
+      "depends_on": [
+        "rbos-3896"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3898",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-ext2-prealloc-contiguous-blocks",
+      "title": "Ext2: Contiguous Block Preallocation for Streaming Writes",
+      "goal": "Ext2: Contiguous Block Preallocation for Streaming Writes",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext2-prealloc-contiguous-blocks exits 0"
+      ],
+      "depends_on": [
+        "rbos-3897"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3899",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-dcache-negative-dentry-revalidate",
+      "title": "VFS Dcache: Negative Dentry Revalidation & Invalidation Hooks",
+      "goal": "VFS Dcache: Negative Dentry Revalidation & Invalidation Hooks",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-dcache-negative-dentry-revalidate exits 0"
+      ],
+      "depends_on": [
+        "rbos-3898"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3900",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-ipc-eventfd-nested-epoll-wakeup",
+      "title": "Eventfd/Epoll: Nested Epoll Wakeup & Re-Arm Ordering",
+      "goal": "Eventfd/Epoll: Nested Epoll Wakeup & Re-Arm Ordering",
+      "accept": [
+        "ops-core/verify.sh x86-ipc-eventfd-nested-epoll-wakeup exits 0"
+      ],
+      "depends_on": [
+        "rbos-3899"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3901",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-mm-kfence-use-after-free-guard",
+      "title": "Kernel KFENCE Sampling Allocator and Use-After-Free Guard Pages",
+      "goal": "Kernel KFENCE Sampling Allocator and Use-After-Free Guard Pages",
+      "accept": [
+        "ops-core/verify.sh x86-mm-kfence-use-after-free-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-3900"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3902",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-irq-msi-x-pending-bit-mask",
+      "title": "MSI-X Pending Bit Vector Masking and Vector Replay",
+      "goal": "MSI-X Pending Bit Vector Masking and Vector Replay",
+      "accept": [
+        "ops-core/verify.sh x86-irq-msi-x-pending-bit-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-3901"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3903",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-net-gso-offload-segment",
+      "title": "VirtIO-Net GSO and Checksum Offload Receive Segmentation",
+      "goal": "VirtIO-Net GSO and Checksum Offload Receive Segmentation",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-net-gso-offload-segment exits 0"
+      ],
+      "depends_on": [
+        "rbos-3902"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3904",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-ext2-file-handle-export",
+      "title": "Ext2 File Handle Export and Decode Support",
+      "goal": "Ext2 File Handle Export and Decode Support",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext2-file-handle-export exits 0"
+      ],
+      "depends_on": [
+        "rbos-3903"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3905",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-inotify-watch-rmdir-prune",
+      "title": "Inotify Watch Pruning on Directory Removal and Rename",
+      "goal": "Inotify Watch Pruning on Directory Removal and Rename",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-inotify-watch-rmdir-prune exits 0"
+      ],
+      "depends_on": [
+        "rbos-3904"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3906",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-ipc-signalfd-pending-dequeue",
+      "title": "Signalfd Pending Signal Dequeue and Multi-Signal Reads",
+      "goal": "Signalfd Pending Signal Dequeue and Multi-Signal Reads",
+      "accept": [
+        "ops-core/verify.sh x86-ipc-signalfd-pending-dequeue exits 0"
+      ],
+      "depends_on": [
+        "rbos-3905"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3907",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-nvme-queue-depth-stress-harness",
+      "title": "QEMU NVMe Queue-Depth Stress and Reset Recovery Harness",
+      "goal": "QEMU NVMe Queue-Depth Stress and Reset Recovery Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-nvme-queue-depth-stress-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3906"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3908",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-virtio-net-gso-csum-harness",
+      "title": "QEMU VirtIO-Net GSO and Checksum Offload Verification Harness",
+      "goal": "QEMU VirtIO-Net GSO and Checksum Offload Verification Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-virtio-net-gso-csum-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3907"
       ],
       "status": "pending",
       "timeout_min": 120
