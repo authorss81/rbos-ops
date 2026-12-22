@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3830,
+  "pending": 3854,
   "completed": 29,
   "phases": [
     {
@@ -61862,6 +61862,390 @@
       ],
       "depends_on": [
         "rbos-3859"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3861",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-mm-pageblock-migratetype-fallback",
+      "title": "Pageblock Migratetype Fallback with CMA and Reclaim Steal",
+      "goal": "Pageblock Migratetype Fallback with CMA and Reclaim Steal",
+      "accept": [
+        "ops-core/verify.sh x86-mm-pageblock-migratetype-fallback exits 0"
+      ],
+      "depends_on": [
+        "rbos-3860"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3862",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-pmm-page-table-page-accounting",
+      "title": "Page Table Page Accounting and Leak Detection",
+      "goal": "Page Table Page Accounting and Leak Detection",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-page-table-page-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-3861"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3863",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-irq-msix-vector-affinity-rebalance",
+      "title": "MSI-X Vector Destination Affinity Rebalance",
+      "goal": "MSI-X Vector Destination Affinity Rebalance",
+      "accept": [
+        "ops-core/verify.sh x86-irq-msix-vector-affinity-rebalance exits 0"
+      ],
+      "depends_on": [
+        "rbos-3862"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3864",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-blk-secure-discard",
+      "title": "VirtIO Block Discard and Write-Zeroes Request Handling",
+      "goal": "VirtIO Block Discard and Write-Zeroes Request Handling",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-secure-discard exits 0"
+      ],
+      "depends_on": [
+        "rbos-3863"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3865",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-nvme-sanitize-crypto-erase",
+      "title": "NVMe Sanitize and Crypto Erase Command Support",
+      "goal": "NVMe Sanitize and Crypto Erase Command Support",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-sanitize-crypto-erase exits 0"
+      ],
+      "depends_on": [
+        "rbos-3864"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3866",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-ext2-orphan-inode-list-recovery",
+      "title": "ext2 Orphan Inode List Recovery on Mount and Unlink",
+      "goal": "ext2 Orphan Inode List Recovery on Mount and Unlink",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext2-orphan-inode-list-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-3865"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3867",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-writeback-per-inode-range-sync",
+      "title": "Per-Inode Range Writeback and Sync File Range",
+      "goal": "Per-Inode Range Writeback and Sync File Range",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-writeback-per-inode-range-sync exits 0"
+      ],
+      "depends_on": [
+        "rbos-3866"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3868",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-ipc-pidfd-getfd-close-race",
+      "title": "pidfd_getfd and Close-Time Descriptor Race Handling",
+      "goal": "pidfd_getfd and Close-Time Descriptor Race Handling",
+      "accept": [
+        "ops-core/verify.sh x86-ipc-pidfd-getfd-close-race exits 0"
+      ],
+      "depends_on": [
+        "rbos-3867"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3869",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-libc-dladdr-dlvsym-lookup",
+      "title": "libc dladdr and dlvsym Symbol Resolution",
+      "goal": "libc dladdr and dlvsym Symbol Resolution",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-dladdr-dlvsym-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-3868"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3870",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-mm-page-table-isolation-audit",
+      "title": "Audit kernel/user page-table isolation",
+      "goal": "Audit kernel/user page-table isolation",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-isolation-audit exits 0"
+      ],
+      "depends_on": [
+        "rbos-3869"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3871",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-irq-ioapic-vector-remap",
+      "title": "Route IOAPIC interrupts to managed vectors",
+      "goal": "Route IOAPIC interrupts to managed vectors",
+      "accept": [
+        "ops-core/verify.sh x86-irq-ioapic-vector-remap exits 0"
+      ],
+      "depends_on": [
+        "rbos-3870"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3872",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-nvme-smart-log-health-poll",
+      "title": "Poll NVMe SMART health logs",
+      "goal": "Poll NVMe SMART health logs",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-smart-log-health-poll exits 0"
+      ],
+      "depends_on": [
+        "rbos-3871"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3873",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-tmpfs-mmap-writeback-coherency",
+      "title": "Keep tmpfs mmap and writeback coherent",
+      "goal": "Keep tmpfs mmap and writeback coherent",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-tmpfs-mmap-writeback-coherency exits 0"
+      ],
+      "depends_on": [
+        "rbos-3872"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3874",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-fsync-directory-entry-durability",
+      "title": "Make fsync of directories persist entries",
+      "goal": "Make fsync of directories persist entries",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fsync-directory-entry-durability exits 0"
+      ],
+      "depends_on": [
+        "rbos-3873"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3875",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-ipc-pidfd-poll-epoll-integration",
+      "title": "Integrate pidfd with poll and epoll",
+      "goal": "Integrate pidfd with poll and epoll",
+      "accept": [
+        "ops-core/verify.sh x86-ipc-pidfd-poll-epoll-integration exits 0"
+      ],
+      "depends_on": [
+        "rbos-3874"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3876",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-libc-getaddrinfo-timeout",
+      "title": "Add bounded resolver timeouts to getaddrinfo",
+      "goal": "Add bounded resolver timeouts to getaddrinfo",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-getaddrinfo-timeout exits 0"
+      ],
+      "depends_on": [
+        "rbos-3875"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3877",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-shell-job-control-pgrp",
+      "title": "Implement shell process-group job control",
+      "goal": "Implement shell process-group job control",
+      "accept": [
+        "ops-core/verify.sh x86-userland-shell-job-control-pgrp exits 0"
+      ],
+      "depends_on": [
+        "rbos-3876"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3878",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-vma-mlock-munlock",
+      "title": "Implement VMA mlock and munlock range operations",
+      "goal": "Implement VMA mlock and munlock range operations",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-mlock-munlock exits 0"
+      ],
+      "depends_on": [
+        "rbos-3877"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3879",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-irq-msix-table-mask-unmask",
+      "title": "Support MSI-X vector mask and unmask operations",
+      "goal": "Support MSI-X vector mask and unmask operations",
+      "accept": [
+        "ops-core/verify.sh x86-irq-msix-table-mask-unmask exits 0"
+      ],
+      "depends_on": [
+        "rbos-3878"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3880",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-vtd-dmar-identity-domain-map",
+      "title": "Map devices through an identity DMA domain",
+      "goal": "Map devices through an identity DMA domain",
+      "accept": [
+        "ops-core/verify.sh x86-vtd-dmar-identity-domain-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-3879"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3881",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-ext2-htree-directory-index",
+      "title": "Support ext2 htree indexed directory lookup",
+      "goal": "Support ext2 htree indexed directory lookup",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-ext2-htree-directory-index exits 0"
+      ],
+      "depends_on": [
+        "rbos-3880"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3882",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-vfs-writeback-dirty-throttle",
+      "title": "Throttle writers on dirty page thresholds",
+      "goal": "Throttle writers on dirty page thresholds",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-writeback-dirty-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-3881"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3883",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-ipc-pidfd-send-signal",
+      "title": "Send signals through pidfd handles",
+      "goal": "Send signals through pidfd handles",
+      "accept": [
+        "ops-core/verify.sh x86-ipc-pidfd-send-signal exits 0"
+      ],
+      "depends_on": [
+        "rbos-3882"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3884",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-qemu-vtd-dmar-dma-isolation-harness",
+      "title": "QEMU harness for VT-d DMA isolation",
+      "goal": "QEMU harness for VT-d DMA isolation",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-vtd-dmar-dma-isolation-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3883"
       ],
       "status": "pending",
       "timeout_min": 120
