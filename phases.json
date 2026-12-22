@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3949,
+  "pending": 3975,
   "completed": 29,
   "phases": [
     {
@@ -63748,6 +63748,422 @@
       ],
       "depends_on": [
         "rbos-3977"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3979",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-vvar-time-data-page",
+      "title": "vVAR Time Data Page and vDSO Clock Handoff",
+      "goal": "vVAR Time Data Page and vDSO Clock Handoff",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-vvar-time-data-page exits 0"
+      ],
+      "depends_on": [
+        "rbos-3978"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3980",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-memory-hotremove-offline",
+      "title": "Memory Block Offline and Hot-Remove Migration",
+      "goal": "Memory Block Offline and Hot-Remove Migration",
+      "accept": [
+        "ops-core/verify.sh x86-mm-memory-hotremove-offline exits 0"
+      ],
+      "depends_on": [
+        "rbos-3979"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3981",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-edac-mc-error-report",
+      "title": "EDAC Memory Controller Error Reporting and MCE Decode",
+      "goal": "EDAC Memory Controller Error Reporting and MCE Decode",
+      "accept": [
+        "ops-core/verify.sh x86-driver-edac-mc-error-report exits 0"
+      ],
+      "depends_on": [
+        "rbos-3980"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3982",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-net-veth-pair-xmit",
+      "title": "veth Pair Netdevice Creation and Peer Transmission",
+      "goal": "veth Pair Netdevice Creation and Peer Transmission",
+      "accept": [
+        "ops-core/verify.sh x86-net-veth-pair-xmit exits 0"
+      ],
+      "depends_on": [
+        "rbos-3981"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3983",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-fusectl-connection-control",
+      "title": "FUSE Control Filesystem and Connection Lifecycle",
+      "goal": "FUSE Control Filesystem and Connection Lifecycle",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fusectl-connection-control exits 0"
+      ],
+      "depends_on": [
+        "rbos-3982"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3984",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-fspick-mount-fd-reconfigure",
+      "title": "fspick Mount FD Selection and Reconfigure API",
+      "goal": "fspick Mount FD Selection and Reconfigure API",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fspick-mount-fd-reconfigure exits 0"
+      ],
+      "depends_on": [
+        "rbos-3983"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3985",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-utmp-wtmp-session-audit",
+      "title": "utmp/wtmp/btmp Session Accounting and Login Tools",
+      "goal": "utmp/wtmp/btmp Session Accounting and Login Tools",
+      "accept": [
+        "ops-core/verify.sh x86-userland-utmp-wtmp-session-audit exits 0"
+      ],
+      "depends_on": [
+        "rbos-3984"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3986",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-logrotate-timer-rotate",
+      "title": "logrotate Size/Time Rotation and Compression",
+      "goal": "logrotate Size/Time Rotation and Compression",
+      "accept": [
+        "ops-core/verify.sh x86-userland-logrotate-timer-rotate exits 0"
+      ],
+      "depends_on": [
+        "rbos-3985"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3987",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-vvar-vdso-time-harness",
+      "title": "QEMU vVAR/vDSO Clock Coherence Harness",
+      "goal": "QEMU vVAR/vDSO Clock Coherence Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-vvar-vdso-time-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3986"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3988",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-fspick-mount-api-harness",
+      "title": "QEMU fspick and Reconfigure Mount API Harness",
+      "goal": "QEMU fspick and Reconfigure Mount API Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-fspick-mount-api-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3987"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3989",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-address-space-teardown-reclaim",
+      "title": "Per-Process Page-Table Teardown and Pending TLB Reclaim",
+      "goal": "Per-Process Page-Table Teardown and Pending TLB Reclaim",
+      "accept": [
+        "ops-core/verify.sh x86-mm-address-space-teardown-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-3988"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3990",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-page-refcount-orphan-sweep",
+      "title": "Page Refcount Auditing and Orphaned Frame Sweep",
+      "goal": "Page Refcount Auditing and Orphaned Frame Sweep",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-refcount-orphan-sweep exits 0"
+      ],
+      "depends_on": [
+        "rbos-3989"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3991",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-file-lease-conflict-notify",
+      "title": "Open-File Leases and Conflict Break Notification",
+      "goal": "Open-File Leases and Conflict Break Notification",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-file-lease-conflict-notify exits 0"
+      ],
+      "depends_on": [
+        "rbos-3990"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3992",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-dynamic-linker-symbol-scope",
+      "title": "Userland Dynamic Linker Symbol Scope and Lazy Binding",
+      "goal": "Userland Dynamic Linker Symbol Scope and Lazy Binding",
+      "accept": [
+        "ops-core/verify.sh x86-userland-dynamic-linker-symbol-scope exits 0"
+      ],
+      "depends_on": [
+        "rbos-3991"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3993",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-proc-reaper-subreaper-notify",
+      "title": "Process Reaping, Subreaper Adoption, and Death Notification",
+      "goal": "Process Reaping, Subreaper Adoption, and Death Notification",
+      "accept": [
+        "ops-core/verify.sh x86-userland-proc-reaper-subreaper-notify exits 0"
+      ],
+      "depends_on": [
+        "rbos-3992"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3994",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-pci-hotplug-rescan-harness",
+      "title": "QEMU PCI Hotplug Device Rescan Integration Harness",
+      "goal": "QEMU PCI Hotplug Device Rescan Integration Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-pci-hotplug-rescan-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-3993"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3995",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-sched-rt-bandwidth-throttle",
+      "title": "Real-Time Scheduler Bandwidth Throttling and Runtime Replenishment",
+      "goal": "Real-Time Scheduler Bandwidth Throttling and Runtime Replenishment",
+      "accept": [
+        "ops-core/verify.sh x86-sched-rt-bandwidth-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-3994"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3996",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-khugep-collapse-daemon",
+      "title": "Transparent Huge Page Collapse Daemon and PMD Mapping",
+      "goal": "Transparent Huge Page Collapse Daemon and PMD Mapping",
+      "accept": [
+        "ops-core/verify.sh x86-mm-khugep-collapse-daemon exits 0"
+      ],
+      "depends_on": [
+        "rbos-3995"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3997",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-nvme-admin-submission",
+      "title": "NVMe Admin Submission Queue and Controller Identify",
+      "goal": "NVMe Admin Submission Queue and Controller Identify",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-admin-submission exits 0"
+      ],
+      "depends_on": [
+        "rbos-3996"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3998",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-net-gro-flow-coalesce",
+      "title": "Generic Receive Offload Packet Coalescing",
+      "goal": "Generic Receive Offload Packet Coalescing",
+      "accept": [
+        "ops-core/verify.sh x86-net-gro-flow-coalesce exits 0"
+      ],
+      "depends_on": [
+        "rbos-3997"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-3999",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-fs-ext4-delalloc-writeback",
+      "title": "ext4 Delayed Allocation and Writeback Reservation",
+      "goal": "ext4 Delayed Allocation and Writeback Reservation",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext4-delalloc-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-3998"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4000",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-fanotify-perm-response",
+      "title": "fanotify Permission Events and Response Processing",
+      "goal": "fanotify Permission Events and Response Processing",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fanotify-perm-response exits 0"
+      ],
+      "depends_on": [
+        "rbos-3999"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4001",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-ps-procfs-status",
+      "title": "procps-compatible ps using /proc Status and Stat Parsing",
+      "goal": "procps-compatible ps using /proc Status and Stat Parsing",
+      "accept": [
+        "ops-core/verify.sh x86-userland-ps-procfs-status exits 0"
+      ],
+      "depends_on": [
+        "rbos-4000"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4002",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-tar-pax-extract",
+      "title": "POSIX pax Format Archive Extraction Support",
+      "goal": "POSIX pax Format Archive Extraction Support",
+      "accept": [
+        "ops-core/verify.sh x86-userland-tar-pax-extract exits 0"
+      ],
+      "depends_on": [
+        "rbos-4001"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4003",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-nvme-boot-harness",
+      "title": "QEMU NVMe Boot and Admin Command Integration Harness",
+      "goal": "QEMU NVMe Boot and Admin Command Integration Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-nvme-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4002"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4004",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-fanotify-perm-harness",
+      "title": "QEMU fanotify Permission Event Integration Harness",
+      "goal": "QEMU fanotify Permission Event Integration Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-fanotify-perm-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4003"
       ],
       "status": "pending",
       "timeout_min": 120
