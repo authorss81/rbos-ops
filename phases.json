@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 3975,
+  "pending": 4002,
   "completed": 29,
   "phases": [
     {
@@ -64164,6 +64164,438 @@
       ],
       "depends_on": [
         "rbos-4003"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4005",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-sched-deadline-server-replenish",
+      "title": "SCHED_DEADLINE Server Runtime Replenishment and Throttling",
+      "goal": "SCHED_DEADLINE Server Runtime Replenishment and Throttling",
+      "accept": [
+        "ops-core/verify.sh x86-sched-deadline-server-replenish exits 0"
+      ],
+      "depends_on": [
+        "rbos-4004"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4006",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-autonuma-fault-balance",
+      "title": "AutoNUMA Fault-Time Placement and Remote Access Balancing",
+      "goal": "AutoNUMA Fault-Time Placement and Remote Access Balancing",
+      "accept": [
+        "ops-core/verify.sh x86-mm-autonuma-fault-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-4005"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4007",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-nvme-persistent-reservation",
+      "title": "NVMe Persistent Reservation Register, Reserve and Preempt",
+      "goal": "NVMe Persistent Reservation Register, Reserve and Preempt",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-persistent-reservation exits 0"
+      ],
+      "depends_on": [
+        "rbos-4006"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4008",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-net-sriov-vf-proxy",
+      "title": "VirtIO-Net SR-IOV VF Proxy and Mailbox Relay",
+      "goal": "VirtIO-Net SR-IOV VF Proxy and Mailbox Relay",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-net-sriov-vf-proxy exits 0"
+      ],
+      "depends_on": [
+        "rbos-4007"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4009",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-net-tls-device-offload",
+      "title": "Kernel kTLS Device Offload TX/RX Context Programming",
+      "goal": "Kernel kTLS Device Offload TX/RX Context Programming",
+      "accept": [
+        "ops-core/verify.sh x86-net-tls-device-offload exits 0"
+      ],
+      "depends_on": [
+        "rbos-4008"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4010",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-fs-ext4-fname-encoding-lookup",
+      "title": "ext4 Casefolded Directory Name Encoding and Lookup",
+      "goal": "ext4 Casefolded Directory Name Encoding and Lookup",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext4-fname-encoding-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-4009"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4011",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-fanotify-fid-export",
+      "title": "fanotify File Handle Export and FID Event Information",
+      "goal": "fanotify File Handle Export and FID Event Information",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fanotify-fid-export exits 0"
+      ],
+      "depends_on": [
+        "rbos-4010"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4012",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-ss-socket-diagnostics",
+      "title": "ss-Compatible Socket Diagnostics Utility",
+      "goal": "ss-Compatible Socket Diagnostics Utility",
+      "accept": [
+        "ops-core/verify.sh x86-userland-ss-socket-diagnostics exits 0"
+      ],
+      "depends_on": [
+        "rbos-4011"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4013",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-systemd-socket-activation",
+      "title": "systemd-Style Socket Activation and Service Handoff",
+      "goal": "systemd-Style Socket Activation and Service Handoff",
+      "accept": [
+        "ops-core/verify.sh x86-userland-systemd-socket-activation exits 0"
+      ],
+      "depends_on": [
+        "rbos-4012"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4014",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-arch-cpuid-feature-alternatives",
+      "title": "CPUID Feature Detection, XSAVE State Sizing and Alternatives Patching",
+      "goal": "CPUID Feature Detection, XSAVE State Sizing and Alternatives Patching",
+      "accept": [
+        "ops-core/verify.sh x86-arch-cpuid-feature-alternatives exits 0"
+      ],
+      "depends_on": [
+        "rbos-4013"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4015",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-rmap-anon-unmap",
+      "title": "Anonymous Reverse Mapping Walk and Unmap Notifier",
+      "goal": "Anonymous Reverse Mapping Walk and Unmap Notifier",
+      "accept": [
+        "ops-core/verify.sh x86-mm-rmap-anon-unmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-4014"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4016",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-irq-msix-table-alloc",
+      "title": "MSI-X Table Allocation, Vector Affinity and Masking",
+      "goal": "MSI-X Table Allocation, Vector Affinity and Masking",
+      "accept": [
+        "ops-core/verify.sh x86-irq-msix-table-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-4015"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4017",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-net-virtio-net-rx-checksum",
+      "title": "VirtIO Net Receive Checksum Validation and Scatter-Gather Handling",
+      "goal": "VirtIO Net Receive Checksum Validation and Scatter-Gather Handling",
+      "accept": [
+        "ops-core/verify.sh x86-net-virtio-net-rx-checksum exits 0"
+      ],
+      "depends_on": [
+        "rbos-4016"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4018",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-inotify-watch-mark-lifecycle",
+      "title": "inotify Watch and Mark Lifecycle with Inode Eviction Cleanup",
+      "goal": "inotify Watch and Mark Lifecycle with Inode Eviction Cleanup",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-inotify-watch-mark-lifecycle exits 0"
+      ],
+      "depends_on": [
+        "rbos-4017"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4019",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-fs-ext4-journal-checkpoint-replay",
+      "title": "ext4 Journal Checkpoint Flush and Crash Replay Recovery",
+      "goal": "ext4 Journal Checkpoint Flush and Crash Replay Recovery",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext4-journal-checkpoint-replay exits 0"
+      ],
+      "depends_on": [
+        "rbos-4018"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4020",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-find-xattr-predicates",
+      "title": "find-style File Metadata and Extended Attribute Predicates",
+      "goal": "find-style File Metadata and Extended Attribute Predicates",
+      "accept": [
+        "ops-core/verify.sh x86-userland-find-xattr-predicates exits 0"
+      ],
+      "depends_on": [
+        "rbos-4019"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4021",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-msix-pci-irq-harness",
+      "title": "QEMU MSI-X PCI Interrupt Delivery Integration Harness",
+      "goal": "QEMU MSI-X PCI Interrupt Delivery Integration Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-msix-pci-irq-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4020"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4022",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-ptrace-syscall-info",
+      "title": "ptrace Syscall-Info, PTRACE_SYSCALL and Regset Access",
+      "goal": "ptrace Syscall-Info, PTRACE_SYSCALL and Regset Access",
+      "accept": [
+        "ops-core/verify.sh x86-arch-ptrace-syscall-info exits 0"
+      ],
+      "depends_on": [
+        "rbos-4021"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4023",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-kfence-guard-allocation",
+      "title": "KFENCE Sampling, Guard Pages and Error Reporting",
+      "goal": "KFENCE Sampling, Guard Pages and Error Reporting",
+      "accept": [
+        "ops-core/verify.sh x86-mm-kfence-guard-allocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-4022"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4024",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-irq-threaded-handler-affinity",
+      "title": "Threaded IRQ Handlers, Affinity and IRQ Priority",
+      "goal": "Threaded IRQ Handlers, Affinity and IRQ Priority",
+      "accept": [
+        "ops-core/verify.sh x86-irq-threaded-handler-affinity exits 0"
+      ],
+      "depends_on": [
+        "rbos-4023"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4025",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-console-port-mux",
+      "title": "VirtIO Console Multiport and Port Name Discovery",
+      "goal": "VirtIO Console Multiport and Port Name Discovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-console-port-mux exits 0"
+      ],
+      "depends_on": [
+        "rbos-4024"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4026",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-nvme-namespace-management",
+      "title": "NVMe Namespace Create/Delete and Identify Descriptor",
+      "goal": "NVMe Namespace Create/Delete and Identify Descriptor",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-namespace-management exits 0"
+      ],
+      "depends_on": [
+        "rbos-4025"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4027",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-iomap-dio-alignment",
+      "title": "iomap Direct-I/O Alignment and Zero-Copy Iter Split",
+      "goal": "iomap Direct-I/O Alignment and Zero-Copy Iter Split",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-iomap-dio-alignment exits 0"
+      ],
+      "depends_on": [
+        "rbos-4026"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4028",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-fs-ext4-fscrypt-keyring",
+      "title": "ext4 fscrypt Keyring, Policy and Filename Encryption",
+      "goal": "ext4 fscrypt Keyring, Policy and Filename Encryption",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext4-fscrypt-keyring exits 0"
+      ],
+      "depends_on": [
+        "rbos-4027"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4029",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-glibc-nss-module-loader",
+      "title": "Userland NSS Module Loader and passwd/group Resolution",
+      "goal": "Userland NSS Module Loader and passwd/group Resolution",
+      "accept": [
+        "ops-core/verify.sh x86-userland-glibc-nss-module-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-4028"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4030",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-iproute2-netlink-link",
+      "title": "iproute2 Netlink Link, Address and Route Dump",
+      "goal": "iproute2 Netlink Link, Address and Route Dump",
+      "accept": [
+        "ops-core/verify.sh x86-userland-iproute2-netlink-link exits 0"
+      ],
+      "depends_on": [
+        "rbos-4029"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4031",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-kfence-guard-harness",
+      "title": "QEMU KFENCE Fault Injection and Report Harness",
+      "goal": "QEMU KFENCE Fault Injection and Report Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-kfence-guard-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4030"
       ],
       "status": "pending",
       "timeout_min": 120
