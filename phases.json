@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 5051,
+  "pending": 5081,
   "completed": 29,
   "phases": [
     {
@@ -81470,6 +81470,486 @@
       ],
       "depends_on": [
         "rbos-5084"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5086",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-rcu-nocb-offload",
+      "title": "RCU NOCB Callback Offload to Dedicated Kthreads",
+      "goal": "RCU NOCB Callback Offload to Dedicated Kthreads",
+      "accept": [
+        "ops-core/verify.sh kernel-rcu-nocb-offload exits 0"
+      ],
+      "depends_on": [
+        "rbos-5085"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5087",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-vma-maple-tree-range-lock",
+      "title": "VMA Maple Tree Range Lock for Concurrent MMAP Operations",
+      "goal": "VMA Maple Tree Range Lock for Concurrent MMAP Operations",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-maple-tree-range-lock exits 0"
+      ],
+      "depends_on": [
+        "rbos-5086"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5088",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-vma-memory-tiering",
+      "title": "Tiered Memory VMA Placement and Demotion Policy",
+      "goal": "Tiered Memory VMA Placement and Demotion Policy",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-memory-tiering exits 0"
+      ],
+      "depends_on": [
+        "rbos-5087"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5089",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-zswap-writeback-throttle",
+      "title": "ZSWAP Writeback Throttling for Compressed Swap Pool",
+      "goal": "ZSWAP Writeback Throttling for Compressed Swap Pool",
+      "accept": [
+        "ops-core/verify.sh mm-zswap-writeback-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-5088"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5090",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vtd-dmar-scalable-mode-root",
+      "title": "VT-d Scalable Mode Root and Context Table Setup",
+      "goal": "VT-d Scalable Mode Root and Context Table Setup",
+      "accept": [
+        "ops-core/verify.sh x86-vtd-dmar-scalable-mode-root exits 0"
+      ],
+      "depends_on": [
+        "rbos-5089"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5091",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-cgroup-cpuset-isolation",
+      "title": "Cgroup v2 CPUSET Controller with Partition Isolation",
+      "goal": "Cgroup v2 CPUSET Controller with Partition Isolation",
+      "accept": [
+        "ops-core/verify.sh sched-cgroup-cpuset-isolation exits 0"
+      ],
+      "depends_on": [
+        "rbos-5090"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5092",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-fs-notify-inotify",
+      "title": "Virtio-FS FUSE Notify Integration for Inotify Events",
+      "goal": "Virtio-FS FUSE Notify Integration for Inotify Events",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-fs-notify-inotify exits 0"
+      ],
+      "depends_on": [
+        "rbos-5091"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5093",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fuse-passthrough-open",
+      "title": "VFS FUSE Passthrough Open for Backing File Descriptors",
+      "goal": "VFS FUSE Passthrough Open for Backing File Descriptors",
+      "accept": [
+        "ops-core/verify.sh vfs-fuse-passthrough-open exits 0"
+      ],
+      "depends_on": [
+        "rbos-5092"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5094",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-oomd-pressure-kill",
+      "title": "Userspace OOM Daemon with PSI-Driven Victim Selection",
+      "goal": "Userspace OOM Daemon with PSI-Driven Victim Selection",
+      "accept": [
+        "ops-core/verify.sh userland-oomd-pressure-kill exits 0"
+      ],
+      "depends_on": [
+        "rbos-5093"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5095",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-memory-tiering-smoke",
+      "title": "QEMU Memory Tiering Smoke Boot and Migration Test",
+      "goal": "QEMU Memory Tiering Smoke Boot and Migration Test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-memory-tiering-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5094"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5096",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-rcu-lazy-preempt",
+      "title": "RCU Lazy Preemption with Callback Vector Batching",
+      "goal": "RCU Lazy Preemption with Callback Vector Batching",
+      "accept": [
+        "ops-core/verify.sh kernel-rcu-lazy-preempt exits 0"
+      ],
+      "depends_on": [
+        "rbos-5095"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5097",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-table-check",
+      "title": "Kernel Page-Table Consistency Checker with W^X and Leak Audit",
+      "goal": "Kernel Page-Table Consistency Checker with W^X and Leak Audit",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-check exits 0"
+      ],
+      "depends_on": [
+        "rbos-5096"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5098",
+      "tier": 1,
+      "layer": 3,
+      "component": "sched-deadline-servers",
+      "title": "SCHED_DEADLINE Bandwidth Servers for Group Scheduling",
+      "goal": "SCHED_DEADLINE Bandwidth Servers for Group Scheduling",
+      "accept": [
+        "ops-core/verify.sh sched-deadline-servers exits 0"
+      ],
+      "depends_on": [
+        "rbos-5097"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5099",
+      "tier": 2,
+      "layer": 3,
+      "component": "syscall-copy-file-range",
+      "title": "copy_file_range Syscall with Cross-Filesystem and Sparse Fallback",
+      "goal": "copy_file_range Syscall with Cross-Filesystem and Sparse Fallback",
+      "accept": [
+        "ops-core/verify.sh syscall-copy-file-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-5098"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5100",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-gpio",
+      "title": "VirtIO GPIO Line Controller Driver and Interrupt Feedback",
+      "goal": "VirtIO GPIO Line Controller Driver and Interrupt Feedback",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpio exits 0"
+      ],
+      "depends_on": [
+        "rbos-5099"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5101",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-r8169-pci-nic",
+      "title": "R8169 PCIe Gigabit Ethernet Driver with RX/TX Descriptor Rings",
+      "goal": "R8169 PCIe Gigabit Ethernet Driver with RX/TX Descriptor Rings",
+      "accept": [
+        "ops-core/verify.sh driver-r8169-pci-nic exits 0"
+      ],
+      "depends_on": [
+        "rbos-5100"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5102",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-isofs-readonly-rock-ridge",
+      "title": "Read-Only ISO9660 Filesystem with Rock Ridge and Joliet Extensions",
+      "goal": "Read-Only ISO9660 Filesystem with Rock Ridge and Joliet Extensions",
+      "accept": [
+        "ops-core/verify.sh fs-isofs-readonly-rock-ridge exits 0"
+      ],
+      "depends_on": [
+        "rbos-5101"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5103",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-mount-notify-propagation",
+      "title": "VFS Mount Topology Change Notification Groups",
+      "goal": "VFS Mount Topology Change Notification Groups",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-notify-propagation exits 0"
+      ],
+      "depends_on": [
+        "rbos-5102"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5104",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-dwarfdump-eh-frame",
+      "title": "Userland DWARF Debug and .eh_frame Unwinder Dumper",
+      "goal": "Userland DWARF Debug and .eh_frame Unwinder Dumper",
+      "accept": [
+        "ops-core/verify.sh userland-dwarfdump-eh-frame exits 0"
+      ],
+      "depends_on": [
+        "rbos-5103"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5105",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-isofs-readonly-smoke",
+      "title": "QEMU ISO9660 Rock Ridge Root and File Access Smoke Harness",
+      "goal": "QEMU ISO9660 Rock Ridge Root and File Access Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-isofs-readonly-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5104"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5106",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-printk-lockless-ring",
+      "title": "Per-CPU lockless printk ring with deferred console flush",
+      "goal": "Per-CPU lockless printk ring with deferred console flush",
+      "accept": [
+        "ops-core/verify.sh kernel-printk-lockless-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-5105"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5107",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-mprotect-pkey",
+      "title": "x86 protection-key allocation and mprotect enforcement",
+      "goal": "x86 protection-key allocation and mprotect enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mprotect-pkey exits 0"
+      ],
+      "depends_on": [
+        "rbos-5106"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5108",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-owner-tracking",
+      "title": "Page owner tracking with stack depot and bounded metadata",
+      "goal": "Page owner tracking with stack depot and bounded metadata",
+      "accept": [
+        "ops-core/verify.sh mm-page-owner-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-5107"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5109",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-uclamp-util-clamp",
+      "title": "Per-task and cgroup utilization clamping",
+      "goal": "Per-task and cgroup utilization clamping",
+      "accept": [
+        "ops-core/verify.sh sched-uclamp-util-clamp exits 0"
+      ],
+      "depends_on": [
+        "rbos-5108"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5110",
+      "tier": 2,
+      "layer": 3,
+      "component": "syscall-io-uring-sendmsg-recvmsg",
+      "title": "io_uring SENDMSG and RECVMSG operations",
+      "goal": "io_uring SENDMSG and RECVMSG operations",
+      "accept": [
+        "ops-core/verify.sh syscall-io-uring-sendmsg-recvmsg exits 0"
+      ],
+      "depends_on": [
+        "rbos-5109"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5111",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-iommu-dma-mapping",
+      "title": "VirtIO-IOMMU probe, domain attach, and DMA mapping",
+      "goal": "VirtIO-IOMMU probe, domain attach, and DMA mapping",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-iommu-dma-mapping exits 0"
+      ],
+      "depends_on": [
+        "rbos-5110"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5112",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-xhci-usb-hid-keyboard",
+      "title": "xHCI controller enumeration and USB HID boot keyboard input",
+      "goal": "xHCI controller enumeration and USB HID boot keyboard input",
+      "accept": [
+        "ops-core/verify.sh driver-xhci-usb-hid-keyboard exits 0"
+      ],
+      "depends_on": [
+        "rbos-5111"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5113",
+      "tier": 1,
+      "layer": 5,
+      "component": "fs-erofs-readonly-inode-lookup",
+      "title": "EROFS read-only inode lookup and file data access",
+      "goal": "EROFS read-only inode lookup and file data access",
+      "accept": [
+        "ops-core/verify.sh fs-erofs-readonly-inode-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-5112"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5114",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-pthread-condvar",
+      "title": "Userspace pthread condition variables with futex-backed wait and wake",
+      "goal": "Userspace pthread condition variables with futex-backed wait and wake",
+      "accept": [
+        "ops-core/verify.sh userland-libc-pthread-condvar exits 0"
+      ],
+      "depends_on": [
+        "rbos-5113"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5115",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-erofs-readonly-smoke",
+      "title": "QEMU EROFS read-only root smoke boot",
+      "goal": "QEMU EROFS read-only root smoke boot",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-erofs-readonly-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5114"
       ],
       "status": "pending",
       "timeout_min": 120
