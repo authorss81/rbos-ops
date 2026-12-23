@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 5706,
+  "pending": 5730,
   "completed": 29,
   "phases": [
     {
@@ -91950,6 +91950,390 @@
       ],
       "depends_on": [
         "rbos-5739"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5741",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-demand-zero-fill",
+      "title": "Demand paging with zero-fill anonymous mappings",
+      "goal": "Demand paging with zero-fill anonymous mappings",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-demand-zero-fill exits 0"
+      ],
+      "depends_on": [
+        "rbos-5740"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5742",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-mmap-file-shared",
+      "title": "Shared file-backed mmap with page-cache integration",
+      "goal": "Shared file-backed mmap with page-cache integration",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mmap-file-shared exits 0"
+      ],
+      "depends_on": [
+        "rbos-5741"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5743",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-virtio-net-rx-tx-rings",
+      "title": "Virtio network rings with packet framing",
+      "goal": "Virtio network rings with packet framing",
+      "accept": [
+        "ops-core/verify.sh x86-virtio-net-rx-tx-rings exits 0"
+      ],
+      "depends_on": [
+        "rbos-5742"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5744",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-posix-spawn-exec",
+      "title": "POSIX spawn and execve process launch",
+      "goal": "POSIX spawn and execve process launch",
+      "accept": [
+        "ops-core/verify.sh userland-posix-spawn-exec exits 0"
+      ],
+      "depends_on": [
+        "rbos-5743"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5745",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-ist-double-fault-stack",
+      "title": "Peristaltic IST stacks for double fault, NMI, and machine check exceptions",
+      "goal": "Peristaltic IST stacks for double fault, NMI, and machine check exceptions",
+      "accept": [
+        "ops-core/verify.sh x86-ist-double-fault-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-5744"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5746",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-page-table-reclaim-on-unmap",
+      "title": "Reclaim empty page-table hierarchies on unmap and address-space teardown",
+      "goal": "Reclaim empty page-table hierarchies on unmap and address-space teardown",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-table-reclaim-on-unmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-5745"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5747",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-tlb-range-flush",
+      "title": "Range-based TLB invalidation with INVPCID and shootdown backoff",
+      "goal": "Range-based TLB invalidation with INVPCID and shootdown backoff",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-tlb-range-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-5746"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5748",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-cpu-affinity-mask",
+      "title": "Per-task CPU affinity masks with constrained migration and setaffinity syscalls",
+      "goal": "Per-task CPU affinity masks with constrained migration and setaffinity syscalls",
+      "accept": [
+        "ops-core/verify.sh sched-cpu-affinity-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-5747"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5749",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-fs-request-queue",
+      "title": "VirtIO-FS PCI transport with FUSE request queues and VFS mount",
+      "goal": "VirtIO-FS PCI transport with FUSE request queues and VFS mount",
+      "accept": [
+        "ops-core/verify.sh virtio-fs-request-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-5748"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5750",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-console-multiport",
+      "title": "VirtIO console multiport driver with per-port TTY devices",
+      "goal": "VirtIO console multiport driver with per-port TTY devices",
+      "accept": [
+        "ops-core/verify.sh virtio-console-multiport exits 0"
+      ],
+      "depends_on": [
+        "rbos-5749"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5751",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dcache-memory-pressure-shrink",
+      "title": "Dentry and inode cache shrinker under memory pressure",
+      "goal": "Dentry and inode cache shrinker under memory pressure",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-memory-pressure-shrink exits 0"
+      ],
+      "depends_on": [
+        "rbos-5750"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5752",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-renameat2-noreplace-exchange",
+      "title": "Atomic renameat2 with RENAME_NOREPLACE and RENAME_EXCHANGE semantics",
+      "goal": "Atomic renameat2 with RENAME_NOREPLACE and RENAME_EXCHANGE semantics",
+      "accept": [
+        "ops-core/verify.sh vfs-renameat2-noreplace-exchange exits 0"
+      ],
+      "depends_on": [
+        "rbos-5751"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5753",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-posix-job-control",
+      "title": "POSIX shell job control with process groups and terminal ownership",
+      "goal": "POSIX shell job control with process groups and terminal ownership",
+      "accept": [
+        "ops-core/verify.sh userland-posix-job-control exits 0"
+      ],
+      "depends_on": [
+        "rbos-5752"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5754",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-smp-preempt-smoke",
+      "title": "QEMU x86-64 SMP preemption and affinity end-to-end smoke test",
+      "goal": "QEMU x86-64 SMP preemption and affinity end-to-end smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-smp-preempt-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5753"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5755",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-thp-split-on-mprotect",
+      "title": "Split Transparent Huge Pages on mprotect and munmap",
+      "goal": "Split Transparent Huge Pages on mprotect and munmap",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-thp-split-on-mprotect exits 0"
+      ],
+      "depends_on": [
+        "rbos-5754"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5756",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-uffd-wp-mprotect",
+      "title": "Userfaultfd write-protect support for mprotect",
+      "goal": "Userfaultfd write-protect support for mprotect",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-uffd-wp-mprotect exits 0"
+      ],
+      "depends_on": [
+        "rbos-5755"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5757",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-folio-refcount-mapcount",
+      "title": "Physical folio refcount and mapcount accounting",
+      "goal": "Physical folio refcount and mapcount accounting",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-folio-refcount-mapcount exits 0"
+      ],
+      "depends_on": [
+        "rbos-5756"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5758",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-virtio-queue-indirect-descriptors",
+      "title": "VirtIO split-queue indirect descriptor support",
+      "goal": "VirtIO split-queue indirect descriptor support",
+      "accept": [
+        "ops-core/verify.sh x86-virtio-queue-indirect-descriptors exits 0"
+      ],
+      "depends_on": [
+        "rbos-5757"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5759",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-openat2-resolve-beneath",
+      "title": "openat2 RESOLVE_BENEATH and RESOLVE_IN_ROOT path confinement",
+      "goal": "openat2 RESOLVE_BENEATH and RESOLVE_IN_ROOT path confinement",
+      "accept": [
+        "ops-core/verify.sh vfs-openat2-resolve-beneath exits 0"
+      ],
+      "depends_on": [
+        "rbos-5758"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5760",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-copy-file-range-reflink",
+      "title": "copy_file_range with reflink-aware extent cloning",
+      "goal": "copy_file_range with reflink-aware extent cloning",
+      "accept": [
+        "ops-core/verify.sh vfs-copy-file-range-reflink exits 0"
+      ],
+      "depends_on": [
+        "rbos-5759"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5761",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-posix-nice-affinity",
+      "title": "POSIX nice priority and CPU affinity query/set wrappers",
+      "goal": "POSIX nice priority and CPU affinity query/set wrappers",
+      "accept": [
+        "ops-core/verify.sh userland-posix-nice-affinity exits 0"
+      ],
+      "depends_on": [
+        "rbos-5760"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5762",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-posix-sigaltstack",
+      "title": "POSIX sigaltstack and SA_ONSTACK signal delivery",
+      "goal": "POSIX sigaltstack and SA_ONSTACK signal delivery",
+      "accept": [
+        "ops-core/verify.sh userland-posix-sigaltstack exits 0"
+      ],
+      "depends_on": [
+        "rbos-5761"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5763",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-pci-passthrough-smoke",
+      "title": "QEMU PCI passthrough smoke test for rbos",
+      "goal": "QEMU PCI passthrough smoke test for rbos",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-pci-passthrough-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5762"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5764",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-mremap-move-page-tables",
+      "title": "mremap move_page_tables across VMAs",
+      "goal": "mremap move_page_tables across VMAs",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mremap-move-page-tables exits 0"
+      ],
+      "depends_on": [
+        "rbos-5763"
       ],
       "status": "pending",
       "timeout_min": 120
