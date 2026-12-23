@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6203,
+  "pending": 6225,
   "completed": 29,
   "phases": [
     {
@@ -99902,6 +99902,358 @@
       ],
       "depends_on": [
         "rbos-6236"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6238",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-paging-soft-dirty",
+      "title": "Soft-dirty page tracking for live migration",
+      "goal": "Soft-dirty page tracking for live migration",
+      "accept": [
+        "ops-core/verify.sh x86-paging-soft-dirty exits 0"
+      ],
+      "depends_on": [
+        "rbos-6237"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6239",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-overlayfs-whiteout",
+      "title": "Overlayfs whiteout and opaque directory handling",
+      "goal": "Overlayfs whiteout and opaque directory handling",
+      "accept": [
+        "ops-core/verify.sh vfs-overlayfs-whiteout exits 0"
+      ],
+      "depends_on": [
+        "rbos-6238"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6240",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-gpu-virgl",
+      "title": "Virtio-GPU virgl rendering command submission",
+      "goal": "Virtio-GPU virgl rendering command submission",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-virgl exits 0"
+      ],
+      "depends_on": [
+        "rbos-6239"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6241",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-apic-msi-x-masking",
+      "title": "Local APIC MSI-X vector masking and delivery",
+      "goal": "Local APIC MSI-X vector masking and delivery",
+      "accept": [
+        "ops-core/verify.sh x86-apic-msi-x-masking exits 0"
+      ],
+      "depends_on": [
+        "rbos-6240"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6242",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-riscv64-sbi-console",
+      "title": "RISC-V SBI console and timer bring-up on QEMU virt",
+      "goal": "RISC-V SBI console and timer bring-up on QEMU virt",
+      "accept": [
+        "ops-core/verify.sh qemu-riscv64-sbi-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-6241"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6243",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-fsgsbase-swapgs",
+      "title": "x86-64 FSGSBASE and SWAPGS User Segment Management",
+      "goal": "x86-64 FSGSBASE and SWAPGS User Segment Management",
+      "accept": [
+        "ops-core/verify.sh x86-arch-fsgsbase-swapgs exits 0"
+      ],
+      "depends_on": [
+        "rbos-6242"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6244",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-table-deferred-tlb-batch",
+      "title": "MM: Deferred TLB Flush Batching for Page Table Updates",
+      "goal": "MM: Deferred TLB Flush Batching for Page Table Updates",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-deferred-tlb-batch exits 0"
+      ],
+      "depends_on": [
+        "rbos-6243"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6245",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-ext4-orphan-file-recovery",
+      "title": "FS: ext4 Orphan List Recovery and Unlinked Inode Cleanup",
+      "goal": "FS: ext4 Orphan List Recovery and Unlinked Inode Cleanup",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-orphan-file-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-6244"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6246",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-fallocate-keep-size-range",
+      "title": "VFS: fallocate KEEP_SIZE and Punch-Hole Range Operations",
+      "goal": "VFS: fallocate KEEP_SIZE and Punch-Hole Range Operations",
+      "accept": [
+        "ops-core/verify.sh vfs-fallocate-keep-size-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-6245"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6247",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-ldso-tls-dtv-init",
+      "title": "Userland: Dynamic Loader TLS DTV Allocation and Initialization",
+      "goal": "Userland: Dynamic Loader TLS DTV Allocation and Initialization",
+      "accept": [
+        "ops-core/verify.sh userland-ldso-tls-dtv-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-6246"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6248",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-procfs-smaps-anon-hugepage",
+      "title": "Userland: /proc/PID/smaps AnonHugePages and THP Accounting",
+      "goal": "Userland: /proc/PID/smaps AnonHugePages and THP Accounting",
+      "accept": [
+        "ops-core/verify.sh userland-procfs-smaps-anon-hugepage exits 0"
+      ],
+      "depends_on": [
+        "rbos-6247"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6249",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-smp-virtio-fs-smoke",
+      "title": "QEMU x86-64 SMP: VirtIO-FS Shared Directory Boot Smoke Harness",
+      "goal": "QEMU x86-64 SMP: VirtIO-FS Shared Directory Boot Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-smp-virtio-fs-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6248"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6250",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-sched-sched-ext-bpf",
+      "title": "BPF Extensible Scheduler Class Hook Registration & Dispatch",
+      "goal": "BPF Extensible Scheduler Class Hook Registration & Dispatch",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-sched-ext-bpf exits 0"
+      ],
+      "depends_on": [
+        "rbos-6249"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6251",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-ext4-fiemap-extent-merge",
+      "title": "ext4 FIEMAP Extent Collection & Adjacent Extent Merging",
+      "goal": "ext4 FIEMAP Extent Collection & Adjacent Extent Merging",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-fiemap-extent-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-6250"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6252",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-statx-mount-id-revalidate",
+      "title": "statx STATX_MNT_ID Mount ID & Path Revalidation",
+      "goal": "statx STATX_MNT_ID Mount ID & Path Revalidation",
+      "accept": [
+        "ops-core/verify.sh vfs-statx-mount-id-revalidate exits 0"
+      ],
+      "depends_on": [
+        "rbos-6251"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6253",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-hugetlb-mbind-mpol-policy",
+      "title": "hugetlb mbind and mempolicy Enforcement",
+      "goal": "hugetlb mbind and mempolicy Enforcement",
+      "accept": [
+        "ops-core/verify.sh mm-hugetlb-mbind-mpol-policy exits 0"
+      ],
+      "depends_on": [
+        "rbos-6252"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6254",
+      "tier": 2,
+      "layer": 5,
+      "component": "net-tcp-ulp-tls-sendmsg",
+      "title": "kTLS TCP ULP sendmsg Offload Path",
+      "goal": "kTLS TCP ULP sendmsg Offload Path",
+      "accept": [
+        "ops-core/verify.sh net-tcp-ulp-tls-sendmsg exits 0"
+      ],
+      "depends_on": [
+        "rbos-6253"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6255",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-net-rss-multiqueue",
+      "title": "VirtIO-Net Multi-Queue RSS and Steering",
+      "goal": "VirtIO-Net Multi-Queue RSS and Steering",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rss-multiqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-6254"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6256",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-pks-shadow-stack-access",
+      "title": "PKS Shadow Stack Write Disable Enforcement",
+      "goal": "PKS Shadow Stack Write Disable Enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-mm-pks-shadow-stack-access exits 0"
+      ],
+      "depends_on": [
+        "rbos-6255"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6257",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-getent-reentrant",
+      "title": "Reentrant getpwnam_r/getgrnam_r NSS Parsing",
+      "goal": "Reentrant getpwnam_r/getgrnam_r NSS Parsing",
+      "accept": [
+        "ops-core/verify.sh userland-libc-getent-reentrant exits 0"
+      ],
+      "depends_on": [
+        "rbos-6256"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6258",
+      "tier": 2,
+      "layer": 4,
+      "component": "qemu-x86-64-smp-virtio-net-rss-smoke",
+      "title": "QEMU SMP VirtIO-Net RSS Multi-Queue Boot Smoke",
+      "goal": "QEMU SMP VirtIO-Net RSS Multi-Queue Boot Smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-smp-virtio-net-rss-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6257"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6259",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-bpf-timer-based-tcp-congestion",
+      "title": "BPF Struct Ops TCP Congestion Control Registration",
+      "goal": "BPF Struct Ops TCP Congestion Control Registration",
+      "accept": [
+        "ops-core/verify.sh kernel-bpf-timer-based-tcp-congestion exits 0"
+      ],
+      "depends_on": [
+        "rbos-6258"
       ],
       "status": "pending",
       "timeout_min": 120
