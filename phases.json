@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4646,
+  "pending": 4676,
   "completed": 29,
   "phases": [
     {
@@ -74990,6 +74990,486 @@
       ],
       "depends_on": [
         "rbos-4679"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4681",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-fgraph-function-tracer",
+      "title": "Function-Graph Tracer with Return Hooks and Call-Depth Accounting",
+      "goal": "Function-Graph Tracer with Return Hooks and Call-Depth Accounting",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-fgraph-function-tracer exits 0"
+      ],
+      "depends_on": [
+        "rbos-4680"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4682",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-zram-writeback-reclaim",
+      "title": "ZRAM Idle-Page Writeback to Backing Block Device",
+      "goal": "ZRAM Idle-Page Writeback to Backing Block Device",
+      "accept": [
+        "ops-core/verify.sh x86-mm-zram-writeback-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-4681"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4683",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-thp-swapout-split",
+      "title": "Transparent Huge Page Swap-Out with Folio Split Accounting",
+      "goal": "Transparent Huge Page Swap-Out with Folio Split Accounting",
+      "accept": [
+        "ops-core/verify.sh x86-mm-thp-swapout-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-4682"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4684",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-irq-ioapic-remote-irr",
+      "title": "IOAPIC Remote IRR Tracking and Level-Triggered EOI Re-Arm",
+      "goal": "IOAPIC Remote IRR Tracking and Level-Triggered EOI Re-Arm",
+      "accept": [
+        "ops-core/verify.sh x86-irq-ioapic-remote-irr exits 0"
+      ],
+      "depends_on": [
+        "rbos-4683"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4685",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-vhost-vsock-transport",
+      "title": "vhost-vsock Backend Virtqueue Transport and Guest CID Binding",
+      "goal": "vhost-vsock Backend Virtqueue Transport and Guest CID Binding",
+      "accept": [
+        "ops-core/verify.sh x86-driver-vhost-vsock-transport exits 0"
+      ],
+      "depends_on": [
+        "rbos-4684"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4686",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-pci-pme-wakeup",
+      "title": "PCIe PME Wakeup Enable, Signaling, and D3hot Resume",
+      "goal": "PCIe PME Wakeup Enable, Signaling, and D3hot Resume",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-pme-wakeup exits 0"
+      ],
+      "depends_on": [
+        "rbos-4685"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4687",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fs-ext4-bigalloc-cluster",
+      "title": "Ext4 Bigalloc Cluster Allocation and Extent Accounting",
+      "goal": "Ext4 Bigalloc Cluster Allocation and Extent Accounting",
+      "accept": [
+        "ops-core/verify.sh vfs-fs-ext4-bigalloc-cluster exits 0"
+      ],
+      "depends_on": [
+        "rbos-4686"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4688",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fs-f2fs-compression",
+      "title": "F2FS Transparent Cluster Compression and Partial-Block Reads",
+      "goal": "F2FS Transparent Cluster Compression and Partial-Block Reads",
+      "accept": [
+        "ops-core/verify.sh vfs-fs-f2fs-compression exits 0"
+      ],
+      "depends_on": [
+        "rbos-4687"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4689",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-locale-message-catalog",
+      "title": "libc Locale Message Catalog and NLSPATH Lookup",
+      "goal": "libc Locale Message Catalog and NLSPATH Lookup",
+      "accept": [
+        "ops-core/verify.sh userland-libc-locale-message-catalog exits 0"
+      ],
+      "depends_on": [
+        "rbos-4688"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4690",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-f2fs-compression-smoke",
+      "title": "QEMU F2FS Compression Mount, Read, and Remount Smoke Test",
+      "goal": "QEMU F2FS Compression Mount, Read, and Remount Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-f2fs-compression-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4689"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4691",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-xfd-avx512-state-lazy",
+      "title": "XFD Extended Feature Disable and Lazy AVX-512 State Management",
+      "goal": "XFD Extended Feature Disable and Lazy AVX-512 State Management",
+      "accept": [
+        "ops-core/verify.sh x86-arch-xfd-avx512-state-lazy exits 0"
+      ],
+      "depends_on": [
+        "rbos-4690"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4692",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-init-on-free-page-zeroing",
+      "title": "Init-on-Free Page Zeroing for Buddy and Slab Free Paths",
+      "goal": "Init-on-Free Page Zeroing for Buddy and Slab Free Paths",
+      "accept": [
+        "ops-core/verify.sh x86-mm-init-on-free-page-zeroing exits 0"
+      ],
+      "depends_on": [
+        "rbos-4691"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4693",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-page-table-check-validate",
+      "title": "Page Table Check for Illegal PTE Mapping Transitions",
+      "goal": "Page Table Check for Illegal PTE Mapping Transitions",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-check-validate exits 0"
+      ],
+      "depends_on": [
+        "rbos-4692"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4694",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-padata-parallel-dispatch",
+      "title": "Padata Parallel Worker Dispatch with Ordered Serial Completion",
+      "goal": "Padata Parallel Worker Dispatch with Ordered Serial Completion",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-padata-parallel-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-4693"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4695",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-lock-stat-contention",
+      "title": "Lock Statistics Contention Tracking and /proc/lock_stat",
+      "goal": "Lock Statistics Contention Tracking and /proc/lock_stat",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-lock-stat-contention exits 0"
+      ],
+      "depends_on": [
+        "rbos-4694"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4696",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-nvme-device-self-test",
+      "title": "NVMe Device Self-Test Execution and Result Log Parsing",
+      "goal": "NVMe Device Self-Test Execution and Result Log Parsing",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-device-self-test exits 0"
+      ],
+      "depends_on": [
+        "rbos-4695"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4697",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fs-f2fs-atomic-write",
+      "title": "F2FS Atomic Write Commit, Rollback, and Recovery",
+      "goal": "F2FS Atomic Write Commit, Rollback, and Recovery",
+      "accept": [
+        "ops-core/verify.sh vfs-fs-f2fs-atomic-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-4696"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4698",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fs-ntfs3-lznt1-compression",
+      "title": "NTFS3 LZNT1 Compressed Attribute Decompression and Writeback",
+      "goal": "NTFS3 LZNT1 Compressed Attribute Decompression and Writeback",
+      "accept": [
+        "ops-core/verify.sh vfs-fs-ntfs3-lznt1-compression exits 0"
+      ],
+      "depends_on": [
+        "rbos-4697"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4699",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-e2fsprogs-resize2fs-grow",
+      "title": "e2fsprogs resize2fs Online and Offline Growth Tool",
+      "goal": "e2fsprogs resize2fs Online and Offline Growth Tool",
+      "accept": [
+        "ops-core/verify.sh userland-e2fsprogs-resize2fs-grow exits 0"
+      ],
+      "depends_on": [
+        "rbos-4698"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4700",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-nvme-device-self-test-smoke",
+      "title": "QEMU NVMe Device Self-Test Progress and Recovery Smoke",
+      "goal": "QEMU NVMe Device Self-Test Progress and Recovery Smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-nvme-device-self-test-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4699"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4701",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-zbud-compressed-pool",
+      "title": "Bounded zbud compressed-page pool with reclaim pressure accounting",
+      "goal": "Bounded zbud compressed-page pool with reclaim pressure accounting",
+      "accept": [
+        "ops-core/verify.sh x86-mm-zbud-compressed-pool exits 0"
+      ],
+      "depends_on": [
+        "rbos-4700"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4702",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-ext-bpf-scheduler",
+      "title": "sched_ext BPF dispatch queue and watchdog enforcement",
+      "goal": "sched_ext BPF dispatch queue and watchdog enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-sched-ext-bpf-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-4701"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4703",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-irq-ioapic-hotplug-vector",
+      "title": "IOAPIC hotplug vector allocation and CPU affinity migration",
+      "goal": "IOAPIC hotplug vector allocation and CPU affinity migration",
+      "accept": [
+        "ops-core/verify.sh x86-irq-ioapic-hotplug-vector exits 0"
+      ],
+      "depends_on": [
+        "rbos-4702"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4704",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-fs-notify-inval",
+      "title": "Virtio-fs FUSE notify invalidation and inode cache coherence",
+      "goal": "Virtio-fs FUSE notify invalidation and inode cache coherence",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-fs-notify-inval exits 0"
+      ],
+      "depends_on": [
+        "rbos-4703"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4705",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-pci-hotplug-slot",
+      "title": "PCIe native hotplug slot power control and attention button handling",
+      "goal": "PCIe native hotplug slot power control and attention button handling",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-hotplug-slot exits 0"
+      ],
+      "depends_on": [
+        "rbos-4704"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4706",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fs-ext4-delalloc-reserve",
+      "title": "Ext4 delalloc block reservation and ENOSPC retry rollback",
+      "goal": "Ext4 delalloc block reservation and ENOSPC retry rollback",
+      "accept": [
+        "ops-core/verify.sh vfs-fs-ext4-delalloc-reserve exits 0"
+      ],
+      "depends_on": [
+        "rbos-4705"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4707",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fs-btrfs-send-stream",
+      "title": "Btrfs send stream generation for subvolume snapshots",
+      "goal": "Btrfs send stream generation for subvolume snapshots",
+      "accept": [
+        "ops-core/verify.sh vfs-fs-btrfs-send-stream exits 0"
+      ],
+      "depends_on": [
+        "rbos-4706"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4708",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fs-f2fs-checkpoint-merge",
+      "title": "F2FS checkpoint merge and roll-forward recovery validation",
+      "goal": "F2FS checkpoint merge and roll-forward recovery validation",
+      "accept": [
+        "ops-core/verify.sh vfs-fs-f2fs-checkpoint-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-4707"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4709",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-malloc-tcache",
+      "title": "Per-thread small-allocation tcache with safe double-free detection",
+      "goal": "Per-thread small-allocation tcache with safe double-free detection",
+      "accept": [
+        "ops-core/verify.sh userland-libc-malloc-tcache exits 0"
+      ],
+      "depends_on": [
+        "rbos-4708"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4710",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-hmat-numa-distance-smoke",
+      "title": "QEMU HMAT NUMA distance and heterogeneous memory smoke test",
+      "goal": "QEMU HMAT NUMA distance and heterogeneous memory smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-hmat-numa-distance-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4709"
       ],
       "status": "pending",
       "timeout_min": 120
