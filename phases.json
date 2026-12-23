@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 5756,
+  "pending": 5782,
   "completed": 29,
   "phases": [
     {
@@ -92750,6 +92750,422 @@
       ],
       "depends_on": [
         "rbos-5789"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5791",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-page-table-reclaim-detached",
+      "title": "Reclaim detached lower-level page tables under VMA teardown",
+      "goal": "Reclaim detached lower-level page tables under VMA teardown",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-table-reclaim-detached exits 0"
+      ],
+      "depends_on": [
+        "rbos-5790"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5792",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-folio-split-rmap",
+      "title": "Split large folios and update reverse mappings",
+      "goal": "Split large folios and update reverse mappings",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-folio-split-rmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-5791"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5793",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-sched-eevdf-lag",
+      "title": "Track EEVDF vruntime lag and eligibility",
+      "goal": "Track EEVDF vruntime lag and eligibility",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-eevdf-lag exits 0"
+      ],
+      "depends_on": [
+        "rbos-5792"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5794",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-nvme-admin-features",
+      "title": "NVMe Set Features and Get Features admin commands",
+      "goal": "NVMe Set Features and Get Features admin commands",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-admin-features exits 0"
+      ],
+      "depends_on": [
+        "rbos-5793"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5795",
+      "tier": 1,
+      "layer": 4,
+      "component": "fs-ext2-block-bitmap-alloc",
+      "title": "Ext2 block bitmap allocation and free",
+      "goal": "Ext2 block bitmap allocation and free",
+      "accept": [
+        "ops-core/verify.sh fs-ext2-block-bitmap-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-5794"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5796",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-openat2-resolve-no-xdev",
+      "title": "openat2 RESOLVE_NO_XDEV path resolution",
+      "goal": "openat2 RESOLVE_NO_XDEV path resolution",
+      "accept": [
+        "ops-core/verify.sh vfs-openat2-resolve-no-xdev exits 0"
+      ],
+      "depends_on": [
+        "rbos-5795"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5797",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fanotify-fid-event-info",
+      "title": "Fanotify FID event info and filesystem handle export",
+      "goal": "Fanotify FID event info and filesystem handle export",
+      "accept": [
+        "ops-core/verify.sh vfs-fanotify-fid-event-info exits 0"
+      ],
+      "depends_on": [
+        "rbos-5796"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5798",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-coreutils-install-strip-mode",
+      "title": "coreutils install with strip and mode handling",
+      "goal": "coreutils install with strip and mode handling",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-install-strip-mode exits 0"
+      ],
+      "depends_on": [
+        "rbos-5797"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5799",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-nvme-boot-smoke",
+      "title": "QEMU x86-64 NVMe boot smoke test",
+      "goal": "QEMU x86-64 NVMe boot smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-nvme-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5798"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5800",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-kaslr-kernel-slide",
+      "title": "x86 KASLR kernel image slide",
+      "goal": "x86 KASLR kernel image slide",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-kaslr-kernel-slide exits 0"
+      ],
+      "depends_on": [
+        "rbos-5799"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5801",
+      "tier": 2,
+      "layer": 1,
+      "component": "kernel-sched-load-balance-misfit",
+      "title": "Misfit task load balancing",
+      "goal": "Misfit task load balancing",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-load-balance-misfit exits 0"
+      ],
+      "depends_on": [
+        "rbos-5800"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5802",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-nvme-io-poll-queues",
+      "title": "NVMe polled I/O queue mode",
+      "goal": "NVMe polled I/O queue mode",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-io-poll-queues exits 0"
+      ],
+      "depends_on": [
+        "rbos-5801"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5803",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-ext2-inode-extents",
+      "title": "ext2 inode extent allocation",
+      "goal": "ext2 inode extent allocation",
+      "accept": [
+        "ops-core/verify.sh fs-ext2-inode-extents exits 0"
+      ],
+      "depends_on": [
+        "rbos-5802"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5804",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-fanotify-fid-response",
+      "title": "fanotify FID event response handling",
+      "goal": "fanotify FID event response handling",
+      "accept": [
+        "ops-core/verify.sh vfs-fanotify-fid-response exits 0"
+      ],
+      "depends_on": [
+        "rbos-5803"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5805",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-coreutils-install-compare-mode",
+      "title": "coreutils install file comparison mode",
+      "goal": "coreutils install file comparison mode",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-install-compare-mode exits 0"
+      ],
+      "depends_on": [
+        "rbos-5804"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5806",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-nvme-uefi-smoke",
+      "title": "QEMU x86-64 NVMe UEFI boot smoke",
+      "goal": "QEMU x86-64 NVMe UEFI boot smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-nvme-uefi-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5805"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5807",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-pcid-tlb-generation",
+      "title": "Per-CPU PCID Generation Tracking and TLB Retention",
+      "goal": "Per-CPU PCID Generation Tracking and TLB Retention",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-pcid-tlb-generation exits 0"
+      ],
+      "depends_on": [
+        "rbos-5806"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5808",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-pcp-drain-watermark",
+      "title": "Per-CPU Page List Draining Under Zone Watermarks",
+      "goal": "Per-CPU Page List Draining Under Zone Watermarks",
+      "accept": [
+        "ops-core/verify.sh x86-mm-pcp-drain-watermark exits 0"
+      ],
+      "depends_on": [
+        "rbos-5807"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5809",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-sched-cgroup-cpu-max-throttle",
+      "title": "CPU Bandwidth Throttling for Fair Scheduler Task Groups",
+      "goal": "CPU Bandwidth Throttling for Fair Scheduler Task Groups",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-cgroup-cpu-max-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-5808"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5810",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-control-mtu",
+      "title": "VirtIO-Net Control Virtqueue MTU and MAC Negotiation",
+      "goal": "VirtIO-Net Control Virtqueue MTU and MAC Negotiation",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-control-mtu exits 0"
+      ],
+      "depends_on": [
+        "rbos-5809"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5811",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-admin-firmware-download",
+      "title": "NVMe Admin Firmware Download and Activation",
+      "goal": "NVMe Admin Firmware Download and Activation",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-admin-firmware-download exits 0"
+      ],
+      "depends_on": [
+        "rbos-5810"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5812",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-openat2-no-symfollows",
+      "title": "openat2 RESOLVE_NO_SYMLINKS Path Confinement",
+      "goal": "openat2 RESOLVE_NO_SYMLINKS Path Confinement",
+      "accept": [
+        "ops-core/verify.sh vfs-openat2-no-symfollows exits 0"
+      ],
+      "depends_on": [
+        "rbos-5811"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5813",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-io-uring-submission-queue",
+      "title": "Minimal io_uring Submission and Completion Queue Backing",
+      "goal": "Minimal io_uring Submission and Completion Queue Backing",
+      "accept": [
+        "ops-core/verify.sh vfs-io-uring-submission-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-5812"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5814",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-ext2-inode-reservation-window",
+      "title": "Ext2 Inode Reservation for Preallocated Directories",
+      "goal": "Ext2 Inode Reservation for Preallocated Directories",
+      "accept": [
+        "ops-core/verify.sh fs-ext2-inode-reservation-window exits 0"
+      ],
+      "depends_on": [
+        "rbos-5813"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5815",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-rbos-coreutils-base64",
+      "title": "rbos Coreutils Base64 Encode and Decode",
+      "goal": "rbos Coreutils Base64 Encode and Decode",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-coreutils-base64 exits 0"
+      ],
+      "depends_on": [
+        "rbos-5814"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5816",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-nvme-io-uring-smoke",
+      "title": "QEMU NVMe and io_uring Submission Queue Smoke Boot",
+      "goal": "QEMU NVMe and io_uring Submission Queue Smoke Boot",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-nvme-io-uring-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5815"
       ],
       "status": "pending",
       "timeout_min": 120
