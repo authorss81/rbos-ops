@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6119,
+  "pending": 6144,
   "completed": 29,
   "phases": [
     {
@@ -98558,6 +98558,406 @@
       ],
       "depends_on": [
         "rbos-6152"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6154",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-rsb-stuffing-context-switch",
+      "title": "x86-64 Return Stack Buffer Stuffing on Context Switch",
+      "goal": "x86-64 Return Stack Buffer Stuffing on Context Switch",
+      "accept": [
+        "ops-core/verify.sh x86-arch-rsb-stuffing-context-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-6153"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6155",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-buddy-migratetype-fallback",
+      "title": "Buddy Allocator Pageblock Migratetype Fallback",
+      "goal": "Buddy Allocator Pageblock Migratetype Fallback",
+      "accept": [
+        "ops-core/verify.sh mm-buddy-migratetype-fallback exits 0"
+      ],
+      "depends_on": [
+        "rbos-6154"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6156",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-aio-io-submit-poll",
+      "title": "Legacy POSIX AIO Submit and Completion Polling",
+      "goal": "Legacy POSIX AIO Submit and Completion Polling",
+      "accept": [
+        "ops-core/verify.sh kernel-aio-io-submit-poll exits 0"
+      ],
+      "depends_on": [
+        "rbos-6155"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6157",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-usb-xhci-isoc-ring-reservation",
+      "title": "xHCI Isochronous Transfer Ring Reservation",
+      "goal": "xHCI Isochronous Transfer Ring Reservation",
+      "accept": [
+        "ops-core/verify.sh driver-usb-xhci-isoc-ring-reservation exits 0"
+      ],
+      "depends_on": [
+        "rbos-6156"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6158",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-ext4-fast-commit-replay",
+      "title": "Ext4 Fast Commit Journal Replay",
+      "goal": "Ext4 Fast Commit Journal Replay",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-fast-commit-replay exits 0"
+      ],
+      "depends_on": [
+        "rbos-6157"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6159",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-fiemap-extent-coalesce",
+      "title": "VFS FIEMAP Extent Coalescing and Shared Flags",
+      "goal": "VFS FIEMAP Extent Coalescing and Shared Flags",
+      "accept": [
+        "ops-core/verify.sh vfs-fiemap-extent-coalesce exits 0"
+      ],
+      "depends_on": [
+        "rbos-6158"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6160",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-statfs-block-accounting",
+      "title": "VFS statfs Block and Inode Accounting",
+      "goal": "VFS statfs Block and Inode Accounting",
+      "accept": [
+        "ops-core/verify.sh vfs-statfs-block-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-6159"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6161",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-coreutils-df-statvfs",
+      "title": "Userland df Utility Built on statvfs",
+      "goal": "Userland df Utility Built on statvfs",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-df-statvfs exits 0"
+      ],
+      "depends_on": [
+        "rbos-6160"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6162",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-smp-ext4-fsync-crash-smoke",
+      "title": "QEMU SMP Ext4 fsync Crash-Recovery Smoke Test",
+      "goal": "QEMU SMP Ext4 fsync Crash-Recovery Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-smp-ext4-fsync-crash-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6161"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6163",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-nvme-zns-append-smoke",
+      "title": "QEMU x86-64 NVMe ZNS Zone Append Smoke Test",
+      "goal": "QEMU x86-64 NVMe ZNS Zone Append Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-nvme-zns-append-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6162"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6164",
+      "tier": 2,
+      "layer": 1,
+      "component": "kernel-aio-io-cancel",
+      "title": "Kernel AIO: In-Flight IOCB Cancellation and Completion Drain",
+      "goal": "Kernel AIO: In-Flight IOCB Cancellation and Completion Drain",
+      "accept": [
+        "ops-core/verify.sh kernel-aio-io-cancel exits 0"
+      ],
+      "depends_on": [
+        "rbos-6163"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6165",
+      "tier": 2,
+      "layer": 1,
+      "component": "kernel-rseq-registered-buffer",
+      "title": "Kernel Rseq: Per-CPU Registered Buffer Validation and ABI Layout",
+      "goal": "Kernel Rseq: Per-CPU Registered Buffer Validation and ABI Layout",
+      "accept": [
+        "ops-core/verify.sh kernel-rseq-registered-buffer exits 0"
+      ],
+      "depends_on": [
+        "rbos-6164"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6166",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-slub-percpu-slab-cache",
+      "title": "MM: Per-CPU SLUB Slab Cache Fast Path and Refill Drain",
+      "goal": "MM: Per-CPU SLUB Slab Cache Fast Path and Refill Drain",
+      "accept": [
+        "ops-core/verify.sh mm-slub-percpu-slab-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-6165"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6167",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-hugetlb-pmd-split",
+      "title": "x86 VMM: 2MB Huge Page Split and Reference-Counted Page Table Teardown",
+      "goal": "x86 VMM: 2MB Huge Page Split and Reference-Counted Page Table Teardown",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-hugetlb-pmd-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-6166"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6168",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-ext4-orphan-recovery",
+      "title": "FS ext4: Orphan List Recovery and Inode Truncation on Mount",
+      "goal": "FS ext4: Orphan List Recovery and Inode Truncation on Mount",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-orphan-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-6167"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6169",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ioctl-compat-dispatch",
+      "title": "VFS: Compat ioctl Translation Table and Unknown-Command Dispatch",
+      "goal": "VFS: Compat ioctl Translation Table and Unknown-Command Dispatch",
+      "accept": [
+        "ops-core/verify.sh vfs-ioctl-compat-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-6168"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6170",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-coreutils-stat-birthtime",
+      "title": "Userland coreutils: stat Birth Time and Nanosecond Field Formatting",
+      "goal": "Userland coreutils: stat Birth Time and Nanosecond Field Formatting",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-stat-birthtime exits 0"
+      ],
+      "depends_on": [
+        "rbos-6169"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6171",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-x86-64-smp-aio-fsync-smoke",
+      "title": "QEMU x86-64 SMP: Kernel AIO Submit, Cancel, and fsync Crash Smoke",
+      "goal": "QEMU x86-64 SMP: Kernel AIO Submit, Cancel, and fsync Crash Smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-smp-aio-fsync-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6170"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6172",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-alloc-order-stats",
+      "title": "Per-Order Page Allocator Statistics and Fragmentation Accounting",
+      "goal": "Per-Order Page Allocator Statistics and Fragmentation Accounting",
+      "accept": [
+        "ops-core/verify.sh mm-page-alloc-order-stats exits 0"
+      ],
+      "depends_on": [
+        "rbos-6171"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6173",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-vma-per-vma-locking",
+      "title": "Per-VMA Locking for Concurrent Page Faults and VMA Mutation",
+      "goal": "Per-VMA Locking for Concurrent Page Faults and VMA Mutation",
+      "accept": [
+        "ops-core/verify.sh mm-vma-per-vma-locking exits 0"
+      ],
+      "depends_on": [
+        "rbos-6172"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6174",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-sched-pelt-decay",
+      "title": "PELT Per-Entity Load Tracking and Decay Accounting",
+      "goal": "PELT Per-Entity Load Tracking and Decay Accounting",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-pelt-decay exits 0"
+      ],
+      "depends_on": [
+        "rbos-6173"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6175",
+      "tier": 2,
+      "layer": 3,
+      "component": "ipc-mqueue-notify-sigev",
+      "title": "POSIX Message Queue Notification and mq_notify Delivery",
+      "goal": "POSIX Message Queue Notification and mq_notify Delivery",
+      "accept": [
+        "ops-core/verify.sh ipc-mqueue-notify-sigev exits 0"
+      ],
+      "depends_on": [
+        "rbos-6174"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6176",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-ext4-inline-data",
+      "title": "ext4 Inline Data Read and Write Path",
+      "goal": "ext4 Inline Data Read and Write Path",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-inline-data exits 0"
+      ],
+      "depends_on": [
+        "rbos-6175"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6177",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-libc-memfd-seals",
+      "title": "Userland libc memfd_create and File Sealing Support",
+      "goal": "Userland libc memfd_create and File Sealing Support",
+      "accept": [
+        "ops-core/verify.sh userland-libc-memfd-seals exits 0"
+      ],
+      "depends_on": [
+        "rbos-6176"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6178",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-smp-virtio-net-tcp-smoke",
+      "title": "QEMU x86-64 SMP VirtIO-Net TCP Boot Smoke Harness",
+      "goal": "QEMU x86-64 SMP VirtIO-Net TCP Boot Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-smp-virtio-net-tcp-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6177"
       ],
       "status": "pending",
       "timeout_min": 120
