@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 5836,
+  "pending": 5861,
   "completed": 29,
   "phases": [
     {
@@ -94012,6 +94012,406 @@
       ],
       "depends_on": [
         "rbos-5868"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5870",
+      "tier": 2,
+      "layer": 1,
+      "component": "kernel-time-hrtimer-wheel",
+      "title": "Kernel Time: Hierarchical High-Resolution Timer Wheel",
+      "goal": "Kernel Time: Hierarchical High-Resolution Timer Wheel",
+      "accept": [
+        "ops-core/verify.sh kernel-time-hrtimer-wheel exits 0"
+      ],
+      "depends_on": [
+        "rbos-5869"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5871",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-apic-tsc-deadline-timer",
+      "title": "x86 APIC: TSC-Deadline Local APIC Timer Mode",
+      "goal": "x86 APIC: TSC-Deadline Local APIC Timer Mode",
+      "accept": [
+        "ops-core/verify.sh x86-apic-tsc-deadline-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-5870"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5872",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-slab-percpu-cache-flush",
+      "title": "Kernel Slab: Per-CPU Cache Flush and Refill Watermark Handling",
+      "goal": "Kernel Slab: Per-CPU Cache Flush and Refill Watermark Handling",
+      "accept": [
+        "ops-core/verify.sh kernel-slab-percpu-cache-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-5871"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5873",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-vma-anon-merge-coalesce",
+      "title": "x86 VMM: Anonymous VMA Merge Coalescing on Unmap and Protect",
+      "goal": "x86 VMM: Anonymous VMA Merge Coalescing on Unmap and Protect",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-anon-merge-coalesce exits 0"
+      ],
+      "depends_on": [
+        "rbos-5872"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5874",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-blk-discard-unmap",
+      "title": "VirtIO Block: Discard and Write-Zeroes Request Support",
+      "goal": "VirtIO Block: Discard and Write-Zeroes Request Support",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-discard-unmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-5873"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5875",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-sched-idle-balance-exclude",
+      "title": "Kernel Scheduler: Idle Balance Mask and CPU Exclude Accounting",
+      "goal": "Kernel Scheduler: Idle Balance Mask and CPU Exclude Accounting",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-idle-balance-exclude exits 0"
+      ],
+      "depends_on": [
+        "rbos-5874"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5876",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-io-uring-poll-multishot",
+      "title": "VFS: io_uring Poll Multishot and Re-arm Handling",
+      "goal": "VFS: io_uring Poll Multishot and Re-arm Handling",
+      "accept": [
+        "ops-core/verify.sh vfs-io-uring-poll-multishot exits 0"
+      ],
+      "depends_on": [
+        "rbos-5875"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5877",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-ext2-xattr-inline-storage",
+      "title": "ext2: Extended Attribute Inline Storage in Inode Space",
+      "goal": "ext2: Extended Attribute Inline Storage in Inode Space",
+      "accept": [
+        "ops-core/verify.sh fs-ext2-xattr-inline-storage exits 0"
+      ],
+      "depends_on": [
+        "rbos-5876"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5878",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-rbos-coreutils-sync-range",
+      "title": "rbos Coreutils: sync_file_range and fdatasync Utilities",
+      "goal": "rbos Coreutils: sync_file_range and fdatasync Utilities",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-coreutils-sync-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-5877"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5879",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-virtio-scsi-smoke",
+      "title": "QEMU Smoke: x86-64 VirtIO-SCSI Disk Boot and I/O Validation",
+      "goal": "QEMU Smoke: x86-64 VirtIO-SCSI Disk Boot and I/O Validation",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-virtio-scsi-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5878"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5880",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-table-deferred-free-batch",
+      "title": "mm: Bounded deferred page-table free batching",
+      "goal": "mm: Bounded deferred page-table free batching",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-deferred-free-batch exits 0"
+      ],
+      "depends_on": [
+        "rbos-5879"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5881",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-slab-percpu-partial-refill",
+      "title": "slab: Per-CPU partial-slab refill and drain",
+      "goal": "slab: Per-CPU partial-slab refill and drain",
+      "accept": [
+        "ops-core/verify.sh kernel-slab-percpu-partial-refill exits 0"
+      ],
+      "depends_on": [
+        "rbos-5880"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5882",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-blk-poll-queue-affinity",
+      "title": "virtio-blk: Polled queue completion with CPU affinity",
+      "goal": "virtio-blk: Polled queue completion with CPU affinity",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-poll-queue-affinity exits 0"
+      ],
+      "depends_on": [
+        "rbos-5881"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5883",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-ext4-project-quota-inode",
+      "title": "ext4: Project quota inode accounting",
+      "goal": "ext4: Project quota inode accounting",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-project-quota-inode exits 0"
+      ],
+      "depends_on": [
+        "rbos-5882"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5884",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-rbos-coreutils-syncfs-path",
+      "title": "coreutils: syncfs path synchronization utility",
+      "goal": "coreutils: syncfs path synchronization utility",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-coreutils-syncfs-path exits 0"
+      ],
+      "depends_on": [
+        "rbos-5883"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5885",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-libc-posix-fallocate-keepsize",
+      "title": "libc: posix_fallocate keep-size fallback",
+      "goal": "libc: posix_fallocate keep-size fallback",
+      "accept": [
+        "ops-core/verify.sh userland-libc-posix-fallocate-keepsize exits 0"
+      ],
+      "depends_on": [
+        "rbos-5884"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5886",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-ibt-shstk-context-switch",
+      "title": "x86-64: IBT and shadow-stack context switch state",
+      "goal": "x86-64: IBT and shadow-stack context switch state",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-ibt-shstk-context-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-5885"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5887",
+      "tier": 2,
+      "layer": 4,
+      "component": "net-tcp-zerocopy-io-uring-send",
+      "title": "net: TCP zero-copy send via io_uring",
+      "goal": "net: TCP zero-copy send via io_uring",
+      "accept": [
+        "ops-core/verify.sh net-tcp-zerocopy-io-uring-send exits 0"
+      ],
+      "depends_on": [
+        "rbos-5886"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5888",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-virtio-blk-poll-smoke",
+      "title": "QEMU: x86-64 virtio-blk polled queue smoke test",
+      "goal": "QEMU: x86-64 virtio-blk polled queue smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-virtio-blk-poll-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5887"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5889",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-cet-shadow-stack-enable",
+      "title": "Enable kernel and user shadow-stack setup for CET",
+      "goal": "Enable kernel and user shadow-stack setup for CET",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-cet-shadow-stack-enable exits 0"
+      ],
+      "depends_on": [
+        "rbos-5888"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5890",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-table-accessed-bit-reclaim",
+      "title": "Add accessed-bit page reclaim tracking",
+      "goal": "Add accessed-bit page reclaim tracking",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-accessed-bit-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-5889"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5891",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-irq-threaded-handler-affinity",
+      "title": "Support threaded IRQ handlers with affinity control",
+      "goal": "Support threaded IRQ handlers with affinity control",
+      "accept": [
+        "ops-core/verify.sh kernel-irq-threaded-handler-affinity exits 0"
+      ],
+      "depends_on": [
+        "rbos-5890"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5892",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-xhci-usb-transfer-ring",
+      "title": "Implement xHCI USB transfer ring management",
+      "goal": "Implement xHCI USB transfer ring management",
+      "accept": [
+        "ops-core/verify.sh driver-xhci-usb-transfer-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-5891"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5893",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-admin-queue-reset",
+      "title": "Add NVMe controller reset and admin queue recovery",
+      "goal": "Add NVMe controller reset and admin queue recovery",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-admin-queue-reset exits 0"
+      ],
+      "depends_on": [
+        "rbos-5892"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5894",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-overlayfs-whiteout-copyup",
+      "title": "Add overlayfs whiteout and copy-up semantics",
+      "goal": "Add overlayfs whiteout and copy-up semantics",
+      "accept": [
+        "ops-core/verify.sh fs-overlayfs-whiteout-copyup exits 0"
+      ],
+      "depends_on": [
+        "rbos-5893"
       ],
       "status": "pending",
       "timeout_min": 120
