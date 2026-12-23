@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6357,
+  "pending": 6379,
   "completed": 29,
   "phases": [
     {
@@ -102366,6 +102366,358 @@
       ],
       "depends_on": [
         "rbos-6390"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6392",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-apic-ipi-coalesce",
+      "title": "Coalesce redundant reschedule and function-call IPIs",
+      "goal": "Coalesce redundant reschedule and function-call IPIs",
+      "accept": [
+        "ops-core/verify.sh x86-apic-ipi-coalesce exits 0"
+      ],
+      "depends_on": [
+        "rbos-6391"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6393",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-writeback-dirty-ratio",
+      "title": "Background writeback driven by dirty page ratio thresholds",
+      "goal": "Background writeback driven by dirty page ratio thresholds",
+      "accept": [
+        "ops-core/verify.sh vfs-writeback-dirty-ratio exits 0"
+      ],
+      "depends_on": [
+        "rbos-6392"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6394",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-tmpfs-swap-reclaim",
+      "title": "tmpfs page reclaim to swap with swapon priority",
+      "goal": "tmpfs page reclaim to swap with swapon priority",
+      "accept": [
+        "ops-core/verify.sh vfs-tmpfs-swap-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-6393"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6395",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virt-ninep-boot-harness",
+      "title": "QEMU boot integration harness with virtio-9p root share",
+      "goal": "QEMU boot integration harness with virtio-9p root share",
+      "accept": [
+        "ops-core/verify.sh qemu-virt-ninep-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-6394"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6396",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-apic-ipi-target-shorthand",
+      "title": "xAPIC physical destination shorthand IPI delivery",
+      "goal": "xAPIC physical destination shorthand IPI delivery",
+      "accept": [
+        "ops-core/verify.sh x86-apic-ipi-target-shorthand exits 0"
+      ],
+      "depends_on": [
+        "rbos-6395"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6397",
+      "tier": 2,
+      "layer": 3,
+      "component": "pci-msix-table-mask",
+      "title": "PCI MSI-X vector masking and PBA synchronization",
+      "goal": "PCI MSI-X vector masking and PBA synchronization",
+      "accept": [
+        "ops-core/verify.sh pci-msix-table-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-6396"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6398",
+      "tier": 2,
+      "layer": 3,
+      "component": "virtio-blk-request-timeout",
+      "title": "VirtIO block request timeout and reset recovery",
+      "goal": "VirtIO block request timeout and reset recovery",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-request-timeout exits 0"
+      ],
+      "depends_on": [
+        "rbos-6397"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6399",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-net-rx-coalesce",
+      "title": "VirtIO-net RX interrupt coalescing",
+      "goal": "VirtIO-net RX interrupt coalescing",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rx-coalesce exits 0"
+      ],
+      "depends_on": [
+        "rbos-6398"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6400",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-page-fault-populate",
+      "title": "MMU populate-on-fault and access-flag promotion",
+      "goal": "MMU populate-on-fault and access-flag promotion",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-fault-populate exits 0"
+      ],
+      "depends_on": [
+        "rbos-6399"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6401",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-ext4-orphan-recovery-list",
+      "title": "ext4 orphan inode list recovery on mount",
+      "goal": "ext4 orphan inode list recovery on mount",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-orphan-recovery-list exits 0"
+      ],
+      "depends_on": [
+        "rbos-6400"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6402",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-f2fs-gc-victim-select",
+      "title": "F2FS segment victim selection for garbage collection",
+      "goal": "F2FS segment victim selection for garbage collection",
+      "accept": [
+        "ops-core/verify.sh fs-f2fs-gc-victim-select exits 0"
+      ],
+      "depends_on": [
+        "rbos-6401"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6403",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-ldso-symbol-version",
+      "title": "Dynamic loader symbol versioning and lookup",
+      "goal": "Dynamic loader symbol versioning and lookup",
+      "accept": [
+        "ops-core/verify.sh userland-libc-ldso-symbol-version exits 0"
+      ],
+      "depends_on": [
+        "rbos-6402"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6404",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-init-service-restart",
+      "title": "PID 1 service supervision and restart policy",
+      "goal": "PID 1 service supervision and restart policy",
+      "accept": [
+        "ops-core/verify.sh userland-init-service-restart exits 0"
+      ],
+      "depends_on": [
+        "rbos-6403"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6405",
+      "tier": 2,
+      "layer": 1,
+      "component": "qemu-virt-pci-ecam-boot",
+      "title": "QEMU virt PCI ECAM discovery boot path",
+      "goal": "QEMU virt PCI ECAM discovery boot path",
+      "accept": [
+        "ops-core/verify.sh qemu-virt-pci-ecam-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-6404"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6406",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-vmm-pcid-tlb-tag",
+      "title": "Tag TLB entries with PCID and generation to avoid full flushes",
+      "goal": "Tag TLB entries with PCID and generation to avoid full flushes",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-pcid-tlb-tag exits 0"
+      ],
+      "depends_on": [
+        "rbos-6405"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6407",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-vmm-dirty-bit-tracking",
+      "title": "Track dirty guest pages using page-table writable-bit soft faults",
+      "goal": "Track dirty guest pages using page-table writable-bit soft faults",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-dirty-bit-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-6406"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6408",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-apic-timer-deadline",
+      "title": "Program per-CPU local APIC timer one-shot deadlines",
+      "goal": "Program per-CPU local APIC timer one-shot deadlines",
+      "accept": [
+        "ops-core/verify.sh x86-apic-timer-deadline exits 0"
+      ],
+      "depends_on": [
+        "rbos-6407"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6409",
+      "tier": 2,
+      "layer": 3,
+      "component": "pci-msix-pba-pending",
+      "title": "Preserve pending MSI-X vectors in the PBA until acknowledged",
+      "goal": "Preserve pending MSI-X vectors in the PBA until acknowledged",
+      "accept": [
+        "ops-core/verify.sh pci-msix-pba-pending exits 0"
+      ],
+      "depends_on": [
+        "rbos-6408"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6410",
+      "tier": 2,
+      "layer": 3,
+      "component": "virtio-net-tso-offload",
+      "title": "Negotiate and transmit TCP segmentation offload packets",
+      "goal": "Negotiate and transmit TCP segmentation offload packets",
+      "accept": [
+        "ops-core/verify.sh virtio-net-tso-offload exits 0"
+      ],
+      "depends_on": [
+        "rbos-6409"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6411",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-inode-shmem-reclaim",
+      "title": "Reclaim unreferenced tmpfs inodes and their shmem pages under memory pressure",
+      "goal": "Reclaim unreferenced tmpfs inodes and their shmem pages under memory pressure",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-shmem-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-6410"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6412",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-init-cgroup-limits",
+      "title": "Enforce per-service memory and process limits from the init supervisor",
+      "goal": "Enforce per-service memory and process limits from the init supervisor",
+      "accept": [
+        "ops-core/verify.sh userland-init-cgroup-limits exits 0"
+      ],
+      "depends_on": [
+        "rbos-6411"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6413",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virt-acpi-srat-numa",
+      "title": "Parse ACPI SRAT locality information in the QEMU virt boot harness",
+      "goal": "Parse ACPI SRAT locality information in the QEMU virt boot harness",
+      "accept": [
+        "ops-core/verify.sh qemu-virt-acpi-srat-numa exits 0"
+      ],
+      "depends_on": [
+        "rbos-6412"
       ],
       "status": "pending",
       "timeout_min": 120
