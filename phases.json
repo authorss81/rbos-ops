@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4727,
+  "pending": 4757,
   "completed": 29,
   "phases": [
     {
@@ -76286,6 +76286,486 @@
       ],
       "depends_on": [
         "rbos-4760"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4762",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-gdt-tss-percpu",
+      "title": "Per-CPU GDT and TSS Setup for x86-64",
+      "goal": "Per-CPU GDT and TSS Setup for x86-64",
+      "accept": [
+        "ops-core/verify.sh x86-gdt-tss-percpu exits 0"
+      ],
+      "depends_on": [
+        "rbos-4761"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4763",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-idt-exception-frames",
+      "title": "x86-64 IDT and Exception Entry Frames",
+      "goal": "x86-64 IDT and Exception Entry Frames",
+      "accept": [
+        "ops-core/verify.sh x86-idt-exception-frames exits 0"
+      ],
+      "depends_on": [
+        "rbos-4762"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4764",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-ioapic-vector-allocation",
+      "title": "IOAPIC Pin Routing and IRQ Vector Allocation",
+      "goal": "IOAPIC Pin Routing and IRQ Vector Allocation",
+      "accept": [
+        "ops-core/verify.sh x86-ioapic-vector-allocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-4763"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4765",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-hpet-oneshot-timer",
+      "title": "HPET One-Shot Timer for Scheduler Ticks",
+      "goal": "HPET One-Shot Timer for Scheduler Ticks",
+      "accept": [
+        "ops-core/verify.sh x86-hpet-oneshot-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-4764"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4766",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-slab-cache-reclaim",
+      "title": "Slab Allocator Cache Growth and Reclaim",
+      "goal": "Slab Allocator Cache Growth and Reclaim",
+      "accept": [
+        "ops-core/verify.sh mm-slab-cache-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-4765"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4767",
+      "tier": 1,
+      "layer": 3,
+      "component": "pci-msix-table-programming",
+      "title": "PCI MSI-X Capability and Vector Table Programming",
+      "goal": "PCI MSI-X Capability and Vector Table Programming",
+      "accept": [
+        "ops-core/verify.sh pci-msix-table-programming exits 0"
+      ],
+      "depends_on": [
+        "rbos-4766"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4768",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-dcache-dentry-lookup",
+      "title": "VFS Dentry Cache and Path Lookup",
+      "goal": "VFS Dentry Cache and Path Lookup",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-dentry-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-4767"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4769",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-net-vring-rx-tx",
+      "title": "VirtIO-Net Split Virtqueue RX and TX Paths",
+      "goal": "VirtIO-Net Split Virtqueue RX and TX Paths",
+      "accept": [
+        "ops-core/verify.sh virtio-net-vring-rx-tx exits 0"
+      ],
+      "depends_on": [
+        "rbos-4768"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4770",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-elf-dynamic-reloc",
+      "title": "Userland ELF Dynamic Linker with Relocations",
+      "goal": "Userland ELF Dynamic Linker with Relocations",
+      "accept": [
+        "ops-core/verify.sh userland-elf-dynamic-reloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-4769"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4771",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-smp-serial-smoke",
+      "title": "QEMU SMP Boot and Serial Console Smoke Test",
+      "goal": "QEMU SMP Boot and Serial Console Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-smp-serial-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4770"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4772",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-kpti-user-kernel-isolation",
+      "title": "Tier 2 MM: KPTI user/kernel page-table isolation with minimal trampoline",
+      "goal": "Tier 2 MM: KPTI user/kernel page-table isolation with minimal trampoline",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-kpti-user-kernel-isolation exits 0"
+      ],
+      "depends_on": [
+        "rbos-4771"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4773",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-pcid-tlb-shootdown-batch",
+      "title": "Tier 2 MM: PCID-tagged TLB shootdown batching across SMP CPUs",
+      "goal": "Tier 2 MM: PCID-tagged TLB shootdown batching across SMP CPUs",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-pcid-tlb-shootdown-batch exits 0"
+      ],
+      "depends_on": [
+        "rbos-4772"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4774",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-clock-tsc-clocksource",
+      "title": "Tier 2 Timekeeping: Invariant TSC clocksource with HPET/PIT calibration",
+      "goal": "Tier 2 Timekeeping: Invariant TSC clocksource with HPET/PIT calibration",
+      "accept": [
+        "ops-core/verify.sh x86-clock-tsc-clocksource exits 0"
+      ],
+      "depends_on": [
+        "rbos-4773"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4775",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-edf-deadline-quota",
+      "title": "Tier 2 Scheduler: EDF deadline tasks with admission control and runtime throttling",
+      "goal": "Tier 2 Scheduler: EDF deadline tasks with admission control and runtime throttling",
+      "accept": [
+        "ops-core/verify.sh sched-edf-deadline-quota exits 0"
+      ],
+      "depends_on": [
+        "rbos-4774"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4776",
+      "tier": 2,
+      "layer": 4,
+      "component": "pci-msi-vector-routing",
+      "title": "Tier 2 PCI: MSI capability discovery and per-CPU vector routing",
+      "goal": "Tier 2 PCI: MSI capability discovery and per-CPU vector routing",
+      "accept": [
+        "ops-core/verify.sh pci-msi-vector-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-4775"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4777",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-vsock-stream-transport",
+      "title": "Tier 2 Driver: VirtIO-VSOCK stream and datagram transport queues",
+      "goal": "Tier 2 Driver: VirtIO-VSOCK stream and datagram transport queues",
+      "accept": [
+        "ops-core/verify.sh virtio-vsock-stream-transport exits 0"
+      ],
+      "depends_on": [
+        "rbos-4776"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4778",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-page-cache-dirty-writeback",
+      "title": "Tier 2 VFS: Address-space page cache with dirty tracking and writeback",
+      "goal": "Tier 2 VFS: Address-space page cache with dirty tracking and writeback",
+      "accept": [
+        "ops-core/verify.sh vfs-page-cache-dirty-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-4777"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4779",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-writable-journal",
+      "title": "Tier 2 FS: Writable Ext2 allocation and metadata journal replay",
+      "goal": "Tier 2 FS: Writable Ext2 allocation and metadata journal replay",
+      "accept": [
+        "ops-core/verify.sh ext2-writable-journal exits 0"
+      ],
+      "depends_on": [
+        "rbos-4778"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4780",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-epoll-eventfd-wakeup",
+      "title": "Tier 2 Userland: epoll and eventfd readiness wakeup API",
+      "goal": "Tier 2 Userland: epoll and eventfd readiness wakeup API",
+      "accept": [
+        "ops-core/verify.sh userland-epoll-eventfd-wakeup exits 0"
+      ],
+      "depends_on": [
+        "rbos-4779"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4781",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-vdso-vvar-time-seqlock",
+      "title": "Tier 2 Userland: vDSO clock_gettime and vvar seqlock fast path",
+      "goal": "Tier 2 Userland: vDSO clock_gettime and vvar seqlock fast path",
+      "accept": [
+        "ops-core/verify.sh userland-vdso-vvar-time-seqlock exits 0"
+      ],
+      "depends_on": [
+        "rbos-4780"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4782",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-cpuid-feature-leaf-decode",
+      "title": "CPUID Feature Leaf Decoder & Ext Feature Enumeration",
+      "goal": "CPUID Feature Leaf Decoder & Ext Feature Enumeration",
+      "accept": [
+        "ops-core/verify.sh x86-cpuid-feature-leaf-decode exits 0"
+      ],
+      "depends_on": [
+        "rbos-4781"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4783",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-msr-safe-access-fixup",
+      "title": "Safe MSR Read/Write with Exception Table Fixup",
+      "goal": "Safe MSR Read/Write with Exception Table Fixup",
+      "accept": [
+        "ops-core/verify.sh x86-msr-safe-access-fixup exits 0"
+      ],
+      "depends_on": [
+        "rbos-4782"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4784",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-tss-ist-stack-setup",
+      "title": "Per-CPU TSS Setup with IST Stacks",
+      "goal": "Per-CPU TSS Setup with IST Stacks",
+      "accept": [
+        "ops-core/verify.sh x86-tss-ist-stack-setup exits 0"
+      ],
+      "depends_on": [
+        "rbos-4783"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4785",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-pmm-buddy-order-split",
+      "title": "Buddy Allocator Order Splitting & Coalescing",
+      "goal": "Buddy Allocator Order Splitting & Coalescing",
+      "accept": [
+        "ops-core/verify.sh mm-pmm-buddy-order-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-4784"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4786",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-slab-cache-color-offset",
+      "title": "Slab Cache Coloring & Alignment Offsets",
+      "goal": "Slab Cache Coloring & Alignment Offsets",
+      "accept": [
+        "ops-core/verify.sh mm-slab-cache-color-offset exits 0"
+      ],
+      "depends_on": [
+        "rbos-4785"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4787",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-blk-event-idx-notify",
+      "title": "Virtio-blk Event Index Notification Suppression",
+      "goal": "Virtio-blk Event Index Notification Suppression",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-event-idx-notify exits 0"
+      ],
+      "depends_on": [
+        "rbos-4786"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4788",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-dentry-hash-resize",
+      "title": "Dentry Hash Table Dynamic Resize",
+      "goal": "Dentry Hash Table Dynamic Resize",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-hash-resize exits 0"
+      ],
+      "depends_on": [
+        "rbos-4787"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4789",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-ext2-dir-compact-delete",
+      "title": "ext2 Directory Entry Compaction on Unlink",
+      "goal": "ext2 Directory Entry Compaction on Unlink",
+      "accept": [
+        "ops-core/verify.sh fs-ext2-dir-compact-delete exits 0"
+      ],
+      "depends_on": [
+        "rbos-4788"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4790",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-init-getty-login-prompt",
+      "title": "Init getty Spawn and Login Prompt Lifecycle",
+      "goal": "Init getty Spawn and Login Prompt Lifecycle",
+      "accept": [
+        "ops-core/verify.sh userland-init-getty-login-prompt exits 0"
+      ],
+      "depends_on": [
+        "rbos-4789"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4791",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-smp-virtio-blk-smoke",
+      "title": "QEMU SMP Virtio-blk Boot and I/O Smoke Harness",
+      "goal": "QEMU SMP Virtio-blk Boot and I/O Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-smp-virtio-blk-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4790"
       ],
       "status": "pending",
       "timeout_min": 120
