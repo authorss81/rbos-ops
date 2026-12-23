@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6305,
+  "pending": 6332,
   "completed": 29,
   "phases": [
     {
@@ -101534,6 +101534,438 @@
       ],
       "depends_on": [
         "rbos-6338"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6340",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-pmd-thp-collapse",
+      "title": "Anonymous PMD huge-page collapse and split",
+      "goal": "Anonymous PMD huge-page collapse and split",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-pmd-thp-collapse exits 0"
+      ],
+      "depends_on": [
+        "rbos-6339"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6341",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-kvmmap-vmalloc",
+      "title": "Kernel vmalloc and ioremap virtual arena",
+      "goal": "Kernel vmalloc and ioremap virtual arena",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-kvmmap-vmalloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-6340"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6342",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-sched-rt-throttle",
+      "title": "Real-time scheduler bandwidth throttling",
+      "goal": "Real-time scheduler bandwidth throttling",
+      "accept": [
+        "ops-core/verify.sh x86-sched-rt-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-6341"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6343",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-e1000-rx-checksum",
+      "title": "E1000 receive checksum offload and descriptor validation",
+      "goal": "E1000 receive checksum offload and descriptor validation",
+      "accept": [
+        "ops-core/verify.sh x86-driver-e1000-rx-checksum exits 0"
+      ],
+      "depends_on": [
+        "rbos-6342"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6344",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-readdir-cursor",
+      "title": "Stable directory readdir cookies and seekdir",
+      "goal": "Stable directory readdir cookies and seekdir",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-readdir-cursor exits 0"
+      ],
+      "depends_on": [
+        "rbos-6343"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6345",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-writeback-errseq",
+      "title": "Writeback error sequence tracking",
+      "goal": "Writeback error sequence tracking",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-writeback-errseq exits 0"
+      ],
+      "depends_on": [
+        "rbos-6344"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6346",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-fsync-datasync-range",
+      "title": "Range writeback and fsync/datasync syscalls",
+      "goal": "Range writeback and fsync/datasync syscalls",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fsync-datasync-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-6345"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6347",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-memfd-seals",
+      "title": "memfd_create seals and writable mapping enforcement",
+      "goal": "memfd_create seals and writable mapping enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-userland-memfd-seals exits 0"
+      ],
+      "depends_on": [
+        "rbos-6346"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6348",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-pidfd-poll",
+      "title": "pidfd_open polling and process-exit notification",
+      "goal": "pidfd_open polling and process-exit notification",
+      "accept": [
+        "ops-core/verify.sh x86-userland-pidfd-poll exits 0"
+      ],
+      "depends_on": [
+        "rbos-6347"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6349",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-dirty-log-migration-harness",
+      "title": "QEMU dirty-log and iterative migration harness",
+      "goal": "QEMU dirty-log and iterative migration harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-dirty-log-migration-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-6348"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6350",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-vmm-page-table-deferred-free",
+      "title": "RCU-safe deferred page-table page reclamation",
+      "goal": "RCU-safe deferred page-table page reclamation",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-table-deferred-free exits 0"
+      ],
+      "depends_on": [
+        "rbos-6349"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6351",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-xhci-hid-boot-protocol",
+      "title": "xHCI USB HID keyboard and mouse boot protocol",
+      "goal": "xHCI USB HID keyboard and mouse boot protocol",
+      "accept": [
+        "ops-core/verify.sh x86-driver-xhci-hid-boot-protocol exits 0"
+      ],
+      "depends_on": [
+        "rbos-6350"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6352",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-fhandle-export-decode",
+      "title": "Exportable file handles for name_to_handle_at and open_by_handle_at",
+      "goal": "Exportable file handles for name_to_handle_at and open_by_handle_at",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fhandle-export-decode exits 0"
+      ],
+      "depends_on": [
+        "rbos-6351"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6353",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-posix-acl-eval",
+      "title": "POSIX ACL storage, inheritance, and DAC evaluation",
+      "goal": "POSIX ACL storage, inheritance, and DAC evaluation",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-posix-acl-eval exits 0"
+      ],
+      "depends_on": [
+        "rbos-6352"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6354",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-elf-relro-bind-now",
+      "title": "Dynamic linker GNU_RELRO and BIND_NOW enforcement",
+      "goal": "Dynamic linker GNU_RELRO and BIND_NOW enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-userland-elf-relro-bind-now exits 0"
+      ],
+      "depends_on": [
+        "rbos-6353"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6355",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-getaddrinfo-dualstack-sort",
+      "title": "Dual-stack getaddrinfo resolution and RFC 6724 sorting",
+      "goal": "Dual-stack getaddrinfo resolution and RFC 6724 sorting",
+      "accept": [
+        "ops-core/verify.sh x86-userland-getaddrinfo-dualstack-sort exits 0"
+      ],
+      "depends_on": [
+        "rbos-6354"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6356",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-virtio-fs-dax-window",
+      "title": "Virtio-fs DAX shared-memory window and mapping protocol",
+      "goal": "Virtio-fs DAX shared-memory window and mapping protocol",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-virtio-fs-dax-window exits 0"
+      ],
+      "depends_on": [
+        "rbos-6355"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6357",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-arch-umip-emulation",
+      "title": "x86-64 UMIP instruction emulation and CR4.UMIP enablement",
+      "goal": "x86-64 UMIP instruction emulation and CR4.UMIP enablement",
+      "accept": [
+        "ops-core/verify.sh x86-arch-umip-emulation exits 0"
+      ],
+      "depends_on": [
+        "rbos-6356"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6358",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-tlb-range-batch",
+      "title": "x86-64 range TLB invalidation batching for unmap and protect",
+      "goal": "x86-64 range TLB invalidation batching for unmap and protect",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-tlb-range-batch exits 0"
+      ],
+      "depends_on": [
+        "rbos-6357"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6359",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-anon-vma-merge",
+      "title": "Anonymous VMA coalescing and split accounting",
+      "goal": "Anonymous VMA coalescing and split accounting",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-anon-vma-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-6358"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6360",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-mremap-move-pages",
+      "title": "mremap move semantics with PTEs and pinned-page safety",
+      "goal": "mremap move semantics with PTEs and pinned-page safety",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mremap-move-pages exits 0"
+      ],
+      "depends_on": [
+        "rbos-6359"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6361",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-driver-e1000-tx-reclaim",
+      "title": "e1000 transmit ring reclamation, watchdog, and recovery",
+      "goal": "e1000 transmit ring reclamation, watchdog, and recovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-e1000-tx-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-6360"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6362",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-ahci-ncq-msi",
+      "title": "AHCI native command queuing with MSI/MSI-X completion",
+      "goal": "AHCI native command queuing with MSI/MSI-X completion",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ahci-ncq-msi exits 0"
+      ],
+      "depends_on": [
+        "rbos-6361"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6363",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-balloon-report",
+      "title": "Virtio-balloon free-page reporting and deflate queue",
+      "goal": "Virtio-balloon free-page reporting and deflate queue",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-balloon-report exits 0"
+      ],
+      "depends_on": [
+        "rbos-6362"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6364",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-file-lease-break",
+      "title": "VFS advisory file leases with break notification and timeout",
+      "goal": "VFS advisory file leases with break notification and timeout",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-file-lease-break exits 0"
+      ],
+      "depends_on": [
+        "rbos-6363"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6365",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-posix-mq-notify",
+      "title": "POSIX message queue notifications through mq_notify",
+      "goal": "POSIX message queue notifications through mq_notify",
+      "accept": [
+        "ops-core/verify.sh x86-userland-posix-mq-notify exits 0"
+      ],
+      "depends_on": [
+        "rbos-6364"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6366",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-smp-virtio-balloon-smoke",
+      "title": "QEMU x86-64 SMP virtio-balloon free-page report smoke harness",
+      "goal": "QEMU x86-64 SMP virtio-balloon free-page report smoke harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-smp-virtio-balloon-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6365"
       ],
       "status": "pending",
       "timeout_min": 120
