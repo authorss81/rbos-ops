@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4815,
+  "pending": 4840,
   "completed": 29,
   "phases": [
     {
@@ -77694,6 +77694,406 @@
       ],
       "depends_on": [
         "rbos-4848"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4850",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-fsgsbase-kernel-user-swap",
+      "title": "x86 FSGSBASE Kernel/User GS Base Swap",
+      "goal": "x86 FSGSBASE Kernel/User GS Base Swap",
+      "accept": [
+        "ops-core/verify.sh x86-fsgsbase-kernel-user-swap exits 0"
+      ],
+      "depends_on": [
+        "rbos-4849"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4851",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-slab-percpu-magazine-cache",
+      "title": "Slab Per-CPU Magazine Cache",
+      "goal": "Slab Per-CPU Magazine Cache",
+      "accept": [
+        "ops-core/verify.sh mm-slab-percpu-magazine-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-4850"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4852",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-vmalloc-vmap-area-reclaim",
+      "title": "vmalloc Vmap Area Reclaim",
+      "goal": "vmalloc Vmap Area Reclaim",
+      "accept": [
+        "ops-core/verify.sh mm-vmalloc-vmap-area-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-4851"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4853",
+      "tier": 1,
+      "layer": 3,
+      "component": "sched-pelt-util-tracking",
+      "title": "Scheduler PELT Utilization Tracking",
+      "goal": "Scheduler PELT Utilization Tracking",
+      "accept": [
+        "ops-core/verify.sh sched-pelt-util-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-4852"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4854",
+      "tier": 1,
+      "layer": 3,
+      "component": "ipc-posix-mq-message-priority",
+      "title": "POSIX Message Queue Priority Ordering",
+      "goal": "POSIX Message Queue Priority Ordering",
+      "accept": [
+        "ops-core/verify.sh ipc-posix-mq-message-priority exits 0"
+      ],
+      "depends_on": [
+        "rbos-4853"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4855",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-pci-msix-vector-allocation",
+      "title": "PCI MSI-X Vector Allocation",
+      "goal": "PCI MSI-X Vector Allocation",
+      "accept": [
+        "ops-core/verify.sh driver-pci-msix-vector-allocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-4854"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4856",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-virtio-gpu-virgl-fence",
+      "title": "VirtIO-GPU VirGL Fence",
+      "goal": "VirtIO-GPU VirGL Fence",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-virgl-fence exits 0"
+      ],
+      "depends_on": [
+        "rbos-4855"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4857",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-fs-tmpfs-swap-backed-shmem",
+      "title": "tmpfs Swap-Backed Shmem",
+      "goal": "tmpfs Swap-Backed Shmem",
+      "accept": [
+        "ops-core/verify.sh vfs-fs-tmpfs-swap-backed-shmem exits 0"
+      ],
+      "depends_on": [
+        "rbos-4856"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4858",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-fs-overlayfs-whiteout-dir",
+      "title": "OverlayFS Whiteout and Opaque Directory",
+      "goal": "OverlayFS Whiteout and Opaque Directory",
+      "accept": [
+        "ops-core/verify.sh vfs-fs-overlayfs-whiteout-dir exits 0"
+      ],
+      "depends_on": [
+        "rbos-4857"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4859",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-elf-tls-tcb-initialization",
+      "title": "Userland ELF TLS TCB Initialization",
+      "goal": "Userland ELF TLS TCB Initialization",
+      "accept": [
+        "ops-core/verify.sh userland-elf-tls-tcb-initialization exits 0"
+      ],
+      "depends_on": [
+        "rbos-4858"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4860",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-smp-virtio-gpu-smoke",
+      "title": "QEMU SMP VirtIO-GPU Smoke Harness",
+      "goal": "QEMU SMP VirtIO-GPU Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-smp-virtio-gpu-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4859"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4861",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-slab-obj-reclaim",
+      "title": "SlabObject Reclaim on Memory Pressure",
+      "goal": "SlabObject Reclaim on Memory Pressure",
+      "accept": [
+        "ops-core/verify.sh mm-slab-obj-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-4860"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4862",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-fs-procfs-read",
+      "title": "Procfs Virtual Files for Kernel Telemetry",
+      "goal": "Procfs Virtual Files for Kernel Telemetry",
+      "accept": [
+        "ops-core/verify.sh vfs-fs-procfs-read exits 0"
+      ],
+      "depends_on": [
+        "rbos-4861"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4863",
+      "tier": 2,
+      "layer": 5,
+      "component": "driver-pci-bar-mmio",
+      "title": "PCI BAR Probing & MMIO Mapping",
+      "goal": "PCI BAR Probing & MMIO Mapping",
+      "accept": [
+        "ops-core/verify.sh driver-pci-bar-mmio exits 0"
+      ],
+      "depends_on": [
+        "rbos-4862"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4864",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-cfs-vruntime",
+      "title": "Fair-Scheduling Virtual Runtime & Min-Slice Enforcement",
+      "goal": "Fair-Scheduling Virtual Runtime & Min-Slice Enforcement",
+      "accept": [
+        "ops-core/verify.sh sched-cfs-vruntime exits 0"
+      ],
+      "depends_on": [
+        "rbos-4863"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4865",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-boot-smoke-layers",
+      "title": "QEMU Layered Boot Smoke Harness",
+      "goal": "QEMU Layered Boot Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-boot-smoke-layers exits 0"
+      ],
+      "depends_on": [
+        "rbos-4864"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4866",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-kpti-pcid-context",
+      "title": "x86-64 KPTI and PCID Address-Space Isolation",
+      "goal": "x86-64 KPTI and PCID Address-Space Isolation",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-kpti-pcid-context exits 0"
+      ],
+      "depends_on": [
+        "rbos-4865"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4867",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-buddy-compaction-migrate",
+      "title": "Buddy Allocator Compaction and Page Migration",
+      "goal": "Buddy Allocator Compaction and Page Migration",
+      "accept": [
+        "ops-core/verify.sh mm-buddy-compaction-migrate exits 0"
+      ],
+      "depends_on": [
+        "rbos-4866"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4868",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-smt-topology-balance",
+      "title": "SMT-Aware Core Scheduling and LLC Load Balancing",
+      "goal": "SMT-Aware Core Scheduling and LLC Load Balancing",
+      "accept": [
+        "ops-core/verify.sh sched-smt-topology-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-4867"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4869",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-pcie-aer-containment",
+      "title": "PCIe AER/DPC Error Containment and Device Recovery",
+      "goal": "PCIe AER/DPC Error Containment and Device Recovery",
+      "accept": [
+        "ops-core/verify.sh driver-pcie-aer-containment exits 0"
+      ],
+      "depends_on": [
+        "rbos-4868"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4870",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-balloon-page-reporting",
+      "title": "VirtIO Balloon Free-Page Reporting",
+      "goal": "VirtIO Balloon Free-Page Reporting",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-balloon-page-reporting exits 0"
+      ],
+      "depends_on": [
+        "rbos-4869"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4871",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-lockless-pathwalk-seqlock",
+      "title": "Lockless VFS Path Walk with Seqlock Retry",
+      "goal": "Lockless VFS Path Walk with Seqlock Retry",
+      "accept": [
+        "ops-core/verify.sh vfs-lockless-pathwalk-seqlock exits 0"
+      ],
+      "depends_on": [
+        "rbos-4870"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4872",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-balance-dirty-throttle",
+      "title": "VFS Dirty-Page Balance and Writeback Throttling",
+      "goal": "VFS Dirty-Page Balance and Writeback Throttling",
+      "accept": [
+        "ops-core/verify.sh vfs-balance-dirty-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-4871"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4873",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-elf-relro-ifunc",
+      "title": "ELF RELRO and GNU IFUNC Dynamic Linking",
+      "goal": "ELF RELRO and GNU IFUNC Dynamic Linking",
+      "accept": [
+        "ops-core/verify.sh userland-elf-relro-ifunc exits 0"
+      ],
+      "depends_on": [
+        "rbos-4872"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4874",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-smp-isolation-smoke",
+      "title": "QEMU SMP Isolation and Writeback Smoke Harness",
+      "goal": "QEMU SMP Isolation and Writeback Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-smp-isolation-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4873"
       ],
       "status": "pending",
       "timeout_min": 120
