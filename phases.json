@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4392,
+  "pending": 4419,
   "completed": 29,
   "phases": [
     {
@@ -70926,6 +70926,438 @@
       ],
       "depends_on": [
         "rbos-4425"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4427",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-page-allocator-percpu-pcp-lists",
+      "title": "Per-CPU Page Cache (PCP) Free Lists for Order-0 Allocations",
+      "goal": "Per-CPU Page Cache (PCP) Free Lists for Order-0 Allocations",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-allocator-percpu-pcp-lists exits 0"
+      ],
+      "depends_on": [
+        "rbos-4426"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4428",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-inotify-watch-descriptor-tree",
+      "title": "Inotify Watch Descriptor Allocation and Event Fan-out",
+      "goal": "Inotify Watch Descriptor Allocation and Event Fan-out",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-inotify-watch-descriptor-tree exits 0"
+      ],
+      "depends_on": [
+        "rbos-4427"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4429",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-driver-virtio-gpu-2d-command-submit",
+      "title": "Virtio-GPU 2D Resource Creation and Command Submission",
+      "goal": "Virtio-GPU 2D Resource Creation and Command Submission",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-gpu-2d-command-submit exits 0"
+      ],
+      "depends_on": [
+        "rbos-4428"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4430",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-userland-signal-altstack-ucontext",
+      "title": "Signal Delivery on Alternate Stack with ucontext Restore",
+      "goal": "Signal Delivery on Alternate Stack with ucontext Restore",
+      "accept": [
+        "ops-core/verify.sh x86-userland-signal-altstack-ucontext exits 0"
+      ],
+      "depends_on": [
+        "rbos-4429"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4431",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-ext4-crash-consistency-harness",
+      "title": "QEMU Ext4 Crash-Consistency and Journal Replay Harness",
+      "goal": "QEMU Ext4 Crash-Consistency and Journal Replay Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-ext4-crash-consistency-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4430"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4432",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-sched-cfs-vruntime-load-balance",
+      "title": "CFS Vruntime Tracking and Periodic Load Balancing",
+      "goal": "CFS Vruntime Tracking and Periodic Load Balancing",
+      "accept": [
+        "ops-core/verify.sh x86-sched-cfs-vruntime-load-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-4431"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4433",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-fs-procfs-task-status-fields",
+      "title": "procfs /proc/<pid>/status and Task Field Reporting",
+      "goal": "procfs /proc/<pid>/status and Task Field Reporting",
+      "accept": [
+        "ops-core/verify.sh x86-fs-procfs-task-status-fields exits 0"
+      ],
+      "depends_on": [
+        "rbos-4432"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4434",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-ipc-sysv-shm-attach-detach",
+      "title": "System V Shared Memory Attach and Detach",
+      "goal": "System V Shared Memory Attach and Detach",
+      "accept": [
+        "ops-core/verify.sh x86-ipc-sysv-shm-attach-detach exits 0"
+      ],
+      "depends_on": [
+        "rbos-4433"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4435",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-arch-syscall-entry-fastpath",
+      "title": "Syscall Entry/Exit Fast Path with Register Save Validation",
+      "goal": "Syscall Entry/Exit Fast Path with Register Save Validation",
+      "accept": [
+        "ops-core/verify.sh x86-arch-syscall-entry-fastpath exits 0"
+      ],
+      "depends_on": [
+        "rbos-4434"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4436",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-cpuid-feature-gate",
+      "title": "CPUID Feature Validation and CR4/XCR0 Feature Gating",
+      "goal": "CPUID Feature Validation and CR4/XCR0 Feature Gating",
+      "accept": [
+        "ops-core/verify.sh x86-arch-cpuid-feature-gate exits 0"
+      ],
+      "depends_on": [
+        "rbos-4435"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4437",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-fpu-xsave-context-switch",
+      "title": "FXSAVE/XSAVE Floating-Point and SIMD Context Switching",
+      "goal": "FXSAVE/XSAVE Floating-Point and SIMD Context Switching",
+      "accept": [
+        "ops-core/verify.sh x86-arch-fpu-xsave-context-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-4436"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4438",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-pmm-zone-watermark-reclaim",
+      "title": "Per-Zone Free Watermarks and Reclaim/OOM Gating",
+      "goal": "Per-Zone Free Watermarks and Reclaim/OOM Gating",
+      "accept": [
+        "ops-core/verify.sh mm-pmm-zone-watermark-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-4437"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4439",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-irq-deferred-work-queue",
+      "title": "Interrupt-Safe Deferred Work Queue and Softirq Drain",
+      "goal": "Interrupt-Safe Deferred Work Queue and Softirq Drain",
+      "accept": [
+        "ops-core/verify.sh x86-irq-deferred-work-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-4438"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4440",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-pthread-rwlock-futex",
+      "title": "Userspace Read-Write Lock with Futex Blocking and Timed Acquisition",
+      "goal": "Userspace Read-Write Lock with Futex Blocking and Timed Acquisition",
+      "accept": [
+        "ops-core/verify.sh userland-pthread-rwlock-futex exits 0"
+      ],
+      "depends_on": [
+        "rbos-4439"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4441",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-acpi-reboot-poweroff-harness",
+      "title": "QEMU ACPI Reboot and Poweroff Boot Harness",
+      "goal": "QEMU ACPI Reboot and Poweroff Boot Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-acpi-reboot-poweroff-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4440"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4442",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-rng-boot-smoke",
+      "title": "QEMU VirtIO RNG Boot and Entropy Smoke Test",
+      "goal": "QEMU VirtIO RNG Boot and Entropy Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-rng-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4441"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4443",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-blk-fsck-repair-smoke",
+      "title": "QEMU VirtIO Block Filesystem Check and Repair Smoke Harness",
+      "goal": "QEMU VirtIO Block Filesystem Check and Repair Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-blk-fsck-repair-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4442"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4444",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-sched-rt-runqueue-push-pull",
+      "title": "Real-Time Runqueue Push/Pull Load Balancing",
+      "goal": "Real-Time Runqueue Push/Pull Load Balancing",
+      "accept": [
+        "ops-core/verify.sh x86-sched-rt-runqueue-push-pull exits 0"
+      ],
+      "depends_on": [
+        "rbos-4443"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4445",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-workqueue-cpumask-affine",
+      "title": "CPU-Affine Workqueue Worker Pools",
+      "goal": "CPU-Affine Workqueue Worker Pools",
+      "accept": [
+        "ops-core/verify.sh kernel-workqueue-cpumask-affine exits 0"
+      ],
+      "depends_on": [
+        "rbos-4444"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4446",
+      "tier": 2,
+      "layer": 3,
+      "component": "mm-page-table-soft-dirty-clear",
+      "title": "Soft-Dirty PTE Bit Clear and Write-Protect Reset",
+      "goal": "Soft-Dirty PTE Bit Clear and Write-Protect Reset",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-soft-dirty-clear exits 0"
+      ],
+      "depends_on": [
+        "rbos-4445"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4447",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-fanotify-rename-event",
+      "title": "fanotify Rename and Move Event Delivery",
+      "goal": "fanotify Rename and Move Event Delivery",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fanotify-rename-event exits 0"
+      ],
+      "depends_on": [
+        "rbos-4446"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4448",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-pcie-dpc-containment",
+      "title": "PCIe Downstream Port Containment Driver",
+      "goal": "PCIe Downstream Port Containment Driver",
+      "accept": [
+        "ops-core/verify.sh driver-pcie-dpc-containment exits 0"
+      ],
+      "depends_on": [
+        "rbos-4447"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4449",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-pthread-adaptive-spinlock",
+      "title": "pthread Adaptive Spinlock with Futex Fallback",
+      "goal": "pthread Adaptive Spinlock with Futex Fallback",
+      "accept": [
+        "ops-core/verify.sh x86-userland-pthread-adaptive-spinlock exits 0"
+      ],
+      "depends_on": [
+        "rbos-4448"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4450",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-gpu-2d-resource-smoke",
+      "title": "QEMU Virtio-GPU 2D Resource Smoke Harness",
+      "goal": "QEMU Virtio-GPU 2D Resource Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-gpu-2d-resource-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4449"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4451",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-rdpid-pid-register",
+      "title": "RDPID Current CPU/TID Register Support",
+      "goal": "RDPID Current CPU/TID Register Support",
+      "accept": [
+        "ops-core/verify.sh x86-arch-rdpid-pid-register exits 0"
+      ],
+      "depends_on": [
+        "rbos-4450"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4452",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-statfs-mount-options",
+      "title": "statfs Mount Options and Filesystem Type Reporting",
+      "goal": "statfs Mount Options and Filesystem Type Reporting",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-statfs-mount-options exits 0"
+      ],
+      "depends_on": [
+        "rbos-4451"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4453",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-blk-io-timeout-reset",
+      "title": "Virtio Block I/O Timeout and Queue Reset Recovery",
+      "goal": "Virtio Block I/O Timeout and Queue Reset Recovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-io-timeout-reset exits 0"
+      ],
+      "depends_on": [
+        "rbos-4452"
       ],
       "status": "pending",
       "timeout_min": 120
