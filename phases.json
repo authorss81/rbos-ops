@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6008,
+  "pending": 6036,
   "completed": 29,
   "phases": [
     {
@@ -96782,6 +96782,454 @@
       ],
       "depends_on": [
         "rbos-6041"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6043",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-syscall-entry-swapgs",
+      "title": "x86-64 SYSCALL/SYSRET entry with SWAPGS and per-CPU kernel stack",
+      "goal": "x86-64 SYSCALL/SYSRET entry with SWAPGS and per-CPU kernel stack",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-syscall-entry-swapgs exits 0"
+      ],
+      "depends_on": [
+        "rbos-6042"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6044",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-alloc-percpu-pcp",
+      "title": "Per-CPU page allocator lists with watermark draining",
+      "goal": "Per-CPU page allocator lists with watermark draining",
+      "accept": [
+        "ops-core/verify.sh mm-page-alloc-percpu-pcp exits 0"
+      ],
+      "depends_on": [
+        "rbos-6043"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6045",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-mmap-anonymous-lazy",
+      "title": "Lazy anonymous mmap with demand-zero page faults",
+      "goal": "Lazy anonymous mmap with demand-zero page faults",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mmap-anonymous-lazy exits 0"
+      ],
+      "depends_on": [
+        "rbos-6044"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6046",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-signals-pending-delivery",
+      "title": "Kernel pending signal queue and user-return delivery",
+      "goal": "Kernel pending signal queue and user-return delivery",
+      "accept": [
+        "ops-core/verify.sh kernel-signals-pending-delivery exits 0"
+      ],
+      "depends_on": [
+        "rbos-6045"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6047",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-mutex-pi-block",
+      "title": "Blocking kernel mutex with priority inheritance and owner tracking",
+      "goal": "Blocking kernel mutex with priority inheritance and owner tracking",
+      "accept": [
+        "ops-core/verify.sh kernel-mutex-pi-block exits 0"
+      ],
+      "depends_on": [
+        "rbos-6046"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6048",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-e1000-rx-tx-dma",
+      "title": "Intel e1000 NIC driver with DMA descriptor rings",
+      "goal": "Intel e1000 NIC driver with DMA descriptor rings",
+      "accept": [
+        "ops-core/verify.sh driver-e1000-rx-tx-dma exits 0"
+      ],
+      "depends_on": [
+        "rbos-6047"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6049",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-pty-line-discipline",
+      "title": "Pseudo-terminal pair with termios line discipline",
+      "goal": "Pseudo-terminal pair with termios line discipline",
+      "accept": [
+        "ops-core/verify.sh vfs-pty-line-discipline exits 0"
+      ],
+      "depends_on": [
+        "rbos-6048"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6050",
+      "tier": 1,
+      "layer": 5,
+      "component": "fs-ext2-block-allocation-bitmap",
+      "title": "ext2 block and inode bitmap allocation with group descriptors",
+      "goal": "ext2 block and inode bitmap allocation with group descriptors",
+      "accept": [
+        "ops-core/verify.sh fs-ext2-block-allocation-bitmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-6049"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6051",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-posix-pipe-fifo-nonblock",
+      "title": "Non-blocking POSIX pipes and FIFOs with poll support",
+      "goal": "Non-blocking POSIX pipes and FIFOs with poll support",
+      "accept": [
+        "ops-core/verify.sh userland-posix-pipe-fifo-nonblock exits 0"
+      ],
+      "depends_on": [
+        "rbos-6050"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6052",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-syscall-abi-smoke",
+      "title": "QEMU x86-64 syscall ABI and signal delivery smoke harness",
+      "goal": "QEMU x86-64 syscall ABI and signal delivery smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-syscall-abi-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6051"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6053",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-boot-pic-remap",
+      "title": "8259 PIC Remap and Spurious IRQ Masking",
+      "goal": "8259 PIC Remap and Spurious IRQ Masking",
+      "accept": [
+        "ops-core/verify.sh x86-boot-pic-remap exits 0"
+      ],
+      "depends_on": [
+        "rbos-6052"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6054",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-buddy-coalesce-lockless",
+      "title": "Per-Zone Buddy Allocator with Order Coalescing",
+      "goal": "Per-Zone Buddy Allocator with Order Coalescing",
+      "accept": [
+        "ops-core/verify.sh mm-buddy-coalesce-lockless exits 0"
+      ],
+      "depends_on": [
+        "rbos-6053"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6055",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-vma-split-merge",
+      "title": "VMA Split, Merge and Interval-Tree Lookup",
+      "goal": "VMA Split, Merge and Interval-Tree Lookup",
+      "accept": [
+        "ops-core/verify.sh mm-vma-split-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-6054"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6056",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-rwlock-fair",
+      "title": "Fair Reader-Writer Lock with Writer Priority",
+      "goal": "Fair Reader-Writer Lock with Writer Priority",
+      "accept": [
+        "ops-core/verify.sh kernel-rwlock-fair exits 0"
+      ],
+      "depends_on": [
+        "rbos-6055"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6057",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-idle-governor",
+      "title": "Per-CPU Idle Loop with MWAIT and Reschedule IPI",
+      "goal": "Per-CPU Idle Loop with MWAIT and Reschedule IPI",
+      "accept": [
+        "ops-core/verify.sh sched-idle-governor exits 0"
+      ],
+      "depends_on": [
+        "rbos-6056"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6058",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-ext2-journal-recovery",
+      "title": "Ext2 Read-Write Mount with Journal Replay Stub",
+      "goal": "Ext2 Read-Write Mount with Journal Replay Stub",
+      "accept": [
+        "ops-core/verify.sh fs-ext2-journal-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-6057"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6059",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-input-evdev",
+      "title": "VirtIO Input Event Device and evdev Queue",
+      "goal": "VirtIO Input Event Device and evdev Queue",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-input-evdev exits 0"
+      ],
+      "depends_on": [
+        "rbos-6058"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6060",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-block-hotplug",
+      "title": "QEMU Block Device Hotplug Smoke Harness",
+      "goal": "QEMU Block Device Hotplug Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-block-hotplug exits 0"
+      ],
+      "depends_on": [
+        "rbos-6059"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6061",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-ist-fault-stacks",
+      "title": "x86-64 IST Fault Stacks and Double-Fault Isolation",
+      "goal": "x86-64 IST Fault Stacks and Double-Fault Isolation",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-ist-fault-stacks exits 0"
+      ],
+      "depends_on": [
+        "rbos-6060"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6062",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-ksm-stable-tree-dedup",
+      "title": "KSM Stable-Tree Content Deduplication",
+      "goal": "KSM Stable-Tree Content Deduplication",
+      "accept": [
+        "ops-core/verify.sh mm-ksm-stable-tree-dedup exits 0"
+      ],
+      "depends_on": [
+        "rbos-6061"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6063",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-numa-page-migration",
+      "title": "NUMA Page Migration and Balancing",
+      "goal": "NUMA Page Migration and Balancing",
+      "accept": [
+        "ops-core/verify.sh mm-numa-page-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-6062"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6064",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-sched-edf-deadline",
+      "title": "EDF Deadline Scheduler with Admission Control",
+      "goal": "EDF Deadline Scheduler with Admission Control",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-edf-deadline exits 0"
+      ],
+      "depends_on": [
+        "rbos-6063"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6065",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-xhci-usb-hub-enumeration",
+      "title": "xHCI USB Hub Topology and Port Enumeration",
+      "goal": "xHCI USB Hub Topology and Port Enumeration",
+      "accept": [
+        "ops-core/verify.sh driver-xhci-usb-hub-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-6064"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6066",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-crypto-aead",
+      "title": "VirtIO-Crypto AEAD Session Driver",
+      "goal": "VirtIO-Crypto AEAD Session Driver",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-crypto-aead exits 0"
+      ],
+      "depends_on": [
+        "rbos-6065"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6067",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-file-range-fallocate",
+      "title": "VFS fallocate and Sparse Range Operations",
+      "goal": "VFS fallocate and Sparse Range Operations",
+      "accept": [
+        "ops-core/verify.sh vfs-file-range-fallocate exits 0"
+      ],
+      "depends_on": [
+        "rbos-6066"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6068",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-ext4-extent-tree-readonly",
+      "title": "Read-Only Ext4 Extent-Tree Reader",
+      "goal": "Read-Only Ext4 Extent-Tree Reader",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-extent-tree-readonly exits 0"
+      ],
+      "depends_on": [
+        "rbos-6067"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6069",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-posix-credential-syscalls",
+      "title": "POSIX Credential and Capability Syscalls",
+      "goal": "POSIX Credential and Capability Syscalls",
+      "accept": [
+        "ops-core/verify.sh userland-posix-credential-syscalls exits 0"
+      ],
+      "depends_on": [
+        "rbos-6068"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6070",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-xhci-usb-hub-harness",
+      "title": "QEMU xHCI USB Hub Enumeration Harness",
+      "goal": "QEMU xHCI USB Hub Enumeration Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-xhci-usb-hub-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-6069"
       ],
       "status": "pending",
       "timeout_min": 120
