@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 5911,
+  "pending": 5941,
   "completed": 29,
   "phases": [
     {
@@ -95230,6 +95230,486 @@
       ],
       "depends_on": [
         "rbos-5944"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5946",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-umip-user-access",
+      "title": "x86-64: UMIP Emulation for User-Mode System Instructions",
+      "goal": "x86-64: UMIP Emulation for User-Mode System Instructions",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-umip-user-access exits 0"
+      ],
+      "depends_on": [
+        "rbos-5945"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5947",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-fsgsbase-save",
+      "title": "x86-64: FSGSBASE Context Switch and Per-CPU Base Tracking",
+      "goal": "x86-64: FSGSBASE Context Switch and Per-CPU Base Tracking",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-fsgsbase-save exits 0"
+      ],
+      "depends_on": [
+        "rbos-5946"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5948",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-memory-hotplug",
+      "title": "x86 VMM: Memory Hotplug Block Online/Offline and Section Tracking",
+      "goal": "x86 VMM: Memory Hotplug Block Online/Offline and Section Tracking",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-memory-hotplug exits 0"
+      ],
+      "depends_on": [
+        "rbos-5947"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5949",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-table-deferred-split",
+      "title": "mm: PMD Split on Partial Unmap with Deferred TLB Flush",
+      "goal": "mm: PMD Split on Partial Unmap with Deferred TLB Flush",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-deferred-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-5948"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5950",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-workqueue-affine-pool",
+      "title": "Kernel Workqueue: Per-CPU Affine and Unbound Pool Affinity",
+      "goal": "Kernel Workqueue: Per-CPU Affine and Unbound Pool Affinity",
+      "accept": [
+        "ops-core/verify.sh kernel-workqueue-affine-pool exits 0"
+      ],
+      "depends_on": [
+        "rbos-5949"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5951",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-irq-msi-multipath",
+      "title": "Kernel IRQ: Managed MSI-X Vector Affinity and Multipath Spreading",
+      "goal": "Kernel IRQ: Managed MSI-X Vector Affinity and Multipath Spreading",
+      "accept": [
+        "ops-core/verify.sh kernel-irq-msi-multipath exits 0"
+      ],
+      "depends_on": [
+        "rbos-5950"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5952",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-fs-dax",
+      "title": "VirtIO-FS: DAX Window Mapping and Direct File Access",
+      "goal": "VirtIO-FS: DAX Window Mapping and Direct File Access",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-fs-dax exits 0"
+      ],
+      "depends_on": [
+        "rbos-5951"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5953",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-lease-file-locks",
+      "title": "VFS: POSIX File Leases and Break Notification Delivery",
+      "goal": "VFS: POSIX File Leases and Break Notification Delivery",
+      "accept": [
+        "ops-core/verify.sh vfs-lease-file-locks exits 0"
+      ],
+      "depends_on": [
+        "rbos-5952"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5954",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-rseq",
+      "title": "Userland libc: Restartable Sequences Registration and ABI",
+      "goal": "Userland libc: Restartable Sequences Registration and ABI",
+      "accept": [
+        "ops-core/verify.sh userland-libc-rseq exits 0"
+      ],
+      "depends_on": [
+        "rbos-5953"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5955",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-virtio-fs-smoke",
+      "title": "QEMU Smoke: x86-64 VirtIO-FS Root/Share Boot and DAX I/O",
+      "goal": "QEMU Smoke: x86-64 VirtIO-FS Root/Share Boot and DAX I/O",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-virtio-fs-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5954"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5956",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-shadow-stack",
+      "title": "Enable CET shadow stacks and supervisor shadow-stack switching",
+      "goal": "Enable CET shadow stacks and supervisor shadow-stack switching",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-shadow-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-5955"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5957",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-table-cold-reclaim",
+      "title": "Reclaim empty lower-level page tables under memory pressure",
+      "goal": "Reclaim empty lower-level page tables under memory pressure",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-cold-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-5956"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5958",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-hugetlb-migration",
+      "title": "Live-migrate hugetlbfs pages with PTE locking and copy fallback",
+      "goal": "Live-migrate hugetlbfs pages with PTE locking and copy fallback",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-hugetlb-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-5957"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5959",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-sched-sched-ext-class",
+      "title": "Pluggable scheduler class dispatch with sched_ext-style callbacks",
+      "goal": "Pluggable scheduler class dispatch with sched_ext-style callbacks",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-sched-ext-class exits 0"
+      ],
+      "depends_on": [
+        "rbos-5958"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5960",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-controller-reset",
+      "title": "NVMe controller reset, shutdown, and queue teardown recovery",
+      "goal": "NVMe controller reset, shutdown, and queue teardown recovery",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-controller-reset exits 0"
+      ],
+      "depends_on": [
+        "rbos-5959"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5961",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-io-uring-provided-buffers",
+      "title": "Registered provided-buffer rings for io_uring receive operations",
+      "goal": "Registered provided-buffer rings for io_uring receive operations",
+      "accept": [
+        "ops-core/verify.sh vfs-io-uring-provided-buffers exits 0"
+      ],
+      "depends_on": [
+        "rbos-5960"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5962",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-btrfs-log-tree-replay",
+      "title": "Btrfs fsync log-tree replay with generation validation",
+      "goal": "Btrfs fsync log-tree replay with generation validation",
+      "accept": [
+        "ops-core/verify.sh fs-btrfs-log-tree-replay exits 0"
+      ],
+      "depends_on": [
+        "rbos-5961"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5963",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-ld-so-audit-interface",
+      "title": "Dynamic loader audit interface and symbol-binding observers",
+      "goal": "Dynamic loader audit interface and symbol-binding observers",
+      "accept": [
+        "ops-core/verify.sh userland-ld-so-audit-interface exits 0"
+      ],
+      "depends_on": [
+        "rbos-5962"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5964",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-malloc-arena-tcache",
+      "title": "Per-thread malloc tcache and multi-arena heap selection",
+      "goal": "Per-thread malloc tcache and multi-arena heap selection",
+      "accept": [
+        "ops-core/verify.sh userland-libc-malloc-arena-tcache exits 0"
+      ],
+      "depends_on": [
+        "rbos-5963"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5965",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-cet-shadow-stack-smoke",
+      "title": "QEMU x86-64 CET shadow-stack boot-to-userland smoke test",
+      "goal": "QEMU x86-64 CET shadow-stack boot-to-userland smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-cet-shadow-stack-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5964"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5966",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-lbr-branch-sampling",
+      "title": "x86-64 LBR branch sampling and debugfs counter exposure",
+      "goal": "x86-64 LBR branch sampling and debugfs counter exposure",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-lbr-branch-sampling exits 0"
+      ],
+      "depends_on": [
+        "rbos-5965"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5967",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-table-soft-dirty-bit",
+      "title": "Page-table soft-dirty tracking and clear_refs semantics",
+      "goal": "Page-table soft-dirty tracking and clear_refs semantics",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-soft-dirty-bit exits 0"
+      ],
+      "depends_on": [
+        "rbos-5966"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5968",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-kmalloc-percpu-cache-reap",
+      "title": "Per-CPU slab cache reaping and pressure-aware draining",
+      "goal": "Per-CPU slab cache reaping and pressure-aware draining",
+      "accept": [
+        "ops-core/verify.sh mm-kmalloc-percpu-cache-reap exits 0"
+      ],
+      "depends_on": [
+        "rbos-5967"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5969",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-sched-uclamp-utilization",
+      "title": "Scheduler utilization clamping for task frequency and capacity hints",
+      "goal": "Scheduler utilization clamping for task frequency and capacity hints",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-uclamp-utilization exits 0"
+      ],
+      "depends_on": [
+        "rbos-5968"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5970",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-rcu-nocb-offload-callback",
+      "title": "RCU callback offloading for isolated nohz CPUs",
+      "goal": "RCU callback offloading for isolated nohz CPUs",
+      "accept": [
+        "ops-core/verify.sh kernel-rcu-nocb-offload-callback exits 0"
+      ],
+      "depends_on": [
+        "rbos-5969"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5971",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-mem-plug-request",
+      "title": "VirtIO memory hotplug plug and unplug request handling",
+      "goal": "VirtIO memory hotplug plug and unplug request handling",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-mem-plug-request exits 0"
+      ],
+      "depends_on": [
+        "rbos-5970"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5972",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fanotify-mount-marks",
+      "title": "fanotify mount and filesystem mark events with permission checks",
+      "goal": "fanotify mount and filesystem mark events with permission checks",
+      "accept": [
+        "ops-core/verify.sh vfs-fanotify-mount-marks exits 0"
+      ],
+      "depends_on": [
+        "rbos-5971"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5973",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-f2fs-checkpoint-roll-forward",
+      "title": "F2FS checkpoint validation and roll-forward recovery",
+      "goal": "F2FS checkpoint validation and roll-forward recovery",
+      "accept": [
+        "ops-core/verify.sh fs-f2fs-checkpoint-roll-forward exits 0"
+      ],
+      "depends_on": [
+        "rbos-5972"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5974",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-getrandom-vdso",
+      "title": "libc getrandom fast path through vDSO RNG page",
+      "goal": "libc getrandom fast path through vDSO RNG page",
+      "accept": [
+        "ops-core/verify.sh userland-libc-getrandom-vdso exits 0"
+      ],
+      "depends_on": [
+        "rbos-5973"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5975",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-virtio-mem-smoke",
+      "title": "QEMU x86-64 VirtIO-mem hotplug boot and reclaim smoke test",
+      "goal": "QEMU x86-64 VirtIO-mem hotplug boot and reclaim smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-virtio-mem-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5974"
       ],
       "status": "pending",
       "timeout_min": 120
