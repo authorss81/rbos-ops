@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6174,
+  "pending": 6203,
   "completed": 29,
   "phases": [
     {
@@ -99438,6 +99438,470 @@
       ],
       "depends_on": [
         "rbos-6207"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6209",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-pku-protection-keys",
+      "title": "x86 Protection Keys (PKU) for Per-Page User Memory Access",
+      "goal": "x86 Protection Keys (PKU) for Per-Page User Memory Access",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-pku-protection-keys exits 0"
+      ],
+      "depends_on": [
+        "rbos-6208"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6210",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-wprotect-fault-wp",
+      "title": "Write-Protected PTE Tracking for Userfaultfd WP and Dirty Tracking",
+      "goal": "Write-Protected PTE Tracking for Userfaultfd WP and Dirty Tracking",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-wprotect-fault-wp exits 0"
+      ],
+      "depends_on": [
+        "rbos-6209"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6211",
+      "tier": 2,
+      "layer": 3,
+      "component": "timerfd-sigevent-poll",
+      "title": "timerfd_create / timerfd_settime with poll Readiness and Signal Notification",
+      "goal": "timerfd_create / timerfd_settime with poll Readiness and Signal Notification",
+      "accept": [
+        "ops-core/verify.sh timerfd-sigevent-poll exits 0"
+      ],
+      "depends_on": [
+        "rbos-6210"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6212",
+      "tier": 2,
+      "layer": 4,
+      "component": "tty-job-control-foreground-pgrp",
+      "title": "TTY Job Control: Controlling Terminal, Foreground Process Group and Stop Signals",
+      "goal": "TTY Job Control: Controlling Terminal, Foreground Process Group and Stop Signals",
+      "accept": [
+        "ops-core/verify.sh tty-job-control-foreground-pgrp exits 0"
+      ],
+      "depends_on": [
+        "rbos-6211"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6213",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-byte-range-locks-owner",
+      "title": "POSIX Byte-Range File Locks with Owner Conflict Tracking and F_SETLK/F_GETLK",
+      "goal": "POSIX Byte-Range File Locks with Owner Conflict Tracking and F_SETLK/F_GETLK",
+      "accept": [
+        "ops-core/verify.sh vfs-byte-range-locks-owner exits 0"
+      ],
+      "depends_on": [
+        "rbos-6212"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6214",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-atomic-exchange-whiteout",
+      "title": "Atomic renameat2 RENAME_EXCHANGE and RENAME_WHITEOUT Semantics",
+      "goal": "Atomic renameat2 RENAME_EXCHANGE and RENAME_WHITEOUT Semantics",
+      "accept": [
+        "ops-core/verify.sh vfs-atomic-exchange-whiteout exits 0"
+      ],
+      "depends_on": [
+        "rbos-6213"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6215",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-dynamic-linker-rela",
+      "title": "ELF64 PT_DYNAMIC Loader with RELA Relocations and Shared Library Search",
+      "goal": "ELF64 PT_DYNAMIC Loader with RELA Relocations and Shared Library Search",
+      "accept": [
+        "ops-core/verify.sh userland-dynamic-linker-rela exits 0"
+      ],
+      "depends_on": [
+        "rbos-6214"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6216",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-ptrace-syscall-stops",
+      "title": "ptrace Syscall Stops, Register Access and Software Breakpoint Injection",
+      "goal": "ptrace Syscall Stops, Register Access and Software Breakpoint Injection",
+      "accept": [
+        "ops-core/verify.sh userland-ptrace-syscall-stops exits 0"
+      ],
+      "depends_on": [
+        "rbos-6215"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6217",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-uefi-nvram-harness",
+      "title": "QEMU OVMF Boot and Persistent UEFI Variable Harness",
+      "goal": "QEMU OVMF Boot and Persistent UEFI Variable Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-uefi-nvram-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-6216"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6218",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-snapshot-migration-replay",
+      "title": "Deterministic QEMU Snapshot Save/Restore and Replay Regression Harness",
+      "goal": "Deterministic QEMU Snapshot Save/Restore and Replay Regression Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-snapshot-migration-replay exits 0"
+      ],
+      "depends_on": [
+        "rbos-6217"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6219",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-umwait-tpause-monitor",
+      "title": "x86-64 WAITPKG UMONITOR UMWAIT and TPAUSE Support",
+      "goal": "x86-64 WAITPKG UMONITOR UMWAIT and TPAUSE Support",
+      "accept": [
+        "ops-core/verify.sh x86-arch-umwait-tpause-monitor exits 0"
+      ],
+      "depends_on": [
+        "rbos-6218"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6220",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-numa-weighted-interleave",
+      "title": "NUMA Weighted Interleave Memory Policy",
+      "goal": "NUMA Weighted Interleave Memory Policy",
+      "accept": [
+        "ops-core/verify.sh mm-numa-weighted-interleave exits 0"
+      ],
+      "depends_on": [
+        "rbos-6219"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6221",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-io-uring-sqe128",
+      "title": "io_uring 128-Byte SQE Ring ABI",
+      "goal": "io_uring 128-Byte SQE Ring ABI",
+      "accept": [
+        "ops-core/verify.sh kernel-io-uring-sqe128 exits 0"
+      ],
+      "depends_on": [
+        "rbos-6220"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6222",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-vsock-credit-window-update",
+      "title": "VirtIO-VSOCK Credit Window Flow Control",
+      "goal": "VirtIO-VSOCK Credit Window Flow Control",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-vsock-credit-window-update exits 0"
+      ],
+      "depends_on": [
+        "rbos-6221"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6223",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-ext4-large-folio",
+      "title": "Ext4 Buffered Large Folio Read and Write Support",
+      "goal": "Ext4 Buffered Large Folio Read and Write Support",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-large-folio exits 0"
+      ],
+      "depends_on": [
+        "rbos-6222"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6224",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-rwf-atomic-write",
+      "title": "VFS RWF_ATOMIC pwritev2 and Statx Unit Reporting",
+      "goal": "VFS RWF_ATOMIC pwritev2 and Statx Unit Reporting",
+      "accept": [
+        "ops-core/verify.sh vfs-rwf-atomic-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-6223"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6225",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-bcachefs-native-encryption",
+      "title": "bcachefs Native Per-Inode Extent Encryption",
+      "goal": "bcachefs Native Per-Inode Extent Encryption",
+      "accept": [
+        "ops-core/verify.sh fs-bcachefs-native-encryption exits 0"
+      ],
+      "depends_on": [
+        "rbos-6224"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6226",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-libc-rwf-atomic-pwritev2",
+      "title": "libc pwritev2 RWF_ATOMIC Wrapper and Statx Helpers",
+      "goal": "libc pwritev2 RWF_ATOMIC Wrapper and Statx Helpers",
+      "accept": [
+        "ops-core/verify.sh userland-libc-rwf-atomic-pwritev2 exits 0"
+      ],
+      "depends_on": [
+        "rbos-6225"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6227",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-smp-ext4-large-folio-smoke",
+      "title": "QEMU x86-64 SMP Ext4 Large Folio Boot Smoke Test",
+      "goal": "QEMU x86-64 SMP Ext4 Large Folio Boot Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-smp-ext4-large-folio-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6226"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6228",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-smp-io-uring-sqe128-smoke",
+      "title": "QEMU x86-64 SMP io_uring SQE128 Ring Smoke Test",
+      "goal": "QEMU x86-64 SMP io_uring SQE128 Ring Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-smp-io-uring-sqe128-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6227"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6229",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-arch-shadow-stack-auto-switch",
+      "title": "CET Shadow Stack Automatic Context Switching",
+      "goal": "CET Shadow Stack Automatic Context Switching",
+      "accept": [
+        "ops-core/verify.sh x86-arch-shadow-stack-auto-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-6228"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6230",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-owner-memcg-reclaim",
+      "title": "Page Owner Tracking and Memcg Reclaim",
+      "goal": "Page Owner Tracking and Memcg Reclaim",
+      "accept": [
+        "ops-core/verify.sh mm-page-owner-memcg-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-6229"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6231",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-sched-dl-bandwidth-replenish",
+      "title": "Deadline Scheduler Bandwidth Replenishment and Throttling",
+      "goal": "Deadline Scheduler Bandwidth Replenishment and Throttling",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-dl-bandwidth-replenish exits 0"
+      ],
+      "depends_on": [
+        "rbos-6230"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6232",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-scsi-request-sense",
+      "title": "VirtIO SCSI Request Sense and CHECK CONDITION Handling",
+      "goal": "VirtIO SCSI Request Sense and CHECK CONDITION Handling",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-scsi-request-sense exits 0"
+      ],
+      "depends_on": [
+        "rbos-6231"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6233",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-idmapped-mount-mountset",
+      "title": "IDMapped Mounts with Mount-Set Propagation",
+      "goal": "IDMapped Mounts with Mount-Set Propagation",
+      "accept": [
+        "ops-core/verify.sh vfs-idmapped-mount-mountset exits 0"
+      ],
+      "depends_on": [
+        "rbos-6232"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6234",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-ext4-fcrypt-keyring-policy",
+      "title": "Ext4 fscrypt Keyring Policy and Per-File Encryption",
+      "goal": "Ext4 fscrypt Keyring Policy and Per-File Encryption",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-fcrypt-keyring-policy exits 0"
+      ],
+      "depends_on": [
+        "rbos-6233"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6235",
+      "tier": 2,
+      "layer": 4,
+      "component": "ipc-mqueue-priority-notify",
+      "title": "POSIX Message Queue Priority Ordering and Notification",
+      "goal": "POSIX Message Queue Priority Ordering and Notification",
+      "accept": [
+        "ops-core/verify.sh ipc-mqueue-priority-notify exits 0"
+      ],
+      "depends_on": [
+        "rbos-6234"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6236",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-gai-idn-ai-idn",
+      "title": "Userland libc getaddrinfo IDN and AI_IDN Processing",
+      "goal": "Userland libc getaddrinfo IDN and AI_IDN Processing",
+      "accept": [
+        "ops-core/verify.sh userland-libc-gai-idn-ai-idn exits 0"
+      ],
+      "depends_on": [
+        "rbos-6235"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6237",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-smp-virtio-scsi-smoke",
+      "title": "QEMU x86_64 SMP VirtIO SCSI Request Sense Smoke",
+      "goal": "QEMU x86_64 SMP VirtIO SCSI Request Sense Smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-smp-virtio-scsi-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6236"
       ],
       "status": "pending",
       "timeout_min": 120
