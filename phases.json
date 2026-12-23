@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 5023,
+  "pending": 5051,
   "completed": 29,
   "phases": [
     {
@@ -81022,6 +81022,454 @@
       ],
       "depends_on": [
         "rbos-5056"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5058",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-stack-canary",
+      "title": "x86-64 Kernel Stack Canary and Guarded Overflow Panic",
+      "goal": "x86-64 Kernel Stack Canary and Guarded Overflow Panic",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-stack-canary exits 0"
+      ],
+      "depends_on": [
+        "rbos-5057"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5059",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-pcid-tlb-generation",
+      "title": "x86 PCID/INVPCID Tagged TLB and CR3 Generation Management",
+      "goal": "x86 PCID/INVPCID Tagged TLB and CR3 Generation Management",
+      "accept": [
+        "ops-core/verify.sh x86-pcid-tlb-generation exits 0"
+      ],
+      "depends_on": [
+        "rbos-5058"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5060",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-kfence-guard-allocator",
+      "title": "KFENCE-Style Sampled Guard-Page Kernel Allocator",
+      "goal": "KFENCE-Style Sampled Guard-Page Kernel Allocator",
+      "accept": [
+        "ops-core/verify.sh mm-kfence-guard-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-5059"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5061",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-psi-pressure-stall",
+      "title": "Pressure Stall Information for CPU, Memory and I/O",
+      "goal": "Pressure Stall Information for CPU, Memory and I/O",
+      "accept": [
+        "ops-core/verify.sh sched-psi-pressure-stall exits 0"
+      ],
+      "depends_on": [
+        "rbos-5060"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5062",
+      "tier": 2,
+      "layer": 3,
+      "component": "syscall-seccomp-bpf",
+      "title": "Seccomp-BPF Syscall Filter with Inherited Filter Tree",
+      "goal": "Seccomp-BPF Syscall Filter with Inherited Filter Tree",
+      "accept": [
+        "ops-core/verify.sh syscall-seccomp-bpf exits 0"
+      ],
+      "depends_on": [
+        "rbos-5061"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5063",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-console-multiplexer",
+      "title": "VirtIO-Console Multiport TTY Multiplexer",
+      "goal": "VirtIO-Console Multiport TTY Multiplexer",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-console-multiplexer exits 0"
+      ],
+      "depends_on": [
+        "rbos-5062"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5064",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-ctrl-vq",
+      "title": "VirtIO-Net Control Virtqueue and Multi-Queue Steering",
+      "goal": "VirtIO-Net Control Virtqueue and Multi-Queue Steering",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-ctrl-vq exits 0"
+      ],
+      "depends_on": [
+        "rbos-5063"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5065",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-idmapped-mounts",
+      "title": "VFS Idmapped Mounts with UID/GID Mapping and Permission Recheck",
+      "goal": "VFS Idmapped Mounts with UID/GID Mapping and Permission Recheck",
+      "accept": [
+        "ops-core/verify.sh vfs-idmapped-mounts exits 0"
+      ],
+      "depends_on": [
+        "rbos-5064"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5066",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-aslr-pie-loader",
+      "title": "PIE/ASLR Randomization for Exec, Stack and mmap Layout",
+      "goal": "PIE/ASLR Randomization for Exec, Stack and mmap Layout",
+      "accept": [
+        "ops-core/verify.sh userland-aslr-pie-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-5065"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5067",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-cross-machine-smoke-matrix",
+      "title": "QEMU q35/virt Cross-Machine Smoke Matrix Harness",
+      "goal": "QEMU q35/virt Cross-Machine Smoke Matrix Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-cross-machine-smoke-matrix exits 0"
+      ],
+      "depends_on": [
+        "rbos-5066"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5068",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-vma-softdirty",
+      "title": "x86 VMM: VMA Soft-Dirty Tracking and Clear-Refs",
+      "goal": "x86 VMM: VMA Soft-Dirty Tracking and Clear-Refs",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-softdirty exits 0"
+      ],
+      "depends_on": [
+        "rbos-5067"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5069",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-hugepage-thp",
+      "title": "x86 VMM: Transparent Huge Page Fault-Around and Khugepaged Collapse",
+      "goal": "x86 VMM: Transparent Huge Page Fault-Around and Khugepaged Collapse",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-hugepage-thp exits 0"
+      ],
+      "depends_on": [
+        "rbos-5068"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5070",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-cgroup-cpu-bandwidth",
+      "title": "Scheduler: Cgroup CPU Bandwidth Quota and Period Throttling",
+      "goal": "Scheduler: Cgroup CPU Bandwidth Quota and Period Throttling",
+      "accept": [
+        "ops-core/verify.sh sched-cgroup-cpu-bandwidth exits 0"
+      ],
+      "depends_on": [
+        "rbos-5069"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5071",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-gpu-2d",
+      "title": "Driver: VirtIO GPU 2D Command Queue and Scanout Resource",
+      "goal": "Driver: VirtIO GPU 2D Command Queue and Scanout Resource",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-2d exits 0"
+      ],
+      "depends_on": [
+        "rbos-5070"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5072",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-namespace",
+      "title": "Driver: NVMe Namespace Enumeration and Identify Data Parsing",
+      "goal": "Driver: NVMe Namespace Enumeration and Identify Data Parsing",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-namespace exits 0"
+      ],
+      "depends_on": [
+        "rbos-5071"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5073",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fiemap",
+      "title": "VFS: FIEMAP Extent Mapping and Filesystem Extent Iterator",
+      "goal": "VFS: FIEMAP Extent Mapping and Filesystem Extent Iterator",
+      "accept": [
+        "ops-core/verify.sh vfs-fiemap exits 0"
+      ],
+      "depends_on": [
+        "rbos-5072"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5074",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-overlayfs-copyup",
+      "title": "VFS: OverlayFS Copy-Up, Whiteouts, and Opaque Directories",
+      "goal": "VFS: OverlayFS Copy-Up, Whiteouts, and Opaque Directories",
+      "accept": [
+        "ops-core/verify.sh vfs-overlayfs-copyup exits 0"
+      ],
+      "depends_on": [
+        "rbos-5073"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5075",
+      "tier": 2,
+      "layer": 5,
+      "component": "syscall-io-uring-timeout",
+      "title": "Syscall: io_uring Timeout and Timeout-Update Operations",
+      "goal": "Syscall: io_uring Timeout and Timeout-Update Operations",
+      "accept": [
+        "ops-core/verify.sh syscall-io-uring-timeout exits 0"
+      ],
+      "depends_on": [
+        "rbos-5074"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5076",
+      "tier": 2,
+      "layer": 5,
+      "component": "ipc-posix-mqueue",
+      "title": "IPC: POSIX Message Queue Open, Send, Receive, and Notification",
+      "goal": "IPC: POSIX Message Queue Open, Send, Receive, and Notification",
+      "accept": [
+        "ops-core/verify.sh ipc-posix-mqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-5075"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5077",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-9p-share",
+      "title": "QEMU: 9P Virtio Host Share Transport and Path Resolution",
+      "goal": "QEMU: 9P Virtio Host Share Transport and Path Resolution",
+      "accept": [
+        "ops-core/verify.sh qemu-9p-share exits 0"
+      ],
+      "depends_on": [
+        "rbos-5076"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5078",
+      "tier": 1,
+      "layer": 1,
+      "component": "qemu-virt-earlycon-handoff",
+      "title": "QEMU virt early console handoff",
+      "goal": "QEMU virt early console handoff",
+      "accept": [
+        "ops-core/verify.sh qemu-virt-earlycon-handoff exits 0"
+      ],
+      "depends_on": [
+        "rbos-5077"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5079",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-64-wx-nx-enforce",
+      "title": "x86-64 W^X and NX page enforcement",
+      "goal": "x86-64 W^X and NX page enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-64-wx-nx-enforce exits 0"
+      ],
+      "depends_on": [
+        "rbos-5078"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5080",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-zone-allocator-dma32",
+      "title": "Physical memory zone allocator with DMA32 fallback",
+      "goal": "Physical memory zone allocator with DMA32 fallback",
+      "accept": [
+        "ops-core/verify.sh mm-zone-allocator-dma32 exits 0"
+      ],
+      "depends_on": [
+        "rbos-5079"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5081",
+      "tier": 1,
+      "layer": 3,
+      "component": "sched-edf-deadline-class",
+      "title": "EDF deadline scheduling class",
+      "goal": "EDF deadline scheduling class",
+      "accept": [
+        "ops-core/verify.sh sched-edf-deadline-class exits 0"
+      ],
+      "depends_on": [
+        "rbos-5080"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5082",
+      "tier": 1,
+      "layer": 3,
+      "component": "ipc-futex-robust-list",
+      "title": "Robust futex list and owner-death wakeup",
+      "goal": "Robust futex list and owner-death wakeup",
+      "accept": [
+        "ops-core/verify.sh ipc-futex-robust-list exits 0"
+      ],
+      "depends_on": [
+        "rbos-5081"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5083",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-rcu-path-walk",
+      "title": "RCU-safe VFS path walk",
+      "goal": "RCU-safe VFS path walk",
+      "accept": [
+        "ops-core/verify.sh vfs-rcu-path-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-5082"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5084",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dirty-writeback-throttle",
+      "title": "Per-backing-device dirty writeback throttle",
+      "goal": "Per-backing-device dirty writeback throttle",
+      "accept": [
+        "ops-core/verify.sh vfs-dirty-writeback-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-5083"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5085",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-relr-dynamic-loader",
+      "title": "REL R dynamic linker with lazy PLT binding",
+      "goal": "REL R dynamic linker with lazy PLT binding",
+      "accept": [
+        "ops-core/verify.sh userland-relr-dynamic-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-5084"
       ],
       "status": "pending",
       "timeout_min": 120
