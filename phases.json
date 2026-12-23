@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 5730,
+  "pending": 5756,
   "completed": 29,
   "phases": [
     {
@@ -92334,6 +92334,422 @@
       ],
       "depends_on": [
         "rbos-5763"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5765",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-madvise-remove-zap",
+      "title": "x86 VMM: madvise(MADV_DONTNEED) Page Zap and RSS Accounting",
+      "goal": "x86 VMM: madvise(MADV_DONTNEED) Page Zap and RSS Accounting",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-madvise-remove-zap exits 0"
+      ],
+      "depends_on": [
+        "rbos-5764"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5766",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-mprotect-split-hugepmd",
+      "title": "x86 VMM: mprotect Partial-Range Huge PMD Split",
+      "goal": "x86 VMM: mprotect Partial-Range Huge PMD Split",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mprotect-split-hugepmd exits 0"
+      ],
+      "depends_on": [
+        "rbos-5765"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5767",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-net-multiqueue-rss",
+      "title": "VirtIO Net: Multiqueue Receive/Transmit Queue Pairs",
+      "goal": "VirtIO Net: Multiqueue Receive/Transmit Queue Pairs",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-multiqueue-rss exits 0"
+      ],
+      "depends_on": [
+        "rbos-5766"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5768",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-fanotify-mark-watch",
+      "title": "VFS: Fanotify Mark, Group and Event Queue",
+      "goal": "VFS: Fanotify Mark, Group and Event Queue",
+      "accept": [
+        "ops-core/verify.sh vfs-fanotify-mark-watch exits 0"
+      ],
+      "depends_on": [
+        "rbos-5767"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5769",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-fallocate-zero-range-collapse",
+      "title": "VFS/FS: fallocate Zero Range and Hole Punch Semantics",
+      "goal": "VFS/FS: fallocate Zero Range and Hole Punch Semantics",
+      "accept": [
+        "ops-core/verify.sh vfs-fallocate-zero-range-collapse exits 0"
+      ],
+      "depends_on": [
+        "rbos-5768"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5770",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-ext2-extent-tree-write",
+      "title": "ext2: Extent-Backed File Write and Allocation",
+      "goal": "ext2: Extent-Backed File Write and Allocation",
+      "accept": [
+        "ops-core/verify.sh fs-ext2-extent-tree-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-5769"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5771",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-coreutils-cp-sparse",
+      "title": "rbos Coreutils: Sparse-Aware cp --sparse",
+      "goal": "rbos Coreutils: Sparse-Aware cp --sparse",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-cp-sparse exits 0"
+      ],
+      "depends_on": [
+        "rbos-5770"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5772",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-posix-pthread-rwlock",
+      "title": "Userland POSIX: Reader-Writer Lock Implementation",
+      "goal": "Userland POSIX: Reader-Writer Lock Implementation",
+      "accept": [
+        "ops-core/verify.sh userland-posix-pthread-rwlock exits 0"
+      ],
+      "depends_on": [
+        "rbos-5771"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5773",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-virtio-net-mq-smoke",
+      "title": "QEMU Smoke: VirtIO Net Multiqueue Traffic Validation",
+      "goal": "QEMU Smoke: VirtIO Net Multiqueue Traffic Validation",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-virtio-net-mq-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5772"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5774",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-apic-msi-route",
+      "title": "Program MSI address and data for local APIC delivery",
+      "goal": "Program MSI address and data for local APIC delivery",
+      "accept": [
+        "ops-core/verify.sh x86-apic-msi-route exits 0"
+      ],
+      "depends_on": [
+        "rbos-5773"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5775",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-slab-shrinker-reclaim",
+      "title": "Register reclaimable slab caches with a shrinker",
+      "goal": "Register reclaimable slab caches with a shrinker",
+      "accept": [
+        "ops-core/verify.sh kernel-slab-shrinker-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-5774"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5776",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-virtio-blk-request-timeout",
+      "title": "Add virtio-blk request timeout and completion cleanup",
+      "goal": "Add virtio-blk request timeout and completion cleanup",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-request-timeout exits 0"
+      ],
+      "depends_on": [
+        "rbos-5775"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5777",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-nvme-io-queue-create",
+      "title": "Create and tear down an NVMe I/O completion queue",
+      "goal": "Create and tear down an NVMe I/O completion queue",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-io-queue-create exits 0"
+      ],
+      "depends_on": [
+        "rbos-5776"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5778",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-inotify-watch-lifecycle",
+      "title": "Implement inotify add-watch, event delivery and watch removal",
+      "goal": "Implement inotify add-watch, event delivery and watch removal",
+      "accept": [
+        "ops-core/verify.sh vfs-inotify-watch-lifecycle exits 0"
+      ],
+      "depends_on": [
+        "rbos-5777"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5779",
+      "tier": 1,
+      "layer": 4,
+      "component": "fs-ext2-indirect-block-write",
+      "title": "Write ext2 files through direct and indirect block pointers",
+      "goal": "Write ext2 files through direct and indirect block pointers",
+      "accept": [
+        "ops-core/verify.sh fs-ext2-indirect-block-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-5778"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5780",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-smp-tlb-shootdown-batch",
+      "title": "Batch cross-CPU TLB shootdowns with acknowledgment barriers",
+      "goal": "Batch cross-CPU TLB shootdowns with acknowledgment barriers",
+      "accept": [
+        "ops-core/verify.sh x86-smp-tlb-shootdown-batch exits 0"
+      ],
+      "depends_on": [
+        "rbos-5779"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5781",
+      "tier": 2,
+      "layer": 1,
+      "component": "kernel-slab-memcg-objcg-charge",
+      "title": "Kernel slab accounting with memcg object cgroups",
+      "goal": "Kernel slab accounting with memcg object cgroups",
+      "accept": [
+        "ops-core/verify.sh kernel-slab-memcg-objcg-charge exits 0"
+      ],
+      "depends_on": [
+        "rbos-5780"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5782",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-page-idle-bit-scan",
+      "title": "x86 page idle-bit scanning for reclaim candidates",
+      "goal": "x86 page idle-bit scanning for reclaim candidates",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-idle-bit-scan exits 0"
+      ],
+      "depends_on": [
+        "rbos-5781"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5783",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-folio-migrate-batch",
+      "title": "Batch folio migration with PTE remapping",
+      "goal": "Batch folio migration with PTE remapping",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-folio-migrate-batch exits 0"
+      ],
+      "depends_on": [
+        "rbos-5782"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5784",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-sched-latency-nice-slice",
+      "title": "Scheduler latency-nice slice sizing",
+      "goal": "Scheduler latency-nice slice sizing",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-latency-nice-slice exits 0"
+      ],
+      "depends_on": [
+        "rbos-5783"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5785",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-blk-zoned-append",
+      "title": "VirtIO block zoned append and zone reset",
+      "goal": "VirtIO block zoned append and zone reset",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-zoned-append exits 0"
+      ],
+      "depends_on": [
+        "rbos-5784"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5786",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fanotify-response-allow",
+      "title": "fanotify permission event response and allow rules",
+      "goal": "fanotify permission event response and allow rules",
+      "accept": [
+        "ops-core/verify.sh vfs-fanotify-response-allow exits 0"
+      ],
+      "depends_on": [
+        "rbos-5785"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5787",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-statmount-fdinfo",
+      "title": "statmount and listmount fdinfo reporting",
+      "goal": "statmount and listmount fdinfo reporting",
+      "accept": [
+        "ops-core/verify.sh vfs-statmount-fdinfo exits 0"
+      ],
+      "depends_on": [
+        "rbos-5786"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5788",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-ext2-directory-htree-write",
+      "title": "ext2 htree directory write support",
+      "goal": "ext2 htree directory write support",
+      "accept": [
+        "ops-core/verify.sh fs-ext2-directory-htree-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-5787"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5789",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-posix-timerfd-abs",
+      "title": "POSIX timerfd absolute and interval timers",
+      "goal": "POSIX timerfd absolute and interval timers",
+      "accept": [
+        "ops-core/verify.sh userland-posix-timerfd-abs exits 0"
+      ],
+      "depends_on": [
+        "rbos-5788"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5790",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-virtio-fs-smoke",
+      "title": "QEMU x86-64 VirtIO-FS end-to-end smoke test",
+      "goal": "QEMU x86-64 VirtIO-FS end-to-end smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-virtio-fs-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5789"
       ],
       "status": "pending",
       "timeout_min": 120
