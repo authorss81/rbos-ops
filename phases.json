@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 5518,
+  "pending": 5543,
   "completed": 29,
   "phases": [
     {
@@ -88942,6 +88942,406 @@
       ],
       "depends_on": [
         "rbos-5551"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5553",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-idt-vector-allocation-sparse",
+      "title": "Sparse IDT Vector Allocator with IST Stack Binding",
+      "goal": "Sparse IDT Vector Allocator with IST Stack Binding",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-idt-vector-allocation-sparse exits 0"
+      ],
+      "depends_on": [
+        "rbos-5552"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5554",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-rcu-quiescent-state-report",
+      "title": "RCU Quiescent-State Reporting and Grace-Period Wakeup",
+      "goal": "RCU Quiescent-State Reporting and Grace-Period Wakeup",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-rcu-quiescent-state-report exits 0"
+      ],
+      "depends_on": [
+        "rbos-5553"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5555",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-cma-contiguous-reserved-pool",
+      "title": "CMA Contiguous Memory Pool Reservation and Lazy Migration",
+      "goal": "CMA Contiguous Memory Pool Reservation and Lazy Migration",
+      "accept": [
+        "ops-core/verify.sh x86-mm-cma-contiguous-reserved-pool exits 0"
+      ],
+      "depends_on": [
+        "rbos-5554"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5556",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-vma-mseal-secret-memory",
+      "title": "VMA mseal Immutable Mapping Protection",
+      "goal": "VMA mseal Immutable Mapping Protection",
+      "accept": [
+        "ops-core/verify.sh x86-mm-vma-mseal-secret-memory exits 0"
+      ],
+      "depends_on": [
+        "rbos-5555"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5557",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-net-rss-flow-hash",
+      "title": "Virtio-Net RSS Flow Hash Negotiation and RX Steering",
+      "goal": "Virtio-Net RSS Flow Hash Negotiation and RX Steering",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rss-flow-hash exits 0"
+      ],
+      "depends_on": [
+        "rbos-5556"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5558",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-nvme-admin-identify-ns",
+      "title": "NVMe Admin Identify Namespace and Geometry Setup",
+      "goal": "NVMe Admin Identify Namespace and Geometry Setup",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-admin-identify-ns exits 0"
+      ],
+      "depends_on": [
+        "rbos-5557"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5559",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-ext4-journal-revoke-table-replay",
+      "title": "Ext4 JBD2 Revoke Table Replay and Orphan Cleanup",
+      "goal": "Ext4 JBD2 Revoke Table Replay and Orphan Cleanup",
+      "accept": [
+        "ops-core/verify.sh vfs-ext4-journal-revoke-table-replay exits 0"
+      ],
+      "depends_on": [
+        "rbos-5558"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5560",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-mount-propagation-shared-slave",
+      "title": "Mount Propagation Shared and Slave Peer Groups",
+      "goal": "Mount Propagation Shared and Slave Peer Groups",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-propagation-shared-slave exits 0"
+      ],
+      "depends_on": [
+        "rbos-5559"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5561",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-rbos-coreutils-comm",
+      "title": "rbos Coreutils comm Sorted-Input Comparison",
+      "goal": "rbos Coreutils comm Sorted-Input Comparison",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-coreutils-comm exits 0"
+      ],
+      "depends_on": [
+        "rbos-5560"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5562",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-virtio-rng-entropy-smoke",
+      "title": "QEMU x86-64 Virtio-RNG Entropy Seeding Smoke Test",
+      "goal": "QEMU x86-64 Virtio-RNG Entropy Seeding Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-virtio-rng-entropy-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5561"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5563",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-ipi-reschedule-vector",
+      "title": "Add reschedule IPI vector for cross-CPU wakeups",
+      "goal": "Add reschedule IPI vector for cross-CPU wakeups",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-ipi-reschedule-vector exits 0"
+      ],
+      "depends_on": [
+        "rbos-5562"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5564",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-gpu-resource-blob-map",
+      "title": "Support virtio-gpu resource blob creation and mapping",
+      "goal": "Support virtio-gpu resource blob creation and mapping",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-resource-blob-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-5563"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5565",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-nvme-io-queue-interrupt-coalescing",
+      "title": "Add NVMe I/O queue interrupt coalescing",
+      "goal": "Add NVMe I/O queue interrupt coalescing",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-io-queue-interrupt-coalescing exits 0"
+      ],
+      "depends_on": [
+        "rbos-5564"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5566",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-tmpfs-fallocate-punch-hole",
+      "title": "Support fallocate punch-hole on tmpfs",
+      "goal": "Support fallocate punch-hole on tmpfs",
+      "accept": [
+        "ops-core/verify.sh vfs-tmpfs-fallocate-punch-hole exits 0"
+      ],
+      "depends_on": [
+        "rbos-5565"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5567",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-rbos-init-mount-api-fs",
+      "title": "Mount API filesystems during rbos init",
+      "goal": "Mount API filesystems during rbos init",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-init-mount-api-fs exits 0"
+      ],
+      "depends_on": [
+        "rbos-5566"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5568",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-panic-notifier-vmcoreinfo",
+      "title": "Early Boot Panic Notifier Chain and VMCOREINFO Note Export",
+      "goal": "Early Boot Panic Notifier Chain and VMCOREINFO Note Export",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-panic-notifier-vmcoreinfo exits 0"
+      ],
+      "depends_on": [
+        "rbos-5567"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5569",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-syscall-flag-sanitize",
+      "title": "SYSCALL/SYSRET RFLAGS Sanitization and Canonical Return Validation",
+      "goal": "SYSCALL/SYSRET RFLAGS Sanitization and Canonical Return Validation",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-syscall-flag-sanitize exits 0"
+      ],
+      "depends_on": [
+        "rbos-5568"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5570",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-page-table-pat-uc-attribute",
+      "title": "PAT UC/WC Memory Attribute Encoding and MTRR Conflict Validation",
+      "goal": "PAT UC/WC Memory Attribute Encoding and MTRR Conflict Validation",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-pat-uc-attribute exits 0"
+      ],
+      "depends_on": [
+        "rbos-5569"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5571",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-sched-migration-cost-model",
+      "title": "Topology-Aware Migration Cost Model and Cache-Hot Wakeup Placement",
+      "goal": "Topology-Aware Migration Cost Model and Cache-Hot Wakeup Placement",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-sched-migration-cost-model exits 0"
+      ],
+      "depends_on": [
+        "rbos-5570"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5572",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-mem-hotplug-range",
+      "title": "VirtIO-MEM Dynamic Memory Block Plug and Unplug Driver",
+      "goal": "VirtIO-MEM Dynamic Memory Block Plug and Unplug Driver",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-mem-hotplug-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-5571"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5573",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-snd-jack-control",
+      "title": "VirtIO-Sound Jack Detection and Control Queue Handling",
+      "goal": "VirtIO-Sound Jack Detection and Control Queue Handling",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-snd-jack-control exits 0"
+      ],
+      "depends_on": [
+        "rbos-5572"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5574",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-ext4-orphan-inode-cleanup",
+      "title": "Ext4 Orphan Inode Replay and Truncate Cleanup on Mount",
+      "goal": "Ext4 Orphan Inode Replay and Truncate Cleanup on Mount",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-orphan-inode-cleanup exits 0"
+      ],
+      "depends_on": [
+        "rbos-5573"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5575",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-quota-grace-period-reclaim",
+      "title": "VFS Project Quota Grace Periods and Soft-Limit Reclaim",
+      "goal": "VFS Project Quota Grace Periods and Soft-Limit Reclaim",
+      "accept": [
+        "ops-core/verify.sh vfs-quota-grace-period-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-5574"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5576",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-shell-trap-handler",
+      "title": "POSIX Shell Trap and EXIT/ERR Handler Semantics",
+      "goal": "POSIX Shell Trap and EXIT/ERR Handler Semantics",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-shell-trap-handler exits 0"
+      ],
+      "depends_on": [
+        "rbos-5575"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5577",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-virtio-snd-smoke",
+      "title": "QEMU x86-64 VirtIO-Sound PCM Playback and Jack Smoke Boot",
+      "goal": "QEMU x86-64 VirtIO-Sound PCM Playback and Jack Smoke Boot",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-virtio-snd-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5576"
       ],
       "status": "pending",
       "timeout_min": 120
