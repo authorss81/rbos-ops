@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 5188,
+  "pending": 5212,
   "completed": 29,
   "phases": [
     {
@@ -83662,6 +83662,390 @@
       ],
       "depends_on": [
         "rbos-5221"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5223",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-table-level-lock-split",
+      "title": "MM: Page-Table Level Locking for Concurrent Fault Handling and Page-Table Splits",
+      "goal": "MM: Page-Table Level Locking for Concurrent Fault Handling and Page-Table Splits",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-level-lock-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-5222"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5224",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-sched-cfs-throttle-cgroup",
+      "title": "Scheduler: CFS Bandwidth Throttling with Per-Cgroup Runtime Quota and Burst",
+      "goal": "Scheduler: CFS Bandwidth Throttling with Per-Cgroup Runtime Quota and Burst",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-cfs-throttle-cgroup exits 0"
+      ],
+      "depends_on": [
+        "rbos-5223"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5225",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-admin-async-event",
+      "title": "NVMe: Asynchronous Event Request Queue and Admin Command Completion Ordering",
+      "goal": "NVMe: Asynchronous Event Request Queue and Admin Command Completion Ordering",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-admin-async-event exits 0"
+      ],
+      "depends_on": [
+        "rbos-5224"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5226",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-usb-uas-scsi-command-queue",
+      "title": "USB Attached SCSI: Command IU Queueing and Sense Data Retrieval",
+      "goal": "USB Attached SCSI: Command IU Queueing and Sense Data Retrieval",
+      "accept": [
+        "ops-core/verify.sh driver-usb-uas-scsi-command-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-5225"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5227",
+      "tier": 1,
+      "layer": 5,
+      "component": "net-ipv4-arp-neighbor-confirm",
+      "title": "IPv4 ARP: Neighbor Cache State Machine with Reachability Confirmation and Garbage Collection",
+      "goal": "IPv4 ARP: Neighbor Cache State Machine with Reachability Confirmation and Garbage Collection",
+      "accept": [
+        "ops-core/verify.sh net-ipv4-arp-neighbor-confirm exits 0"
+      ],
+      "depends_on": [
+        "rbos-5226"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5228",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-dentry-negative-cache-revalidate",
+      "title": "VFS: Negative Dentry Cache with Revalidation and Parent Rename Invalidation",
+      "goal": "VFS: Negative Dentry Cache with Revalidation and Parent Rename Invalidation",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-negative-cache-revalidate exits 0"
+      ],
+      "depends_on": [
+        "rbos-5227"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5229",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-f2fs-node-address-table-lookup",
+      "title": "F2FS: Node Address Table Lookup, Inline Data and Checkpoint CRC Validation",
+      "goal": "F2FS: Node Address Table Lookup, Inline Data and Checkpoint CRC Validation",
+      "accept": [
+        "ops-core/verify.sh fs-f2fs-node-address-table-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-5228"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5230",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-busybox-init-service-supervisor",
+      "title": "Userland init: PID 1 Service Supervision with Dependency Ordering and Restart Policy",
+      "goal": "Userland init: PID 1 Service Supervision with Dependency Ordering and Restart Policy",
+      "accept": [
+        "ops-core/verify.sh userland-busybox-init-service-supervisor exits 0"
+      ],
+      "depends_on": [
+        "rbos-5229"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5231",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-smp-pci-msix-smoke",
+      "title": "QEMU Harness: SMP Boot, PCI MSI-X Vector Delivery and Interrupt Storm Smoke Test",
+      "goal": "QEMU Harness: SMP Boot, PCI MSI-X Vector Delivery and Interrupt Storm Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-smp-pci-msix-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5230"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5232",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-apx-egpr-context",
+      "title": "Preserve APX extended GPRs across context switches and signals",
+      "goal": "Preserve APX extended GPRs across context switches and signals",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-apx-egpr-context exits 0"
+      ],
+      "depends_on": [
+        "rbos-5231"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5233",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-rmap-anon-folio-batch",
+      "title": "Batch anonymous folio rmap updates during reclaim and migration",
+      "goal": "Batch anonymous folio rmap updates during reclaim and migration",
+      "accept": [
+        "ops-core/verify.sh mm-rmap-anon-folio-batch exits 0"
+      ],
+      "depends_on": [
+        "rbos-5232"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5234",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-usb-xhci-transfer-ring-growth",
+      "title": "Grow xHCI transfer rings dynamically under load",
+      "goal": "Grow xHCI transfer rings dynamically under load",
+      "accept": [
+        "ops-core/verify.sh driver-usb-xhci-transfer-ring-growth exits 0"
+      ],
+      "depends_on": [
+        "rbos-5233"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5235",
+      "tier": 2,
+      "layer": 4,
+      "component": "net-ipv6-ndp-ra-route-pref",
+      "title": "Install IPv6 on-link and default routes from Router Advertisements",
+      "goal": "Install IPv6 on-link and default routes from Router Advertisements",
+      "accept": [
+        "ops-core/verify.sh net-ipv6-ndp-ra-route-pref exits 0"
+      ],
+      "depends_on": [
+        "rbos-5234"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5236",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-rename-exchange-lock-order",
+      "title": "Support atomic RENAME_EXCHANGE with deadlock-free locking",
+      "goal": "Support atomic RENAME_EXCHANGE with deadlock-free locking",
+      "accept": [
+        "ops-core/verify.sh vfs-rename-exchange-lock-order exits 0"
+      ],
+      "depends_on": [
+        "rbos-5235"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5237",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-ext4-orphan-recovery-journal",
+      "title": "Recover ext4 orphan inodes through journal replay",
+      "goal": "Recover ext4 orphan inodes through journal replay",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-orphan-recovery-journal exits 0"
+      ],
+      "depends_on": [
+        "rbos-5236"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5238",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-blk-mq-smoke",
+      "title": "Boot a multi-queue virtio-blk QEMU guest and run I/O smoke tests",
+      "goal": "Boot a multi-queue virtio-blk QEMU guest and run I/O smoke tests",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-blk-mq-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5237"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5239",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-ist-nmi-stack-switch",
+      "title": "Per-CPU IST stacks for NMI, double-fault, and machine-check entry",
+      "goal": "Per-CPU IST stacks for NMI, double-fault, and machine-check entry",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-ist-nmi-stack-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-5238"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5240",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-tlb-range-flush-batch",
+      "title": "Batched range TLB invalidation for localized page-table updates",
+      "goal": "Batched range TLB invalidation for localized page-table updates",
+      "accept": [
+        "ops-core/verify.sh mm-tlb-range-flush-batch exits 0"
+      ],
+      "depends_on": [
+        "rbos-5239"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5241",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-sched-pelt-load-tracking",
+      "title": "PELT per-entity load tracking for scheduler placement",
+      "goal": "PELT per-entity load tracking for scheduler placement",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-pelt-load-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-5240"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5242",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-nvme-controller-reset-recovery",
+      "title": "NVMe controller reset and I/O queue recovery",
+      "goal": "NVMe controller reset and I/O queue recovery",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-controller-reset-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-5241"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5243",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-xhci-usb-hub-port-power",
+      "title": "xHCI USB hub port power and reset management",
+      "goal": "xHCI USB hub port power and reset management",
+      "accept": [
+        "ops-core/verify.sh driver-xhci-usb-hub-port-power exits 0"
+      ],
+      "depends_on": [
+        "rbos-5242"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5244",
+      "tier": 1,
+      "layer": 4,
+      "component": "net-ipv4-pmtu-discovery",
+      "title": "IPv4 PMTU discovery and fragmentation-needed handling",
+      "goal": "IPv4 PMTU discovery and fragmentation-needed handling",
+      "accept": [
+        "ops-core/verify.sh net-ipv4-pmtu-discovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-5243"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5245",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-ext4-delalloc-reservation",
+      "title": "ext4 delayed allocation with block reservation",
+      "goal": "ext4 delayed allocation with block reservation",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-delalloc-reservation exits 0"
+      ],
+      "depends_on": [
+        "rbos-5244"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5246",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-rbos-shell-job-control",
+      "title": "Shell job control with process groups and terminals",
+      "goal": "Shell job control with process groups and terminals",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-shell-job-control exits 0"
+      ],
+      "depends_on": [
+        "rbos-5245"
       ],
       "status": "pending",
       "timeout_min": 120
