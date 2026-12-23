@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4757,
+  "pending": 4785,
   "completed": 29,
   "phases": [
     {
@@ -76766,6 +76766,454 @@
       ],
       "depends_on": [
         "rbos-4790"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4792",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-tlb-range-invalidate",
+      "title": "Batched TLB Range Invalidation for Kernel Unmap Paths",
+      "goal": "Batched TLB Range Invalidation for Kernel Unmap Paths",
+      "accept": [
+        "ops-core/verify.sh x86-tlb-range-invalidate exits 0"
+      ],
+      "depends_on": [
+        "rbos-4791"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4793",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-anon-memory-accounting",
+      "title": "Per-MM Anonymous Memory Accounting and OOM Score Tracking",
+      "goal": "Per-MM Anonymous Memory Accounting and OOM Score Tracking",
+      "accept": [
+        "ops-core/verify.sh mm-anon-memory-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-4792"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4794",
+      "tier": 2,
+      "layer": 3,
+      "component": "ipc-posix-shared-memory",
+      "title": "POSIX Shared Memory Objects Backed by a Memory Filesystem",
+      "goal": "POSIX Shared Memory Objects Backed by a Memory Filesystem",
+      "accept": [
+        "ops-core/verify.sh ipc-posix-shared-memory exits 0"
+      ],
+      "depends_on": [
+        "rbos-4793"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4795",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-kprobe-breakpoint",
+      "title": "Breakpoint-Based Kernel Probe Registration and Handler Dispatch",
+      "goal": "Breakpoint-Based Kernel Probe Registration and Handler Dispatch",
+      "accept": [
+        "ops-core/verify.sh kernel-kprobe-breakpoint exits 0"
+      ],
+      "depends_on": [
+        "rbos-4794"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4796",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-file-lock-record",
+      "title": "POSIX fcntl Record Locks and Open-File-Description Locks",
+      "goal": "POSIX fcntl Record Locks and Open-File-Description Locks",
+      "accept": [
+        "ops-core/verify.sh vfs-file-lock-record exits 0"
+      ],
+      "depends_on": [
+        "rbos-4795"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4797",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-io-queue",
+      "title": "NVMe Admin and I/O Queue Pair Submission and Completion",
+      "goal": "NVMe Admin and I/O Queue Pair Submission and Completion",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-io-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-4796"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4798",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-usb-hid-keyboard",
+      "title": "USB HID Boot Keyboard and Mouse Input Driver over xHCI",
+      "goal": "USB HID Boot Keyboard and Mouse Input Driver over xHCI",
+      "accept": [
+        "ops-core/verify.sh driver-usb-hid-keyboard exits 0"
+      ],
+      "depends_on": [
+        "rbos-4797"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4799",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-ntfs3-readonly",
+      "title": "Read-Only NTFS Filesystem Driver with MFT and Runlist Parsing",
+      "goal": "Read-Only NTFS Filesystem Driver with MFT and Runlist Parsing",
+      "accept": [
+        "ops-core/verify.sh fs-ntfs3-readonly exits 0"
+      ],
+      "depends_on": [
+        "rbos-4798"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4800",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-curl-http-client",
+      "title": "Minimal Userland HTTP Client with TCP Socket Support",
+      "goal": "Minimal Userland HTTP Client with TCP Socket Support",
+      "accept": [
+        "ops-core/verify.sh userland-curl-http-client exits 0"
+      ],
+      "depends_on": [
+        "rbos-4799"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4801",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-debug-exit-framework",
+      "title": "QEMU isa-debug-exit and fw_cfg Self-Test Runner",
+      "goal": "QEMU isa-debug-exit and fw_cfg Self-Test Runner",
+      "accept": [
+        "ops-core/verify.sh qemu-debug-exit-framework exits 0"
+      ],
+      "depends_on": [
+        "rbos-4800"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4802",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-idt-vector-stub-table",
+      "title": "IDT Vector Stub Table and Trap Frame Layout",
+      "goal": "IDT Vector Stub Table and Trap Frame Layout",
+      "accept": [
+        "ops-core/verify.sh x86-idt-vector-stub-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-4801"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4803",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-pmm-per-cpu-page-list",
+      "title": "Per-CPU Page List Batch Allocator",
+      "goal": "Per-CPU Page List Batch Allocator",
+      "accept": [
+        "ops-core/verify.sh mm-pmm-per-cpu-page-list exits 0"
+      ],
+      "depends_on": [
+        "rbos-4802"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4804",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-cfs-vruntime-lag",
+      "title": "CFS Vruntime Lag and Placement Control",
+      "goal": "CFS Vruntime Lag and Placement Control",
+      "accept": [
+        "ops-core/verify.sh sched-cfs-vruntime-lag exits 0"
+      ],
+      "depends_on": [
+        "rbos-4803"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4805",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-i8042-controller-command-queue",
+      "title": "i8042 PS/2 Controller Command Queue and Self-Test",
+      "goal": "i8042 PS/2 Controller Command Queue and Self-Test",
+      "accept": [
+        "ops-core/verify.sh driver-i8042-controller-command-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-4804"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4806",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-ps2-mouse-wheel-report",
+      "title": "PS/2 Mouse IntelliMouse Wheel Packet Decode",
+      "goal": "PS/2 Mouse IntelliMouse Wheel Packet Decode",
+      "accept": [
+        "ops-core/verify.sh driver-ps2-mouse-wheel-report exits 0"
+      ],
+      "depends_on": [
+        "rbos-4805"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4807",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-fat32-cluster-chain-write",
+      "title": "FAT32 Cluster Chain Allocation and Truncation",
+      "goal": "FAT32 Cluster Chain Allocation and Truncation",
+      "accept": [
+        "ops-core/verify.sh fs-fat32-cluster-chain-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-4806"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4808",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-busybox-ash-pipeline",
+      "title": "POSIX Shell Pipelines and Redirections",
+      "goal": "POSIX Shell Pipelines and Redirections",
+      "accept": [
+        "ops-core/verify.sh userland-busybox-ash-pipeline exits 0"
+      ],
+      "depends_on": [
+        "rbos-4807"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4809",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-9p-root-mount",
+      "title": "Virtio-9p Host Share Root Filesystem Mount",
+      "goal": "Virtio-9p Host Share Root Filesystem Mount",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-9p-root-mount exits 0"
+      ],
+      "depends_on": [
+        "rbos-4808"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4810",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-syscall-lstar-sysret-entry",
+      "title": "SYSCALL/SYSRET MSR Entry and Return Path",
+      "goal": "SYSCALL/SYSRET MSR Entry and Return Path",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-lstar-sysret-entry exits 0"
+      ],
+      "depends_on": [
+        "rbos-4809"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4811",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-vmm-tlb-shootdown-ipi",
+      "title": "Cross-CPU TLB Shootdown via IPI",
+      "goal": "Cross-CPU TLB Shootdown via IPI",
+      "accept": [
+        "ops-core/verify.sh mm-vmm-tlb-shootdown-ipi exits 0"
+      ],
+      "depends_on": [
+        "rbos-4810"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4812",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-vmm-copy-on-write-fork",
+      "title": "Copy-on-Write Fork for Private Anonymous and File Mappings",
+      "goal": "Copy-on-Write Fork for Private Anonymous and File Mappings",
+      "accept": [
+        "ops-core/verify.sh mm-vmm-copy-on-write-fork exits 0"
+      ],
+      "depends_on": [
+        "rbos-4811"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4813",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-futex-pi-priority-inheritance",
+      "title": "Futex Priority Inheritance for RT-Mutex Waiters",
+      "goal": "Futex Priority Inheritance for RT-Mutex Waiters",
+      "accept": [
+        "ops-core/verify.sh sched-futex-pi-priority-inheritance exits 0"
+      ],
+      "depends_on": [
+        "rbos-4812"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4814",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-checksum-offload",
+      "title": "VirtIO-Net RX/TX Checksum and Segmentation Offload",
+      "goal": "VirtIO-Net RX/TX Checksum and Segmentation Offload",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-checksum-offload exits 0"
+      ],
+      "depends_on": [
+        "rbos-4813"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4815",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-snd-pcm-stream-period",
+      "title": "VirtIO-SND PCM Stream Period and Control Queue Handling",
+      "goal": "VirtIO-SND PCM Stream Period and Control Queue Handling",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-snd-pcm-stream-period exits 0"
+      ],
+      "depends_on": [
+        "rbos-4814"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4816",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-path-walk-symlink-limit",
+      "title": "VFS Path Walk with Symlink Loop Detection and Mount Crossing",
+      "goal": "VFS Path Walk with Symlink Loop Detection and Mount Crossing",
+      "accept": [
+        "ops-core/verify.sh vfs-path-walk-symlink-limit exits 0"
+      ],
+      "depends_on": [
+        "rbos-4815"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4817",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-ext2-htree-directory-index",
+      "title": "ext2 HTree Directory Index Lookup",
+      "goal": "ext2 HTree Directory Index Lookup",
+      "accept": [
+        "ops-core/verify.sh fs-ext2-htree-directory-index exits 0"
+      ],
+      "depends_on": [
+        "rbos-4816"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4818",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-shell-job-control-pipeline",
+      "title": "Shell Job Control and Multi-Stage Pipeline Supervision",
+      "goal": "Shell Job Control and Multi-Stage Pipeline Supervision",
+      "accept": [
+        "ops-core/verify.sh userland-shell-job-control-pipeline exits 0"
+      ],
+      "depends_on": [
+        "rbos-4817"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4819",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-smp-virtio-net-smoke",
+      "title": "QEMU SMP VirtIO-Net Boot and Packet Smoke Harness",
+      "goal": "QEMU SMP VirtIO-Net Boot and Packet Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-smp-virtio-net-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4818"
       ],
       "status": "pending",
       "timeout_min": 120
