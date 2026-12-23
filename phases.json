@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4438,
+  "pending": 4464,
   "completed": 29,
   "phases": [
     {
@@ -71662,6 +71662,422 @@
       ],
       "depends_on": [
         "rbos-4471"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4473",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-kfence-guard-pool",
+      "title": "KFENCE sampled heap allocation with guard pages and panic-safe fault reporting",
+      "goal": "KFENCE sampled heap allocation with guard pages and panic-safe fault reporting",
+      "accept": [
+        "ops-core/verify.sh x86-mm-kfence-guard-pool exits 0"
+      ],
+      "depends_on": [
+        "rbos-4472"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4474",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-locking-wound-wait-rtmutex",
+      "title": "Wound-wait deadlock avoidance for kernel rtmutex acquisitions",
+      "goal": "Wound-wait deadlock avoidance for kernel rtmutex acquisitions",
+      "accept": [
+        "ops-core/verify.sh kernel-locking-wound-wait-rtmutex exits 0"
+      ],
+      "depends_on": [
+        "rbos-4473"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4475",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-ext-bpf-scheduler",
+      "title": "sched_ext BPF extensible scheduler core and dispatch queue lifecycle",
+      "goal": "sched_ext BPF extensible scheduler core and dispatch queue lifecycle",
+      "accept": [
+        "ops-core/verify.sh sched-ext-bpf-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-4474"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4476",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-vhost-vdpa-control-queue",
+      "title": "vhost-vDPA control virtqueue for device config and state management",
+      "goal": "vhost-vDPA control virtqueue for device config and state management",
+      "accept": [
+        "ops-core/verify.sh x86-driver-vhost-vdpa-control-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-4475"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4477",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-nvme-rdma-queue-pair",
+      "title": "NVMe/RDMA controller queue-pair setup and completion polling",
+      "goal": "NVMe/RDMA controller queue-pair setup and completion polling",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-rdma-queue-pair exits 0"
+      ],
+      "depends_on": [
+        "rbos-4476"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4478",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-idmapped-mount-mapping",
+      "title": "idmapped mounts with per-mount uid/gid translation and capability checks",
+      "goal": "idmapped mounts with per-mount uid/gid translation and capability checks",
+      "accept": [
+        "ops-core/verify.sh vfs-idmapped-mount-mapping exits 0"
+      ],
+      "depends_on": [
+        "rbos-4477"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4479",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ubifs-flash-filesystem",
+      "title": "UBIFS read-write filesystem over UBI flash translation layer",
+      "goal": "UBIFS read-write filesystem over UBI flash translation layer",
+      "accept": [
+        "ops-core/verify.sh vfs-ubifs-flash-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-4478"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4480",
+      "tier": 1,
+      "layer": 5,
+      "component": "net-wireguard-noise-handshake",
+      "title": "WireGuard Noise IK handshake and per-peer key rotation state machine",
+      "goal": "WireGuard Noise IK handshake and per-peer key rotation state machine",
+      "accept": [
+        "ops-core/verify.sh net-wireguard-noise-handshake exits 0"
+      ],
+      "depends_on": [
+        "rbos-4479"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4481",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-ldso-ifunc-irelative",
+      "title": "Dynamic linker IFUNC and IRELATIVE relocation resolution",
+      "goal": "Dynamic linker IFUNC and IRELATIVE relocation resolution",
+      "accept": [
+        "ops-core/verify.sh userland-ldso-ifunc-irelative exits 0"
+      ],
+      "depends_on": [
+        "rbos-4480"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4482",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-postcopy-migration-harness",
+      "title": "QEMU post-copy live migration boot continuity harness",
+      "goal": "QEMU post-copy live migration boot continuity harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-postcopy-migration-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4481"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4483",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-cpu-pcid-tlb-shootdown",
+      "title": "PCID-tagged TLB management with targeted INVPCID shootdowns",
+      "goal": "PCID-tagged TLB management with targeted INVPCID shootdowns",
+      "accept": [
+        "ops-core/verify.sh x86-cpu-pcid-tlb-shootdown exits 0"
+      ],
+      "depends_on": [
+        "rbos-4482"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4484",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-dcache-inode-lru-reclaim",
+      "title": "Shrinkable dentry and inode LRU caches under memory pressure",
+      "goal": "Shrinkable dentry and inode LRU caches under memory pressure",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-inode-lru-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-4483"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4485",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-overlayfs-copy-up-whiteout",
+      "title": "Overlay filesystem lower/upper copy-up and whiteout semantics",
+      "goal": "Overlay filesystem lower/upper copy-up and whiteout semantics",
+      "accept": [
+        "ops-core/verify.sh vfs-overlayfs-copy-up-whiteout exits 0"
+      ],
+      "depends_on": [
+        "rbos-4484"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4486",
+      "tier": 2,
+      "layer": 5,
+      "component": "net-tcp-cubic-congestion-control",
+      "title": "TCP CUBIC congestion-control algorithm",
+      "goal": "TCP CUBIC congestion-control algorithm",
+      "accept": [
+        "ops-core/verify.sh net-tcp-cubic-congestion-control exits 0"
+      ],
+      "depends_on": [
+        "rbos-4485"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4487",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-snapshot-replay-harness",
+      "title": "Deterministic QEMU snapshot and replay test harness",
+      "goal": "Deterministic QEMU snapshot and replay test harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-snapshot-replay-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4486"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4488",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-gpu-scanout-harness",
+      "title": "QEMU virtio-gpu scanout and framebuffer validation harness",
+      "goal": "QEMU virtio-gpu scanout and framebuffer validation harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-gpu-scanout-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4487"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4489",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-mm-thp-split-pmd",
+      "title": "Split Transparent Huge PMD into 4 KiB PTEs on Mprotect/Mremap",
+      "goal": "Split Transparent Huge PMD into 4 KiB PTEs on Mprotect/Mremap",
+      "accept": [
+        "ops-core/verify.sh x86-mm-thp-split-pmd exits 0"
+      ],
+      "depends_on": [
+        "rbos-4488"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4490",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-arch-pku-protection-keys",
+      "title": "PKU Protection Keys for Userspace and Kernel Per-Thread Rights",
+      "goal": "PKU Protection Keys for Userspace and Kernel Per-Thread Rights",
+      "accept": [
+        "ops-core/verify.sh x86-arch-pku-protection-keys exits 0"
+      ],
+      "depends_on": [
+        "rbos-4489"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4491",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-arch-ibt-endbr-enforcement",
+      "title": "CET Indirect Branch Tracking and ENDBR Enforcement",
+      "goal": "CET Indirect Branch Tracking and ENDBR Enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-arch-ibt-endbr-enforcement exits 0"
+      ],
+      "depends_on": [
+        "rbos-4490"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4492",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-cfs-util-clamp",
+      "title": "CFS Utilization Clamping with min/max Performance Bounds",
+      "goal": "CFS Utilization Clamping with min/max Performance Bounds",
+      "accept": [
+        "ops-core/verify.sh x86-sched-cfs-util-clamp exits 0"
+      ],
+      "depends_on": [
+        "rbos-4491"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4493",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-ahci-command-slot",
+      "title": "AHCI Port Command Slot Allocation and Command List Execution",
+      "goal": "AHCI Port Command Slot Allocation and Command List Execution",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ahci-command-slot exits 0"
+      ],
+      "depends_on": [
+        "rbos-4492"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4494",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-e1000-tx-checksum-offload",
+      "title": "e1000 TX Checksum Offload and Descriptor Writeback",
+      "goal": "e1000 TX Checksum Offload and Descriptor Writeback",
+      "accept": [
+        "ops-core/verify.sh x86-driver-e1000-tx-checksum-offload exits 0"
+      ],
+      "depends_on": [
+        "rbos-4493"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4495",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-hda-corbrb-ring",
+      "title": "Intel HDA CORB/RIRB Command Ring and PCM Stream Setup",
+      "goal": "Intel HDA CORB/RIRB Command Ring and PCM Stream Setup",
+      "accept": [
+        "ops-core/verify.sh x86-driver-hda-corbrb-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-4494"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4496",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fuse-request-queue",
+      "title": "FUSE Request Queue, Reply Channel and INODE/ENTRY Caching",
+      "goal": "FUSE Request Queue, Reply Channel and INODE/ENTRY Caching",
+      "accept": [
+        "ops-core/verify.sh vfs-fuse-request-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-4495"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4497",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-glibc-dns-resolver",
+      "title": "Userland DNS Resolver with resolv.conf Parsing and Retry Logic",
+      "goal": "Userland DNS Resolver with resolv.conf Parsing and Retry Logic",
+      "accept": [
+        "ops-core/verify.sh userland-glibc-dns-resolver exits 0"
+      ],
+      "depends_on": [
+        "rbos-4496"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4498",
+      "tier": 1,
+      "layer": 1,
+      "component": "qemu-rbos-smbios-fwcfg-smoke",
+      "title": "QEMU SMBIOS and fw_cfg Boot Discovery Smoke Harness",
+      "goal": "QEMU SMBIOS and fw_cfg Boot Discovery Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-smbios-fwcfg-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4497"
       ],
       "status": "pending",
       "timeout_min": 120
