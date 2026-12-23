@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 5315,
+  "pending": 5344,
   "completed": 29,
   "phases": [
     {
@@ -85694,6 +85694,470 @@
       ],
       "depends_on": [
         "rbos-5348"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5350",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vmm-rmap-anon-folio-migration",
+      "title": "x86 VMM: Anonymous Folio Reverse-Map Migration",
+      "goal": "x86 VMM: Anonymous Folio Reverse-Map Migration",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-rmap-anon-folio-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-5349"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5351",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vmm-vma-ksm-merge-scan",
+      "title": "x86 VMM: KSM Anonymous Page Merge Scanner",
+      "goal": "x86 VMM: KSM Anonymous Page Merge Scanner",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-ksm-merge-scan exits 0"
+      ],
+      "depends_on": [
+        "rbos-5350"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5352",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vmm-vma-numa-auto-balancing",
+      "title": "x86 VMM: NUMA Auto-Balancing Fault Migration",
+      "goal": "x86 VMM: NUMA Auto-Balancing Fault Migration",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-numa-auto-balancing exits 0"
+      ],
+      "depends_on": [
+        "rbos-5351"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5353",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vmm-thp-split-huge-zero-page",
+      "title": "x86 VMM: Transparent Huge Zero Page Split and Reuse",
+      "goal": "x86 VMM: Transparent Huge Zero Page Split and Reuse",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-thp-split-huge-zero-page exits 0"
+      ],
+      "depends_on": [
+        "rbos-5352"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5354",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vtd-dmar-pasid-device-tlb",
+      "title": "x86 VT-d: PASID-Tagged Device TLB Invalidation",
+      "goal": "x86 VT-d: PASID-Tagged Device TLB Invalidation",
+      "accept": [
+        "ops-core/verify.sh x86-vtd-dmar-pasid-device-tlb exits 0"
+      ],
+      "depends_on": [
+        "rbos-5353"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5355",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vtd-dmar-prq-page-response",
+      "title": "x86 VT-d: Page Request Queue Response Path",
+      "goal": "x86 VT-d: Page Request Queue Response Path",
+      "accept": [
+        "ops-core/verify.sh x86-vtd-dmar-prq-page-response exits 0"
+      ],
+      "depends_on": [
+        "rbos-5354"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5356",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-fuse-writeback-cache",
+      "title": "VFS: FUSE Writeback Cache and Page Dirty Tracking",
+      "goal": "VFS: FUSE Writeback Cache and Page Dirty Tracking",
+      "accept": [
+        "ops-core/verify.sh vfs-fuse-writeback-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-5355"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5357",
+      "tier": 1,
+      "layer": 4,
+      "component": "block-nvme-zns-zone-append",
+      "title": "Block: NVMe Zoned Namespace Zone Append",
+      "goal": "Block: NVMe Zoned Namespace Zone Append",
+      "accept": [
+        "ops-core/verify.sh block-nvme-zns-zone-append exits 0"
+      ],
+      "depends_on": [
+        "rbos-5356"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5358",
+      "tier": 2,
+      "layer": 5,
+      "component": "net-tcp-zero-copy-sendpage",
+      "title": "Network: TCP Zero-Copy Sendpage with Page Frags",
+      "goal": "Network: TCP Zero-Copy Sendpage with Page Frags",
+      "accept": [
+        "ops-core/verify.sh net-tcp-zero-copy-sendpage exits 0"
+      ],
+      "depends_on": [
+        "rbos-5357"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5359",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-musl-dynamic-linker-tls",
+      "title": "Userland: musl Dynamic Linker TLS and Initial Exec Relocations",
+      "goal": "Userland: musl Dynamic Linker TLS and Initial Exec Relocations",
+      "accept": [
+        "ops-core/verify.sh userland-musl-dynamic-linker-tls exits 0"
+      ],
+      "depends_on": [
+        "rbos-5358"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5360",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-fsgsbase-context",
+      "title": "x86-64 FSGSBASE enablement and per-thread GS/FS base context switching",
+      "goal": "x86-64 FSGSBASE enablement and per-thread GS/FS base context switching",
+      "accept": [
+        "ops-core/verify.sh x86-arch-fsgsbase-context exits 0"
+      ],
+      "depends_on": [
+        "rbos-5359"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5361",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-cet-shstk-shadow-stack",
+      "title": "x86-64 CET shadow stack setup and per-thread restoration",
+      "goal": "x86-64 CET shadow stack setup and per-thread restoration",
+      "accept": [
+        "ops-core/verify.sh x86-arch-cet-shstk-shadow-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-5360"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5362",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-thp-khugepaged-collapse",
+      "title": "khugepaged anonymous THP collapse with scan budgeting",
+      "goal": "khugepaged anonymous THP collapse with scan budgeting",
+      "accept": [
+        "ops-core/verify.sh mm-thp-khugepaged-collapse exits 0"
+      ],
+      "depends_on": [
+        "rbos-5361"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5363",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-memfd-hugetlb-reservation",
+      "title": "memfd hugetlb reservations with range sealing semantics",
+      "goal": "memfd hugetlb reservations with range sealing semantics",
+      "accept": [
+        "ops-core/verify.sh mm-memfd-hugetlb-reservation exits 0"
+      ],
+      "depends_on": [
+        "rbos-5362"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5364",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-seccomp-arg-filter",
+      "title": "seccomp BPF syscall argument filtering and TSYNC inheritance",
+      "goal": "seccomp BPF syscall argument filtering and TSYNC inheritance",
+      "accept": [
+        "ops-core/verify.sh kernel-seccomp-arg-filter exits 0"
+      ],
+      "depends_on": [
+        "rbos-5363"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5365",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-gpu-blob-fence",
+      "title": "Virtio-GPU blob resources with host fences and completion IRQs",
+      "goal": "Virtio-GPU blob resources with host fences and completion IRQs",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-blob-fence exits 0"
+      ],
+      "depends_on": [
+        "rbos-5364"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5366",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-renameat2-exchange-noreplace",
+      "title": "Atomic RENAME_EXCHANGE, RENAME_NOREPLACE, and whiteout support",
+      "goal": "Atomic RENAME_EXCHANGE, RENAME_NOREPLACE, and whiteout support",
+      "accept": [
+        "ops-core/verify.sh vfs-renameat2-exchange-noreplace exits 0"
+      ],
+      "depends_on": [
+        "rbos-5365"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5367",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-f2fs-lz4-compression",
+      "title": "F2FS transparent LZ4 cluster compression",
+      "goal": "F2FS transparent LZ4 cluster compression",
+      "accept": [
+        "ops-core/verify.sh fs-f2fs-lz4-compression exits 0"
+      ],
+      "depends_on": [
+        "rbos-5366"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5368",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-spawn-file-actions-vfork",
+      "title": "posix_spawn file actions, attributes, and error-pipe reporting",
+      "goal": "posix_spawn file actions, attributes, and error-pipe reporting",
+      "accept": [
+        "ops-core/verify.sh userland-spawn-file-actions-vfork exits 0"
+      ],
+      "depends_on": [
+        "rbos-5367"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5369",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-fs-dax-smoke",
+      "title": "QEMU virtio-fs DAX window mapping and coherence smoke harness",
+      "goal": "QEMU virtio-fs DAX window mapping and coherence smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-fs-dax-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5368"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5370",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-alloc-memcg-oom-charge",
+      "title": "Memory cgroup page charging and OOM victim selection",
+      "goal": "Memory cgroup page charging and OOM victim selection",
+      "accept": [
+        "ops-core/verify.sh mm-page-alloc-memcg-oom-charge exits 0"
+      ],
+      "depends_on": [
+        "rbos-5369"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5371",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-ipc-futex-waitv",
+      "title": "Futex WAITV multi-address wait",
+      "goal": "Futex WAITV multi-address wait",
+      "accept": [
+        "ops-core/verify.sh kernel-ipc-futex-waitv exits 0"
+      ],
+      "depends_on": [
+        "rbos-5370"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5372",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-virtio-blk-polled-completion",
+      "title": "Virtio-blk polled completion mode",
+      "goal": "Virtio-blk polled completion mode",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-polled-completion exits 0"
+      ],
+      "depends_on": [
+        "rbos-5371"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5373",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-statx-mount-id",
+      "title": "statx mount ID and atomic attribute query",
+      "goal": "statx mount ID and atomic attribute query",
+      "accept": [
+        "ops-core/verify.sh vfs-statx-mount-id exits 0"
+      ],
+      "depends_on": [
+        "rbos-5372"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5374",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-ext4-bigalloc-extent-units",
+      "title": "Ext4 bigalloc cluster allocation",
+      "goal": "Ext4 bigalloc cluster allocation",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-bigalloc-extent-units exits 0"
+      ],
+      "depends_on": [
+        "rbos-5373"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5375",
+      "tier": 2,
+      "layer": 5,
+      "component": "net-tcp-mptcp-subflow-scheduler",
+      "title": "MPTCP subflow scheduling and reinjection",
+      "goal": "MPTCP subflow scheduling and reinjection",
+      "accept": [
+        "ops-core/verify.sh net-tcp-mptcp-subflow-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-5374"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5376",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-musl-thread-cancel-cleanup",
+      "title": "Musl thread cancellation and cleanup handlers",
+      "goal": "Musl thread cancellation and cleanup handlers",
+      "accept": [
+        "ops-core/verify.sh userland-musl-thread-cancel-cleanup exits 0"
+      ],
+      "depends_on": [
+        "rbos-5375"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5377",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-fwcfg-smbios-boot",
+      "title": "QEMU fw_cfg and SMBIOS boot discovery",
+      "goal": "QEMU fw_cfg and SMBIOS boot discovery",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-fwcfg-smbios-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-5376"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5378",
+      "tier": 2,
+      "layer": 3,
+      "component": "vfs-fadvise-posix",
+      "title": "VFS: POSIX fadvise() Advice Flags and Page-Cache Drop Hints",
+      "goal": "VFS: POSIX fadvise() Advice Flags and Page-Cache Drop Hints",
+      "accept": [
+        "ops-core/verify.sh vfs-fadvise-posix exits 0"
+      ],
+      "depends_on": [
+        "rbos-5377"
       ],
       "status": "pending",
       "timeout_min": 120
