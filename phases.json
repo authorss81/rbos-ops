@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4491,
+  "pending": 4519,
   "completed": 29,
   "phases": [
     {
@@ -72510,6 +72510,454 @@
       ],
       "depends_on": [
         "rbos-4524"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4526",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-mm-tlb-flush-batching",
+      "title": "x86-64 MM: Batched Per-CPU TLB Flush Generation Counters",
+      "goal": "x86-64 MM: Batched Per-CPU TLB Flush Generation Counters",
+      "accept": [
+        "ops-core/verify.sh x86-mm-tlb-flush-batching exits 0"
+      ],
+      "depends_on": [
+        "rbos-4525"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4527",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-arch-smep-smap-enforcement",
+      "title": "x86-64 Arch: SMEP/SMAP Supervisor Access Enforcement",
+      "goal": "x86-64 Arch: SMEP/SMAP Supervisor Access Enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-arch-smep-smap-enforcement exits 0"
+      ],
+      "depends_on": [
+        "rbos-4526"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4528",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-cet-shadow-stack-token",
+      "title": "x86-64 Arch: CET Shadow Stack and Plt Token Setup",
+      "goal": "x86-64 Arch: CET Shadow Stack and Plt Token Setup",
+      "accept": [
+        "ops-core/verify.sh x86-arch-cet-shadow-stack-token exits 0"
+      ],
+      "depends_on": [
+        "rbos-4527"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4529",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-irq-msi-xtrigger-delivery",
+      "title": "x86 IRQ: MSI-X Trigger and Delivery Mode Routing",
+      "goal": "x86 IRQ: MSI-X Trigger and Delivery Mode Routing",
+      "accept": [
+        "ops-core/verify.sh x86-irq-msi-xtrigger-delivery exits 0"
+      ],
+      "depends_on": [
+        "rbos-4528"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4530",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-virtio-net-napi-poll",
+      "title": "VirtIO Net: NAPI-Style Poll Loop and RX Budget",
+      "goal": "VirtIO Net: NAPI-Style Poll Loop and RX Budget",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-net-napi-poll exits 0"
+      ],
+      "depends_on": [
+        "rbos-4529"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4531",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-nvme-poll-queues",
+      "title": "NVMe Driver: Polled Admin and I/O Queue Processing",
+      "goal": "NVMe Driver: Polled Admin and I/O Queue Processing",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-poll-queues exits 0"
+      ],
+      "depends_on": [
+        "rbos-4530"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4532",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-splice-tee-pipe",
+      "title": "VFS: Zero-Copy splice and tee Between Pipes and Files",
+      "goal": "VFS: Zero-Copy splice and tee Between Pipes and Files",
+      "accept": [
+        "ops-core/verify.sh vfs-splice-tee-pipe exits 0"
+      ],
+      "depends_on": [
+        "rbos-4531"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4533",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-io-uring-sqpoll-thread",
+      "title": "io_uring: SQPOLL Kernel Thread Submission Path",
+      "goal": "io_uring: SQPOLL Kernel Thread Submission Path",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-io-uring-sqpoll-thread exits 0"
+      ],
+      "depends_on": [
+        "rbos-4532"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4534",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-tpm-crb-swtpm-smoke",
+      "title": "QEMU Harness: TPM CRB Device with swtpm Boot Smoke",
+      "goal": "QEMU Harness: TPM CRB Device with swtpm Boot Smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-tpm-crb-swtpm-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4533"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4535",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-amx-tile-permission-bitmap",
+      "title": "AMX Tile Permission Bitmap and Lazy XSTATE Allocation",
+      "goal": "AMX Tile Permission Bitmap and Lazy XSTATE Allocation",
+      "accept": [
+        "ops-core/verify.sh x86-arch-amx-tile-permission-bitmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-4534"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4536",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-pfnmap-memremap-hotplug-align",
+      "title": "PFNMAP and MEMREMAP Alignment Across Memory Hotplug",
+      "goal": "PFNMAP and MEMREMAP Alignment Across Memory Hotplug",
+      "accept": [
+        "ops-core/verify.sh x86-mm-pfnmap-memremap-hotplug-align exits 0"
+      ],
+      "depends_on": [
+        "rbos-4535"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4537",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-fs-dax-window-unmap",
+      "title": "VirtIO-FS DAX Window Unmap and Reclaim Path",
+      "goal": "VirtIO-FS DAX Window Unmap and Reclaim Path",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-fs-dax-window-unmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-4536"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4538",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-nvme-tcp-queue-reconnect-drain",
+      "title": "NVMe/TCP Queue Reconnect with In-Flight Request Drain",
+      "goal": "NVMe/TCP Queue Reconnect with In-Flight Request Drain",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-tcp-queue-reconnect-drain exits 0"
+      ],
+      "depends_on": [
+        "rbos-4537"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4539",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-openat2-magiclink-escape-audit",
+      "title": "openat2 Magic-Link Escape Auditing and Confinement",
+      "goal": "openat2 Magic-Link Escape Auditing and Confinement",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-openat2-magiclink-escape-audit exits 0"
+      ],
+      "depends_on": [
+        "rbos-4538"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4540",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-statmount-mountinfo-idmap",
+      "title": "statmount Mountinfo and ID-Mapped Mount Reporting",
+      "goal": "statmount Mountinfo and ID-Mapped Mount Reporting",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-statmount-mountinfo-idmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-4539"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4541",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-memfd-hugetlb-seal",
+      "title": "Hugetlb memfd Sealing and Write-Fault Coherence",
+      "goal": "Hugetlb memfd Sealing and Write-Fault Coherence",
+      "accept": [
+        "ops-core/verify.sh x86-userland-memfd-hugetlb-seal exits 0"
+      ],
+      "depends_on": [
+        "rbos-4540"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4542",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-landlock-path-beneath",
+      "title": "Landlock Path-Beneath Ruleset Enforcement",
+      "goal": "Landlock Path-Beneath Ruleset Enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-userland-landlock-path-beneath exits 0"
+      ],
+      "depends_on": [
+        "rbos-4541"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4543",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-fs-dax-unmap-smoke",
+      "title": "QEMU Boot Smoke: VirtIO-FS DAX Window Remap and Unmap",
+      "goal": "QEMU Boot Smoke: VirtIO-FS DAX Window Remap and Unmap",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-fs-dax-unmap-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4542"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4544",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-nvme-tcp-reconnect-smoke",
+      "title": "QEMU Boot Smoke: NVMe/TCP Controller Reset and Queue Reconnect",
+      "goal": "QEMU Boot Smoke: NVMe/TCP Controller Reset and Queue Reconnect",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-nvme-tcp-reconnect-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4543"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4545",
+      "tier": 2,
+      "layer": 1,
+      "component": "qemu-rbos-pci-ecam-mcfg-smoke",
+      "title": "QEMU PCI ECAM Configuration Space and MCFG Smoke Boot",
+      "goal": "QEMU PCI ECAM Configuration Space and MCFG Smoke Boot",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-pci-ecam-mcfg-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4544"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4546",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-acpi-rsdp-root-table-validate",
+      "title": "x86 ACPI RSDP and Root Table Checksum Validation",
+      "goal": "x86 ACPI RSDP and Root Table Checksum Validation",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-rsdp-root-table-validate exits 0"
+      ],
+      "depends_on": [
+        "rbos-4545"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4547",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-cpu-thermal-msr-throttle",
+      "title": "x86 Thermal MSR Sampling and Prochot Notification Path",
+      "goal": "x86 Thermal MSR Sampling and Prochot Notification Path",
+      "accept": [
+        "ops-core/verify.sh x86-cpu-thermal-msr-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-4546"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4548",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-mm-kfence-cross-cache-flush",
+      "title": "x86 Cross-Cache KFence Quarantine and Flush Synchronization",
+      "goal": "x86 Cross-Cache KFence Quarantine and Flush Synchronization",
+      "accept": [
+        "ops-core/verify.sh x86-mm-kfence-cross-cache-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-4547"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4549",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-ahci-cmd-list-retry",
+      "title": "AHCI Command List Slot Reclaim and Timeout Retry",
+      "goal": "AHCI Command List Slot Reclaim and Timeout Retry",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ahci-cmd-list-retry exits 0"
+      ],
+      "depends_on": [
+        "rbos-4548"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4550",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-blk-indirect-ring",
+      "title": "VirtIO Block Indirect Descriptor Ring Support",
+      "goal": "VirtIO Block Indirect Descriptor Ring Support",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-indirect-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-4549"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4551",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-renameat2-exchange-atomic",
+      "title": "VFS Atomic RENAME_EXCHANGE Directory Swap",
+      "goal": "VFS Atomic RENAME_EXCHANGE Directory Swap",
+      "accept": [
+        "ops-core/verify.sh vfs-renameat2-exchange-atomic exits 0"
+      ],
+      "depends_on": [
+        "rbos-4550"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4552",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fanotify-permission-event",
+      "title": "VFS Fanotify Permission Event Response Path",
+      "goal": "VFS Fanotify Permission Event Response Path",
+      "accept": [
+        "ops-core/verify.sh vfs-fanotify-permission-event exits 0"
+      ],
+      "depends_on": [
+        "rbos-4551"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4553",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-seccomp-user-notify-advisor",
+      "title": "Userland Seccomp User Notification Supervisor",
+      "goal": "Userland Seccomp User Notification Supervisor",
+      "accept": [
+        "ops-core/verify.sh userland-seccomp-user-notify-advisor exits 0"
+      ],
+      "depends_on": [
+        "rbos-4552"
       ],
       "status": "pending",
       "timeout_min": 120
