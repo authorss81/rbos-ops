@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4705,
+  "pending": 4728,
   "completed": 29,
   "phases": [
     {
@@ -75916,6 +75916,374 @@
       ],
       "depends_on": [
         "rbos-4737"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4739",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-smp-init-sipi-bringup",
+      "title": "SMP application processor bring-up via INIT/SIPI trampoline",
+      "goal": "SMP application processor bring-up via INIT/SIPI trampoline",
+      "accept": [
+        "ops-core/verify.sh x86-smp-init-sipi-bringup exits 0"
+      ],
+      "depends_on": [
+        "rbos-4738"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4740",
+      "tier": 1,
+      "layer": 2,
+      "component": "sched-vruntime-runqueue",
+      "title": "Per-CPU fair runqueue using vruntime ordering",
+      "goal": "Per-CPU fair runqueue using vruntime ordering",
+      "accept": [
+        "ops-core/verify.sh sched-vruntime-runqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-4739"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4741",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-buddy-pfn-allocator",
+      "title": "Buddy physical frame allocator with zone metadata",
+      "goal": "Buddy physical frame allocator with zone metadata",
+      "accept": [
+        "ops-core/verify.sh mm-buddy-pfn-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-4740"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4742",
+      "tier": 1,
+      "layer": 3,
+      "component": "ext2-inode-block-io",
+      "title": "ext2 inode and block mapping read/write support",
+      "goal": "ext2 inode and block mapping read/write support",
+      "accept": [
+        "ops-core/verify.sh ext2-inode-block-io exits 0"
+      ],
+      "depends_on": [
+        "rbos-4741"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4743",
+      "tier": 1,
+      "layer": 4,
+      "component": "virtio-blk-vring-queue",
+      "title": "virtio-blk split virtqueue request submission",
+      "goal": "virtio-blk split virtqueue request submission",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-vring-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-4742"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4744",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-acpi-madt-topology",
+      "title": "Parse ACPI MADT CPU and interrupt topology",
+      "goal": "Parse ACPI MADT CPU and interrupt topology",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-madt-topology exits 0"
+      ],
+      "depends_on": [
+        "rbos-4743"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4745",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-paging-wx-enforce",
+      "title": "Enforce W^X on kernel and user mappings",
+      "goal": "Enforce W^X on kernel and user mappings",
+      "accept": [
+        "ops-core/verify.sh x86-paging-wx-enforce exits 0"
+      ],
+      "depends_on": [
+        "rbos-4744"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4746",
+      "tier": 2,
+      "layer": 2,
+      "component": "percpu-scheduler-runqueue",
+      "title": "Per-CPU runqueue scheduler with wakeup placement",
+      "goal": "Per-CPU runqueue scheduler with wakeup placement",
+      "accept": [
+        "ops-core/verify.sh percpu-scheduler-runqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-4745"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4747",
+      "tier": 2,
+      "layer": 3,
+      "component": "kobject-device-registry",
+      "title": "Maintain kernel device and driver registry",
+      "goal": "Maintain kernel device and driver registry",
+      "accept": [
+        "ops-core/verify.sh kobject-device-registry exits 0"
+      ],
+      "depends_on": [
+        "rbos-4746"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4748",
+      "tier": 1,
+      "layer": 3,
+      "component": "pci-config-space-enum",
+      "title": "Enumerate PCI devices through configuration space",
+      "goal": "Enumerate PCI devices through configuration space",
+      "accept": [
+        "ops-core/verify.sh pci-config-space-enum exits 0"
+      ],
+      "depends_on": [
+        "rbos-4747"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4749",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-mount-path-resolution",
+      "title": "Resolve paths across mounted VFS trees",
+      "goal": "Resolve paths across mounted VFS trees",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-path-resolution exits 0"
+      ],
+      "depends_on": [
+        "rbos-4748"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4750",
+      "tier": 2,
+      "layer": 4,
+      "component": "ext2-read-write-files",
+      "title": "Support ext2 file data reads and writes",
+      "goal": "Support ext2 file data reads and writes",
+      "accept": [
+        "ops-core/verify.sh ext2-read-write-files exits 0"
+      ],
+      "depends_on": [
+        "rbos-4749"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4751",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-init-spawn-shell",
+      "title": "Boot userland init and spawn a shell",
+      "goal": "Boot userland init and spawn a shell",
+      "accept": [
+        "ops-core/verify.sh userland-init-spawn-shell exits 0"
+      ],
+      "depends_on": [
+        "rbos-4750"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4752",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-kfence-bounds-check",
+      "title": "KFENCE Sampling Allocator: Guard Pages, Redzones & Fault Reports",
+      "goal": "KFENCE Sampling Allocator: Guard Pages, Redzones & Fault Reports",
+      "accept": [
+        "ops-core/verify.sh mm-kfence-bounds-check exits 0"
+      ],
+      "depends_on": [
+        "rbos-4751"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4753",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-pcid-tlb-generation",
+      "title": "PCID TLB Generation Tracking & Selective Invalidation",
+      "goal": "PCID TLB Generation Tracking & Selective Invalidation",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-pcid-tlb-generation exits 0"
+      ],
+      "depends_on": [
+        "rbos-4752"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4754",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-lockdep-lock-order-validator",
+      "title": "Lock Dependency Validator: Held-Lock Graph & Deadlock Splats",
+      "goal": "Lock Dependency Validator: Held-Lock Graph & Deadlock Splats",
+      "accept": [
+        "ops-core/verify.sh kernel-lockdep-lock-order-validator exits 0"
+      ],
+      "depends_on": [
+        "rbos-4753"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4755",
+      "tier": 2,
+      "layer": 3,
+      "component": "ipc-posix-message-queue",
+      "title": "POSIX Message Queues: Priorities, Blocking I/O & Notification",
+      "goal": "POSIX Message Queues: Priorities, Blocking I/O & Notification",
+      "accept": [
+        "ops-core/verify.sh ipc-posix-message-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-4754"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4756",
+      "tier": 2,
+      "layer": 4,
+      "component": "block-io-uring-submission-ring",
+      "title": "Asynchronous Block I/O Rings: SQ/CQ Submission & Completion",
+      "goal": "Asynchronous Block I/O Rings: SQ/CQ Submission & Completion",
+      "accept": [
+        "ops-core/verify.sh block-io-uring-submission-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-4755"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4757",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-usb-xhci-isochronous-audio",
+      "title": "USB xHCI Isochronous Transfers & USB Audio Playback",
+      "goal": "USB xHCI Isochronous Transfers & USB Audio Playback",
+      "accept": [
+        "ops-core/verify.sh driver-usb-xhci-isochronous-audio exits 0"
+      ],
+      "depends_on": [
+        "rbos-4756"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4758",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fuse-userspace-filesystem",
+      "title": "FUSE Transport: Userspace Filesystem Requests over /dev/fuse",
+      "goal": "FUSE Transport: Userspace Filesystem Requests over /dev/fuse",
+      "accept": [
+        "ops-core/verify.sh vfs-fuse-userspace-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-4757"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4759",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-f2fs-readonly-filesystem",
+      "title": "F2FS Read-Only Filesystem: Checkpoints, NAT/SIT & Inode Parsing",
+      "goal": "F2FS Read-Only Filesystem: Checkpoints, NAT/SIT & Inode Parsing",
+      "accept": [
+        "ops-core/verify.sh fs-f2fs-readonly-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-4758"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4760",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-systemd-unit-dependency-graph",
+      "title": "Service Manager: Unit Dependency Graph & Ordered Startup",
+      "goal": "Service Manager: Unit Dependency Graph & Ordered Startup",
+      "accept": [
+        "ops-core/verify.sh userland-systemd-unit-dependency-graph exits 0"
+      ],
+      "depends_on": [
+        "rbos-4759"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4761",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-fs-shared-daemon-harness",
+      "title": "QEMU virtio-fs Shared Directory Boot & Coherence Harness",
+      "goal": "QEMU virtio-fs Shared Directory Boot & Coherence Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-fs-shared-daemon-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4760"
       ],
       "status": "pending",
       "timeout_min": 120
