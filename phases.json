@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4237,
+  "pending": 4265,
   "completed": 29,
   "phases": [
     {
@@ -68356,6 +68356,454 @@
       ],
       "depends_on": [
         "rbos-4265"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4267",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-gdt-tss-rsp0-stack",
+      "title": "x86 GDT/TSS RSP0 kernel stack switch",
+      "goal": "x86 GDT/TSS RSP0 kernel stack switch",
+      "accept": [
+        "ops-core/verify.sh x86-gdt-tss-rsp0-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-4266"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4268",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-pic-8259-remap-eoi",
+      "title": "8259 PIC remap with EOI and mask handling",
+      "goal": "8259 PIC remap with EOI and mask handling",
+      "accept": [
+        "ops-core/verify.sh x86-pic-8259-remap-eoi exits 0"
+      ],
+      "depends_on": [
+        "rbos-4267"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4269",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-pit-channel0-tick",
+      "title": "PIT channel 0 periodic kernel tick",
+      "goal": "PIT channel 0 periodic kernel tick",
+      "accept": [
+        "ops-core/verify.sh x86-pit-channel0-tick exits 0"
+      ],
+      "depends_on": [
+        "rbos-4268"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4270",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-serial-16550-fifo-irq",
+      "title": "16550 UART FIFO and IRQ-driven console",
+      "goal": "16550 UART FIFO and IRQ-driven console",
+      "accept": [
+        "ops-core/verify.sh x86-serial-16550-fifo-irq exits 0"
+      ],
+      "depends_on": [
+        "rbos-4269"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4271",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-dirty-inode-writeback-list",
+      "title": "VFS dirty inode writeback list",
+      "goal": "VFS dirty inode writeback list",
+      "accept": [
+        "ops-core/verify.sh vfs-dirty-inode-writeback-list exits 0"
+      ],
+      "depends_on": [
+        "rbos-4270"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4272",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-file-description-close-race",
+      "title": "VFS file description close race handling",
+      "goal": "VFS file description close race handling",
+      "accept": [
+        "ops-core/verify.sh vfs-file-description-close-race exits 0"
+      ],
+      "depends_on": [
+        "rbos-4271"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4273",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-elf-auxv-stack-setup",
+      "title": "Userland ELF auxv and initial stack setup",
+      "goal": "Userland ELF auxv and initial stack setup",
+      "accept": [
+        "ops-core/verify.sh userland-elf-auxv-stack-setup exits 0"
+      ],
+      "depends_on": [
+        "rbos-4272"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4274",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-pthread-condvar-timedwait",
+      "title": "pthread condition variables with timed wait",
+      "goal": "pthread condition variables with timed wait",
+      "accept": [
+        "ops-core/verify.sh userland-pthread-condvar-timedwait exits 0"
+      ],
+      "depends_on": [
+        "rbos-4273"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4275",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-virtio-rng-entropy-device",
+      "title": "QEMU VirtIO-RNG entropy device",
+      "goal": "QEMU VirtIO-RNG entropy device",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-rng-entropy-device exits 0"
+      ],
+      "depends_on": [
+        "rbos-4274"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4276",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-driver-ahci-port-reset-error-recovery",
+      "title": "AHCI port reset and error recovery",
+      "goal": "AHCI port reset and error recovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ahci-port-reset-error-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-4275"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4277",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-mm-folio-migrate-pte-swap-entry",
+      "title": "Migrate anonymous folios through swap PTE entries",
+      "goal": "Migrate anonymous folios through swap PTE entries",
+      "accept": [
+        "ops-core/verify.sh x86-mm-folio-migrate-pte-swap-entry exits 0"
+      ],
+      "depends_on": [
+        "rbos-4276"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4278",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-mm-khugepaged-deferred-split",
+      "title": "Deferred THP split for khugepaged collapse",
+      "goal": "Deferred THP split for khugepaged collapse",
+      "accept": [
+        "ops-core/verify.sh x86-mm-khugepaged-deferred-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-4277"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4279",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-driver-nvme-sriov-vf",
+      "title": "NVMe SR-IOV virtual function provisioning",
+      "goal": "NVMe SR-IOV virtual function provisioning",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-sriov-vf exits 0"
+      ],
+      "depends_on": [
+        "rbos-4278"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4280",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-driver-virtiofs-dax-window",
+      "title": "Virtio-fs DAX shared-memory window",
+      "goal": "Virtio-fs DAX shared-memory window",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtiofs-dax-window exits 0"
+      ],
+      "depends_on": [
+        "rbos-4279"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4281",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-vfs-file-lease-fcntl-break",
+      "title": "POSIX file lease and fcntl break notification",
+      "goal": "POSIX file lease and fcntl break notification",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-file-lease-fcntl-break exits 0"
+      ],
+      "depends_on": [
+        "rbos-4280"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4282",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-kernel-io-uring-sqpoll-thread",
+      "title": "IO_uring SQPOLL kernel polling thread",
+      "goal": "IO_uring SQPOLL kernel polling thread",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-io-uring-sqpoll-thread exits 0"
+      ],
+      "depends_on": [
+        "rbos-4281"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4283",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-elf-tls-tprel-layout",
+      "title": "ELF TLS TPOFF and DTPREL relocation layout",
+      "goal": "ELF TLS TPOFF and DTPREL relocation layout",
+      "accept": [
+        "ops-core/verify.sh x86-userland-elf-tls-tprel-layout exits 0"
+      ],
+      "depends_on": [
+        "rbos-4282"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4284",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-libc-malloc-tcache",
+      "title": "Per-thread malloc tcache allocator",
+      "goal": "Per-thread malloc tcache allocator",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-malloc-tcache exits 0"
+      ],
+      "depends_on": [
+        "rbos-4283"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4285",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-virtio-gpu-venus-harness",
+      "title": "QEMU virtio-gpu Venus command harness",
+      "goal": "QEMU virtio-gpu Venus command harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-virtio-gpu-venus-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4284"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4286",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-double-fault-ist",
+      "title": "Tier 2 Arch: Per-CPU Double-Fault IST Stack & Recursion Guard",
+      "goal": "Tier 2 Arch: Per-CPU Double-Fault IST Stack & Recursion Guard",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-double-fault-ist exits 0"
+      ],
+      "depends_on": [
+        "rbos-4285"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4287",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-buddy-coalesce-perzone-lock",
+      "title": "Tier 2 MM: Per-Zone Buddy Coalescing & Per-CPU Page Lists",
+      "goal": "Tier 2 MM: Per-Zone Buddy Coalescing & Per-CPU Page Lists",
+      "accept": [
+        "ops-core/verify.sh x86-mm-buddy-coalesce-perzone-lock exits 0"
+      ],
+      "depends_on": [
+        "rbos-4286"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4288",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-cpuset-affinity-migration",
+      "title": "Tier 2 Scheduler: CPU Affinity Masks & Cross-CPU Migration",
+      "goal": "Tier 2 Scheduler: CPU Affinity Masks & Cross-CPU Migration",
+      "accept": [
+        "ops-core/verify.sh x86-sched-cpuset-affinity-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-4287"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4289",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-blk-timeout-reset",
+      "title": "Tier 2 Driver: VirtIO-Block Request Timeout & Queue Reset Recovery",
+      "goal": "Tier 2 Driver: VirtIO-Block Request Timeout & Queue Reset Recovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-timeout-reset exits 0"
+      ],
+      "depends_on": [
+        "rbos-4288"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4290",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-fs-ext4-journal-replay-crc",
+      "title": "Tier 2 Filesystem: Ext4 Journal Replay with CRC32C Verification",
+      "goal": "Tier 2 Filesystem: Ext4 Journal Replay with CRC32C Verification",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext4-journal-replay-crc exits 0"
+      ],
+      "depends_on": [
+        "rbos-4289"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4291",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-fsync-writeback-errseq",
+      "title": "Tier 2 VFS: Writeback Error Sequence & fsync/syncfs Propagation",
+      "goal": "Tier 2 VFS: Writeback Error Sequence & fsync/syncfs Propagation",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fsync-writeback-errseq exits 0"
+      ],
+      "depends_on": [
+        "rbos-4290"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4292",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-pthread-rwlock-pi",
+      "title": "Tier 2 Userland: Priority-Inheriting pthread_rwlock & Robust Futex Cleanup",
+      "goal": "Tier 2 Userland: Priority-Inheriting pthread_rwlock & Robust Futex Cleanup",
+      "accept": [
+        "ops-core/verify.sh x86-userland-pthread-rwlock-pi exits 0"
+      ],
+      "depends_on": [
+        "rbos-4291"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4293",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-smp-virtio-blk-rootfs",
+      "title": "Tier 2 QEMU: 4-vCPU SMP Boot with VirtIO-Block Root Filesystem",
+      "goal": "Tier 2 QEMU: 4-vCPU SMP Boot with VirtIO-Block Root Filesystem",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-smp-virtio-blk-rootfs exits 0"
+      ],
+      "depends_on": [
+        "rbos-4292"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4294",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-pcie-hotplug-rescan",
+      "title": "Tier 2 QEMU: PCIe Hotplug Rescan & Driver Rebinding Harness",
+      "goal": "Tier 2 QEMU: PCIe Hotplug Rescan & Driver Rebinding Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-pcie-hotplug-rescan exits 0"
+      ],
+      "depends_on": [
+        "rbos-4293"
       ],
       "status": "pending",
       "timeout_min": 120
