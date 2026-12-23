@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 5443,
+  "pending": 5473,
   "completed": 29,
   "phases": [
     {
@@ -87742,6 +87742,486 @@
       ],
       "depends_on": [
         "rbos-5476"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5478",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-early-kaslr-kernel-image",
+      "title": "Randomize kernel image base during early boot",
+      "goal": "Randomize kernel image base during early boot",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-early-kaslr-kernel-image exits 0"
+      ],
+      "depends_on": [
+        "rbos-5477"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5479",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-page-table-pmd-split-lock",
+      "title": "Serialize transparent huge page PMD splits under the page-table lock",
+      "goal": "Serialize transparent huge page PMD splits under the page-table lock",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-pmd-split-lock exits 0"
+      ],
+      "depends_on": [
+        "rbos-5478"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5480",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-sched-pelt-load-tracking",
+      "title": "Track per-entity PELT load averages",
+      "goal": "Track per-entity PELT load averages",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-sched-pelt-load-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-5479"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5481",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-kernel-perf-event-rdpmc",
+      "title": "Expose per-task performance counters through RDPMC",
+      "goal": "Expose per-task performance counters through RDPMC",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-perf-event-rdpmc exits 0"
+      ],
+      "depends_on": [
+        "rbos-5480"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5482",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-mount-idmapped-mapping",
+      "title": "Translate ownership through idmapped mounts",
+      "goal": "Translate ownership through idmapped mounts",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-idmapped-mapping exits 0"
+      ],
+      "depends_on": [
+        "rbos-5481"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5483",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-nvme-admin-io-queue-create",
+      "title": "Create NVMe I/O submission and completion queues",
+      "goal": "Create NVMe I/O submission and completion queues",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-admin-io-queue-create exits 0"
+      ],
+      "depends_on": [
+        "rbos-5482"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5484",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-rss-steering",
+      "title": "Steer virtio-net receive traffic with RSS hashing",
+      "goal": "Steer virtio-net receive traffic with RSS hashing",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rss-steering exits 0"
+      ],
+      "depends_on": [
+        "rbos-5483"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5485",
+      "tier": 1,
+      "layer": 5,
+      "component": "fs-ext4-inline-data-write",
+      "title": "Write and convert ext4 inline data inodes",
+      "goal": "Write and convert ext4 inline data inodes",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-inline-data-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-5484"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5486",
+      "tier": 1,
+      "layer": 6,
+      "component": "user-ldso-versym-binding-scope",
+      "title": "Resolve versioned symbols with correct binding scope",
+      "goal": "Resolve versioned symbols with correct binding scope",
+      "accept": [
+        "ops-core/verify.sh user-ldso-versym-binding-scope exits 0"
+      ],
+      "depends_on": [
+        "rbos-5485"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5487",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-virtiofs-boot-smoke",
+      "title": "Boot Redblue OS and mount a QEMU virtiofs share",
+      "goal": "Boot Redblue OS and mount a QEMU virtiofs share",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-virtiofs-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5486"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5488",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-qemu-acpi-srat-numa-topology",
+      "title": "Parse ACPI SRAT and expose NUMA topology to early boot",
+      "goal": "Parse ACPI SRAT and expose NUMA topology to early boot",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-acpi-srat-numa-topology exits 0"
+      ],
+      "depends_on": [
+        "rbos-5487"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5489",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-page-table-soft-dirty-tracking",
+      "title": "Implement soft-dirty PTE tracking and clear_refs support",
+      "goal": "Implement soft-dirty PTE tracking and clear_refs support",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-soft-dirty-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-5488"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5490",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-kernel-sched-deadline-throttle",
+      "title": "Add deadline scheduling bandwidth throttling and replenishment",
+      "goal": "Add deadline scheduling bandwidth throttling and replenishment",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-sched-deadline-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-5489"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5491",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-kernel-irq-msi-remap-affinity",
+      "title": "Route MSI interrupts through IRQ remapping with CPU affinity",
+      "goal": "Route MSI interrupts through IRQ remapping with CPU affinity",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-irq-msi-remap-affinity exits 0"
+      ],
+      "depends_on": [
+        "rbos-5490"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5492",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-blk-multiqueue-poll",
+      "title": "Support multiqueue virtio-blk with optional polling",
+      "goal": "Support multiqueue virtio-blk with optional polling",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-multiqueue-poll exits 0"
+      ],
+      "depends_on": [
+        "rbos-5491"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5493",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-tcp-transport-reconnect",
+      "title": "Add NVMe/TCP controller reconnect and queue recovery",
+      "goal": "Add NVMe/TCP controller reconnect and queue recovery",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-tcp-transport-reconnect exits 0"
+      ],
+      "depends_on": [
+        "rbos-5492"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5494",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-dcache-invalidate-fsnotify",
+      "title": "Invalidate dentries on filesystem change notifications",
+      "goal": "Invalidate dentries on filesystem change notifications",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-invalidate-fsnotify exits 0"
+      ],
+      "depends_on": [
+        "rbos-5493"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5495",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-fuse-passfd-daemon-handshake",
+      "title": "Implement FUSE daemon passfd handshake and session teardown",
+      "goal": "Implement FUSE daemon passfd handshake and session teardown",
+      "accept": [
+        "ops-core/verify.sh fs-fuse-passfd-daemon-handshake exits 0"
+      ],
+      "depends_on": [
+        "rbos-5494"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5496",
+      "tier": 2,
+      "layer": 6,
+      "component": "user-ldso-relro-audit-preload",
+      "title": "Add RELRO enforcement and audit preload ordering to ld.so",
+      "goal": "Add RELRO enforcement and audit preload ordering to ld.so",
+      "accept": [
+        "ops-core/verify.sh user-ldso-relro-audit-preload exits 0"
+      ],
+      "depends_on": [
+        "rbos-5495"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5497",
+      "tier": 1,
+      "layer": 1,
+      "component": "qemu-rbos-aarch64-virt-boot-smoke",
+      "title": "Add QEMU aarch64 virt boot smoke phase",
+      "goal": "Add QEMU aarch64 virt boot smoke phase",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-aarch64-virt-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5496"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5498",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-boot-params-memmap",
+      "title": "Kernel Early Boot: Parse Bootloader Memory Map and Reserve Firmware Regions",
+      "goal": "Kernel Early Boot: Parse Bootloader Memory Map and Reserve Firmware Regions",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-boot-params-memmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-5497"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5499",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-buddy-zone-watermark",
+      "title": "Physical Memory: Buddy Allocator Zones, PCP Lists, and Watermark Reclaim",
+      "goal": "Physical Memory: Buddy Allocator Zones, PCP Lists, and Watermark Reclaim",
+      "accept": [
+        "ops-core/verify.sh x86-mm-buddy-zone-watermark exits 0"
+      ],
+      "depends_on": [
+        "rbos-5498"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5500",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-slab-reclaim-shrinker",
+      "title": "Slab Allocator: Cache Merge, Per-CPU Freelists, and Reclaimable Shrinkers",
+      "goal": "Slab Allocator: Cache Merge, Per-CPU Freelists, and Reclaimable Shrinkers",
+      "accept": [
+        "ops-core/verify.sh x86-mm-slab-reclaim-shrinker exits 0"
+      ],
+      "depends_on": [
+        "rbos-5499"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5501",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-context-switch-fpu",
+      "title": "Scheduler Context Switch: Lazy FPU/SIMD State and Kernel Thread Handoff",
+      "goal": "Scheduler Context Switch: Lazy FPU/SIMD State and Kernel Thread Handoff",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-context-switch-fpu exits 0"
+      ],
+      "depends_on": [
+        "rbos-5500"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5502",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-timer-clockevents",
+      "title": "Timekeeping: Clocksource, Clockevents, and Programmable One-Shot Timers",
+      "goal": "Timekeeping: Clocksource, Clockevents, and Programmable One-Shot Timers",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-timer-clockevents exits 0"
+      ],
+      "depends_on": [
+        "rbos-5501"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5503",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-pci-enumeration-bars",
+      "title": "PCI Bus Enumeration: Config Space, BAR Sizing, and MSI-X Table Discovery",
+      "goal": "PCI Bus Enumeration: Config Space, BAR Sizing, and MSI-X Table Discovery",
+      "accept": [
+        "ops-core/verify.sh driver-pci-enumeration-bars exits 0"
+      ],
+      "depends_on": [
+        "rbos-5502"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5504",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-pci-modern-transport",
+      "title": "Virtio PCI Modern Transport: Feature Negotiation, Notify, and Status Lifecycle",
+      "goal": "Virtio PCI Modern Transport: Feature Negotiation, Notify, and Status Lifecycle",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-pci-modern-transport exits 0"
+      ],
+      "depends_on": [
+        "rbos-5503"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5505",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-path-walk-mountfollow",
+      "title": "VFS Path Resolution: Mount Traversal, Symlink Limits, and RCU Lookup",
+      "goal": "VFS Path Resolution: Mount Traversal, Symlink Limits, and RCU Lookup",
+      "accept": [
+        "ops-core/verify.sh vfs-path-walk-mountfollow exits 0"
+      ],
+      "depends_on": [
+        "rbos-5504"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5506",
+      "tier": 1,
+      "layer": 5,
+      "component": "user-ldso-symbol-version-hash",
+      "title": "Dynamic Linker: GNU Hash Lookup, Symbol Versioning, and Relocation Ordering",
+      "goal": "Dynamic Linker: GNU Hash Lookup, Symbol Versioning, and Relocation Ordering",
+      "accept": [
+        "ops-core/verify.sh user-ldso-symbol-version-hash exits 0"
+      ],
+      "depends_on": [
+        "rbos-5505"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5507",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-boot-initramfs",
+      "title": "QEMU Boot Smoke: Kernel to Initramfs Init Handoff on x86-64",
+      "goal": "QEMU Boot Smoke: Kernel to Initramfs Init Handoff on x86-64",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-boot-initramfs exits 0"
+      ],
+      "depends_on": [
+        "rbos-5506"
       ],
       "status": "pending",
       "timeout_min": 120
