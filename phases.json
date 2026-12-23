@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 5572,
+  "pending": 5595,
   "completed": 29,
   "phases": [
     {
@@ -89806,6 +89806,374 @@
       ],
       "depends_on": [
         "rbos-5605"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5607",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-audit-syscall-context",
+      "title": "Syscall Audit Context Tracking Across Entry and Exit",
+      "goal": "Syscall Audit Context Tracking Across Entry and Exit",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-audit-syscall-context exits 0"
+      ],
+      "depends_on": [
+        "rbos-5606"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5608",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-livepatch-consistency-check",
+      "title": "Livepatch Replacement Validation and Shadow-Variable Safety",
+      "goal": "Livepatch Replacement Validation and Shadow-Variable Safety",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-livepatch-consistency-check exits 0"
+      ],
+      "depends_on": [
+        "rbos-5607"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5609",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-madvise-wipeonfork-range",
+      "title": "MADV_WIPEONFORK and MADV_KEEPONFORK VMA Semantics",
+      "goal": "MADV_WIPEONFORK and MADV_KEEPONFORK VMA Semantics",
+      "accept": [
+        "ops-core/verify.sh x86-mm-madvise-wipeonfork-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-5608"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5610",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-folio-pte-batch-unmap",
+      "title": "Large Folio Batched PTE Unmap and TLB Range Flush",
+      "goal": "Large Folio Batched PTE Unmap and TLB Range Flush",
+      "accept": [
+        "ops-core/verify.sh x86-mm-folio-pte-batch-unmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-5609"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5611",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-virtio-net-rx-dim-moderation",
+      "title": "Virtio-Net Adaptive RX Interrupt Moderation",
+      "goal": "Virtio-Net Adaptive RX Interrupt Moderation",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rx-dim-moderation exits 0"
+      ],
+      "depends_on": [
+        "rbos-5610"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5612",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-scsi-lun-hotplug-scan",
+      "title": "Virtio-SCSI LUN Hotplug Event and Rescan Handling",
+      "goal": "Virtio-SCSI LUN Hotplug Event and Rescan Handling",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-scsi-lun-hotplug-scan exits 0"
+      ],
+      "depends_on": [
+        "rbos-5611"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5613",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-openat2-resolve-cached",
+      "title": "openat2 RESOLVE_CACHED Cached-Only Path Resolution",
+      "goal": "openat2 RESOLVE_CACHED Cached-Only Path Resolution",
+      "accept": [
+        "ops-core/verify.sh vfs-openat2-resolve-cached exits 0"
+      ],
+      "depends_on": [
+        "rbos-5612"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5614",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-buffered-write-folio-batch",
+      "title": "Buffered Write Batching Across Multi-Page Folios",
+      "goal": "Buffered Write Batching Across Multi-Page Folios",
+      "accept": [
+        "ops-core/verify.sh vfs-buffered-write-folio-batch exits 0"
+      ],
+      "depends_on": [
+        "rbos-5613"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5615",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-rbos-coreutils-fold",
+      "title": "rbos Coreutils fold with Byte and Column Widths",
+      "goal": "rbos Coreutils fold with Byte and Column Widths",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-coreutils-fold exits 0"
+      ],
+      "depends_on": [
+        "rbos-5614"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5616",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-virtio-scsi-rootfs-smoke",
+      "title": "QEMU x86-64 Virtio-SCSI Root Filesystem Boot Smoke",
+      "goal": "QEMU x86-64 Virtio-SCSI Root Filesystem Boot Smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-virtio-scsi-rootfs-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5615"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5617",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-paging-nx-wx-enforce",
+      "title": "Enforce NX and W^X permissions in x86 page tables",
+      "goal": "Enforce NX and W^X permissions in x86 page tables",
+      "accept": [
+        "ops-core/verify.sh x86-paging-nx-wx-enforce exits 0"
+      ],
+      "depends_on": [
+        "rbos-5616"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5618",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-pci-msi-x-vector-alloc",
+      "title": "Allocate and program PCI MSI-X vectors for multi-queue devices",
+      "goal": "Allocate and program PCI MSI-X vectors for multi-queue devices",
+      "accept": [
+        "ops-core/verify.sh driver-pci-msi-x-vector-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-5617"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5619",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-virtio-blk-multiqueue-request",
+      "title": "Submit virtio-blk requests across per-CPU virtqueues",
+      "goal": "Submit virtio-blk requests across per-CPU virtqueues",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-multiqueue-request exits 0"
+      ],
+      "depends_on": [
+        "rbos-5618"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5620",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-inode-dentry-lru-shrink",
+      "title": "Reclaim dentries and inodes under VFS memory pressure",
+      "goal": "Reclaim dentries and inodes under VFS memory pressure",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-dentry-lru-shrink exits 0"
+      ],
+      "depends_on": [
+        "rbos-5619"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5621",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-writeback-fsync-barrier",
+      "title": "Flush dirty file data and metadata with fsync barriers",
+      "goal": "Flush dirty file data and metadata with fsync barriers",
+      "accept": [
+        "ops-core/verify.sh vfs-writeback-fsync-barrier exits 0"
+      ],
+      "depends_on": [
+        "rbos-5620"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5622",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-coreutils-sort",
+      "title": "Add a locale-aware sort utility to the rbos coreutils set",
+      "goal": "Add a locale-aware sort utility to the rbos coreutils set",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-coreutils-sort exits 0"
+      ],
+      "depends_on": [
+        "rbos-5621"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5623",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-kvm-boot-selftest",
+      "title": "Run an end-to-end KVM boot self-test for the rbos image",
+      "goal": "Run an end-to-end KVM boot self-test for the rbos image",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-kvm-boot-selftest exits 0"
+      ],
+      "depends_on": [
+        "rbos-5622"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5624",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-page-fault-lockless",
+      "title": "Lockless Per-MM Page Fault Handling for Anonymous and File Mappings",
+      "goal": "Lockless Per-MM Page Fault Handling for Anonymous and File Mappings",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-fault-lockless exits 0"
+      ],
+      "depends_on": [
+        "rbos-5623"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5625",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-folio-migration-compaction",
+      "title": "Physical Memory Compaction and Live Folio Migration",
+      "goal": "Physical Memory Compaction and Live Folio Migration",
+      "accept": [
+        "ops-core/verify.sh x86-mm-folio-migration-compaction exits 0"
+      ],
+      "depends_on": [
+        "rbos-5624"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5626",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-signal-delivery-trampoline",
+      "title": "POSIX Signal Delivery with User Trampoline and Masking",
+      "goal": "POSIX Signal Delivery with User Trampoline and Masking",
+      "accept": [
+        "ops-core/verify.sh kernel-signal-delivery-trampoline exits 0"
+      ],
+      "depends_on": [
+        "rbos-5625"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5627",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-console-rx-ring",
+      "title": "Virtio Console Receive Ring and Line Discipline Input",
+      "goal": "Virtio Console Receive Ring and Line Discipline Input",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-console-rx-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-5626"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5628",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-pci-msix-masking",
+      "title": "PCI MSI-X Table Programming with Per-Vector Masking",
+      "goal": "PCI MSI-X Table Programming with Per-Vector Masking",
+      "accept": [
+        "ops-core/verify.sh driver-pci-msix-masking exits 0"
+      ],
+      "depends_on": [
+        "rbos-5627"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5629",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-smp-nested-virt-smoke",
+      "title": "QEMU x86-64 SMP Boot and Nested Virt Capability Smoke Test",
+      "goal": "QEMU x86-64 SMP Boot and Nested Virt Capability Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-smp-nested-virt-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5628"
       ],
       "status": "pending",
       "timeout_min": 120
