@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4676,
+  "pending": 4704,
   "completed": 29,
   "phases": [
     {
@@ -75470,6 +75470,454 @@
       ],
       "depends_on": [
         "rbos-4709"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4711",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-apx-ndd-address-generation",
+      "title": "Intel APX REX2, NDD, and Extended GPR Decode Support",
+      "goal": "Intel APX REX2, NDD, and Extended GPR Decode Support",
+      "accept": [
+        "ops-core/verify.sh x86-arch-apx-ndd-address-generation exits 0"
+      ],
+      "depends_on": [
+        "rbos-4710"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4712",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-avx10-vector-state-context",
+      "title": "AVX10 Vector State Context and XSAVE Component Validation",
+      "goal": "AVX10 Vector State Context and XSAVE Component Validation",
+      "accept": [
+        "ops-core/verify.sh x86-arch-avx10-vector-state-context exits 0"
+      ],
+      "depends_on": [
+        "rbos-4711"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4713",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-kmsan-shadow-origin",
+      "title": "KMSAN Shadow and Origin Tracking for Kernel Memory",
+      "goal": "KMSAN Shadow and Origin Tracking for Kernel Memory",
+      "accept": [
+        "ops-core/verify.sh x86-mm-kmsan-shadow-origin exits 0"
+      ],
+      "depends_on": [
+        "rbos-4712"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4714",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-damon-memcg-range-filter",
+      "title": "DAMON Memcg and Address-Range Operation Filters",
+      "goal": "DAMON Memcg and Address-Range Operation Filters",
+      "accept": [
+        "ops-core/verify.sh x86-mm-damon-memcg-range-filter exits 0"
+      ],
+      "depends_on": [
+        "rbos-4713"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4715",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-rcu-nocb-callback-offload",
+      "title": "RCU NOCB Callback Offload with Grace-Period Coordination",
+      "goal": "RCU NOCB Callback Offload with Grace-Period Coordination",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-rcu-nocb-callback-offload exits 0"
+      ],
+      "depends_on": [
+        "rbos-4714"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4716",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-usb-typec-ucsi-role-switch",
+      "title": "USB Type-C UCSI Role Switch and Connector State Reporting",
+      "goal": "USB Type-C UCSI Role Switch and Connector State Reporting",
+      "accept": [
+        "ops-core/verify.sh x86-driver-usb-typec-ucsi-role-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-4715"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4717",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-vhost-user-fs-transport",
+      "title": "vhost-user-fs Queue Transport and DAX Window Mapping",
+      "goal": "vhost-user-fs Queue Transport and DAX Window Mapping",
+      "accept": [
+        "ops-core/verify.sh x86-driver-vhost-user-fs-transport exits 0"
+      ],
+      "depends_on": [
+        "rbos-4716"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4718",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fs-btrfs-scrub-checksum-repair",
+      "title": "Btrfs Scrub Checksum Validation and Mirror Repair",
+      "goal": "Btrfs Scrub Checksum Validation and Mirror Repair",
+      "accept": [
+        "ops-core/verify.sh vfs-fs-btrfs-scrub-checksum-repair exits 0"
+      ],
+      "depends_on": [
+        "rbos-4717"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4719",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-rseq-thread-registration",
+      "title": "libc Per-Thread rseq Registration and Restartable Critical Sections",
+      "goal": "libc Per-Thread rseq Registration and Restartable Critical Sections",
+      "accept": [
+        "ops-core/verify.sh userland-libc-rseq-thread-registration exits 0"
+      ],
+      "depends_on": [
+        "rbos-4718"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4720",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-btrfs-scrub-smoke",
+      "title": "QEMU Btrfs Scrub Repair and Unrepairable Error Smoke Test",
+      "goal": "QEMU Btrfs Scrub Repair and Unrepairable Error Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-btrfs-scrub-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4719"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4721",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-vma-mprotect-pkey",
+      "title": "Add pkey-aware VMA mprotect and PKRU enforcement",
+      "goal": "Add pkey-aware VMA mprotect and PKRU enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-mprotect-pkey exits 0"
+      ],
+      "depends_on": [
+        "rbos-4720"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4722",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-khugepaged-collapse",
+      "title": "Implement background THP collapse with khugepaged",
+      "goal": "Implement background THP collapse with khugepaged",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-khugepaged-collapse exits 0"
+      ],
+      "depends_on": [
+        "rbos-4721"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4723",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-kernel-rcu-expedited-gp",
+      "title": "Implement expedited RCU grace periods with IPI acceleration",
+      "goal": "Implement expedited RCU grace periods with IPI acceleration",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-rcu-expedited-gp exits 0"
+      ],
+      "depends_on": [
+        "rbos-4722"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4724",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-usb-xhci-port-power",
+      "title": "Add xHCI port power and link-state management",
+      "goal": "Add xHCI port power and link-state management",
+      "accept": [
+        "ops-core/verify.sh x86-driver-usb-xhci-port-power exits 0"
+      ],
+      "depends_on": [
+        "rbos-4723"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4725",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-fs-ext4-extent-split",
+      "title": "Implement ext4 extent split and merge for ranged writes",
+      "goal": "Implement ext4 extent split and merge for ranged writes",
+      "accept": [
+        "ops-core/verify.sh vfs-fs-ext4-extent-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-4724"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4726",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-fs-tmpfs-fallocate",
+      "title": "Add tmpfs fallocate hole punch and zero range",
+      "goal": "Add tmpfs fallocate hole punch and zero range",
+      "accept": [
+        "ops-core/verify.sh vfs-fs-tmpfs-fallocate exits 0"
+      ],
+      "depends_on": [
+        "rbos-4725"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4727",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-libc-pthread-cancel-cleanup",
+      "title": "Implement deferred pthread cancellation with cleanup handlers",
+      "goal": "Implement deferred pthread cancellation with cleanup handlers",
+      "accept": [
+        "ops-core/verify.sh userland-libc-pthread-cancel-cleanup exits 0"
+      ],
+      "depends_on": [
+        "rbos-4726"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4728",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-nvme-admin-smoke",
+      "title": "Add QEMU NVMe admin boot smoke test",
+      "goal": "Add QEMU NVMe admin boot smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-nvme-admin-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4727"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4729",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vmm-vma-madvise-dontfork",
+      "title": "MADV_DONTFORK VMA Fork-Exclusion Support",
+      "goal": "MADV_DONTFORK VMA Fork-Exclusion Support",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-madvise-dontfork exits 0"
+      ],
+      "depends_on": [
+        "rbos-4728"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4730",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-nvme-fw-download",
+      "title": "NVMe Firmware Download and Commit",
+      "goal": "NVMe Firmware Download and Commit",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-fw-download exits 0"
+      ],
+      "depends_on": [
+        "rbos-4729"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4731",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fs-ext4-online-defrag",
+      "title": "Ext4 Online Extent Defragmentation",
+      "goal": "Ext4 Online Extent Defragmentation",
+      "accept": [
+        "ops-core/verify.sh vfs-fs-ext4-online-defrag exits 0"
+      ],
+      "depends_on": [
+        "rbos-4730"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4732",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fs-btrfs-dev-replace",
+      "title": "Btrfs Device Replace Chunk Relocation",
+      "goal": "Btrfs Device Replace Chunk Relocation",
+      "accept": [
+        "ops-core/verify.sh vfs-fs-btrfs-dev-replace exits 0"
+      ],
+      "depends_on": [
+        "rbos-4731"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4733",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-libc-aio-ring-completion",
+      "title": "Userland libc io_uring Completion Ring Polling",
+      "goal": "Userland libc io_uring Completion Ring Polling",
+      "accept": [
+        "ops-core/verify.sh userland-libc-aio-ring-completion exits 0"
+      ],
+      "depends_on": [
+        "rbos-4732"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4734",
+      "tier": 2,
+      "layer": 4,
+      "component": "qemu-rbos-virtio-scsi-smoke",
+      "title": "QEMU Virtio-SCSI Request Queue Smoke Test",
+      "goal": "QEMU Virtio-SCSI Request Queue Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-scsi-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4733"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4735",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-usb-xhci-ring-reset",
+      "title": "xHCI Endpoint Ring Reset and Recovery",
+      "goal": "xHCI Endpoint Ring Reset and Recovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-usb-xhci-ring-reset exits 0"
+      ],
+      "depends_on": [
+        "rbos-4734"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4736",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fs-overlayfs-redirect-dir",
+      "title": "Overlayfs Redirect Directory Metadata",
+      "goal": "Overlayfs Redirect Directory Metadata",
+      "accept": [
+        "ops-core/verify.sh vfs-fs-overlayfs-redirect-dir exits 0"
+      ],
+      "depends_on": [
+        "rbos-4735"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4737",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-mm-soft-dirty-write-protect",
+      "title": "x86 Soft-Dirty PTE Write-Protection Tracking",
+      "goal": "x86 Soft-Dirty PTE Write-Protection Tracking",
+      "accept": [
+        "ops-core/verify.sh x86-mm-soft-dirty-write-protect exits 0"
+      ],
+      "depends_on": [
+        "rbos-4736"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4738",
+      "tier": 2,
+      "layer": 4,
+      "component": "qemu-rbos-xhci-msix-smoke",
+      "title": "QEMU xHCI MSI-X Interrupt Smoke Test",
+      "goal": "QEMU xHCI MSI-X Interrupt Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-xhci-msix-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4737"
       ],
       "status": "pending",
       "timeout_min": 120
