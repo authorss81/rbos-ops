@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 5650,
+  "pending": 5680,
   "completed": 29,
   "phases": [
     {
@@ -91054,6 +91054,486 @@
       ],
       "depends_on": [
         "rbos-5683"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5685",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-fsgsbase-context-switch",
+      "title": "x86-64 FSGSBASE Per-CPU User Base Save/Restore",
+      "goal": "x86-64 FSGSBASE Per-CPU User Base Save/Restore",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-fsgsbase-context-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-5684"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5686",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-accessed-reclaim",
+      "title": "Page-Table Accessed-Bit Aging and Reclaim Sweep",
+      "goal": "Page-Table Accessed-Bit Aging and Reclaim Sweep",
+      "accept": [
+        "ops-core/verify.sh x86-mm-accessed-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-5685"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5687",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-edf-deadline-timer",
+      "title": "EDF Deadline Scheduler with Per-Task Runtime Timer",
+      "goal": "EDF Deadline Scheduler with Per-Task Runtime Timer",
+      "accept": [
+        "ops-core/verify.sh x86-sched-edf-deadline-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-5686"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5688",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-irq-softirq-bottom-half",
+      "title": "Deferred Softirq Bottom-Half Dispatch and Pending Bitmap",
+      "goal": "Deferred Softirq Bottom-Half Dispatch and Pending Bitmap",
+      "accept": [
+        "ops-core/verify.sh x86-irq-softirq-bottom-half exits 0"
+      ],
+      "depends_on": [
+        "rbos-5687"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5689",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-virtio-net-tx-completion-reclaim",
+      "title": "VirtIO-Net TX Completion Ring Reclaim and Descriptor Reuse",
+      "goal": "VirtIO-Net TX Completion Ring Reclaim and Descriptor Reuse",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-tx-completion-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-5688"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5690",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-async-event-notify",
+      "title": "NVMe Async Event Request and Admin Notification Handling",
+      "goal": "NVMe Async Event Request and Admin Notification Handling",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-async-event-notify exits 0"
+      ],
+      "depends_on": [
+        "rbos-5689"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5691",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fiemap-extent-export",
+      "title": "VFS FIEMAP Physical Extent Query Interface",
+      "goal": "VFS FIEMAP Physical Extent Query Interface",
+      "accept": [
+        "ops-core/verify.sh vfs-fiemap-extent-export exits 0"
+      ],
+      "depends_on": [
+        "rbos-5690"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5692",
+      "tier": 1,
+      "layer": 5,
+      "component": "fs-ext2-htree-dir-index",
+      "title": "Ext2 Writable Hash-Tree Directory Index Lookup and Insert",
+      "goal": "Ext2 Writable Hash-Tree Directory Index Lookup and Insert",
+      "accept": [
+        "ops-core/verify.sh fs-ext2-htree-dir-index exits 0"
+      ],
+      "depends_on": [
+        "rbos-5691"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5693",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-coreutils-truncate",
+      "title": "rbos Coreutils truncate with Size and Reference-File Modes",
+      "goal": "rbos Coreutils truncate with Size and Reference-File Modes",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-coreutils-truncate exits 0"
+      ],
+      "depends_on": [
+        "rbos-5692"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5694",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-fsgsbase-smoke",
+      "title": "QEMU x86-64 FSGSBASE Context-Switch Smoke Harness",
+      "goal": "QEMU x86-64 FSGSBASE Context-Switch Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-fsgsbase-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5693"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5695",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-legacy-pic-remap-eoi",
+      "title": "Remap the legacy 8259 PIC and implement IRQ masking with EOI handling",
+      "goal": "Remap the legacy 8259 PIC and implement IRQ masking with EOI handling",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-legacy-pic-remap-eoi exits 0"
+      ],
+      "depends_on": [
+        "rbos-5694"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5696",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-tss-ist-double-fault-stack",
+      "title": "Configure the 64-bit TSS, ring transition stack, and double-fault IST stack",
+      "goal": "Configure the 64-bit TSS, ring transition stack, and double-fault IST stack",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-tss-ist-double-fault-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-5695"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5697",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-buddy-order-coalesce",
+      "title": "Implement order-based buddy allocation with splitting and coalescing",
+      "goal": "Implement order-based buddy allocation with splitting and coalescing",
+      "accept": [
+        "ops-core/verify.sh x86-mm-buddy-order-coalesce exits 0"
+      ],
+      "depends_on": [
+        "rbos-5696"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5698",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-mm-anon-vma-merge-split",
+      "title": "Support anonymous VMA splitting, merging, and partial munmap",
+      "goal": "Support anonymous VMA splitting, merging, and partial munmap",
+      "accept": [
+        "ops-core/verify.sh x86-mm-anon-vma-merge-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-5697"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5699",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-e1000-rx-descriptor-reclaim",
+      "title": "Bring up the e1000 RX ring and reclaim receive descriptors from IRQ context",
+      "goal": "Bring up the e1000 RX ring and reclaim receive descriptors from IRQ context",
+      "accept": [
+        "ops-core/verify.sh driver-e1000-rx-descriptor-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-5698"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5700",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-virtio-blk-request-queue-irq",
+      "title": "Implement a VirtIO block request queue with IRQ-driven completion",
+      "goal": "Implement a VirtIO block request queue with IRQ-driven completion",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-request-queue-irq exits 0"
+      ],
+      "depends_on": [
+        "rbos-5699"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5701",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-dcache-negative-invalidate",
+      "title": "Add negative dentry caching and targeted invalidation to the VFS dcache",
+      "goal": "Add negative dentry caching and targeted invalidation to the VFS dcache",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-negative-invalidate exits 0"
+      ],
+      "depends_on": [
+        "rbos-5700"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5702",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-tmpfs-rename-unlink-atomic",
+      "title": "Implement atomic tmpfs rename and unlink with link-count and orphan reclamation",
+      "goal": "Implement atomic tmpfs rename and unlink with link-count and orphan reclamation",
+      "accept": [
+        "ops-core/verify.sh fs-tmpfs-rename-unlink-atomic exits 0"
+      ],
+      "depends_on": [
+        "rbos-5701"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5703",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-coreutils-stat-format",
+      "title": "Add rbos coreutils stat with printf-style format support",
+      "goal": "Add rbos coreutils stat with printf-style format support",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-coreutils-stat-format exits 0"
+      ],
+      "depends_on": [
+        "rbos-5702"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5704",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-boot-initramfs-smoke",
+      "title": "Create a QEMU x86-64 initramfs boot smoke harness",
+      "goal": "Create a QEMU x86-64 initramfs boot smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-boot-initramfs-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5703"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5705",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-exception-fixup-table",
+      "title": "Kernel exception fixup table for recoverable faulting accesses",
+      "goal": "Kernel exception fixup table for recoverable faulting accesses",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-exception-fixup-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-5704"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5706",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-tlb-shootdown-remote-ipi",
+      "title": "SMP TLB shootdown with targeted remote IPI acknowledgements",
+      "goal": "SMP TLB shootdown with targeted remote IPI acknowledgements",
+      "accept": [
+        "ops-core/verify.sh x86-mm-tlb-shootdown-remote-ipi exits 0"
+      ],
+      "depends_on": [
+        "rbos-5705"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5707",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-sched-waitqueue-exclusive-wakeup",
+      "title": "Exclusive waitqueue waiters with single-wakeup semantics",
+      "goal": "Exclusive waitqueue waiters with single-wakeup semantics",
+      "accept": [
+        "ops-core/verify.sh x86-sched-waitqueue-exclusive-wakeup exits 0"
+      ],
+      "depends_on": [
+        "rbos-5706"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5708",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-cpu-timer-itimer",
+      "title": "Per-process CPU and interval timers with signal expiry",
+      "goal": "Per-process CPU and interval timers with signal expiry",
+      "accept": [
+        "ops-core/verify.sh x86-sched-cpu-timer-itimer exits 0"
+      ],
+      "depends_on": [
+        "rbos-5707"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5709",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-pci-resource-bar-reassign",
+      "title": "PCI BAR resource discovery and conflict-free reassignment",
+      "goal": "PCI BAR resource discovery and conflict-free reassignment",
+      "accept": [
+        "ops-core/verify.sh driver-pci-resource-bar-reassign exits 0"
+      ],
+      "depends_on": [
+        "rbos-5708"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5710",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-blk-flush-write-cache",
+      "title": "VirtIO-blk write-cache negotiation and flush command completion",
+      "goal": "VirtIO-blk write-cache negotiation and flush command completion",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-flush-write-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-5709"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5711",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-inode-fallocate-mode-keepsize",
+      "title": "VFS fallocate with KEEP_SIZE and hole-punch range semantics",
+      "goal": "VFS fallocate with KEEP_SIZE and hole-punch range semantics",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-fallocate-mode-keepsize exits 0"
+      ],
+      "depends_on": [
+        "rbos-5710"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5712",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-ext2-file-fsync-flush",
+      "title": "Ext2 fsync data and metadata durability with device flush",
+      "goal": "Ext2 fsync data and metadata durability with device flush",
+      "accept": [
+        "ops-core/verify.sh fs-ext2-file-fsync-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-5711"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5713",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-coreutils-realpath",
+      "title": "rbos coreutils realpath with symlink and missing-component modes",
+      "goal": "rbos coreutils realpath with symlink and missing-component modes",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-coreutils-realpath exits 0"
+      ],
+      "depends_on": [
+        "rbos-5712"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5714",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-smp-tlb-fsync-smoke",
+      "title": "QEMU x86-64 SMP TLB coherency and fsync persistence smoke",
+      "goal": "QEMU x86-64 SMP TLB coherency and fsync persistence smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-smp-tlb-fsync-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5713"
       ],
       "status": "pending",
       "timeout_min": 120
