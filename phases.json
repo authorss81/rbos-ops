@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6089,
+  "pending": 6119,
   "completed": 29,
   "phases": [
     {
@@ -98078,6 +98078,486 @@
       ],
       "depends_on": [
         "rbos-6122"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6124",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-tss-ioport-bitmap",
+      "title": "x86-64 TSS I/O Permission Bitmap and User Port Access Control",
+      "goal": "x86-64 TSS I/O Permission Bitmap and User Port Access Control",
+      "accept": [
+        "ops-core/verify.sh x86-tss-ioport-bitmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-6123"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6125",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-poison-on-free",
+      "title": "Page Allocator Poisoning on Free and Use-After-Free Detection",
+      "goal": "Page Allocator Poisoning on Free and Use-After-Free Detection",
+      "accept": [
+        "ops-core/verify.sh mm-page-poison-on-free exits 0"
+      ],
+      "depends_on": [
+        "rbos-6124"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6126",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-hrtimer-wheel",
+      "title": "High-Resolution Timer Wheel with Red-Black Tree Ordering",
+      "goal": "High-Resolution Timer Wheel with Red-Black Tree Ordering",
+      "accept": [
+        "ops-core/verify.sh kernel-hrtimer-wheel exits 0"
+      ],
+      "depends_on": [
+        "rbos-6125"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6127",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-timerfd-clock-nanosleep",
+      "title": "POSIX timerfd and Clock Nanosleep Syscall Support",
+      "goal": "POSIX timerfd and Clock Nanosleep Syscall Support",
+      "accept": [
+        "ops-core/verify.sh kernel-timerfd-clock-nanosleep exits 0"
+      ],
+      "depends_on": [
+        "rbos-6126"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6128",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-rx-zerocopy",
+      "title": "VirtIO-Net Receive Zero-Copy Buffer Handoff",
+      "goal": "VirtIO-Net Receive Zero-Copy Buffer Handoff",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rx-zerocopy exits 0"
+      ],
+      "depends_on": [
+        "rbos-6127"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6129",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-ext2-htree-lookup",
+      "title": "Ext2 Extent and HTree Directory Lookup Support",
+      "goal": "Ext2 Extent and HTree Directory Lookup Support",
+      "accept": [
+        "ops-core/verify.sh fs-ext2-htree-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-6128"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6130",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-dcache-revalidate",
+      "title": "VFS Dentry Cache Revalidation and Invalidation Coherence",
+      "goal": "VFS Dentry Cache Revalidation and Invalidation Coherence",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-revalidate exits 0"
+      ],
+      "depends_on": [
+        "rbos-6129"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6131",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-posix-termios-tty",
+      "title": "Userland POSIX Termios and TTY Line Discipline API",
+      "goal": "Userland POSIX Termios and TTY Line Discipline API",
+      "accept": [
+        "ops-core/verify.sh userland-posix-termios-tty exits 0"
+      ],
+      "depends_on": [
+        "rbos-6130"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6132",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-ext2-write-smoke",
+      "title": "QEMU x86-64 Ext2 Read-Write Boot Smoke Test",
+      "goal": "QEMU x86-64 Ext2 Read-Write Boot Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-ext2-write-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6131"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6133",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-smp-fs-write-stress",
+      "title": "QEMU x86-64 SMP Filesystem Write Stress Harness",
+      "goal": "QEMU x86-64 SMP Filesystem Write Stress Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-smp-fs-write-stress exits 0"
+      ],
+      "depends_on": [
+        "rbos-6132"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6134",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-64-pku-protection-key",
+      "title": "x86-64 PKU Protection Keys for User Pages",
+      "goal": "x86-64 PKU Protection Keys for User Pages",
+      "accept": [
+        "ops-core/verify.sh x86-64-pku-protection-key exits 0"
+      ],
+      "depends_on": [
+        "rbos-6133"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6135",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-table-dump-check",
+      "title": "MM Page-Table Dump and Consistency Checker",
+      "goal": "MM Page-Table Dump and Consistency Checker",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-dump-check exits 0"
+      ],
+      "depends_on": [
+        "rbos-6134"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6136",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-posix-cpu-timer",
+      "title": "POSIX Per-Thread CPU-Time Timers and Overrun Accounting",
+      "goal": "POSIX Per-Thread CPU-Time Timers and Overrun Accounting",
+      "accept": [
+        "ops-core/verify.sh kernel-posix-cpu-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-6135"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6137",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-rng-seed",
+      "title": "VirtIO RNG Driver and Entropy Pool Seeding",
+      "goal": "VirtIO RNG Driver and Entropy Pool Seeding",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-rng-seed exits 0"
+      ],
+      "depends_on": [
+        "rbos-6136"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6138",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-usb-hid-touchpad",
+      "title": "USB HID Multi-Touch Touchpad Input Driver",
+      "goal": "USB HID Multi-Touch Touchpad Input Driver",
+      "accept": [
+        "ops-core/verify.sh driver-usb-hid-touchpad exits 0"
+      ],
+      "depends_on": [
+        "rbos-6137"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6139",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-btrfs-subvolume-snapshot",
+      "title": "Btrfs Subvolume Creation and Read-Write Snapshot Support",
+      "goal": "Btrfs Subvolume Creation and Read-Write Snapshot Support",
+      "accept": [
+        "ops-core/verify.sh fs-btrfs-subvolume-snapshot exits 0"
+      ],
+      "depends_on": [
+        "rbos-6138"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6140",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-rename-exchange-lock",
+      "title": "VFS RENAME_EXCHANGE Atomic Swap Locking",
+      "goal": "VFS RENAME_EXCHANGE Atomic Swap Locking",
+      "accept": [
+        "ops-core/verify.sh vfs-rename-exchange-lock exits 0"
+      ],
+      "depends_on": [
+        "rbos-6139"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6141",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-shell-job-pipeline",
+      "title": "Userland Shell Job Control and Multi-Stage Pipelines",
+      "goal": "Userland Shell Job Control and Multi-Stage Pipelines",
+      "accept": [
+        "ops-core/verify.sh userland-shell-job-pipeline exits 0"
+      ],
+      "depends_on": [
+        "rbos-6140"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6142",
+      "tier": 1,
+      "layer": 4,
+      "component": "sim-pci-msi-route",
+      "title": "Tier 1 Simulator PCI Bus Enumeration and MSI Routing",
+      "goal": "Tier 1 Simulator PCI Bus Enumeration and MSI Routing",
+      "accept": [
+        "ops-core/verify.sh sim-pci-msi-route exits 0"
+      ],
+      "depends_on": [
+        "rbos-6141"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6143",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-smp-signal-smoke",
+      "title": "QEMU x86-64 SMP Signal Delivery and IPI Smoke Test",
+      "goal": "QEMU x86-64 SMP Signal Delivery and IPI Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-smp-signal-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6142"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6144",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-hyperv-synic-sint",
+      "title": "Hyper-V Synthetic Interrupt Controller MSR Setup",
+      "goal": "Hyper-V Synthetic Interrupt Controller MSR Setup",
+      "accept": [
+        "ops-core/verify.sh x86-hyperv-synic-sint exits 0"
+      ],
+      "depends_on": [
+        "rbos-6143"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6145",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-pv-eoi-ipi-ack",
+      "title": "Paravirtualized EOI and IPI Acknowledge MSRs",
+      "goal": "Paravirtualized EOI and IPI Acknowledge MSRs",
+      "accept": [
+        "ops-core/verify.sh x86-pv-eoi-ipi-ack exits 0"
+      ],
+      "depends_on": [
+        "rbos-6144"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6146",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-debugctl-btf-branch-trace",
+      "title": "DebugCtl Branch Trace Store Recording",
+      "goal": "DebugCtl Branch Trace Store Recording",
+      "accept": [
+        "ops-core/verify.sh x86-debugctl-btf-branch-trace exits 0"
+      ],
+      "depends_on": [
+        "rbos-6145"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6147",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-tsc-invariant-scaling",
+      "title": "Invariant TSC Frequency and Mult conversion",
+      "goal": "Invariant TSC Frequency and Mult conversion",
+      "accept": [
+        "ops-core/verify.sh x86-tsc-invariant-scaling exits 0"
+      ],
+      "depends_on": [
+        "rbos-6146"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6148",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-aio-io-setup",
+      "title": "Legacy POSIX AIO io_setup and io_destroy Lifecycle",
+      "goal": "Legacy POSIX AIO io_setup and io_destroy Lifecycle",
+      "accept": [
+        "ops-core/verify.sh kernel-aio-io-setup exits 0"
+      ],
+      "depends_on": [
+        "rbos-6147"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6149",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-rseq-registered-ring",
+      "title": "Restartable Sequences Registered Ring and Critical Section",
+      "goal": "Restartable Sequences Registered Ring and Critical Section",
+      "accept": [
+        "ops-core/verify.sh kernel-rseq-registered-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-6148"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6150",
+      "tier": 2,
+      "layer": 4,
+      "component": "kernel-signaltram-restorer",
+      "title": "Signal Trampoline Restorer and Sigreturn Validation",
+      "goal": "Signal Trampoline Restorer and Sigreturn Validation",
+      "accept": [
+        "ops-core/verify.sh kernel-signaltram-restorer exits 0"
+      ],
+      "depends_on": [
+        "rbos-6149"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6151",
+      "tier": 2,
+      "layer": 4,
+      "component": "kernel-ptrace-syscall-trace",
+      "title": "Ptrace Syscall Entry Exit Stop and Register Access",
+      "goal": "Ptrace Syscall Entry Exit Stop and Register Access",
+      "accept": [
+        "ops-core/verify.sh kernel-ptrace-syscall-trace exits 0"
+      ],
+      "depends_on": [
+        "rbos-6150"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6152",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-ext4-fscrypt-filename",
+      "title": "Ext4 fscrypt Filename Encryption and Key Lookup",
+      "goal": "Ext4 fscrypt Filename Encryption and Key Lookup",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-fscrypt-filename exits 0"
+      ],
+      "depends_on": [
+        "rbos-6151"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6153",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-openat2-beneath-guard",
+      "title": "openat2 RESOLVE_BENEATH and RESOLVE_IN_ROOT Containment",
+      "goal": "openat2 RESOLVE_BENEATH and RESOLVE_IN_ROOT Containment",
+      "accept": [
+        "ops-core/verify.sh vfs-openat2-beneath-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-6152"
       ],
       "status": "pending",
       "timeout_min": 120
