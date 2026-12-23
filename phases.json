@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4785,
+  "pending": 4815,
   "completed": 29,
   "phases": [
     {
@@ -77214,6 +77214,486 @@
       ],
       "depends_on": [
         "rbos-4818"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4820",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-page-table-reclaim-pgtable",
+      "title": "Pagetable Page Reclamation on VMA Teardown",
+      "goal": "Pagetable Page Reclamation on VMA Teardown",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-table-reclaim-pgtable exits 0"
+      ],
+      "depends_on": [
+        "rbos-4819"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4821",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-thp-split-folio-refcount",
+      "title": "THP Folio Split with Per-Page Refcount Transfer",
+      "goal": "THP Folio Split with Per-Page Refcount Transfer",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-thp-split-folio-refcount exits 0"
+      ],
+      "depends_on": [
+        "rbos-4820"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4822",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-iommu-sva-page-fault-queue",
+      "title": "IOMMU Shared Virtual Addressing Page-Fault Queue",
+      "goal": "IOMMU Shared Virtual Addressing Page-Fault Queue",
+      "accept": [
+        "ops-core/verify.sh x86-iommu-sva-page-fault-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-4821"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4823",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-snd-pcm-xrun-recovery",
+      "title": "VirtIO-SND PCM XRun Detection and Recovery",
+      "goal": "VirtIO-SND PCM XRun Detection and Recovery",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-snd-pcm-xrun-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-4822"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4824",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-admin-firmware-activate",
+      "title": "NVMe Firmware Download and Commit Activation",
+      "goal": "NVMe Firmware Download and Commit Activation",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-admin-firmware-activate exits 0"
+      ],
+      "depends_on": [
+        "rbos-4823"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4825",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-xhci-hub-port-reset",
+      "title": "xHCI USB Hub Port Reset and Enumeration Retry",
+      "goal": "xHCI USB Hub Port Reset and Enumeration Retry",
+      "accept": [
+        "ops-core/verify.sh driver-xhci-hub-port-reset exits 0"
+      ],
+      "depends_on": [
+        "rbos-4824"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4826",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fs-ext4-encrypted-filename-lookup",
+      "title": "ext4 Encrypted Filename Lookup and Creation",
+      "goal": "ext4 Encrypted Filename Lookup and Creation",
+      "accept": [
+        "ops-core/verify.sh vfs-fs-ext4-encrypted-filename-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-4825"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4827",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fs-erofs-inline-data",
+      "title": "EROFS Inline Data and Tail-Packed File Reads",
+      "goal": "EROFS Inline Data and Tail-Packed File Reads",
+      "accept": [
+        "ops-core/verify.sh vfs-fs-erofs-inline-data exits 0"
+      ],
+      "depends_on": [
+        "rbos-4826"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4828",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-dynamic-linker-lazy-binding",
+      "title": "Dynamic Linker PLT Lazy Symbol Binding",
+      "goal": "Dynamic Linker PLT Lazy Symbol Binding",
+      "accept": [
+        "ops-core/verify.sh userland-dynamic-linker-lazy-binding exits 0"
+      ],
+      "depends_on": [
+        "rbos-4827"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4829",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-smp-nvme-multiqueue-smoke",
+      "title": "QEMU SMP NVMe Multiqueue Boot and I/O Smoke Harness",
+      "goal": "QEMU SMP NVMe Multiqueue Boot and I/O Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-smp-nvme-multiqueue-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4828"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4830",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-page-table-walk-lockless",
+      "title": "Lockless PTE Table Walk with Seqlock Validation",
+      "goal": "Lockless PTE Table Walk with Seqlock Validation",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-table-walk-lockless exits 0"
+      ],
+      "depends_on": [
+        "rbos-4829"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4831",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-vmm-mlock-populate",
+      "title": "VMA Population and Locking via mlock/mlockall",
+      "goal": "VMA Population and Locking via mlock/mlockall",
+      "accept": [
+        "ops-core/verify.sh mm-vmm-mlock-populate exits 0"
+      ],
+      "depends_on": [
+        "rbos-4830"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4832",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-rt-throttle-bandwidth",
+      "title": "Real-Time Scheduler Bandwidth Throttling",
+      "goal": "Real-Time Scheduler Bandwidth Throttling",
+      "accept": [
+        "ops-core/verify.sh sched-rt-throttle-bandwidth exits 0"
+      ],
+      "depends_on": [
+        "rbos-4831"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4833",
+      "tier": 2,
+      "layer": 3,
+      "component": "ipc-pidfd-process-handle",
+      "title": "pidfd Process Handles with Poll and Signal Semantics",
+      "goal": "pidfd Process Handles with Poll and Signal Semantics",
+      "accept": [
+        "ops-core/verify.sh ipc-pidfd-process-handle exits 0"
+      ],
+      "depends_on": [
+        "rbos-4832"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4834",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-fs-request-queue",
+      "title": "VirtIO-FS Request Queue and FUSE Transport",
+      "goal": "VirtIO-FS Request Queue and FUSE Transport",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-fs-request-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-4833"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4835",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-async-event-config",
+      "title": "NVMe Asynchronous Event and Controller Configuration Handling",
+      "goal": "NVMe Asynchronous Event and Controller Configuration Handling",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-async-event-config exits 0"
+      ],
+      "depends_on": [
+        "rbos-4834"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4836",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fs-f2fs-checkpoint-recovery",
+      "title": "F2FS Read-Write Checkpointing and Roll-Forward Recovery",
+      "goal": "F2FS Read-Write Checkpointing and Roll-Forward Recovery",
+      "accept": [
+        "ops-core/verify.sh vfs-fs-f2fs-checkpoint-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-4835"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4837",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fs-btrfs-cow-tree-lookup",
+      "title": "Btrfs Copy-on-Write B-Tree Lookup and Extent Mapping",
+      "goal": "Btrfs Copy-on-Write B-Tree Lookup and Extent Mapping",
+      "accept": [
+        "ops-core/verify.sh vfs-fs-btrfs-cow-tree-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-4836"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4838",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-coreutils-grep-stream",
+      "title": "Userland grep with Streaming Regex and Recursive Directory Search",
+      "goal": "Userland grep with Streaming Regex and Recursive Directory Search",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-grep-stream exits 0"
+      ],
+      "depends_on": [
+        "rbos-4837"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4839",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-smp-virtio-fs-smoke",
+      "title": "QEMU SMP VirtIO-FS Boot and Shared Mount Smoke Test",
+      "goal": "QEMU SMP VirtIO-FS Boot and Shared Mount Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-smp-virtio-fs-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4838"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4840",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-pks-supervisor-keys",
+      "title": "x86-64 PKS Supervisor Protection Keys and Access Control",
+      "goal": "x86-64 PKS Supervisor Protection Keys and Access Control",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-pks-supervisor-keys exits 0"
+      ],
+      "depends_on": [
+        "rbos-4839"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4841",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-table-deferred-reclaim-walk",
+      "title": "Deferred Page-Table Reclaim Walker with RCU-Safe Page Frees",
+      "goal": "Deferred Page-Table Reclaim Walker with RCU-Safe Page Frees",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-deferred-reclaim-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-4840"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4842",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-deadline-cbs-server",
+      "title": "Scheduling Deadline CBS Server Bandwidth Enforcement",
+      "goal": "Scheduling Deadline CBS Server Bandwidth Enforcement",
+      "accept": [
+        "ops-core/verify.sh sched-deadline-cbs-server exits 0"
+      ],
+      "depends_on": [
+        "rbos-4841"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4843",
+      "tier": 2,
+      "layer": 3,
+      "component": "ipc-eventfd-exclusive-wakeup",
+      "title": "EventFD Exclusive Wakeup and EPOLLEXCLUSIVE Semantics",
+      "goal": "EventFD Exclusive Wakeup and EPOLLEXCLUSIVE Semantics",
+      "accept": [
+        "ops-core/verify.sh ipc-eventfd-exclusive-wakeup exits 0"
+      ],
+      "depends_on": [
+        "rbos-4842"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4844",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-scsi-target-queue",
+      "title": "VirtIO-SCSI Target Request Queue and SCSI Passthrough",
+      "goal": "VirtIO-SCSI Target Request Queue and SCSI Passthrough",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-scsi-target-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-4843"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4845",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-ahci-port-hotplug-eject",
+      "title": "AHCI Port Hotplug Detection and Eject Handling",
+      "goal": "AHCI Port Hotplug Detection and Eject Handling",
+      "accept": [
+        "ops-core/verify.sh driver-ahci-port-hotplug-eject exits 0"
+      ],
+      "depends_on": [
+        "rbos-4844"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4846",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fs-erofs-zstd-decompress",
+      "title": "EROFS Zstandard Compressed Extent Decompression",
+      "goal": "EROFS Zstandard Compressed Extent Decompression",
+      "accept": [
+        "ops-core/verify.sh vfs-fs-erofs-zstd-decompress exits 0"
+      ],
+      "depends_on": [
+        "rbos-4845"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4847",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fs-ext4-fallocate-unwritten",
+      "title": "ext4 Fallocate Unwritten Extent Allocation and Conversion",
+      "goal": "ext4 Fallocate Unwritten Extent Allocation and Conversion",
+      "accept": [
+        "ops-core/verify.sh vfs-fs-ext4-fallocate-unwritten exits 0"
+      ],
+      "depends_on": [
+        "rbos-4846"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4848",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-coreutils-awk-interpreter",
+      "title": "Userland awk Pattern-Action Stream Interpreter",
+      "goal": "Userland awk Pattern-Action Stream Interpreter",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-awk-interpreter exits 0"
+      ],
+      "depends_on": [
+        "rbos-4847"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4849",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-smp-virtual-blk-mq-smoke",
+      "title": "QEMU SMP VirtIO-Block Multi-Queue Boot and I/O Smoke Harness",
+      "goal": "QEMU SMP VirtIO-Block Multi-Queue Boot and I/O Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-smp-virtual-blk-mq-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4848"
       ],
       "status": "pending",
       "timeout_min": 120
