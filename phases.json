@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4519,
+  "pending": 4547,
   "completed": 29,
   "phases": [
     {
@@ -72958,6 +72958,454 @@
       ],
       "depends_on": [
         "rbos-4552"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4554",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-pci-aer-dpc-containment",
+      "title": "PCIe AER and Downstream Port Containment Recovery",
+      "goal": "PCIe AER and Downstream Port Containment Recovery",
+      "accept": [
+        "ops-core/verify.sh x86-pci-aer-dpc-containment exits 0"
+      ],
+      "depends_on": [
+        "rbos-4553"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4555",
+      "tier": 2,
+      "layer": 1,
+      "component": "qemu-rbos-acpi-pptt-topology-smoke",
+      "title": "QEMU Boot Smoke: ACPI PPTT Cache Topology",
+      "goal": "QEMU Boot Smoke: ACPI PPTT Cache Topology",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-acpi-pptt-topology-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4554"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4556",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-acpi-pptt-cache-topology",
+      "title": "ACPI PPTT Processor and Cache Topology Parsing",
+      "goal": "ACPI PPTT Processor and Cache Topology Parsing",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-pptt-cache-topology exits 0"
+      ],
+      "depends_on": [
+        "rbos-4555"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4557",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-pmu-architectural-counter",
+      "title": "Architectural Performance Monitoring Unit Counters and Overflow PMI",
+      "goal": "Architectural Performance Monitoring Unit Counters and Overflow PMI",
+      "accept": [
+        "ops-core/verify.sh x86-pmu-architectural-counter exits 0"
+      ],
+      "depends_on": [
+        "rbos-4556"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4558",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-mm-thp-madvise-collapse-dontneed",
+      "title": "MADV_COLLAPSE and MADV_DONTNEED Transparent Huge Page Handling",
+      "goal": "MADV_COLLAPSE and MADV_DONTNEED Transparent Huge Page Handling",
+      "accept": [
+        "ops-core/verify.sh x86-mm-thp-madvise-collapse-dontneed exits 0"
+      ],
+      "depends_on": [
+        "rbos-4557"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4559",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-xhci-scratchpad-buffer",
+      "title": "xHCI Scratchpad Buffer Allocation and Controller Lifecycle",
+      "goal": "xHCI Scratchpad Buffer Allocation and Controller Lifecycle",
+      "accept": [
+        "ops-core/verify.sh x86-driver-xhci-scratchpad-buffer exits 0"
+      ],
+      "depends_on": [
+        "rbos-4558"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4560",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-nvme-tcp-hdr-digest",
+      "title": "NVMe/TCP Header and Data Digest Generation and Verification",
+      "goal": "NVMe/TCP Header and Data Digest Generation and Verification",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-tcp-hdr-digest exits 0"
+      ],
+      "depends_on": [
+        "rbos-4559"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4561",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fs-verity-merkle-tree",
+      "title": "fs-verity Merkle Tree Verification and Immutable File Path",
+      "goal": "fs-verity Merkle Tree Verification and Immutable File Path",
+      "accept": [
+        "ops-core/verify.sh vfs-fs-verity-merkle-tree exits 0"
+      ],
+      "depends_on": [
+        "rbos-4560"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4562",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-idmapped-mount-userns-owner",
+      "title": "ID-Mapped Mounts with User Namespace Ownership Translation",
+      "goal": "ID-Mapped Mounts with User Namespace Ownership Translation",
+      "accept": [
+        "ops-core/verify.sh vfs-idmapped-mount-userns-owner exits 0"
+      ],
+      "depends_on": [
+        "rbos-4561"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4563",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-capability-bounding-set",
+      "title": "Linux Capability Bounding Set, Ambient Set, and File Capability Execution",
+      "goal": "Linux Capability Bounding Set, Ambient Set, and File Capability Execution",
+      "accept": [
+        "ops-core/verify.sh userland-capability-bounding-set exits 0"
+      ],
+      "depends_on": [
+        "rbos-4562"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4564",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-gdt-tss-ist-stack",
+      "title": "Install per-CPU GDT/TSS with IST stacks for critical exceptions",
+      "goal": "Install per-CPU GDT/TSS with IST stacks for critical exceptions",
+      "accept": [
+        "ops-core/verify.sh x86-gdt-tss-ist-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-4563"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4565",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-lapic-timer-deadline",
+      "title": "Program LAPIC one-shot timer deadlines for per-CPU scheduling",
+      "goal": "Program LAPIC one-shot timer deadlines for per-CPU scheduling",
+      "accept": [
+        "ops-core/verify.sh x86-lapic-timer-deadline exits 0"
+      ],
+      "depends_on": [
+        "rbos-4564"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4566",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-pci-msix-table-mask",
+      "title": "Enable MSI-X table masking and vector unmask control",
+      "goal": "Enable MSI-X table masking and vector unmask control",
+      "accept": [
+        "ops-core/verify.sh x86-pci-msix-table-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-4565"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4567",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-ahci-ncq-command",
+      "title": "Bridge AHCI native command queuing with tagged command slots",
+      "goal": "Bridge AHCI native command queuing with tagged command slots",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ahci-ncq-command exits 0"
+      ],
+      "depends_on": [
+        "rbos-4566"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4568",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-net-rx-merge",
+      "title": "Add virtio-net RX buffer merging and refill path",
+      "goal": "Add virtio-net RX buffer merging and refill path",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-net-rx-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-4567"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4569",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-fs-tmpfs-hole-punch",
+      "title": "Implement tmpfs hole punching with page-cache truncation",
+      "goal": "Implement tmpfs hole punching with page-cache truncation",
+      "accept": [
+        "ops-core/verify.sh vfs-fs-tmpfs-hole-punch exits 0"
+      ],
+      "depends_on": [
+        "rbos-4568"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4570",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-init-mount-rootfs",
+      "title": "Mount rootfs and devtmpfs from PID 1 before exec handoff",
+      "goal": "Mount rootfs and devtmpfs from PID 1 before exec handoff",
+      "accept": [
+        "ops-core/verify.sh userland-init-mount-rootfs exits 0"
+      ],
+      "depends_on": [
+        "rbos-4569"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4571",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-blk-read-smoke",
+      "title": "Smoke-test virtio-blk sector reads under QEMU",
+      "goal": "Smoke-test virtio-blk sector reads under QEMU",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-blk-read-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4570"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4572",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-idt-spurious-interrupt-handler",
+      "title": "x86 IDT Spurious and Masked Interrupt Handler",
+      "goal": "x86 IDT Spurious and Masked Interrupt Handler",
+      "accept": [
+        "ops-core/verify.sh x86-idt-spurious-interrupt-handler exits 0"
+      ],
+      "depends_on": [
+        "rbos-4571"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4573",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-acpi-madt-x2apic-parse",
+      "title": "x86 ACPI MADT x2APIC Topology Parser",
+      "goal": "x86 ACPI MADT x2APIC Topology Parser",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-madt-x2apic-parse exits 0"
+      ],
+      "depends_on": [
+        "rbos-4572"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4574",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-mm-page-table-softdirty-wp",
+      "title": "x86 Soft-Dirty PTE Tracking and Write-Protect",
+      "goal": "x86 Soft-Dirty PTE Tracking and Write-Protect",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-softdirty-wp exits 0"
+      ],
+      "depends_on": [
+        "rbos-4573"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4575",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-mm-percpu-slab-cache-drain",
+      "title": "x86 Per-CPU Slab Cache Drain on CPU Offline",
+      "goal": "x86 Per-CPU Slab Cache Drain on CPU Offline",
+      "accept": [
+        "ops-core/verify.sh x86-mm-percpu-slab-cache-drain exits 0"
+      ],
+      "depends_on": [
+        "rbos-4574"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4576",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-nvme-cq-phase-wrap",
+      "title": "NVMe Completion Queue Phase Wrap Handling",
+      "goal": "NVMe Completion Queue Phase Wrap Handling",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-cq-phase-wrap exits 0"
+      ],
+      "depends_on": [
+        "rbos-4575"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4577",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-e1000-mta-rx-filter",
+      "title": "Intel e1000 Multicast Table RX Filter Setup",
+      "goal": "Intel e1000 Multicast Table RX Filter Setup",
+      "accept": [
+        "ops-core/verify.sh x86-driver-e1000-mta-rx-filter exits 0"
+      ],
+      "depends_on": [
+        "rbos-4576"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4578",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fs-ext4-extent-split-merge",
+      "title": "ext4 Extent Tree Split and Merge Operations",
+      "goal": "ext4 Extent Tree Split and Merge Operations",
+      "accept": [
+        "ops-core/verify.sh vfs-fs-ext4-extent-split-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-4577"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4579",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-mount-propagation-shared-peer-group",
+      "title": "VFS Shared Mount Propagation Peer Group",
+      "goal": "VFS Shared Mount Propagation Peer Group",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-propagation-shared-peer-group exits 0"
+      ],
+      "depends_on": [
+        "rbos-4578"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4580",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-namespace-pid-subreaper",
+      "title": "Userland PID Namespace Subreaper and Orphan Reaping",
+      "goal": "Userland PID Namespace Subreaper and Orphan Reaping",
+      "accept": [
+        "ops-core/verify.sh userland-namespace-pid-subreaper exits 0"
+      ],
+      "depends_on": [
+        "rbos-4579"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4581",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-e1000-mta-rx-smoke",
+      "title": "QEMU Boot Smoke: e1000 Multicast Filter Programming",
+      "goal": "QEMU Boot Smoke: e1000 Multicast Filter Programming",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-e1000-mta-rx-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4580"
       ],
       "status": "pending",
       "timeout_min": 120
