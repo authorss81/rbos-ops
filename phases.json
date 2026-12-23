@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 5941,
+  "pending": 5962,
   "completed": 29,
   "phases": [
     {
@@ -95710,6 +95710,342 @@
       ],
       "depends_on": [
         "rbos-5974"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5976",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-apic-ipi-delivery",
+      "title": "x86 local APIC IPI delivery and EOI handling",
+      "goal": "x86 local APIC IPI delivery and EOI handling",
+      "accept": [
+        "ops-core/verify.sh x86-apic-ipi-delivery exits 0"
+      ],
+      "depends_on": [
+        "rbos-5975"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5977",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-vmm-pcid-tlb-context",
+      "title": "PCID-based address-space switching and targeted TLB invalidation",
+      "goal": "PCID-based address-space switching and targeted TLB invalidation",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-pcid-tlb-context exits 0"
+      ],
+      "depends_on": [
+        "rbos-5976"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5978",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-msi-msix-vector-alloc",
+      "title": "MSI and MSI-X vector allocation, programming, and masking",
+      "goal": "MSI and MSI-X vector allocation, programming, and masking",
+      "accept": [
+        "ops-core/verify.sh x86-msi-msix-vector-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-5977"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5979",
+      "tier": 1,
+      "layer": 3,
+      "component": "virtio-pci-modern-queue-setup",
+      "title": "Virtio PCI modern capability discovery and virtqueue setup",
+      "goal": "Virtio PCI modern capability discovery and virtqueue setup",
+      "accept": [
+        "ops-core/verify.sh virtio-pci-modern-queue-setup exits 0"
+      ],
+      "depends_on": [
+        "rbos-5978"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5980",
+      "tier": 2,
+      "layer": 3,
+      "component": "nvme-pci-admin-identify",
+      "title": "NVMe PCI controller reset, admin queues, and namespace identify",
+      "goal": "NVMe PCI controller reset, admin queues, and namespace identify",
+      "accept": [
+        "ops-core/verify.sh nvme-pci-admin-identify exits 0"
+      ],
+      "depends_on": [
+        "rbos-5979"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5981",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-elf64-dynamic-loader",
+      "title": "ELF64 userland loader with dynamic relocation support",
+      "goal": "ELF64 userland loader with dynamic relocation support",
+      "accept": [
+        "ops-core/verify.sh userland-elf64-dynamic-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-5980"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5982",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-boot-smoke-harness",
+      "title": "QEMU x86 boot smoke harness with serial marker verification",
+      "goal": "QEMU x86 boot smoke harness with serial marker verification",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-boot-smoke-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-5981"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5983",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-pmm-buddy-zones",
+      "title": "Physical Memory Buddy Allocator with DMA and Normal Zones",
+      "goal": "Physical Memory Buddy Allocator with DMA and Normal Zones",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-buddy-zones exits 0"
+      ],
+      "depends_on": [
+        "rbos-5982"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5984",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-acpi-madt-lapic-discovery",
+      "title": "ACPI MADT Parser and Local APIC Topology Discovery",
+      "goal": "ACPI MADT Parser and Local APIC Topology Discovery",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-madt-lapic-discovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-5983"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5985",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vmm-fork-page-clone",
+      "title": "Copy-on-Write Address Space Cloning for Process Fork",
+      "goal": "Copy-on-Write Address Space Cloning for Process Fork",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-fork-page-clone exits 0"
+      ],
+      "depends_on": [
+        "rbos-5984"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5986",
+      "tier": 2,
+      "layer": 3,
+      "component": "pci-config-enumeration-bars",
+      "title": "PCI Configuration Space Enumeration and BAR Assignment",
+      "goal": "PCI Configuration Space Enumeration and BAR Assignment",
+      "accept": [
+        "ops-core/verify.sh pci-config-enumeration-bars exits 0"
+      ],
+      "depends_on": [
+        "rbos-5985"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5987",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-blk-dma-request-queue",
+      "title": "Virtio Block Driver with DMA Request Queue",
+      "goal": "Virtio Block Driver with DMA Request Queue",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-dma-request-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-5986"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5988",
+      "tier": 2,
+      "layer": 4,
+      "component": "nvme-pci-io-queue-pair",
+      "title": "NVMe Controller IO Queue Pair and Block Read/Write Path",
+      "goal": "NVMe Controller IO Queue Pair and Block Read/Write Path",
+      "accept": [
+        "ops-core/verify.sh nvme-pci-io-queue-pair exits 0"
+      ],
+      "depends_on": [
+        "rbos-5987"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5989",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-posix-spawn-exec-wait",
+      "title": "Userland Process Spawn, Exec, and Wait Lifecycle",
+      "goal": "Userland Process Spawn, Exec, and Wait Lifecycle",
+      "accept": [
+        "ops-core/verify.sh userland-posix-spawn-exec-wait exits 0"
+      ],
+      "depends_on": [
+        "rbos-5988"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5990",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-virtio-rootfs-boot",
+      "title": "QEMU x86-64 Virtio Root Filesystem Boot Flow",
+      "goal": "QEMU x86-64 Virtio Root Filesystem Boot Flow",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-virtio-rootfs-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-5989"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5991",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-pit-timer-calibration",
+      "title": "Calibrate PIT channel 0 and install periodic tick",
+      "goal": "Calibrate PIT channel 0 and install periodic tick",
+      "accept": [
+        "ops-core/verify.sh x86-pit-timer-calibration exits 0"
+      ],
+      "depends_on": [
+        "rbos-5990"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5992",
+      "tier": 1,
+      "layer": 3,
+      "component": "virtio-net-rx-tx-queues",
+      "title": "Virtio-net virtqueue RX/TX packet path",
+      "goal": "Virtio-net virtqueue RX/TX packet path",
+      "accept": [
+        "ops-core/verify.sh virtio-net-rx-tx-queues exits 0"
+      ],
+      "depends_on": [
+        "rbos-5991"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5993",
+      "tier": 1,
+      "layer": 3,
+      "component": "virtio-console-port-io",
+      "title": "Virtio-console multi-port character device",
+      "goal": "Virtio-console multi-port character device",
+      "accept": [
+        "ops-core/verify.sh virtio-console-port-io exits 0"
+      ],
+      "depends_on": [
+        "rbos-5992"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5994",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-ramfs-file-ops",
+      "title": "Ramfs in-memory file and directory operations",
+      "goal": "Ramfs in-memory file and directory operations",
+      "accept": [
+        "ops-core/verify.sh vfs-ramfs-file-ops exits 0"
+      ],
+      "depends_on": [
+        "rbos-5993"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5995",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-elf64-argv-envp-stack",
+      "title": "ELF64 process stack with argv, envp, and auxv",
+      "goal": "ELF64 process stack with argv, envp, and auxv",
+      "accept": [
+        "ops-core/verify.sh userland-elf64-argv-envp-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-5994"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5996",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-gdb-remote-debug",
+      "title": "QEMU GDB remote stub test harness for kernel bring-up",
+      "goal": "QEMU GDB remote stub test harness for kernel bring-up",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-gdb-remote-debug exits 0"
+      ],
+      "depends_on": [
+        "rbos-5995"
       ],
       "status": "pending",
       "timeout_min": 120
