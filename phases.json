@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4317,
+  "pending": 4346,
   "completed": 29,
   "phases": [
     {
@@ -69726,6 +69726,470 @@
       ],
       "depends_on": [
         "rbos-4350"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4352",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-pmm-percpu-page-cache-drain",
+      "title": "Add per-CPU page caches with high-watermark drain-to-buddy",
+      "goal": "Add per-CPU page caches with high-watermark drain-to-buddy",
+      "accept": [
+        "ops-core/verify.sh mm-pmm-percpu-page-cache-drain exits 0"
+      ],
+      "depends_on": [
+        "rbos-4351"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4353",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-invpcid-generation-tlb-tag",
+      "title": "Tag TLB entries by generation using INVPCID on CR3 switch",
+      "goal": "Tag TLB entries by generation using INVPCID on CR3 switch",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-invpcid-generation-tlb-tag exits 0"
+      ],
+      "depends_on": [
+        "rbos-4352"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4354",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-ahci-command-slot-dma",
+      "title": "Implement AHCI port DMA engine with command slots and NCQ",
+      "goal": "Implement AHCI port DMA engine with command slots and NCQ",
+      "accept": [
+        "ops-core/verify.sh driver-ahci-command-slot-dma exits 0"
+      ],
+      "depends_on": [
+        "rbos-4353"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4355",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-nvme-admin-submission-queue",
+      "title": "Bring up NVMe admin queues and controller identification",
+      "goal": "Bring up NVMe admin queues and controller identification",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-admin-submission-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-4354"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4356",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-ext2-read-only-block-mount",
+      "title": "Implement read-only ext2 superblock, inode and directory parsing",
+      "goal": "Implement read-only ext2 superblock, inode and directory parsing",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-read-only-block-mount exits 0"
+      ],
+      "depends_on": [
+        "rbos-4355"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4357",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-epoll-ready-list-wakeup",
+      "title": "Implement epoll instance with ready list and edge/level triggers",
+      "goal": "Implement epoll instance with ready list and edge/level triggers",
+      "accept": [
+        "ops-core/verify.sh vfs-epoll-ready-list-wakeup exits 0"
+      ],
+      "depends_on": [
+        "rbos-4356"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4358",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-signal-trampoline-delivery",
+      "title": "Install signal trampoline and deliver handlers on user stack",
+      "goal": "Install signal trampoline and deliver handlers on user stack",
+      "accept": [
+        "ops-core/verify.sh userland-signal-trampoline-delivery exits 0"
+      ],
+      "depends_on": [
+        "rbos-4357"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4359",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-tls-initial-exec-thread-pointer",
+      "title": "Set up static TLS and thread pointer for initial exec",
+      "goal": "Set up static TLS and thread pointer for initial exec",
+      "accept": [
+        "ops-core/verify.sh userland-tls-initial-exec-thread-pointer exits 0"
+      ],
+      "depends_on": [
+        "rbos-4358"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4360",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-blk-root-fs-mount",
+      "title": "Boot rbos from virtio-blk root filesystem under QEMU",
+      "goal": "Boot rbos from virtio-blk root filesystem under QEMU",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-blk-root-fs-mount exits 0"
+      ],
+      "depends_on": [
+        "rbos-4359"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4361",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-serial-console-login-smoke",
+      "title": "Verify serial console login shell end-to-end under QEMU",
+      "goal": "Verify serial console login shell end-to-end under QEMU",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-serial-console-login-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4360"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4362",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-arch-idt-vector-stub-dispatch",
+      "title": "IDT Vector Stubs and Common Trap Dispatch Frame",
+      "goal": "IDT Vector Stubs and Common Trap Dispatch Frame",
+      "accept": [
+        "ops-core/verify.sh x86-arch-idt-vector-stub-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-4361"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4363",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-arch-idt-pagefault-error-code",
+      "title": "Page Fault Error-Code Decode and Kernel Fault Handler",
+      "goal": "Page Fault Error-Code Decode and Kernel Fault Handler",
+      "accept": [
+        "ops-core/verify.sh x86-arch-idt-pagefault-error-code exits 0"
+      ],
+      "depends_on": [
+        "rbos-4362"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4364",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-pmm-page-refcount-orphan-track",
+      "title": "Physical Page Refcounts with Orphan and Leak Accounting",
+      "goal": "Physical Page Refcounts with Orphan and Leak Accounting",
+      "accept": [
+        "ops-core/verify.sh mm-pmm-page-refcount-orphan-track exits 0"
+      ],
+      "depends_on": [
+        "rbos-4363"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4365",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-apic-timer-periodic-tick",
+      "title": "Local APIC Timer Calibration and Periodic Scheduler Tick",
+      "goal": "Local APIC Timer Calibration and Periodic Scheduler Tick",
+      "accept": [
+        "ops-core/verify.sh driver-apic-timer-periodic-tick exits 0"
+      ],
+      "depends_on": [
+        "rbos-4364"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4366",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-virtio-blk-request-virtqueue",
+      "title": "VirtIO Block Request Queue Submit and Completion",
+      "goal": "VirtIO Block Request Queue Submit and Completion",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-request-virtqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-4365"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4367",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-mount-table-path-resolution",
+      "title": "VFS Mount Table and Component-by-Component Path Walk",
+      "goal": "VFS Mount Table and Component-by-Component Path Walk",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-table-path-resolution exits 0"
+      ],
+      "depends_on": [
+        "rbos-4366"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4368",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-fat32-dir-walk-read",
+      "title": "FAT32 Directory Traversal and Cluster-Chain Reads",
+      "goal": "FAT32 Directory Traversal and Cluster-Chain Reads",
+      "accept": [
+        "ops-core/verify.sh vfs-fat32-dir-walk-read exits 0"
+      ],
+      "depends_on": [
+        "rbos-4367"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4369",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-process-fork-cow-copy",
+      "title": "Process Fork with Copy-on-Write Address-Space Cloning",
+      "goal": "Process Fork with Copy-on-Write Address-Space Cloning",
+      "accept": [
+        "ops-core/verify.sh userland-process-fork-cow-copy exits 0"
+      ],
+      "depends_on": [
+        "rbos-4368"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4370",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-elf-relocation-symbol-resolve",
+      "title": "ELF Dynamic Relocation and Symbol Resolution Bridge",
+      "goal": "ELF Dynamic Relocation and Symbol Resolution Bridge",
+      "accept": [
+        "ops-core/verify.sh userland-elf-relocation-symbol-resolve exits 0"
+      ],
+      "depends_on": [
+        "rbos-4369"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4371",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-tty-line-discipline-echo",
+      "title": "TTY Line Discipline with Canonical Input and Echo",
+      "goal": "TTY Line Discipline with Canonical Input and Echo",
+      "accept": [
+        "ops-core/verify.sh userland-tty-line-discipline-echo exits 0"
+      ],
+      "depends_on": [
+        "rbos-4370"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4372",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-blk-root-shell-prompt",
+      "title": "QEMU Boot to Root Shell on VirtIO Block Filesystem",
+      "goal": "QEMU Boot to Root Shell on VirtIO Block Filesystem",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-blk-root-shell-prompt exits 0"
+      ],
+      "depends_on": [
+        "rbos-4371"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4373",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-syscall-msr-entry",
+      "title": "Configure x86-64 syscall MSRs and entry trampoline",
+      "goal": "Configure x86-64 syscall MSRs and entry trampoline",
+      "accept": [
+        "ops-core/verify.sh x86-arch-syscall-msr-entry exits 0"
+      ],
+      "depends_on": [
+        "rbos-4372"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4374",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-pmm-highmem-kmap",
+      "title": "Implement temporary high-memory kernel mappings",
+      "goal": "Implement temporary high-memory kernel mappings",
+      "accept": [
+        "ops-core/verify.sh mm-pmm-highmem-kmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-4373"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4375",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-pmm-slab-cache-constructor",
+      "title": "Add slab cache constructors and destructors",
+      "goal": "Add slab cache constructors and destructors",
+      "accept": [
+        "ops-core/verify.sh mm-pmm-slab-cache-constructor exits 0"
+      ],
+      "depends_on": [
+        "rbos-4374"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4376",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-virtio-net-rx-virtqueue",
+      "title": "Implement virtio-net RX virtqueue and packet delivery",
+      "goal": "Implement virtio-net RX virtqueue and packet delivery",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rx-virtqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-4375"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4377",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-ps2-keyboard-scancode",
+      "title": "Add PS/2 keyboard scancode decoding and input queue",
+      "goal": "Add PS/2 keyboard scancode decoding and input queue",
+      "accept": [
+        "ops-core/verify.sh driver-ps2-keyboard-scancode exits 0"
+      ],
+      "depends_on": [
+        "rbos-4376"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4378",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-tmpfs-truncate-writeback",
+      "title": "Support tmpfs truncate and dirty page reclamation",
+      "goal": "Support tmpfs truncate and dirty page reclamation",
+      "accept": [
+        "ops-core/verify.sh vfs-tmpfs-truncate-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-4377"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4379",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-pie-aslr-load",
+      "title": "Load PIE executables with ASLR base randomization",
+      "goal": "Load PIE executables with ASLR base randomization",
+      "accept": [
+        "ops-core/verify.sh userland-pie-aslr-load exits 0"
+      ],
+      "depends_on": [
+        "rbos-4378"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4380",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-net-dhcp-smoke",
+      "title": "Boot rbos under QEMU and acquire networking via DHCP",
+      "goal": "Boot rbos under QEMU and acquire networking via DHCP",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-net-dhcp-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4379"
       ],
       "status": "pending",
       "timeout_min": 120
