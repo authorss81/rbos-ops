@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 5962,
+  "pending": 5989,
   "completed": 29,
   "phases": [
     {
@@ -96046,6 +96046,438 @@
       ],
       "depends_on": [
         "rbos-5995"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5997",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-kpti-pcid-flush",
+      "title": "KPTI PCID-aware TLB flush on context switch",
+      "goal": "KPTI PCID-aware TLB flush on context switch",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-kpti-pcid-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-5996"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5998",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-ioapic-redirection-table",
+      "title": "IOAPIC redirection table programming and EOI handling",
+      "goal": "IOAPIC redirection table programming and EOI handling",
+      "accept": [
+        "ops-core/verify.sh x86-ioapic-redirection-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-5997"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5999",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-slub-freelist-randomization",
+      "title": "SLUB per-cache freelist randomization and hardening",
+      "goal": "SLUB per-cache freelist randomization and hardening",
+      "accept": [
+        "ops-core/verify.sh mm-slub-freelist-randomization exits 0"
+      ],
+      "depends_on": [
+        "rbos-5998"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6000",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-bpf-verifier-region",
+      "title": "BPF verifier checked memory region tracking",
+      "goal": "BPF verifier checked memory region tracking",
+      "accept": [
+        "ops-core/verify.sh kernel-bpf-verifier-region exits 0"
+      ],
+      "depends_on": [
+        "rbos-5999"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6001",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-gpu-virgl-cmd",
+      "title": "VirtIO GPU command submission and resource backing",
+      "goal": "VirtIO GPU command submission and resource backing",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-virgl-cmd exits 0"
+      ],
+      "depends_on": [
+        "rbos-6000"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6002",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-inotify-fsid-watch",
+      "title": "VFS inotify watch identity across filesystem IDs",
+      "goal": "VFS inotify watch identity across filesystem IDs",
+      "accept": [
+        "ops-core/verify.sh vfs-inotify-fsid-watch exits 0"
+      ],
+      "depends_on": [
+        "rbos-6001"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6003",
+      "tier": 1,
+      "layer": 5,
+      "component": "fs-tarfs-readonly",
+      "title": "Read-only tarfs filesystem with indexed lookup",
+      "goal": "Read-only tarfs filesystem with indexed lookup",
+      "accept": [
+        "ops-core/verify.sh fs-tarfs-readonly exits 0"
+      ],
+      "depends_on": [
+        "rbos-6002"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6004",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-xfs-log-recovery",
+      "title": "XFS log replay recovery for dirty mounts",
+      "goal": "XFS log replay recovery for dirty mounts",
+      "accept": [
+        "ops-core/verify.sh fs-xfs-log-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-6003"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6005",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-ld-so-symbol-versioning",
+      "title": "Dynamic linker symbol versioning resolution",
+      "goal": "Dynamic linker symbol versioning resolution",
+      "accept": [
+        "ops-core/verify.sh userland-ld-so-symbol-versioning exits 0"
+      ],
+      "depends_on": [
+        "rbos-6004"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6006",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-kpti-smoke",
+      "title": "QEMU x86-64 KPTI and PCID boot smoke test",
+      "goal": "QEMU x86-64 KPTI and PCID boot smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-kpti-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6005"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6007",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-gdt-tss-ist",
+      "title": "Per-CPU GDT, TSS, and IST exception stacks",
+      "goal": "Per-CPU GDT, TSS, and IST exception stacks",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-gdt-tss-ist exits 0"
+      ],
+      "depends_on": [
+        "rbos-6006"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6008",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-buddy-allocator-order-split",
+      "title": "Buddy page allocator with order splitting and coalescing",
+      "goal": "Buddy page allocator with order splitting and coalescing",
+      "accept": [
+        "ops-core/verify.sh mm-buddy-allocator-order-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-6007"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6009",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-msi-msix-vector-domain",
+      "title": "MSI/MSI-X vector domain and interrupt routing",
+      "goal": "MSI/MSI-X vector domain and interrupt routing",
+      "accept": [
+        "ops-core/verify.sh kernel-msi-msix-vector-domain exits 0"
+      ],
+      "depends_on": [
+        "rbos-6008"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6010",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-pci-config-bars-resources",
+      "title": "PCI bus enumeration with BAR sizing and resource windows",
+      "goal": "PCI bus enumeration with BAR sizing and resource windows",
+      "accept": [
+        "ops-core/verify.sh driver-pci-config-bars-resources exits 0"
+      ],
+      "depends_on": [
+        "rbos-6009"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6011",
+      "tier": 1,
+      "layer": 4,
+      "component": "fs-vfs-dcache-inode-reclaim",
+      "title": "VFS dentry/inode cache with reference lifecycle and reclaim",
+      "goal": "VFS dentry/inode cache with reference lifecycle and reclaim",
+      "accept": [
+        "ops-core/verify.sh fs-vfs-dcache-inode-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-6010"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6012",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-procfs-pid-status-maps",
+      "title": "Procfs PID status, maps, and fd introspection",
+      "goal": "Procfs PID status, maps, and fd introspection",
+      "accept": [
+        "ops-core/verify.sh fs-procfs-pid-status-maps exits 0"
+      ],
+      "depends_on": [
+        "rbos-6011"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6013",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-elf-execve-argv-auxv",
+      "title": "ELF execve with argv/envp and auxiliary vector",
+      "goal": "ELF execve with argv/envp and auxiliary vector",
+      "accept": [
+        "ops-core/verify.sh userland-elf-execve-argv-auxv exits 0"
+      ],
+      "depends_on": [
+        "rbos-6012"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6014",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-smp-earlyboot-harness",
+      "title": "QEMU x86-64 SMP early-boot integration harness",
+      "goal": "QEMU x86-64 SMP early-boot integration harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-smp-earlyboot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-6013"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6015",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-idt-exception-stubs",
+      "title": "Install IDT with exception and IRQ stubs",
+      "goal": "Install IDT with exception and IRQ stubs",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-idt-exception-stubs exits 0"
+      ],
+      "depends_on": [
+        "rbos-6014"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6016",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-physical-memory-map-e820",
+      "title": "Parse E820 map and build physical memory map",
+      "goal": "Parse E820 map and build physical memory map",
+      "accept": [
+        "ops-core/verify.sh mm-physical-memory-map-e820 exits 0"
+      ],
+      "depends_on": [
+        "rbos-6015"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6017",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-kernel-heap-kmalloc-slab",
+      "title": "Kernel heap with slab caches and kmalloc",
+      "goal": "Kernel heap with slab caches and kmalloc",
+      "accept": [
+        "ops-core/verify.sh mm-kernel-heap-kmalloc-slab exits 0"
+      ],
+      "depends_on": [
+        "rbos-6016"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6018",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-timer-hpet-apic-clock",
+      "title": "HPET and local APIC monotonic clock",
+      "goal": "HPET and local APIC monotonic clock",
+      "accept": [
+        "ops-core/verify.sh kernel-timer-hpet-apic-clock exits 0"
+      ],
+      "depends_on": [
+        "rbos-6017"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6019",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-ps2-keyboard-mouse-input",
+      "title": "PS/2 keyboard and mouse input driver",
+      "goal": "PS/2 keyboard and mouse input driver",
+      "accept": [
+        "ops-core/verify.sh driver-ps2-keyboard-mouse-input exits 0"
+      ],
+      "depends_on": [
+        "rbos-6018"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6020",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-mount-namespace-path-lookup",
+      "title": "Mount namespace and path resolution",
+      "goal": "Mount namespace and path resolution",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-namespace-path-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-6019"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6021",
+      "tier": 1,
+      "layer": 5,
+      "component": "fs-initramfs-cpio-archive",
+      "title": "Initramfs CPIO unpacker and ramfs backing",
+      "goal": "Initramfs CPIO unpacker and ramfs backing",
+      "accept": [
+        "ops-core/verify.sh fs-initramfs-cpio-archive exits 0"
+      ],
+      "depends_on": [
+        "rbos-6020"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6022",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-posix-spawn-shell",
+      "title": "POSIX spawn and minimal interactive shell",
+      "goal": "POSIX spawn and minimal interactive shell",
+      "accept": [
+        "ops-core/verify.sh userland-posix-spawn-shell exits 0"
+      ],
+      "depends_on": [
+        "rbos-6021"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6023",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-serial-login-smoke",
+      "title": "QEMU serial boot and login smoke test",
+      "goal": "QEMU serial boot and login smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-serial-login-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6022"
       ],
       "status": "pending",
       "timeout_min": 120
