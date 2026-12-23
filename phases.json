@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 5808,
+  "pending": 5835,
   "completed": 29,
   "phases": [
     {
@@ -93582,6 +93582,438 @@
       ],
       "depends_on": [
         "rbos-5841"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5843",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-vmm-vma-madvise-populate",
+      "title": "MADV_POPULATE_READ/WRITE population",
+      "goal": "MADV_POPULATE_READ/WRITE population",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-madvise-populate exits 0"
+      ],
+      "depends_on": [
+        "rbos-5842"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5844",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-vmm-thp-deferred-split-queue",
+      "title": "Deferred THP split workqueue",
+      "goal": "Deferred THP split workqueue",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-thp-deferred-split-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-5843"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5845",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-sched-uclamp-frequency-hint",
+      "title": "Per-task uclamp utilization hints",
+      "goal": "Per-task uclamp utilization hints",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-uclamp-frequency-hint exits 0"
+      ],
+      "depends_on": [
+        "rbos-5844"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5846",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-time-posix-cpu-timer-sigalrm",
+      "title": "POSIX CPU timer signal delivery",
+      "goal": "POSIX CPU timer signal delivery",
+      "accept": [
+        "ops-core/verify.sh kernel-time-posix-cpu-timer-sigalrm exits 0"
+      ],
+      "depends_on": [
+        "rbos-5845"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5847",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-atomic-open-tmpfile",
+      "title": "O_TMPFILE atomic unnamed file creation",
+      "goal": "O_TMPFILE atomic unnamed file creation",
+      "accept": [
+        "ops-core/verify.sh vfs-atomic-open-tmpfile exits 0"
+      ],
+      "depends_on": [
+        "rbos-5846"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5848",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-fanotify-fid-reporting",
+      "title": "Fanotify FID event reporting",
+      "goal": "Fanotify FID event reporting",
+      "accept": [
+        "ops-core/verify.sh vfs-fanotify-fid-reporting exits 0"
+      ],
+      "depends_on": [
+        "rbos-5847"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5849",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-ld-so-origin-rpath",
+      "title": "Dynamic loader $ORIGIN rpath expansion",
+      "goal": "Dynamic loader $ORIGIN rpath expansion",
+      "accept": [
+        "ops-core/verify.sh userland-ld-so-origin-rpath exits 0"
+      ],
+      "depends_on": [
+        "rbos-5848"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5850",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-madvise-populate-smoke",
+      "title": "QEMU MADV_POPULATE smoke validation",
+      "goal": "QEMU MADV_POPULATE smoke validation",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-madvise-populate-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5849"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5851",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-mm-pgtable-walk-retry",
+      "title": "Page-table walk retry under concurrent leaf reclamation",
+      "goal": "Page-table walk retry under concurrent leaf reclamation",
+      "accept": [
+        "ops-core/verify.sh x86-mm-pgtable-walk-retry exits 0"
+      ],
+      "depends_on": [
+        "rbos-5850"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5852",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-return-thunk-mitigation",
+      "title": "x86-64 return thunk and retpoline dispatch hardening",
+      "goal": "x86-64 return thunk and retpoline dispatch hardening",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-return-thunk-mitigation exits 0"
+      ],
+      "depends_on": [
+        "rbos-5851"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5853",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-sched-irq-exit-resched-kick",
+      "title": "IRQ-exit reschedule kick and lazy preemption handoff",
+      "goal": "IRQ-exit reschedule kick and lazy preemption handoff",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-irq-exit-resched-kick exits 0"
+      ],
+      "depends_on": [
+        "rbos-5852"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5854",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-nvme-submission-queue-throttle",
+      "title": "NVMe submission-queue depth throttling and backpressure",
+      "goal": "NVMe submission-queue depth throttling and backpressure",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-submission-queue-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-5853"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5855",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-net-tx-doorbell-batching",
+      "title": "Virtio-net TX doorbell batching",
+      "goal": "Virtio-net TX doorbell batching",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-tx-doorbell-batching exits 0"
+      ],
+      "depends_on": [
+        "rbos-5854"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5856",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-openat2-resolve-no-magiclinks",
+      "title": "openat2 RESOLVE_NO_MAGICLINKS path confinement",
+      "goal": "openat2 RESOLVE_NO_MAGICLINKS path confinement",
+      "accept": [
+        "ops-core/verify.sh vfs-openat2-resolve-no-magiclinks exits 0"
+      ],
+      "depends_on": [
+        "rbos-5855"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5857",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-ext2-inode-generation-export",
+      "title": "Ext2 inode generation export and handle lookup",
+      "goal": "Ext2 inode generation export and handle lookup",
+      "accept": [
+        "ops-core/verify.sh fs-ext2-inode-generation-export exits 0"
+      ],
+      "depends_on": [
+        "rbos-5856"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5858",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-rbos-coreutils-basenc",
+      "title": "rbos-coreutils basenc encode and decode utility",
+      "goal": "rbos-coreutils basenc encode and decode utility",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-coreutils-basenc exits 0"
+      ],
+      "depends_on": [
+        "rbos-5857"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5859",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-posix-waitid-wnowait",
+      "title": "POSIX waitid WNOWAIT child status peeking",
+      "goal": "POSIX waitid WNOWAIT child status peeking",
+      "accept": [
+        "ops-core/verify.sh userland-posix-waitid-wnowait exits 0"
+      ],
+      "depends_on": [
+        "rbos-5858"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5860",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-pgtable-walk-retry-smoke",
+      "title": "QEMU x86-64 page-table walk retry smoke validation",
+      "goal": "QEMU x86-64 page-table walk retry smoke validation",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-pgtable-walk-retry-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5859"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5861",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-cow-refcount-accounting",
+      "title": "Copy-on-Write Page Refcount Accounting and Reclaim",
+      "goal": "Copy-on-Write Page Refcount Accounting and Reclaim",
+      "accept": [
+        "ops-core/verify.sh x86-mm-cow-refcount-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-5860"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5862",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-sched-load-balance-idle-pull",
+      "title": "Periodic Runqueue Load Balancing and Idle CPU Pull",
+      "goal": "Periodic Runqueue Load Balancing and Idle CPU Pull",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-load-balance-idle-pull exits 0"
+      ],
+      "depends_on": [
+        "rbos-5861"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5863",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-syscall-seccomp-bpf-filter",
+      "title": "Seccomp BPF Syscall Filtering and SIGSYS Delivery",
+      "goal": "Seccomp BPF Syscall Filtering and SIGSYS Delivery",
+      "accept": [
+        "ops-core/verify.sh kernel-syscall-seccomp-bpf-filter exits 0"
+      ],
+      "depends_on": [
+        "rbos-5862"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5864",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-scsi-request-queue",
+      "title": "VirtIO-SCSI Request Queue and LUN Discovery",
+      "goal": "VirtIO-SCSI Request Queue and LUN Discovery",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-scsi-request-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-5863"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5865",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-smart-health-log",
+      "title": "NVMe SMART and Health Log Collection",
+      "goal": "NVMe SMART and Health Log Collection",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-smart-health-log exits 0"
+      ],
+      "depends_on": [
+        "rbos-5864"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5866",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-posix-record-locks",
+      "title": "POSIX Byte-Range Record Locks in the VFS",
+      "goal": "POSIX Byte-Range Record Locks in the VFS",
+      "accept": [
+        "ops-core/verify.sh vfs-posix-record-locks exits 0"
+      ],
+      "depends_on": [
+        "rbos-5865"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5867",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-ext2-journal-replay",
+      "title": "Ext2 Journal Replay for Read-Only Mount",
+      "goal": "Ext2 Journal Replay for Read-Only Mount",
+      "accept": [
+        "ops-core/verify.sh fs-ext2-journal-replay exits 0"
+      ],
+      "depends_on": [
+        "rbos-5866"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5868",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-posix-posix-spawn-attrs",
+      "title": "POSIX Spawn File Actions and Attribute Handling",
+      "goal": "POSIX Spawn File Actions and Attribute Handling",
+      "accept": [
+        "ops-core/verify.sh userland-posix-posix-spawn-attrs exits 0"
+      ],
+      "depends_on": [
+        "rbos-5867"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5869",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-sh-job-control",
+      "title": "Interactive Shell Job Control and Process Groups",
+      "goal": "Interactive Shell Job Control and Process Groups",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-sh-job-control exits 0"
+      ],
+      "depends_on": [
+        "rbos-5868"
       ],
       "status": "pending",
       "timeout_min": 120
