@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4184,
+  "pending": 4210,
   "completed": 29,
   "phases": [
     {
@@ -67508,6 +67508,422 @@
       ],
       "depends_on": [
         "rbos-4212"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4214",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-sev-snp-guest-attestation",
+      "title": "SEV-SNP Guest Attestation Report and VMPL Setup",
+      "goal": "SEV-SNP Guest Attestation Report and VMPL Setup",
+      "accept": [
+        "ops-core/verify.sh x86-arch-sev-snp-guest-attestation exits 0"
+      ],
+      "depends_on": [
+        "rbos-4213"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4215",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-folio-batch-migration",
+      "title": "Batch Folio Migration for Compaction and NUMA Balancing",
+      "goal": "Batch Folio Migration for Compaction and NUMA Balancing",
+      "accept": [
+        "ops-core/verify.sh x86-mm-folio-batch-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-4214"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4216",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-kcompact-proactive-defrag-scan",
+      "title": "Proactive Compaction Defragmentation Scanner",
+      "goal": "Proactive Compaction Defragmentation Scanner",
+      "accept": [
+        "ops-core/verify.sh x86-mm-kcompact-proactive-defrag-scan exits 0"
+      ],
+      "depends_on": [
+        "rbos-4215"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4217",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-iommu-page-fault-queue",
+      "title": "IOMMU Page Fault Queue and PRI Page Request Handling",
+      "goal": "IOMMU Page Fault Queue and PRI Page Request Handling",
+      "accept": [
+        "ops-core/verify.sh x86-driver-iommu-page-fault-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-4216"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4218",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-vfio-pci-bar-mmap",
+      "title": "VFIO PCI BAR Region mmap and DMA Mapping",
+      "goal": "VFIO PCI BAR Region mmap and DMA Mapping",
+      "accept": [
+        "ops-core/verify.sh x86-driver-vfio-pci-bar-mmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-4217"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4219",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-selinux-inode-label",
+      "title": "SELinux Inode Security Labels and Access Vector Checks",
+      "goal": "SELinux Inode Security Labels and Access Vector Checks",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-selinux-inode-label exits 0"
+      ],
+      "depends_on": [
+        "rbos-4218"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4220",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-io-uring-registered-buffer-ring",
+      "title": "io_uring Registered Buffer Ring and Fixed Read/Write",
+      "goal": "io_uring Registered Buffer Ring and Fixed Read/Write",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-io-uring-registered-buffer-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-4219"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4221",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-criu-checkpoint-restore",
+      "title": "Userland Checkpoint/Restore Process Image Tool",
+      "goal": "Userland Checkpoint/Restore Process Image Tool",
+      "accept": [
+        "ops-core/verify.sh x86-userland-criu-checkpoint-restore exits 0"
+      ],
+      "depends_on": [
+        "rbos-4220"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4222",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-sgx-enclave-launch-harness",
+      "title": "QEMU SGX Enclave Launch and EPC Allocation Harness",
+      "goal": "QEMU SGX Enclave Launch and EPC Allocation Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-sgx-enclave-launch-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4221"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4223",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-snp-guest-attestation-harness",
+      "title": "QEMU SEV-SNP Boot and Attestation End-to-End Harness",
+      "goal": "QEMU SEV-SNP Boot and Attestation End-to-End Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-snp-guest-attestation-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4222"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4224",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-mm-page-cache-lru-reclaim",
+      "title": "Per-folio LRU page cache reclaim",
+      "goal": "Per-folio LRU page cache reclaim",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-cache-lru-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-4223"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4225",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-mm-numa-demotion-promotion",
+      "title": "NUMA tier demotion and promotion",
+      "goal": "NUMA tier demotion and promotion",
+      "accept": [
+        "ops-core/verify.sh x86-mm-numa-demotion-promotion exits 0"
+      ],
+      "depends_on": [
+        "rbos-4224"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4226",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-vfs-dcache-shrinker",
+      "title": "Dentry cache shrinker and RCU reclaim",
+      "goal": "Dentry cache shrinker and RCU reclaim",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-dcache-shrinker exits 0"
+      ],
+      "depends_on": [
+        "rbos-4225"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4227",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vfs-io-uring-fixed-file-table",
+      "title": "io_uring fixed file table registration",
+      "goal": "io_uring fixed file table registration",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-io-uring-fixed-file-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-4226"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4228",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-userland-elf-dynamic-linking-tls",
+      "title": "ELF dynamic loader with TLS relocation",
+      "goal": "ELF dynamic loader with TLS relocation",
+      "accept": [
+        "ops-core/verify.sh x86-userland-elf-dynamic-linking-tls exits 0"
+      ],
+      "depends_on": [
+        "rbos-4227"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4229",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-userland-cgroups-v2-memory",
+      "title": "cgroup v2 memory controller enforcement",
+      "goal": "cgroup v2 memory controller enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-userland-cgroups-v2-memory exits 0"
+      ],
+      "depends_on": [
+        "rbos-4228"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4230",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-qemu-virtio-fs-root-harness",
+      "title": "QEMU virtio-fs root harness",
+      "goal": "QEMU virtio-fs root harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-virtio-fs-root-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4229"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4231",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-mm-page-table-lock-split",
+      "title": "Split page-table locks to reduce mmap contention",
+      "goal": "Split page-table locks to reduce mmap contention",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-lock-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-4230"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4232",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-mm-transparent-hugepage-split",
+      "title": "Split PMD-mapped THPs on partial munmap",
+      "goal": "Split PMD-mapped THPs on partial munmap",
+      "accept": [
+        "ops-core/verify.sh x86-mm-transparent-hugepage-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-4231"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4233",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-mm-swap-readahead-cluster",
+      "title": "Cluster swap-in readahead for sequential faults",
+      "goal": "Cluster swap-in readahead for sequential faults",
+      "accept": [
+        "ops-core/verify.sh x86-mm-swap-readahead-cluster exits 0"
+      ],
+      "depends_on": [
+        "rbos-4232"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4234",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-driver-pci-msi-vector-mask",
+      "title": "PCI MSI/MSI-X per-vector masking and affinity control",
+      "goal": "PCI MSI/MSI-X per-vector masking and affinity control",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-msi-vector-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-4233"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4235",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-driver-nvme-namespace-scan",
+      "title": "NVMe namespace discovery and identify caching",
+      "goal": "NVMe namespace discovery and identify caching",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-namespace-scan exits 0"
+      ],
+      "depends_on": [
+        "rbos-4234"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4236",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-vfs-dentry-revalidate-rcu",
+      "title": "RCU-walk dentry revalidation for network filesystems",
+      "goal": "RCU-walk dentry revalidation for network filesystems",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-dentry-revalidate-rcu exits 0"
+      ],
+      "depends_on": [
+        "rbos-4235"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4237",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-userland-elf-tls-static-init",
+      "title": "Static TLS setup and relocation for PIE executables",
+      "goal": "Static TLS setup and relocation for PIE executables",
+      "accept": [
+        "ops-core/verify.sh x86-userland-elf-tls-static-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-4236"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4238",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-userland-signalfd-sigtimedwait",
+      "title": "signalfd mask update and sigtimedwait semantics",
+      "goal": "signalfd mask update and sigtimedwait semantics",
+      "accept": [
+        "ops-core/verify.sh x86-userland-signalfd-sigtimedwait exits 0"
+      ],
+      "depends_on": [
+        "rbos-4237"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4239",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-qemu-virtio-net-rx-queue",
+      "title": "Virtio-net multiqueue RX ring initialization",
+      "goal": "Virtio-net multiqueue RX ring initialization",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-virtio-net-rx-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-4238"
       ],
       "status": "pending",
       "timeout_min": 120
