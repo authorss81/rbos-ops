@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4914,
+  "pending": 4938,
   "completed": 29,
   "phases": [
     {
@@ -79278,6 +79278,390 @@
       ],
       "depends_on": [
         "rbos-4947"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4949",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-futex-pi-requeue",
+      "title": "Robust Futex PI Requeue and Deadlock Detection",
+      "goal": "Robust Futex PI Requeue and Deadlock Detection",
+      "accept": [
+        "ops-core/verify.sh kernel-futex-pi-requeue exits 0"
+      ],
+      "depends_on": [
+        "rbos-4948"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4950",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-signal-sigaltstack",
+      "title": "Alternate Signal Stack Delivery and Restore",
+      "goal": "Alternate Signal Stack Delivery and Restore",
+      "accept": [
+        "ops-core/verify.sh kernel-signal-sigaltstack exits 0"
+      ],
+      "depends_on": [
+        "rbos-4949"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4951",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-writeback-dirty-pages",
+      "title": "Periodic Dirty Page Writeback and Syncfs",
+      "goal": "Periodic Dirty Page Writeback and Syncfs",
+      "accept": [
+        "ops-core/verify.sh vfs-writeback-dirty-pages exits 0"
+      ],
+      "depends_on": [
+        "rbos-4950"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4952",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-gpu-submit",
+      "title": "Virtio-GPU Command Submission and Fence Completion",
+      "goal": "Virtio-GPU Command Submission and Fence Completion",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-submit exits 0"
+      ],
+      "depends_on": [
+        "rbos-4951"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4953",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-ext4-extent-split",
+      "title": "Ext4 Extent Tree Split and Merge",
+      "goal": "Ext4 Extent Tree Split and Merge",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-extent-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-4952"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4954",
+      "tier": 1,
+      "layer": 3,
+      "component": "net-tcp-pacing-budget",
+      "title": "TCP Congestion Pacing Budget and Burst Control",
+      "goal": "TCP Congestion Pacing Budget and Burst Control",
+      "accept": [
+        "ops-core/verify.sh net-tcp-pacing-budget exits 0"
+      ],
+      "depends_on": [
+        "rbos-4953"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4955",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-9p-rename",
+      "title": "QEMU Virtio-9p Rename and Atomic Replace",
+      "goal": "QEMU Virtio-9p Rename and Atomic Replace",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-9p-rename exits 0"
+      ],
+      "depends_on": [
+        "rbos-4954"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4956",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-cpu-smap-stac-clac",
+      "title": "x86 Kernel SMAP Enforcement and User-Copy Scopes",
+      "goal": "x86 Kernel SMAP Enforcement and User-Copy Scopes",
+      "accept": [
+        "ops-core/verify.sh x86-cpu-smap-stac-clac exits 0"
+      ],
+      "depends_on": [
+        "rbos-4955"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4957",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-slab-shrinker-reclaim",
+      "title": "Slab Shrinker Registration and Memory-Pressure Reclaim",
+      "goal": "Slab Shrinker Registration and Memory-Pressure Reclaim",
+      "accept": [
+        "ops-core/verify.sh mm-slab-shrinker-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-4956"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4958",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-smp-load-balance-domain",
+      "title": "SMP Scheduler Load-Balance Domains and Migration",
+      "goal": "SMP Scheduler Load-Balance Domains and Migration",
+      "accept": [
+        "ops-core/verify.sh sched-smp-load-balance-domain exits 0"
+      ],
+      "depends_on": [
+        "rbos-4957"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4959",
+      "tier": 2,
+      "layer": 4,
+      "component": "block-nvme-admin-io-queue",
+      "title": "NVMe Admin and I/O Queue Bring-Up",
+      "goal": "NVMe Admin and I/O Queue Bring-Up",
+      "accept": [
+        "ops-core/verify.sh block-nvme-admin-io-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-4958"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4960",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-splice-pipe-file-zero-copy",
+      "title": "Zero-Copy Splice and Tee Between Pipes and Files",
+      "goal": "Zero-Copy Splice and Tee Between Pipes and Files",
+      "accept": [
+        "ops-core/verify.sh vfs-splice-pipe-file-zero-copy exits 0"
+      ],
+      "depends_on": [
+        "rbos-4959"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4961",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-libc-nss-resolver",
+      "title": "Userland libc DNS Resolver and Hosts/NSS Lookup",
+      "goal": "Userland libc DNS Resolver and Hosts/NSS Lookup",
+      "accept": [
+        "ops-core/verify.sh userland-libc-nss-resolver exits 0"
+      ],
+      "depends_on": [
+        "rbos-4960"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4962",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-nvme-root-smoke",
+      "title": "QEMU NVMe Root Filesystem Boot Smoke Harness",
+      "goal": "QEMU NVMe Root Filesystem Boot Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-nvme-root-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4961"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4963",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-cpu-umip-user-addr-deny",
+      "title": "Enforce UMIP for user-mode kernel-address access",
+      "goal": "Enforce UMIP for user-mode kernel-address access",
+      "accept": [
+        "ops-core/verify.sh x86-cpu-umip-user-addr-deny exits 0"
+      ],
+      "depends_on": [
+        "rbos-4962"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4964",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-alloc-pcp-batch-drain",
+      "title": "Per-CPU page-list batch drain and watermark enforcement",
+      "goal": "Per-CPU page-list batch drain and watermark enforcement",
+      "accept": [
+        "ops-core/verify.sh mm-page-alloc-pcp-batch-drain exits 0"
+      ],
+      "depends_on": [
+        "rbos-4963"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4965",
+      "tier": 1,
+      "layer": 3,
+      "component": "sched-cfs-bandwidth-quota-throttle",
+      "title": "CFS bandwidth quota accounting and throttling",
+      "goal": "CFS bandwidth quota accounting and throttling",
+      "accept": [
+        "ops-core/verify.sh sched-cfs-bandwidth-quota-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-4964"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4966",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-virtio-blk-discard-reclaim",
+      "title": "VirtIO-blk discard and write-zeroes request support",
+      "goal": "VirtIO-blk discard and write-zeroes request support",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-discard-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-4965"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4967",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-nvme-namespace-reset",
+      "title": "NVMe controller and namespace reset recovery",
+      "goal": "NVMe controller and namespace reset recovery",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-namespace-reset exits 0"
+      ],
+      "depends_on": [
+        "rbos-4966"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4968",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-posix-acl-inheritance-mask",
+      "title": "POSIX ACL inheritance, mask, and access checks",
+      "goal": "POSIX ACL inheritance, mask, and access checks",
+      "accept": [
+        "ops-core/verify.sh vfs-posix-acl-inheritance-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-4967"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4969",
+      "tier": 1,
+      "layer": 5,
+      "component": "fs-tmpfs-fallocate-punch-hole",
+      "title": "tmpfs fallocate and punch-hole support",
+      "goal": "tmpfs fallocate and punch-hole support",
+      "accept": [
+        "ops-core/verify.sh fs-tmpfs-fallocate-punch-hole exits 0"
+      ],
+      "depends_on": [
+        "rbos-4968"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4970",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-elf-tls-tprel-init",
+      "title": "ELF TLS TPREL/DTV initialization for static and dynamic binaries",
+      "goal": "ELF TLS TPREL/DTV initialization for static and dynamic binaries",
+      "accept": [
+        "ops-core/verify.sh userland-elf-tls-tprel-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-4969"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4971",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-blk-discard-smoke",
+      "title": "QEMU virtio-blk discard/write-zeroes boot smoke",
+      "goal": "QEMU virtio-blk discard/write-zeroes boot smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-blk-discard-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4970"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4972",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-tmpfs-punch-hole-smoke",
+      "title": "QEMU tmpfs punch-hole and fallocate smoke harness",
+      "goal": "QEMU tmpfs punch-hole and fallocate smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-tmpfs-punch-hole-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4971"
       ],
       "status": "pending",
       "timeout_min": 120
