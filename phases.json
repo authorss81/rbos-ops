@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 5373,
+  "pending": 5392,
   "completed": 29,
   "phases": [
     {
@@ -86622,6 +86622,310 @@
       ],
       "depends_on": [
         "rbos-5406"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5408",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-vmm-page-fault-soft-dirty",
+      "title": "Soft-dirty PTE tracking and clear_refs accounting",
+      "goal": "Soft-dirty PTE tracking and clear_refs accounting",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-fault-soft-dirty exits 0"
+      ],
+      "depends_on": [
+        "rbos-5407"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5409",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-vmm-madvise-merge",
+      "title": "madvise hugepage, merge, and pageout behavior",
+      "goal": "madvise hugepage, merge, and pageout behavior",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-madvise-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-5408"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5410",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-futex-requeue-pi",
+      "title": "FUTEX_REQUEUE and priority-inheritance wakeup ordering",
+      "goal": "FUTEX_REQUEUE and priority-inheritance wakeup ordering",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-futex-requeue-pi exits 0"
+      ],
+      "depends_on": [
+        "rbos-5409"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5411",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-epoll-exclusive-wakeup",
+      "title": "epoll exclusive wakeup and nested epoll delivery",
+      "goal": "epoll exclusive wakeup and nested epoll delivery",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-epoll-exclusive-wakeup exits 0"
+      ],
+      "depends_on": [
+        "rbos-5410"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5412",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-e1000-msix-rings",
+      "title": "e1000e MSI-X vector allocation and ring interrupt moderation",
+      "goal": "e1000e MSI-X vector allocation and ring interrupt moderation",
+      "accept": [
+        "ops-core/verify.sh x86-driver-e1000-msix-rings exits 0"
+      ],
+      "depends_on": [
+        "rbos-5411"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5413",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-ext4-journal-recovery",
+      "title": "ext4 journal replay and orphan list recovery on mount",
+      "goal": "ext4 journal replay and orphan list recovery on mount",
+      "accept": [
+        "ops-core/verify.sh vfs-ext4-journal-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-5412"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5414",
+      "tier": 2,
+      "layer": 1,
+      "component": "qemu-x86-snp-guest-launch",
+      "title": "QEMU SEV-SNP guest launch and attestation plumbing",
+      "goal": "QEMU SEV-SNP guest launch and attestation plumbing",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-snp-guest-launch exits 0"
+      ],
+      "depends_on": [
+        "rbos-5413"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5415",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-madvise-pagesize",
+      "title": "MADV_HUGEPAGE and MADV_COLLAPSE with THP fault accounting",
+      "goal": "MADV_HUGEPAGE and MADV_COLLAPSE with THP fault accounting",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-madvise-pagesize exits 0"
+      ],
+      "depends_on": [
+        "rbos-5414"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5416",
+      "tier": 2,
+      "layer": 3,
+      "component": "vfs-ext4-inline-data",
+      "title": "ext4 inline data inode storage and conversion",
+      "goal": "ext4 inline data inode storage and conversion",
+      "accept": [
+        "ops-core/verify.sh vfs-ext4-inline-data exits 0"
+      ],
+      "depends_on": [
+        "rbos-5415"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5417",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-kernel-signal-sigaltstack",
+      "title": "sigaltstack and SA_ONSTACK signal delivery on user stacks",
+      "goal": "sigaltstack and SA_ONSTACK signal delivery on user stacks",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-signal-sigaltstack exits 0"
+      ],
+      "depends_on": [
+        "rbos-5416"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5418",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-kernel-io-uring-submit",
+      "title": "io_uring submission queue entry batching and async worker submission",
+      "goal": "io_uring submission queue entry batching and async worker submission",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-io-uring-submit exits 0"
+      ],
+      "depends_on": [
+        "rbos-5417"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5419",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-hpet-timer-boot",
+      "title": "QEMU x86 HPET MMIO timer initialization for kernel clock ticks",
+      "goal": "QEMU x86 HPET MMIO timer initialization for kernel clock ticks",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-hpet-timer-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-5418"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5420",
+      "tier": 1,
+      "layer": 1,
+      "component": "qemu-x86-apic-smp-bringup",
+      "title": "QEMU x86 APIC SMP bring-up",
+      "goal": "QEMU x86 APIC SMP bring-up",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-apic-smp-bringup exits 0"
+      ],
+      "depends_on": [
+        "rbos-5419"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5421",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-kernel-hpet-clocksource",
+      "title": "HPET clocksource and clockevent",
+      "goal": "HPET clocksource and clockevent",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-hpet-clocksource exits 0"
+      ],
+      "depends_on": [
+        "rbos-5420"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5422",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-signal-frame-delivery",
+      "title": "User signal frame delivery",
+      "goal": "User signal frame delivery",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-signal-frame-delivery exits 0"
+      ],
+      "depends_on": [
+        "rbos-5421"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5423",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-driver-pci-msix-core",
+      "title": "PCI enumeration and MSI-X vector core",
+      "goal": "PCI enumeration and MSI-X vector core",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-msix-core exits 0"
+      ],
+      "depends_on": [
+        "rbos-5422"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5424",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-rng",
+      "title": "Virtio entropy device driver",
+      "goal": "Virtio entropy device driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-rng exits 0"
+      ],
+      "depends_on": [
+        "rbos-5423"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5425",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-tmpfs-page-cache",
+      "title": "tmpfs in-memory filesystem",
+      "goal": "tmpfs in-memory filesystem",
+      "accept": [
+        "ops-core/verify.sh vfs-tmpfs-page-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-5424"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5426",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-procfs-task-info",
+      "title": "procfs task information files",
+      "goal": "procfs task information files",
+      "accept": [
+        "ops-core/verify.sh vfs-procfs-task-info exits 0"
+      ],
+      "depends_on": [
+        "rbos-5425"
       ],
       "status": "pending",
       "timeout_min": 120
