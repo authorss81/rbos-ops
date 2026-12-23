@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4620,
+  "pending": 4646,
   "completed": 29,
   "phases": [
     {
@@ -74574,6 +74574,422 @@
       ],
       "depends_on": [
         "rbos-4653"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4655",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-thp-collapse",
+      "title": "Transparent huge page collapse and split for anonymous mappings",
+      "goal": "Transparent huge page collapse and split for anonymous mappings",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-thp-collapse exits 0"
+      ],
+      "depends_on": [
+        "rbos-4654"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4656",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-kaslr-kernel-reloc",
+      "title": "Physical and virtual kernel KASLR relocation at boot",
+      "goal": "Physical and virtual kernel KASLR relocation at boot",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-kaslr-kernel-reloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-4655"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4657",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-vmsplice-pipe-pages",
+      "title": "vmsplice, splice, and tee zero-copy pipe page transfer",
+      "goal": "vmsplice, splice, and tee zero-copy pipe page transfer",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vmsplice-pipe-pages exits 0"
+      ],
+      "depends_on": [
+        "rbos-4656"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4658",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-mincore-process-pagemap",
+      "title": "mincore and /proc/pid/pagemap memory residency introspection",
+      "goal": "mincore and /proc/pid/pagemap memory residency introspection",
+      "accept": [
+        "ops-core/verify.sh x86-mm-mincore-process-pagemap exits 0"
+      ],
+      "depends_on": [
+        "rbos-4657"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4659",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-syscall-ptrace-seize",
+      "title": "ptrace PTRACE_SEIZE, syscall stops, and register/signal control",
+      "goal": "ptrace PTRACE_SEIZE, syscall stops, and register/signal control",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-ptrace-seize exits 0"
+      ],
+      "depends_on": [
+        "rbos-4658"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4660",
+      "tier": 2,
+      "layer": 4,
+      "component": "block-loop-device",
+      "title": "Loop block device driver backed by a regular VFS file",
+      "goal": "Loop block device driver backed by a regular VFS file",
+      "accept": [
+        "ops-core/verify.sh block-loop-device exits 0"
+      ],
+      "depends_on": [
+        "rbos-4659"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4661",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-fs-shared-dir",
+      "title": "VirtIO-FS shared directory transport over PCI with DAX disabled mode",
+      "goal": "VirtIO-FS shared directory transport over PCI with DAX disabled mode",
+      "accept": [
+        "ops-core/verify.sh virtio-fs-shared-dir exits 0"
+      ],
+      "depends_on": [
+        "rbos-4660"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4662",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-overlayfs-upper-lower",
+      "title": "OverlayFS layered mount with lowerdir, upperdir, and workdir",
+      "goal": "OverlayFS layered mount with lowerdir, upperdir, and workdir",
+      "accept": [
+        "ops-core/verify.sh vfs-overlayfs-upper-lower exits 0"
+      ],
+      "depends_on": [
+        "rbos-4661"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4663",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-dynamic-ldso",
+      "title": "Userland ELF64 dynamic linker with PIE relocation and shared library loading",
+      "goal": "Userland ELF64 dynamic linker with PIE relocation and shared library loading",
+      "accept": [
+        "ops-core/verify.sh userland-dynamic-ldso exits 0"
+      ],
+      "depends_on": [
+        "rbos-4662"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4664",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-savevm-snapshot-harness",
+      "title": "Deterministic QEMU savevm/loadvm snapshot boot verification harness",
+      "goal": "Deterministic QEMU savevm/loadvm snapshot boot verification harness",
+      "accept": [
+        "ops-core/verify.sh qemu-savevm-snapshot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4663"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4665",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-fsgsbase-swapgs",
+      "title": "FSGSBASE User Segment Base Instructions and SWAPGS Discipline",
+      "goal": "FSGSBASE User Segment Base Instructions and SWAPGS Discipline",
+      "accept": [
+        "ops-core/verify.sh x86-fsgsbase-swapgs exits 0"
+      ],
+      "depends_on": [
+        "rbos-4664"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4666",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-kfence-guard-pages",
+      "title": "KFENCE-Style Sampling Guard Pages for Slab Overflow and Use-After-Free",
+      "goal": "KFENCE-Style Sampling Guard Pages for Slab Overflow and Use-After-Free",
+      "accept": [
+        "ops-core/verify.sh x86-mm-kfence-guard-pages exits 0"
+      ],
+      "depends_on": [
+        "rbos-4665"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4667",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-page-idle-bit-tracking",
+      "title": "Page Idle-Bit Tracking and Reclaim Candidate Reporting",
+      "goal": "Page Idle-Bit Tracking and Reclaim Candidate Reporting",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-idle-bit-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-4666"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4668",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-madvise-free-reclaim",
+      "title": "MADV_FREE Lazy Reclaim and MADV_DONTNEED Accounting",
+      "goal": "MADV_FREE Lazy Reclaim and MADV_DONTNEED Accounting",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-madvise-free-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-4667"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4669",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-irq-msi-masking",
+      "title": "MSI/MSI-X Per-Vector Masking and Affinity Synchronization",
+      "goal": "MSI/MSI-X Per-Vector Masking and Affinity Synchronization",
+      "accept": [
+        "ops-core/verify.sh x86-irq-msi-masking exits 0"
+      ],
+      "depends_on": [
+        "rbos-4668"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4670",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-runqueue-latency-tracking",
+      "title": "Per-CPU Runqueue Latency and Scheduler Pressure Metrics",
+      "goal": "Per-CPU Runqueue Latency and Scheduler Pressure Metrics",
+      "accept": [
+        "ops-core/verify.sh x86-sched-runqueue-latency-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-4669"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4671",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-vsock-stream-socket",
+      "title": "VirtIO-Vsock Host-Guest Stream Socket Transport",
+      "goal": "VirtIO-Vsock Host-Guest Stream Socket Transport",
+      "accept": [
+        "ops-core/verify.sh virtio-vsock-stream-socket exits 0"
+      ],
+      "depends_on": [
+        "rbos-4670"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4672",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fuse-daemon-passthrough",
+      "title": "FUSE Userspace Filesystem Passthrough Bridge",
+      "goal": "FUSE Userspace Filesystem Passthrough Bridge",
+      "accept": [
+        "ops-core/verify.sh vfs-fuse-daemon-passthrough exits 0"
+      ],
+      "depends_on": [
+        "rbos-4671"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4673",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-kfence-vsock-smoke",
+      "title": "QEMU Smoke: KFENCE Detection and VirtIO-Vsock Loopback",
+      "goal": "QEMU Smoke: KFENCE Detection and VirtIO-Vsock Loopback",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-kfence-vsock-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4672"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4674",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-irq-msix-mask-sync",
+      "title": "MSI-X Mask Synchronization Across Vector Reconfiguration",
+      "goal": "MSI-X Mask Synchronization Across Vector Reconfiguration",
+      "accept": [
+        "ops-core/verify.sh x86-irq-msix-mask-sync exits 0"
+      ],
+      "depends_on": [
+        "rbos-4673"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4675",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-net-rss-receive-steering",
+      "title": "Virtio-Net RSS Receive Queue Steering",
+      "goal": "Virtio-Net RSS Receive Queue Steering",
+      "accept": [
+        "ops-core/verify.sh virtio-net-rss-receive-steering exits 0"
+      ],
+      "depends_on": [
+        "rbos-4674"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4676",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fs-ext4-journal-commit-checkpoint",
+      "title": "Ext4 Journal Commit and Checkpoint",
+      "goal": "Ext4 Journal Commit and Checkpoint",
+      "accept": [
+        "ops-core/verify.sh vfs-fs-ext4-journal-commit-checkpoint exits 0"
+      ],
+      "depends_on": [
+        "rbos-4675"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4677",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-mount-idmapped-userns-mapping",
+      "title": "Idmapped Mount User Namespace Mapping",
+      "goal": "Idmapped Mount User Namespace Mapping",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-idmapped-userns-mapping exits 0"
+      ],
+      "depends_on": [
+        "rbos-4676"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4678",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-resolv-search-domain",
+      "title": "Libc Resolver Search Domain Expansion",
+      "goal": "Libc Resolver Search Domain Expansion",
+      "accept": [
+        "ops-core/verify.sh userland-libc-resolv-search-domain exits 0"
+      ],
+      "depends_on": [
+        "rbos-4677"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4679",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-balloon-smoke",
+      "title": "QEMU Virtio Balloon Smoke Test",
+      "goal": "QEMU Virtio Balloon Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-balloon-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4678"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4680",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-pti-cr3-isolation-smoke",
+      "title": "QEMU x86 PTI CR3 Isolation Smoke Test",
+      "goal": "QEMU x86 PTI CR3 Isolation Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-pti-cr3-isolation-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4679"
       ],
       "status": "pending",
       "timeout_min": 120
