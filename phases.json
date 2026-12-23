@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 5136,
+  "pending": 5164,
   "completed": 29,
   "phases": [
     {
@@ -82830,6 +82830,454 @@
       ],
       "depends_on": [
         "rbos-5169"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5171",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-pku-pkru-xsave",
+      "title": "x86-64 PKU: XSAVE PKRU Context Switch and pkey Fault Delivery",
+      "goal": "x86-64 PKU: XSAVE PKRU Context Switch and pkey Fault Delivery",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-pku-pkru-xsave exits 0"
+      ],
+      "depends_on": [
+        "rbos-5170"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5172",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-table-dirty-bit-writeback",
+      "title": "MM: Hardware Dirty-Bit Harvesting and Writeback Scan",
+      "goal": "MM: Hardware Dirty-Bit Harvesting and Writeback Scan",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-dirty-bit-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-5171"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5173",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-seccomp-user-notify-adfd",
+      "title": "Seccomp: User-Notify Listener, ADDFD and Response Validation",
+      "goal": "Seccomp: User-Notify Listener, ADDFD and Response Validation",
+      "accept": [
+        "ops-core/verify.sh kernel-seccomp-user-notify-adfd exits 0"
+      ],
+      "depends_on": [
+        "rbos-5172"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5174",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-pcie-dpc-containment-reset",
+      "title": "PCIe: Downstream Port Containment and Function-Level Reset Recovery",
+      "goal": "PCIe: Downstream Port Containment and Function-Level Reset Recovery",
+      "accept": [
+        "ops-core/verify.sh driver-pcie-dpc-containment-reset exits 0"
+      ],
+      "depends_on": [
+        "rbos-5173"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5175",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-xhci-usb-msc-bulk-scsi",
+      "title": "XHCI: USB Mass Storage Bulk-Only Transport and SCSI Disk Bridge",
+      "goal": "XHCI: USB Mass Storage Bulk-Only Transport and SCSI Disk Bridge",
+      "accept": [
+        "ops-core/verify.sh driver-xhci-usb-msc-bulk-scsi exits 0"
+      ],
+      "depends_on": [
+        "rbos-5174"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5176",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-overlayfs-whiteout-opaque",
+      "title": "OverlayFS: Whiteout, Opaque Directory and Copy-Up Semantics",
+      "goal": "OverlayFS: Whiteout, Opaque Directory and Copy-Up Semantics",
+      "accept": [
+        "ops-core/verify.sh vfs-overlayfs-whiteout-opaque exits 0"
+      ],
+      "depends_on": [
+        "rbos-5175"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5177",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-mount-setattr-idmap-recursion",
+      "title": "VFS: mount_setattr ID-Mapped Mounts and Recursive Attribute Propagation",
+      "goal": "VFS: mount_setattr ID-Mapped Mounts and Recursive Attribute Propagation",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-setattr-idmap-recursion exits 0"
+      ],
+      "depends_on": [
+        "rbos-5176"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5178",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-ldso-verneed-verdef-resolve",
+      "title": "Userland ld.so: GNU Symbol Versioning with Verneed and Verdef Resolution",
+      "goal": "Userland ld.so: GNU Symbol Versioning with Verneed and Verdef Resolution",
+      "accept": [
+        "ops-core/verify.sh userland-ldso-verneed-verdef-resolve exits 0"
+      ],
+      "depends_on": [
+        "rbos-5177"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5179",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-dhcpcd-lease-renewal",
+      "title": "Userland DHCP Client: Lease T1/T2 Renewal, Rebind and Route Updates",
+      "goal": "Userland DHCP Client: Lease T1/T2 Renewal, Rebind and Route Updates",
+      "accept": [
+        "ops-core/verify.sh userland-dhcpcd-lease-renewal exits 0"
+      ],
+      "depends_on": [
+        "rbos-5178"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5180",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-mount-setattr-idmap-smoke",
+      "title": "QEMU Harness: ID-Mapped Mount and mount_setattr Boot Smoke Test",
+      "goal": "QEMU Harness: ID-Mapped Mount and mount_setattr Boot Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-mount-setattr-idmap-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5179"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5181",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-rmap-anon-folio-migration",
+      "title": "Anonymous Reverse Mapping and Folio Migration",
+      "goal": "Anonymous Reverse Mapping and Folio Migration",
+      "accept": [
+        "ops-core/verify.sh mm-rmap-anon-folio-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-5180"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5182",
+      "tier": 2,
+      "layer": 3,
+      "component": "vfs-file-range-remap",
+      "title": "VFS copy_file_range and FICLONERANGE Remapping",
+      "goal": "VFS copy_file_range and FICLONERANGE Remapping",
+      "accept": [
+        "ops-core/verify.sh vfs-file-range-remap exits 0"
+      ],
+      "depends_on": [
+        "rbos-5181"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5183",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-ext4-journal-checkpoint-replay",
+      "title": "Ext4 Journal Checkpoint and Recovery Replay",
+      "goal": "Ext4 Journal Checkpoint and Recovery Replay",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-journal-checkpoint-replay exits 0"
+      ],
+      "depends_on": [
+        "rbos-5182"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5184",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-tcg-opal-locking",
+      "title": "NVMe TCG Opal Locking and Admin Security Commands",
+      "goal": "NVMe TCG Opal Locking and Admin Security Commands",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-tcg-opal-locking exits 0"
+      ],
+      "depends_on": [
+        "rbos-5183"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5185",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-gpu-virgl-render",
+      "title": "VirtIO-GPU Virgl 3D Command Submission",
+      "goal": "VirtIO-GPU Virgl 3D Command Submission",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-virgl-render exits 0"
+      ],
+      "depends_on": [
+        "rbos-5184"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5186",
+      "tier": 2,
+      "layer": 5,
+      "component": "net-tcp-sack-recovery",
+      "title": "TCP SACK Scoreboard and Loss Recovery",
+      "goal": "TCP SACK Scoreboard and Loss Recovery",
+      "accept": [
+        "ops-core/verify.sh net-tcp-sack-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-5185"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5187",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-libc-resolver-search-ndots",
+      "title": "libc Resolver Search Domains and ndots Rotation",
+      "goal": "libc Resolver Search Domains and ndots Rotation",
+      "accept": [
+        "ops-core/verify.sh userland-libc-resolver-search-ndots exits 0"
+      ],
+      "depends_on": [
+        "rbos-5186"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5188",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-tcp-sack-smoke",
+      "title": "QEMU rbOS TCP SACK Recovery Smoke Harness",
+      "goal": "QEMU rbOS TCP SACK Recovery Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-tcp-sack-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5187"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5189",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-vma-mlock-lock-on-fault",
+      "title": "VMA mlock-on-fault population and accounting",
+      "goal": "VMA mlock-on-fault population and accounting",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-mlock-lock-on-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-5188"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5190",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-thp-split-deferred-free",
+      "title": "THP split with deferred TLB gather and folio freeing",
+      "goal": "THP split with deferred TLB gather and folio freeing",
+      "accept": [
+        "ops-core/verify.sh mm-thp-split-deferred-free exits 0"
+      ],
+      "depends_on": [
+        "rbos-5189"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5191",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-sched-eevdf-lag-clamp",
+      "title": "EEVDF lag clamping and sleeper fairness",
+      "goal": "EEVDF lag clamping and sleeper fairness",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-eevdf-lag-clamp exits 0"
+      ],
+      "depends_on": [
+        "rbos-5190"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5192",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-ahci-ncq-error-recovery",
+      "title": "AHCI NCQ error recovery and port reset handling",
+      "goal": "AHCI NCQ error recovery and port reset handling",
+      "accept": [
+        "ops-core/verify.sh driver-ahci-ncq-error-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-5191"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5193",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-pcie-aer-firmware-first-recovery",
+      "title": "PCIe AER firmware-first error recovery",
+      "goal": "PCIe AER firmware-first error recovery",
+      "accept": [
+        "ops-core/verify.sh driver-pcie-aer-firmware-first-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-5192"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5194",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-fanotify-fid-info-records",
+      "title": "Fanotify FID info records and rename-safe reporting",
+      "goal": "Fanotify FID info records and rename-safe reporting",
+      "accept": [
+        "ops-core/verify.sh vfs-fanotify-fid-info-records exits 0"
+      ],
+      "depends_on": [
+        "rbos-5193"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5195",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-erofs-chunked-inode-readahead",
+      "title": "EROFS chunked inode decompression readahead",
+      "goal": "EROFS chunked inode decompression readahead",
+      "accept": [
+        "ops-core/verify.sh fs-erofs-chunked-inode-readahead exits 0"
+      ],
+      "depends_on": [
+        "rbos-5194"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5196",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-libc-getaddrinfo-overflow-order",
+      "title": "libc getaddrinfo RFC 3484 address selection ordering",
+      "goal": "libc getaddrinfo RFC 3484 address selection ordering",
+      "accept": [
+        "ops-core/verify.sh userland-libc-getaddrinfo-overflow-order exits 0"
+      ],
+      "depends_on": [
+        "rbos-5195"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5197",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-coreutils-sha256-mmap-streaming",
+      "title": "coreutils sha256sum mmap and streaming fallback",
+      "goal": "coreutils sha256sum mmap and streaming fallback",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-sha256-mmap-streaming exits 0"
+      ],
+      "depends_on": [
+        "rbos-5196"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5198",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-ahci-ncq-smoke",
+      "title": "QEMU AHCI NCQ and error-recovery smoke harness",
+      "goal": "QEMU AHCI NCQ and error-recovery smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-ahci-ncq-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5197"
       ],
       "status": "pending",
       "timeout_min": 120
