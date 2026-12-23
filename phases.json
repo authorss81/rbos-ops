@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4419,
+  "pending": 4438,
   "completed": 29,
   "phases": [
     {
@@ -71358,6 +71358,310 @@
       ],
       "depends_on": [
         "rbos-4452"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4454",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-apic-ipi-broadcast",
+      "title": "x86 APIC IPI broadcast and TLB shootdown",
+      "goal": "x86 APIC IPI broadcast and TLB shootdown",
+      "accept": [
+        "ops-core/verify.sh x86-apic-ipi-broadcast exits 0"
+      ],
+      "depends_on": [
+        "rbos-4453"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4455",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-irq-threading",
+      "title": "Threaded interrupt handlers with deferred work",
+      "goal": "Threaded interrupt handlers with deferred work",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-irq-threading exits 0"
+      ],
+      "depends_on": [
+        "rbos-4454"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4456",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-dentry-cache-lru",
+      "title": "VFS dentry cache with LRU reclaim",
+      "goal": "VFS dentry cache with LRU reclaim",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-cache-lru exits 0"
+      ],
+      "depends_on": [
+        "rbos-4455"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4457",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-virt-smp-boot-harness",
+      "title": "QEMU virt SMP boot and test harness",
+      "goal": "QEMU virt SMP boot and test harness",
+      "accept": [
+        "ops-core/verify.sh qemu-virt-smp-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4456"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4458",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-mce-cmci-bank-threshold",
+      "title": "MCE CMCI Corrected-Error Threshold and Bank Polling",
+      "goal": "MCE CMCI Corrected-Error Threshold and Bank Polling",
+      "accept": [
+        "ops-core/verify.sh x86-arch-mce-cmci-bank-threshold exits 0"
+      ],
+      "depends_on": [
+        "rbos-4457"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4459",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-arch-tsc-skew-sanitization",
+      "title": "Invariant TSC Cross-CPU Skew Sanitization and Clock Source Selection",
+      "goal": "Invariant TSC Cross-CPU Skew Sanitization and Clock Source Selection",
+      "accept": [
+        "ops-core/verify.sh x86-arch-tsc-skew-sanitization exits 0"
+      ],
+      "depends_on": [
+        "rbos-4458"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4460",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-memcg-psi-stall-accounting",
+      "title": "Memcg-Scoped PSI Stall Accounting and Pressure Files",
+      "goal": "Memcg-Scoped PSI Stall Accounting and Pressure Files",
+      "accept": [
+        "ops-core/verify.sh x86-mm-memcg-psi-stall-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-4459"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4461",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-irq-ksoftirqd-deferred-drain",
+      "title": "Per-CPU ksoftirqd Thread for Softirq Budget Overflow Drain",
+      "goal": "Per-CPU ksoftirqd Thread for Softirq Budget Overflow Drain",
+      "accept": [
+        "ops-core/verify.sh x86-irq-ksoftirqd-deferred-drain exits 0"
+      ],
+      "depends_on": [
+        "rbos-4460"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4462",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-blk-packed-queue-io",
+      "title": "VirtIO-Block Packed-Ring Request Chain and Completion",
+      "goal": "VirtIO-Block Packed-Ring Request Chain and Completion",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-packed-queue-io exits 0"
+      ],
+      "depends_on": [
+        "rbos-4461"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4463",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-io-uring-zcrx-provided-buf-ring",
+      "title": "io_uring Zero-Copy Receive with Provided Buffer Rings",
+      "goal": "io_uring Zero-Copy Receive with Provided Buffer Rings",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-io-uring-zcrx-provided-buf-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-4462"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4464",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-automount-indirect-dentry",
+      "title": "VFS Indirect Dentry Automount Trap and Upcall Handoff",
+      "goal": "VFS Indirect Dentry Automount Trap and Upcall Handoff",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-automount-indirect-dentry exits 0"
+      ],
+      "depends_on": [
+        "rbos-4463"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4465",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-libc-mseal-protect",
+      "title": "libc mseal() Wrapper and Immutable VMA Enforcement",
+      "goal": "libc mseal() Wrapper and Immutable VMA Enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-mseal-protect exits 0"
+      ],
+      "depends_on": [
+        "rbos-4464"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4466",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-packed-virtio-zcrx-smoke",
+      "title": "QEMU Packed-VirtIO and Zero-Copy Receive Integration Harness",
+      "goal": "QEMU Packed-VirtIO and Zero-Copy Receive Integration Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-packed-virtio-zcrx-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4465"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4467",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-rdrand-rng-seed",
+      "title": "x86 RDRAND/RDSEED entropy pool and early kernel seeding",
+      "goal": "x86 RDRAND/RDSEED entropy pool and early kernel seeding",
+      "accept": [
+        "ops-core/verify.sh x86-arch-rdrand-rng-seed exits 0"
+      ],
+      "depends_on": [
+        "rbos-4466"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4468",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-page-migration-compaction",
+      "title": "Physical page migration and memory compaction",
+      "goal": "Physical page migration and memory compaction",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-migration-compaction exits 0"
+      ],
+      "depends_on": [
+        "rbos-4467"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4469",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-e1000-rx-descriptor-ring",
+      "title": "e1000 RX descriptor ring and interrupt-driven packet receive",
+      "goal": "e1000 RX descriptor ring and interrupt-driven packet receive",
+      "accept": [
+        "ops-core/verify.sh x86-driver-e1000-rx-descriptor-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-4468"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4470",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-fsync-journal-commit",
+      "title": "Journaled fsync with ordered metadata commit",
+      "goal": "Journaled fsync with ordered metadata commit",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fsync-journal-commit exits 0"
+      ],
+      "depends_on": [
+        "rbos-4469"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4471",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-init-service-readiness-probe",
+      "title": "Init service manager with readiness probing and restart policy",
+      "goal": "Init service manager with readiness probing and restart policy",
+      "accept": [
+        "ops-core/verify.sh userland-init-service-readiness-probe exits 0"
+      ],
+      "depends_on": [
+        "rbos-4470"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4472",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-nvme-boot-smoke",
+      "title": "QEMU end-to-end NVMe boot smoke test",
+      "goal": "QEMU end-to-end NVMe boot smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-nvme-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4471"
       ],
       "status": "pending",
       "timeout_min": 120
