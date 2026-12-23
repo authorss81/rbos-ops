@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6225,
+  "pending": 6255,
   "completed": 29,
   "phases": [
     {
@@ -100254,6 +100254,486 @@
       ],
       "depends_on": [
         "rbos-6258"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6260",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-amd-svm-npt",
+      "title": "AMD SVM Nested Page Tables and VMCB NPT Control",
+      "goal": "AMD SVM Nested Page Tables and VMCB NPT Control",
+      "accept": [
+        "ops-core/verify.sh x86-arch-amd-svm-npt exits 0"
+      ],
+      "depends_on": [
+        "rbos-6259"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6261",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-memfd-hugetlb-reserve",
+      "title": "memfd hugetlb Reservations and Sealing-Aware HugeTLB Pools",
+      "goal": "memfd hugetlb Reservations and Sealing-Aware HugeTLB Pools",
+      "accept": [
+        "ops-core/verify.sh mm-memfd-hugetlb-reserve exits 0"
+      ],
+      "depends_on": [
+        "rbos-6260"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6262",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-sched-dl-parallel-affinity",
+      "title": "Deadline Scheduler Parallel Affinity and Migration",
+      "goal": "Deadline Scheduler Parallel Affinity and Migration",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-dl-parallel-affinity exits 0"
+      ],
+      "depends_on": [
+        "rbos-6261"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6263",
+      "tier": 2,
+      "layer": 4,
+      "component": "block-blk-crypto-inline",
+      "title": "blk-crypto Inline Encryption Key Slots and BIO Crypto Context",
+      "goal": "blk-crypto Inline Encryption Key Slots and BIO Crypto Context",
+      "accept": [
+        "ops-core/verify.sh block-blk-crypto-inline exits 0"
+      ],
+      "depends_on": [
+        "rbos-6262"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6264",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-zns-zone-reset-all",
+      "title": "NVMe ZNS Zone Reset All and Zone Management Completion",
+      "goal": "NVMe ZNS Zone Reset All and Zone Management Completion",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-zns-zone-reset-all exits 0"
+      ],
+      "depends_on": [
+        "rbos-6263"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6265",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-f2fs-compression-cluster",
+      "title": "F2FS Cluster-Aware Compression and Decompression",
+      "goal": "F2FS Cluster-Aware Compression and Decompression",
+      "accept": [
+        "ops-core/verify.sh fs-f2fs-compression-cluster exits 0"
+      ],
+      "depends_on": [
+        "rbos-6264"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6266",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-statmount-reconfigure",
+      "title": "VFS statmount Reconfigure and Mount Attribute Queries",
+      "goal": "VFS statmount Reconfigure and Mount Attribute Queries",
+      "accept": [
+        "ops-core/verify.sh vfs-statmount-reconfigure exits 0"
+      ],
+      "depends_on": [
+        "rbos-6265"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6267",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-libc-posix-spawn-cloexec",
+      "title": "libc posix_spawn CLOEXEC and Dup2 File Actions",
+      "goal": "libc posix_spawn CLOEXEC and Dup2 File Actions",
+      "accept": [
+        "ops-core/verify.sh userland-libc-posix-spawn-cloexec exits 0"
+      ],
+      "depends_on": [
+        "rbos-6266"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6268",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-ldso-deep-bind-weak",
+      "title": "Dynamic Loader Deep-Bind Weak Symbol Resolution",
+      "goal": "Dynamic Loader Deep-Bind Weak Symbol Resolution",
+      "accept": [
+        "ops-core/verify.sh userland-ldso-deep-bind-weak exits 0"
+      ],
+      "depends_on": [
+        "rbos-6267"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6269",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-smp-nvme-multipath-smoke",
+      "title": "QEMU x86-64 SMP NVMe Multipath Failover Smoke Harness",
+      "goal": "QEMU x86-64 SMP NVMe Multipath Failover Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-smp-nvme-multipath-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6268"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6270",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-page-table-soft-offline",
+      "title": "x86-64 Page Table Soft Offline and Migration Poisoning",
+      "goal": "x86-64 Page Table Soft Offline and Migration Poisoning",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-table-soft-offline exits 0"
+      ],
+      "depends_on": [
+        "rbos-6269"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6271",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-khugepaged-proactive-defrag",
+      "title": "khugepaged Proactive Defragmentation Scan and Collapse Budget",
+      "goal": "khugepaged Proactive Defragmentation Scan and Collapse Budget",
+      "accept": [
+        "ops-core/verify.sh mm-khugepaged-proactive-defrag exits 0"
+      ],
+      "depends_on": [
+        "rbos-6270"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6272",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-sched-cfs-latency-nice",
+      "title": "CFS Latency-Nice Priority Scaling and Wakeup Granularity",
+      "goal": "CFS Latency-Nice Priority Scaling and Wakeup Granularity",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-cfs-latency-nice exits 0"
+      ],
+      "depends_on": [
+        "rbos-6271"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6273",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-io-uring-msg-ring-send-fixed",
+      "title": "io_uring Message Ring Send and Fixed-Buffer Integration",
+      "goal": "io_uring Message Ring Send and Fixed-Buffer Integration",
+      "accept": [
+        "ops-core/verify.sh kernel-io-uring-msg-ring-send-fixed exits 0"
+      ],
+      "depends_on": [
+        "rbos-6272"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6274",
+      "tier": 2,
+      "layer": 4,
+      "component": "block-blk-mq-iocost-throttle",
+      "title": "blk-mq io.cost Proportional Bandwidth Throttling",
+      "goal": "blk-mq io.cost Proportional Bandwidth Throttling",
+      "accept": [
+        "ops-core/verify.sh block-blk-mq-iocost-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-6273"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6275",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-zns-zone-offline",
+      "title": "NVMe ZNS Zone Offline and Read-Only Transition Handling",
+      "goal": "NVMe ZNS Zone Offline and Read-Only Transition Handling",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-zns-zone-offline exits 0"
+      ],
+      "depends_on": [
+        "rbos-6274"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6276",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-xfs-online-shrink",
+      "title": "XFS Online Filesystem Shrink with AG Removal",
+      "goal": "XFS Online Filesystem Shrink with AG Removal",
+      "accept": [
+        "ops-core/verify.sh fs-xfs-online-shrink exits 0"
+      ],
+      "depends_on": [
+        "rbos-6275"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6277",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-fsopen-api-handle",
+      "title": "VFS Filesystem Context from File Handle and Open Tree",
+      "goal": "VFS Filesystem Context from File Handle and Open Tree",
+      "accept": [
+        "ops-core/verify.sh vfs-fsopen-api-handle exits 0"
+      ],
+      "depends_on": [
+        "rbos-6276"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6278",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-libc-arc4random-chacha",
+      "title": "libc arc4random with ChaCha20 CSPRNG and Fork Safety",
+      "goal": "libc arc4random with ChaCha20 CSPRNG and Fork Safety",
+      "accept": [
+        "ops-core/verify.sh userland-libc-arc4random-chacha exits 0"
+      ],
+      "depends_on": [
+        "rbos-6277"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6279",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-smp-xfs-smoke",
+      "title": "QEMU x86-64 SMP XFS Shrink and Handle Reopen Smoke",
+      "goal": "QEMU x86-64 SMP XFS Shrink and Handle Reopen Smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-smp-xfs-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6278"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6280",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-cet-ibt-plt",
+      "title": "x86-64 CET IBT PLT and Indirect Branch Validation",
+      "goal": "x86-64 CET IBT PLT and Indirect Branch Validation",
+      "accept": [
+        "ops-core/verify.sh x86-arch-cet-ibt-plt exits 0"
+      ],
+      "depends_on": [
+        "rbos-6279"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6281",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-uffd-minor-fault",
+      "title": "MM: userfaultfd Minor Fault Handling and Range Resolution",
+      "goal": "MM: userfaultfd Minor Fault Handling and Range Resolution",
+      "accept": [
+        "ops-core/verify.sh mm-uffd-minor-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-6280"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6282",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-mlock-populate-unevictable",
+      "title": "MM: mlock Populate and Unevictable LRU Accounting",
+      "goal": "MM: mlock Populate and Unevictable LRU Accounting",
+      "accept": [
+        "ops-core/verify.sh mm-mlock-populate-unevictable exits 0"
+      ],
+      "depends_on": [
+        "rbos-6281"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6283",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-nvme-zns-zone-append-atomic",
+      "title": "NVMe ZNS Zone Append Atomic Write Handling",
+      "goal": "NVMe ZNS Zone Append Atomic Write Handling",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-zns-zone-append-atomic exits 0"
+      ],
+      "depends_on": [
+        "rbos-6282"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6284",
+      "tier": 2,
+      "layer": 3,
+      "component": "block-blk-mq-cgroup-wbt-latency",
+      "title": "Block: blk-mq cgroup Writeback Latency Throttling",
+      "goal": "Block: blk-mq cgroup Writeback Latency Throttling",
+      "accept": [
+        "ops-core/verify.sh block-blk-mq-cgroup-wbt-latency exits 0"
+      ],
+      "depends_on": [
+        "rbos-6283"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6285",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-ext4-fscrypt-direct-io",
+      "title": "ext4: fscrypt Direct I/O and DUN Alignment",
+      "goal": "ext4: fscrypt Direct I/O and DUN Alignment",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-fscrypt-direct-io exits 0"
+      ],
+      "depends_on": [
+        "rbos-6284"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6286",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-renameat2-exchange-flag",
+      "title": "VFS: renameat2 RENAME_EXCHANGE Atomic Exchange",
+      "goal": "VFS: renameat2 RENAME_EXCHANGE Atomic Exchange",
+      "accept": [
+        "ops-core/verify.sh vfs-renameat2-exchange-flag exits 0"
+      ],
+      "depends_on": [
+        "rbos-6285"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6287",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-ldso-gnu-ifunc-resolution",
+      "title": "Userland: Dynamic Loader GNU IFUNC Resolution",
+      "goal": "Userland: Dynamic Loader GNU IFUNC Resolution",
+      "accept": [
+        "ops-core/verify.sh userland-ldso-gnu-ifunc-resolution exits 0"
+      ],
+      "depends_on": [
+        "rbos-6286"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6288",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-libc-resolv-edns0-keepalive",
+      "title": "Userland: libc Resolver EDNS0 TCP Keepalive",
+      "goal": "Userland: libc Resolver EDNS0 TCP Keepalive",
+      "accept": [
+        "ops-core/verify.sh userland-libc-resolv-edns0-keepalive exits 0"
+      ],
+      "depends_on": [
+        "rbos-6287"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6289",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-smp-nvme-zns-smoke",
+      "title": "QEMU x86-64 SMP: NVMe ZNS Zone Append Smoke Harness",
+      "goal": "QEMU x86-64 SMP: NVMe ZNS Zone Append Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-smp-nvme-zns-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6288"
       ],
       "status": "pending",
       "timeout_min": 120
