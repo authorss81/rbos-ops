@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 5238,
+  "pending": 5268,
   "completed": 29,
   "phases": [
     {
@@ -84462,6 +84462,486 @@
       ],
       "depends_on": [
         "rbos-5271"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5273",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-cr4-shadow-pinning",
+      "title": "Shadow CR4 bit pinning and safe write_cr4",
+      "goal": "Shadow CR4 bit pinning and safe write_cr4",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-cr4-shadow-pinning exits 0"
+      ],
+      "depends_on": [
+        "rbos-5272"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5274",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-lkgs-entry-gs-swap",
+      "title": "LKGS-based kernel GS base switching on user entry and exit",
+      "goal": "LKGS-based kernel GS base switching on user entry and exit",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-lkgs-entry-gs-swap exits 0"
+      ],
+      "depends_on": [
+        "rbos-5273"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5275",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-percpu-allocator-chunk",
+      "title": "Dynamic per-CPU allocator with vmalloc-backed chunks",
+      "goal": "Dynamic per-CPU allocator with vmalloc-backed chunks",
+      "accept": [
+        "ops-core/verify.sh mm-percpu-allocator-chunk exits 0"
+      ],
+      "depends_on": [
+        "rbos-5274"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5276",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-process-mrelease",
+      "title": "pidfd-based process_mrelease for exiting processes",
+      "goal": "pidfd-based process_mrelease for exiting processes",
+      "accept": [
+        "ops-core/verify.sh kernel-process-mrelease exits 0"
+      ],
+      "depends_on": [
+        "rbos-5275"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5277",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-static-key-jump-label",
+      "title": "Static keys with CPU-synchronized jump-label patching",
+      "goal": "Static keys with CPU-synchronized jump-label patching",
+      "accept": [
+        "ops-core/verify.sh kernel-static-key-jump-label exits 0"
+      ],
+      "depends_on": [
+        "rbos-5276"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5278",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-gpio-cdev-v2-line",
+      "title": "GPIO character device v2 line request and event ABI",
+      "goal": "GPIO character device v2 line request and event ABI",
+      "accept": [
+        "ops-core/verify.sh driver-gpio-cdev-v2-line exits 0"
+      ],
+      "depends_on": [
+        "rbos-5277"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5279",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-ext4-online-resize",
+      "title": "ext4 online filesystem grow with backup superblock updates",
+      "goal": "ext4 online filesystem grow with backup superblock updates",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-online-resize exits 0"
+      ],
+      "depends_on": [
+        "rbos-5278"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5280",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-close-range-unshare",
+      "title": "close_range with CLOSE_RANGE_UNSHARE and CLOSE_RANGE_CLOEXEC",
+      "goal": "close_range with CLOSE_RANGE_UNSHARE and CLOSE_RANGE_CLOEXEC",
+      "accept": [
+        "ops-core/verify.sh vfs-close-range-unshare exits 0"
+      ],
+      "depends_on": [
+        "rbos-5279"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5281",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-posix-spawn-actions",
+      "title": "libc posix_spawn and posix_spawnp with file actions",
+      "goal": "libc posix_spawn and posix_spawnp with file actions",
+      "accept": [
+        "ops-core/verify.sh userland-libc-posix-spawn-actions exits 0"
+      ],
+      "depends_on": [
+        "rbos-5280"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5282",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-ext4-online-resize-smoke",
+      "title": "QEMU ext4 online resize boot and growth smoke harness",
+      "goal": "QEMU ext4 online resize boot and growth smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-ext4-online-resize-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5281"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5283",
+      "tier": 2,
+      "layer": 1,
+      "component": "boot-bootconfig-embedded-params",
+      "title": "Bootconfig embedded parameter parser and cmdline merge",
+      "goal": "Bootconfig embedded parameter parser and cmdline merge",
+      "accept": [
+        "ops-core/verify.sh boot-bootconfig-embedded-params exits 0"
+      ],
+      "depends_on": [
+        "rbos-5282"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5284",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-slab-cpu-partial-drain",
+      "title": "Per-CPU partial slab drain and reclaim",
+      "goal": "Per-CPU partial slab drain and reclaim",
+      "accept": [
+        "ops-core/verify.sh mm-slab-cpu-partial-drain exits 0"
+      ],
+      "depends_on": [
+        "rbos-5283"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5285",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-alarmtimer-suspend-resume",
+      "title": "POSIX alarmtimer with suspend and resume handling",
+      "goal": "POSIX alarmtimer with suspend and resume handling",
+      "accept": [
+        "ops-core/verify.sh kernel-alarmtimer-suspend-resume exits 0"
+      ],
+      "depends_on": [
+        "rbos-5284"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5286",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-uevent-helper-netlink",
+      "title": "Kernel uevent netlink broadcast and hotplug helper",
+      "goal": "Kernel uevent netlink broadcast and hotplug helper",
+      "accept": [
+        "ops-core/verify.sh kernel-uevent-helper-netlink exits 0"
+      ],
+      "depends_on": [
+        "rbos-5285"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5287",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-pci-resizable-bar-negotiate",
+      "title": "PCIe Resizable BAR capability negotiation",
+      "goal": "PCIe Resizable BAR capability negotiation",
+      "accept": [
+        "ops-core/verify.sh driver-pci-resizable-bar-negotiate exits 0"
+      ],
+      "depends_on": [
+        "rbos-5286"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5288",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-ext2-quota-inode-accounting",
+      "title": "ext2 user and group inode quota accounting",
+      "goal": "ext2 user and group inode quota accounting",
+      "accept": [
+        "ops-core/verify.sh fs-ext2-quota-inode-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-5287"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5289",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-open-tree-detached-mount",
+      "title": "open_tree detached mount cloning",
+      "goal": "open_tree detached mount cloning",
+      "accept": [
+        "ops-core/verify.sh vfs-open-tree-detached-mount exits 0"
+      ],
+      "depends_on": [
+        "rbos-5288"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5290",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-name-to-handle-export",
+      "title": "name_to_handle_at file handle export",
+      "goal": "name_to_handle_at file handle export",
+      "accept": [
+        "ops-core/verify.sh vfs-name-to-handle-export exits 0"
+      ],
+      "depends_on": [
+        "rbos-5289"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5291",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-setresuid-groups",
+      "title": "libc credential and supplementary group wrappers",
+      "goal": "libc credential and supplementary group wrappers",
+      "accept": [
+        "ops-core/verify.sh userland-libc-setresuid-groups exits 0"
+      ],
+      "depends_on": [
+        "rbos-5290"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5292",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-bootconfig-cmdline-smoke",
+      "title": "QEMU bootconfig and command-line precedence smoke test",
+      "goal": "QEMU bootconfig and command-line precedence smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-bootconfig-cmdline-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5291"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5293",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-xsave-fpu-context",
+      "title": "XSAVE/XRSTOR FPU and SIMD context switching",
+      "goal": "XSAVE/XRSTOR FPU and SIMD context switching",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-xsave-fpu-context exits 0"
+      ],
+      "depends_on": [
+        "rbos-5292"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5294",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-kmem-reclaim-shrinker",
+      "title": "Kernel shrinker registration and memory reclaim",
+      "goal": "Kernel shrinker registration and memory reclaim",
+      "accept": [
+        "ops-core/verify.sh mm-kmem-reclaim-shrinker exits 0"
+      ],
+      "depends_on": [
+        "rbos-5293"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5295",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-rcu-synchronize-callbacks",
+      "title": "RCU read-side critical sections and callback grace periods",
+      "goal": "RCU read-side critical sections and callback grace periods",
+      "accept": [
+        "ops-core/verify.sh kernel-rcu-synchronize-callbacks exits 0"
+      ],
+      "depends_on": [
+        "rbos-5294"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5296",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-irq-threaded-handlers",
+      "title": "Threaded IRQ handlers with hardirq top-half split",
+      "goal": "Threaded IRQ handlers with hardirq top-half split",
+      "accept": [
+        "ops-core/verify.sh kernel-irq-threaded-handlers exits 0"
+      ],
+      "depends_on": [
+        "rbos-5295"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5297",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-balloon-free-page-hinting",
+      "title": "Virtio-balloon free page reporting and inflation",
+      "goal": "Virtio-balloon free page reporting and inflation",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-balloon-free-page-hinting exits 0"
+      ],
+      "depends_on": [
+        "rbos-5296"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5298",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-ext4-journal-checksum-v3",
+      "title": "Ext4 journal checksum v3 verification and replay",
+      "goal": "Ext4 journal checksum v3 verification and replay",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-journal-checksum-v3 exits 0"
+      ],
+      "depends_on": [
+        "rbos-5297"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5299",
+      "tier": 2,
+      "layer": 5,
+      "component": "net-ipv6-slaac-dad",
+      "title": "IPv6 SLAAC address formation and DAD",
+      "goal": "IPv6 SLAAC address formation and DAD",
+      "accept": [
+        "ops-core/verify.sh net-ipv6-slaac-dad exits 0"
+      ],
+      "depends_on": [
+        "rbos-5298"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5300",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-dirty-page-throttle-writeback",
+      "title": "VFS dirty page throttling and background writeback",
+      "goal": "VFS dirty page throttling and background writeback",
+      "accept": [
+        "ops-core/verify.sh vfs-dirty-page-throttle-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-5299"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5301",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-libc-pthread-condvar-timeout",
+      "title": "libc pthread condition variable timed waits",
+      "goal": "libc pthread condition variable timed waits",
+      "accept": [
+        "ops-core/verify.sh userland-libc-pthread-condvar-timeout exits 0"
+      ],
+      "depends_on": [
+        "rbos-5300"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5302",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-smp-net-tcp-smoke",
+      "title": "QEMU SMP virtio-net TCP smoke harness",
+      "goal": "QEMU SMP virtio-net TCP smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-smp-net-tcp-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5301"
       ],
       "status": "pending",
       "timeout_min": 120
