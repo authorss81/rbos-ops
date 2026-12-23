@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4569,
+  "pending": 4591,
   "completed": 29,
   "phases": [
     {
@@ -73758,6 +73758,358 @@
       ],
       "depends_on": [
         "rbos-4602"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4604",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-vma-mlock",
+      "title": "Implement VMA mlock and munlock accounting",
+      "goal": "Implement VMA mlock and munlock accounting",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-mlock exits 0"
+      ],
+      "depends_on": [
+        "rbos-4603"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4605",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-vma-memfd-shared",
+      "title": "Support shared memfd-backed VMAs",
+      "goal": "Support shared memfd-backed VMAs",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-memfd-shared exits 0"
+      ],
+      "depends_on": [
+        "rbos-4604"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4606",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-vma-userfaultfd-copy",
+      "title": "Implement userfaultfd copy and zeropage modes",
+      "goal": "Implement userfaultfd copy and zeropage modes",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-userfaultfd-copy exits 0"
+      ],
+      "depends_on": [
+        "rbos-4605"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4607",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-vma-pagemap-ioctl",
+      "title": "Expose pagemap and soft-dirty accounting",
+      "goal": "Expose pagemap and soft-dirty accounting",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-pagemap-ioctl exits 0"
+      ],
+      "depends_on": [
+        "rbos-4606"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4608",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-coreutils-path-resolution",
+      "title": "Add userland path resolution utilities and QEMU smoke test",
+      "goal": "Add userland path resolution utilities and QEMU smoke test",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-path-resolution exits 0"
+      ],
+      "depends_on": [
+        "rbos-4607"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4609",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-vmm-vma-remap-pages",
+      "title": "Remap arbitrary page ranges across VMAs",
+      "goal": "Remap arbitrary page ranges across VMAs",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-remap-pages exits 0"
+      ],
+      "depends_on": [
+        "rbos-4608"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4610",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-virtio-net-rx-queue",
+      "title": "VirtIO-net RX queue with descriptor recycling",
+      "goal": "VirtIO-net RX queue with descriptor recycling",
+      "accept": [
+        "ops-core/verify.sh x86-virtio-net-rx-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-4609"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4611",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-dentry-lru-reclaim",
+      "title": "LRU reclaim for unused dentries and inodes",
+      "goal": "LRU reclaim for unused dentries and inodes",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-lru-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-4610"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4612",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-rename-exchange",
+      "title": "Atomic exchange rename between two paths",
+      "goal": "Atomic exchange rename between two paths",
+      "accept": [
+        "ops-core/verify.sh vfs-rename-exchange exits 0"
+      ],
+      "depends_on": [
+        "rbos-4611"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4613",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-coreutils-glob-expansion",
+      "title": "POSIX-style pathname glob expansion in coreutils",
+      "goal": "POSIX-style pathname glob expansion in coreutils",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-glob-expansion exits 0"
+      ],
+      "depends_on": [
+        "rbos-4612"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4614",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-hypercall-balloon",
+      "title": "QEMU x86 hypercall-based memory ballooning",
+      "goal": "QEMU x86 hypercall-based memory ballooning",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-hypercall-balloon exits 0"
+      ],
+      "depends_on": [
+        "rbos-4613"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4615",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-gpu-scanout",
+      "title": "VirtIO-GPU 2D scanout and framebuffer flush",
+      "goal": "VirtIO-GPU 2D scanout and framebuffer flush",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-gpu-scanout exits 0"
+      ],
+      "depends_on": [
+        "rbos-4614"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4616",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-vma-anon-fault-batch",
+      "title": "x86-64 VMM: Batched Anonymous VMA Fault Population",
+      "goal": "x86-64 VMM: Batched Anonymous VMA Fault Population",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-anon-fault-batch exits 0"
+      ],
+      "depends_on": [
+        "rbos-4615"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4617",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-vma-dirty-writeback-accounting",
+      "title": "x86-64 VMM: Dirty/Writeback Page Accounting and VMA Dirty Limits",
+      "goal": "x86-64 VMM: Dirty/Writeback Page Accounting and VMA Dirty Limits",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-dirty-writeback-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-4616"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4618",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-irq-msix-vector-affinity",
+      "title": "x86 IRQ: MSI-X Vector Affinity and Per-CPU Delivery Routing",
+      "goal": "x86 IRQ: MSI-X Vector Affinity and Per-CPU Delivery Routing",
+      "accept": [
+        "ops-core/verify.sh x86-irq-msix-vector-affinity exits 0"
+      ],
+      "depends_on": [
+        "rbos-4617"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4619",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-driver-virtio-rng-chardev",
+      "title": "VirtIO RNG Driver with /dev/random Character Device",
+      "goal": "VirtIO RNG Driver with /dev/random Character Device",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-rng-chardev exits 0"
+      ],
+      "depends_on": [
+        "rbos-4618"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4620",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-fallocate-zero-range",
+      "title": "VFS fallocate(2): Zero Range and Collapse/Insert Range Hooks",
+      "goal": "VFS fallocate(2): Zero Range and Collapse/Insert Range Hooks",
+      "accept": [
+        "ops-core/verify.sh vfs-fallocate-zero-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-4619"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4621",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-writeback-error-accounting",
+      "title": "VFS Writeback Error Accounting and fsync Retry Semantics",
+      "goal": "VFS Writeback Error Accounting and fsync Retry Semantics",
+      "accept": [
+        "ops-core/verify.sh vfs-writeback-error-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-4620"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4622",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-libc-hosts-resolver",
+      "title": "Userland libc Hosts-File Resolver and getaddrinfo Fallback",
+      "goal": "Userland libc Hosts-File Resolver and getaddrinfo Fallback",
+      "accept": [
+        "ops-core/verify.sh userland-libc-hosts-resolver exits 0"
+      ],
+      "depends_on": [
+        "rbos-4621"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4623",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-audit-syscall-rule-engine",
+      "title": "Userland Audit Daemon: Syscall Rule Matching and Event Emission",
+      "goal": "Userland Audit Daemon: Syscall Rule Matching and Event Emission",
+      "accept": [
+        "ops-core/verify.sh userland-audit-syscall-rule-engine exits 0"
+      ],
+      "depends_on": [
+        "rbos-4622"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4624",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-9p-share-consistency-smoke",
+      "title": "QEMU Harness: 9P Host-Share Read/Write Consistency Smoke Test",
+      "goal": "QEMU Harness: 9P Host-Share Read/Write Consistency Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-9p-share-consistency-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4623"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4625",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-ioapic-irq-routing-smoke",
+      "title": "QEMU Harness: IOAPIC Redirection and Legacy IRQ Routing Smoke Test",
+      "goal": "QEMU Harness: IOAPIC Redirection and Legacy IRQ Routing Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-ioapic-irq-routing-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4624"
       ],
       "status": "pending",
       "timeout_min": 120
