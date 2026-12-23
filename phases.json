@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4966,
+  "pending": 4995,
   "completed": 29,
   "phases": [
     {
@@ -80110,6 +80110,470 @@
       ],
       "depends_on": [
         "rbos-4999"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5001",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-rodata-ro-after-init-protect",
+      "title": "Kernel .rodata and .ro_after_init Write-Protect Hardening",
+      "goal": "Kernel .rodata and .ro_after_init Write-Protect Hardening",
+      "accept": [
+        "ops-core/verify.sh x86-mm-rodata-ro-after-init-protect exits 0"
+      ],
+      "depends_on": [
+        "rbos-5000"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5002",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-getrusage-process-accounting",
+      "title": "Per-Process CPU, Fault and Context-Switch rusage Accounting",
+      "goal": "Per-Process CPU, Fault and Context-Switch rusage Accounting",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-getrusage-process-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-5001"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5003",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vfs-mkfifo-named-pipe",
+      "title": "VFS Named FIFOs with Blocking Reader/Writer Open Semantics",
+      "goal": "VFS Named FIFOs with Blocking Reader/Writer Open Semantics",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-mkfifo-named-pipe exits 0"
+      ],
+      "depends_on": [
+        "rbos-5002"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5004",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vfs-futimens-nanosecond-update",
+      "title": "futimens and utimensat Nanosecond Timestamp Semantics",
+      "goal": "futimens and utimensat Nanosecond Timestamp Semantics",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-futimens-nanosecond-update exits 0"
+      ],
+      "depends_on": [
+        "rbos-5003"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5005",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-dm-zero-error-targets",
+      "title": "Device-Mapper dm-zero and dm-error Target Support",
+      "goal": "Device-Mapper dm-zero and dm-error Target Support",
+      "accept": [
+        "ops-core/verify.sh x86-driver-dm-zero-error-targets exits 0"
+      ],
+      "depends_on": [
+        "rbos-5004"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5006",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-jfs-readonly-filesystem",
+      "title": "Read-Only JFS Filesystem Driver with Extent and Directory Mapping",
+      "goal": "Read-Only JFS Filesystem Driver with Extent and Directory Mapping",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-jfs-readonly-filesystem exits 0"
+      ],
+      "depends_on": [
+        "rbos-5005"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5007",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-net-iptables-filter-table",
+      "title": "Legacy iptables Filter Table on Netfilter Hook Chains",
+      "goal": "Legacy iptables Filter Table on Netfilter Hook Chains",
+      "accept": [
+        "ops-core/verify.sh x86-net-iptables-filter-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-5006"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5008",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-objdump-elf-disassembler",
+      "title": "Userland objdump ELF64 Section and x86-64 Disassembler Utility",
+      "goal": "Userland objdump ELF64 Section and x86-64 Disassembler Utility",
+      "accept": [
+        "ops-core/verify.sh x86-userland-objdump-elf-disassembler exits 0"
+      ],
+      "depends_on": [
+        "rbos-5007"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5009",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-getrusage-time-utility",
+      "title": "Userland time Utility Reporting getrusage and Wall-Clock Metrics",
+      "goal": "Userland time Utility Reporting getrusage and Wall-Clock Metrics",
+      "accept": [
+        "ops-core/verify.sh x86-userland-getrusage-time-utility exits 0"
+      ],
+      "depends_on": [
+        "rbos-5008"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5010",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-jfs-readonly-smoke-harness",
+      "title": "Headless QEMU JFS Read-Only Mount and Read Smoke Harness",
+      "goal": "Headless QEMU JFS Read-Only Mount and Read Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-jfs-readonly-smoke-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-5009"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5011",
+      "tier": 2,
+      "layer": 1,
+      "component": "mm-page-reclaim-dirty-writeback-throttle",
+      "title": "Dirty-page writeback throttling during reclaim",
+      "goal": "Dirty-page writeback throttling during reclaim",
+      "accept": [
+        "ops-core/verify.sh mm-page-reclaim-dirty-writeback-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-5010"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5012",
+      "tier": 2,
+      "layer": 1,
+      "component": "mm-kmem-cgroup-slab-reclaim",
+      "title": "Per-cgroup slab reclaim with shrinker coordination",
+      "goal": "Per-cgroup slab reclaim with shrinker coordination",
+      "accept": [
+        "ops-core/verify.sh mm-kmem-cgroup-slab-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-5011"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5013",
+      "tier": 2,
+      "layer": 2,
+      "component": "vfs-dcache-negative-lookup-hash",
+      "title": "Hashed negative dentry cache with bounded expiry",
+      "goal": "Hashed negative dentry cache with bounded expiry",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-negative-lookup-hash exits 0"
+      ],
+      "depends_on": [
+        "rbos-5012"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5014",
+      "tier": 2,
+      "layer": 2,
+      "component": "vfs-openat2-resolve-restricted",
+      "title": "openat2 restricted path resolution",
+      "goal": "openat2 restricted path resolution",
+      "accept": [
+        "ops-core/verify.sh vfs-openat2-resolve-restricted exits 0"
+      ],
+      "depends_on": [
+        "rbos-5013"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5015",
+      "tier": 2,
+      "layer": 3,
+      "component": "fs-btrfs-readonly-extent-tree-walk",
+      "title": "Btrfs read-only extent-tree traversal",
+      "goal": "Btrfs read-only extent-tree traversal",
+      "accept": [
+        "ops-core/verify.sh fs-btrfs-readonly-extent-tree-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-5014"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5016",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-block-request-queue",
+      "title": "Virtio block request queue and completion handling",
+      "goal": "Virtio block request queue and completion handling",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-block-request-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-5015"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5017",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-rx-tx-queue",
+      "title": "Virtio net RX and TX queue processing",
+      "goal": "Virtio net RX and TX queue processing",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rx-tx-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-5016"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5018",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-grep-nfa-regex",
+      "title": "Userland grep with Thompson NFA matching",
+      "goal": "Userland grep with Thompson NFA matching",
+      "accept": [
+        "ops-core/verify.sh userland-grep-nfa-regex exits 0"
+      ],
+      "depends_on": [
+        "rbos-5017"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5019",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-block-smoke",
+      "title": "QEMU smoke test for virtio-blk I/O",
+      "goal": "QEMU smoke test for virtio-blk I/O",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-block-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5018"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5020",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-cpu-cet-ibt-kernel",
+      "title": "Kernel CET Indirect Branch Tracking and ENDBR Enforcement",
+      "goal": "Kernel CET Indirect Branch Tracking and ENDBR Enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-cpu-cet-ibt-kernel exits 0"
+      ],
+      "depends_on": [
+        "rbos-5019"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5021",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-pku-protection-keys",
+      "title": "Memory Protection Keys for User Pages",
+      "goal": "Memory Protection Keys for User Pages",
+      "accept": [
+        "ops-core/verify.sh x86-mm-pku-protection-keys exits 0"
+      ],
+      "depends_on": [
+        "rbos-5020"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5022",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-hrtimer-clockevents",
+      "title": "High-Resolution Timer Queue and Clockevent Programming",
+      "goal": "High-Resolution Timer Queue and Clockevent Programming",
+      "accept": [
+        "ops-core/verify.sh kernel-hrtimer-clockevents exits 0"
+      ],
+      "depends_on": [
+        "rbos-5021"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5023",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-stop-machine-migration",
+      "title": "Stop-Machine CPU Parking and Callback Execution",
+      "goal": "Stop-Machine CPU Parking and Callback Execution",
+      "accept": [
+        "ops-core/verify.sh kernel-stop-machine-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-5022"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5024",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-pci-aer-recovery",
+      "title": "PCIe Advanced Error Reporting Capture and Recovery",
+      "goal": "PCIe Advanced Error Reporting Capture and Recovery",
+      "accept": [
+        "ops-core/verify.sh driver-pci-aer-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-5023"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5025",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-scsi-queue",
+      "title": "VirtIO-SCSI Request Queue and Sense Handling",
+      "goal": "VirtIO-SCSI Request Queue and Sense Handling",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-scsi-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-5024"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5026",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-ofd-posix-file-locks",
+      "title": "POSIX and Open-File-Description File Locking",
+      "goal": "POSIX and Open-File-Description File Locking",
+      "accept": [
+        "ops-core/verify.sh vfs-ofd-posix-file-locks exits 0"
+      ],
+      "depends_on": [
+        "rbos-5025"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5027",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-xfs-readonly-extents",
+      "title": "Read-Only XFS v5 Mount and Extent B+Tree Walker",
+      "goal": "Read-Only XFS v5 Mount and Extent B+Tree Walker",
+      "accept": [
+        "ops-core/verify.sh fs-xfs-readonly-extents exits 0"
+      ],
+      "depends_on": [
+        "rbos-5026"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5028",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-sort-external-merge",
+      "title": "Userland Sort with External Merge for Large Inputs",
+      "goal": "Userland Sort with External Merge for Large Inputs",
+      "accept": [
+        "ops-core/verify.sh userland-sort-external-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-5027"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5029",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-xfs-readonly-smoke",
+      "title": "QEMU XFS Read-Only Boot and File Access Smoke Harness",
+      "goal": "QEMU XFS Read-Only Boot and File Access Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-xfs-readonly-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5028"
       ],
       "status": "pending",
       "timeout_min": 120
