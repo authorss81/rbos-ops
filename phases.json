@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4027,
+  "pending": 4054,
   "completed": 29,
   "phases": [
     {
@@ -64996,6 +64996,438 @@
       ],
       "depends_on": [
         "rbos-4055"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4057",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-slab-magazine-shrinker",
+      "title": "Kernel slab caches with per-CPU magazines and reclaim shrinker",
+      "goal": "Kernel slab caches with per-CPU magazines and reclaim shrinker",
+      "accept": [
+        "ops-core/verify.sh x86-mm-slab-magazine-shrinker exits 0"
+      ],
+      "depends_on": [
+        "rbos-4056"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4058",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-hrtimer-wheel-deadline",
+      "title": "Hierarchical hrtimer wheel with cancel and rearm deadlines",
+      "goal": "Hierarchical hrtimer wheel with cancel and rearm deadlines",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-hrtimer-wheel-deadline exits 0"
+      ],
+      "depends_on": [
+        "rbos-4057"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4059",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-process-fork-wait-exit",
+      "title": "Process lifecycle: fork, COW exec, waitpid and zombie reaping",
+      "goal": "Process lifecycle: fork, COW exec, waitpid and zombie reaping",
+      "accept": [
+        "ops-core/verify.sh x86-process-fork-wait-exit exits 0"
+      ],
+      "depends_on": [
+        "rbos-4058"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4060",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-msix-irq-affinity-mask",
+      "title": "PCIe MSI-X table programming, vector affinity and mask synchronization",
+      "goal": "PCIe MSI-X table programming, vector affinity and mask synchronization",
+      "accept": [
+        "ops-core/verify.sh x86-driver-msix-irq-affinity-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-4059"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4061",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-blk-mq-scheduler",
+      "title": "VirtIO-blk multi-queue request scheduler with reset recovery",
+      "goal": "VirtIO-blk multi-queue request scheduler with reset recovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-mq-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-4060"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4062",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-page-cache-folio",
+      "title": "Inode page cache with folio lookup, readahead and writeback",
+      "goal": "Inode page cache with folio lookup, readahead and writeback",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-page-cache-folio exits 0"
+      ],
+      "depends_on": [
+        "rbos-4061"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4063",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-dcache-refcount-lru",
+      "title": "Refcounted dentry cache with negative entries and LRU shrinker",
+      "goal": "Refcounted dentry cache with negative entries and LRU shrinker",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-dcache-refcount-lru exits 0"
+      ],
+      "depends_on": [
+        "rbos-4062"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4064",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-fcntl-record-lock",
+      "title": "POSIX fcntl record locks with blocking wait and owner cleanup",
+      "goal": "POSIX fcntl record locks with blocking wait and owner cleanup",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fcntl-record-lock exits 0"
+      ],
+      "depends_on": [
+        "rbos-4063"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4065",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-shell-pgrp-job-dispatch",
+      "title": "Shell process groups, job table and foreground/background control",
+      "goal": "Shell process groups, job table and foreground/background control",
+      "accept": [
+        "ops-core/verify.sh x86-userland-shell-pgrp-job-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-4064"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4066",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-smp-pagecache-fork-harness",
+      "title": "QEMU SMP integration harness for slab, page cache and fork/wait",
+      "goal": "QEMU SMP integration harness for slab, page cache and fork/wait",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-smp-pagecache-fork-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4065"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4067",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-folio-memcg-migrate",
+      "title": "Memcg-aware folio migration and charge transfer",
+      "goal": "Memcg-aware folio migration and charge transfer",
+      "accept": [
+        "ops-core/verify.sh x86-mm-folio-memcg-migrate exits 0"
+      ],
+      "depends_on": [
+        "rbos-4066"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4068",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-irq-ihv-root-irqdomain",
+      "title": "Hierarchical IRQ domain for IHV root controllers",
+      "goal": "Hierarchical IRQ domain for IHV root controllers",
+      "accept": [
+        "ops-core/verify.sh x86-irq-ihv-root-irqdomain exits 0"
+      ],
+      "depends_on": [
+        "rbos-4067"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4069",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-rng-virtqueue",
+      "title": "VirtIO RNG virtqueue and entropy prefetch",
+      "goal": "VirtIO RNG virtqueue and entropy prefetch",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-rng-virtqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-4068"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4070",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-net-udp-gso-segment",
+      "title": "UDP GSO segmentation and checksum offload",
+      "goal": "UDP GSO segmentation and checksum offload",
+      "accept": [
+        "ops-core/verify.sh x86-net-udp-gso-segment exits 0"
+      ],
+      "depends_on": [
+        "rbos-4069"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4071",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-exportfs-nfsv4-close",
+      "title": "Exportfs filehandle decode and NFSv4 close-to-open",
+      "goal": "Exportfs filehandle decode and NFSv4 close-to-open",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-exportfs-nfsv4-close exits 0"
+      ],
+      "depends_on": [
+        "rbos-4070"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4072",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-ldconfig-cache-rebuild",
+      "title": "Userland ldconfig cache generation and hwcaps discovery",
+      "goal": "Userland ldconfig cache generation and hwcaps discovery",
+      "accept": [
+        "ops-core/verify.sh x86-userland-ldconfig-cache-rebuild exits 0"
+      ],
+      "depends_on": [
+        "rbos-4071"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4073",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-mount-fstab-helper",
+      "title": "Userland fstab parser and atomic mount helper",
+      "goal": "Userland fstab parser and atomic mount helper",
+      "accept": [
+        "ops-core/verify.sh x86-userland-mount-fstab-helper exits 0"
+      ],
+      "depends_on": [
+        "rbos-4072"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4074",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-cet-shadow-stack-harness",
+      "title": "QEMU harness for CET shadow stack fault and context-switch checks",
+      "goal": "QEMU harness for CET shadow stack fault and context-switch checks",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-cet-shadow-stack-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4073"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4075",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-path-walk",
+      "title": "VFS Path Component Walk and Mount Crossing",
+      "goal": "VFS Path Component Walk and Mount Crossing",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-path-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-4074"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4076",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-epoll-ready-queue",
+      "title": "VFS Poll/Epoll Interest Set and Ready Queue",
+      "goal": "VFS Poll/Epoll Interest Set and Ready Queue",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-epoll-ready-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-4075"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4077",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-net-virtqueue",
+      "title": "Virtio-Net Virtqueue Receive and Transmit Queues",
+      "goal": "Virtio-Net Virtqueue Receive and Transmit Queues",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-net-virtqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-4076"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4078",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-net-ethernet-frame-dispatch",
+      "title": "Ethernet Frame Parsing and Protocol Dispatch",
+      "goal": "Ethernet Frame Parsing and Protocol Dispatch",
+      "accept": [
+        "ops-core/verify.sh x86-net-ethernet-frame-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-4077"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4079",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-ahci-port-command",
+      "title": "AHCI Port Command List and Disk Read/Write",
+      "goal": "AHCI Port Command List and Disk Read/Write",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ahci-port-command exits 0"
+      ],
+      "depends_on": [
+        "rbos-4078"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4080",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-fs-ext2-block-allocation",
+      "title": "Ext2 Block and Inode Allocation with Free Bitmaps",
+      "goal": "Ext2 Block and Inode Allocation with Free Bitmaps",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext2-block-allocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-4079"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4081",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-init-process",
+      "title": "Userland PID 1 Init and Service Supervision",
+      "goal": "Userland PID 1 Init and Service Supervision",
+      "accept": [
+        "ops-core/verify.sh x86-userland-init-process exits 0"
+      ],
+      "depends_on": [
+        "rbos-4080"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4082",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-busybox-shell-applets",
+      "title": "Minimal Userland Shell and Core Applets",
+      "goal": "Minimal Userland Shell and Core Applets",
+      "accept": [
+        "ops-core/verify.sh x86-userland-busybox-shell-applets exits 0"
+      ],
+      "depends_on": [
+        "rbos-4081"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4083",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-ahci-ext2-boot-harness",
+      "title": "QEMU AHCI Ext2 Boot and Filesystem Smoke Harness",
+      "goal": "QEMU AHCI Ext2 Boot and Filesystem Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-ahci-ext2-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4082"
       ],
       "status": "pending",
       "timeout_min": 120
