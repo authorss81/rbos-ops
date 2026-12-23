@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4346,
+  "pending": 4365,
   "completed": 29,
   "phases": [
     {
@@ -70190,6 +70190,310 @@
       ],
       "depends_on": [
         "rbos-4379"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4381",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-vma-anon-merge",
+      "title": "Merge adjacent anonymous VMAs on munmap/mprotect",
+      "goal": "Merge adjacent anonymous VMAs on munmap/mprotect",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-anon-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-4380"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4382",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-apic-msi-routing",
+      "title": "Route MSI interrupts via local APIC",
+      "goal": "Route MSI interrupts via local APIC",
+      "accept": [
+        "ops-core/verify.sh x86-apic-msi-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-4381"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4383",
+      "tier": 1,
+      "layer": 2,
+      "component": "pci-msix-table",
+      "title": "Enable PCI MSI-X with per-vector masking",
+      "goal": "Enable PCI MSI-X with per-vector masking",
+      "accept": [
+        "ops-core/verify.sh pci-msix-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-4382"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4384",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-gpu-display",
+      "title": "Virtio GPU 2D framebuffer display driver",
+      "goal": "Virtio GPU 2D framebuffer display driver",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-display exits 0"
+      ],
+      "depends_on": [
+        "rbos-4383"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4385",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-boot-smoke-suite",
+      "title": "Automated QEMU boot smoke regression phases",
+      "goal": "Automated QEMU boot smoke regression phases",
+      "accept": [
+        "ops-core/verify.sh qemu-boot-smoke-suite exits 0"
+      ],
+      "depends_on": [
+        "rbos-4384"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4386",
+      "tier": 1,
+      "layer": 1,
+      "component": "qemu-virt-timer-calibration",
+      "title": "QEMU virt timer calibration and tick source",
+      "goal": "QEMU virt timer calibration and tick source",
+      "accept": [
+        "ops-core/verify.sh qemu-virt-timer-calibration exits 0"
+      ],
+      "depends_on": [
+        "rbos-4385"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4387",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-idt-exception-frame",
+      "title": "IDT setup and exception register frame",
+      "goal": "IDT setup and exception register frame",
+      "accept": [
+        "ops-core/verify.sh x86-idt-exception-frame exits 0"
+      ],
+      "depends_on": [
+        "rbos-4386"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4388",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-paging-nx-smep-smap",
+      "title": "Paging NX, SMEP, and SMAP enforcement",
+      "goal": "Paging NX, SMEP, and SMAP enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-paging-nx-smep-smap exits 0"
+      ],
+      "depends_on": [
+        "rbos-4387"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4389",
+      "tier": 1,
+      "layer": 3,
+      "component": "heap-slab-allocator",
+      "title": "Kernel slab allocator with caches",
+      "goal": "Kernel slab allocator with caches",
+      "accept": [
+        "ops-core/verify.sh heap-slab-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-4388"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4390",
+      "tier": 1,
+      "layer": 3,
+      "component": "pci-enumeration-bus-walk",
+      "title": "PCI bus enumeration and device registry",
+      "goal": "PCI bus enumeration and device registry",
+      "accept": [
+        "ops-core/verify.sh pci-enumeration-bus-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-4389"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4391",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-ring3-init-syscall",
+      "title": "Ring-3 init process with syscall ABI",
+      "goal": "Ring-3 init process with syscall ABI",
+      "accept": [
+        "ops-core/verify.sh userland-ring3-init-syscall exits 0"
+      ],
+      "depends_on": [
+        "rbos-4390"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4392",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-multiboot-serial-harness",
+      "title": "QEMU boot and serial test harness",
+      "goal": "QEMU boot and serial test harness",
+      "accept": [
+        "ops-core/verify.sh qemu-multiboot-serial-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4391"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4393",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-tlb-pcid-shootdown",
+      "title": "x86 PCID-Tagged TLB Contexts and Remote Shootdown IPIs",
+      "goal": "x86 PCID-Tagged TLB Contexts and Remote Shootdown IPIs",
+      "accept": [
+        "ops-core/verify.sh x86-tlb-pcid-shootdown exits 0"
+      ],
+      "depends_on": [
+        "rbos-4392"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4394",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-syscall-msr-sysret",
+      "title": "x86-64 SYSCALL/SYSRET MSR Entry Path with Syscall ABI",
+      "goal": "x86-64 SYSCALL/SYSRET MSR Entry Path with Syscall ABI",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-msr-sysret exits 0"
+      ],
+      "depends_on": [
+        "rbos-4393"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4395",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-smp-ap-boot",
+      "title": "SMP Application Processor SIPI Boot and Per-CPU Initialization",
+      "goal": "SMP Application Processor SIPI Boot and Per-CPU Initialization",
+      "accept": [
+        "ops-core/verify.sh x86-smp-ap-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-4394"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4396",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-pci-ecam-config-access",
+      "title": "PCIe ECAM Configuration Space Access and Capability Walker",
+      "goal": "PCIe ECAM Configuration Space Access and Capability Walker",
+      "accept": [
+        "ops-core/verify.sh driver-pci-ecam-config-access exits 0"
+      ],
+      "depends_on": [
+        "rbos-4395"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4397",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-net-rx-tx-queues",
+      "title": "Virtio-Net Split Virtqueue RX/TX Path with Descriptor Rings",
+      "goal": "Virtio-Net Split Virtqueue RX/TX Path with Descriptor Rings",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rx-tx-queues exits 0"
+      ],
+      "depends_on": [
+        "rbos-4396"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4398",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-futex-wait-wake",
+      "title": "Userland Futex Syscall Wait/Wake and Timeout Semantics",
+      "goal": "Userland Futex Syscall Wait/Wake and Timeout Semantics",
+      "accept": [
+        "ops-core/verify.sh userland-futex-wait-wake exits 0"
+      ],
+      "depends_on": [
+        "rbos-4397"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4399",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-virtio-pci-hotplug-selftest",
+      "title": "QEMU Virtio-PCI Hotplug Boot Self-Test Harness",
+      "goal": "QEMU Virtio-PCI Hotplug Boot Self-Test Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-pci-hotplug-selftest exits 0"
+      ],
+      "depends_on": [
+        "rbos-4398"
       ],
       "status": "pending",
       "timeout_min": 120
