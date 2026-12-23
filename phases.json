@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4210,
+  "pending": 4237,
   "completed": 29,
   "phases": [
     {
@@ -67924,6 +67924,438 @@
       ],
       "depends_on": [
         "rbos-4238"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4240",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-dcache-rcu-walk",
+      "title": "RCU-protected dentry lookup path",
+      "goal": "RCU-protected dentry lookup path",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-rcu-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-4239"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4241",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-syscall-ptrace-sysret",
+      "title": "Syscall entry/exit with ptrace stop and sysret safety",
+      "goal": "Syscall entry/exit with ptrace stop and sysret safety",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-ptrace-sysret exits 0"
+      ],
+      "depends_on": [
+        "rbos-4240"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4242",
+      "tier": 2,
+      "layer": 5,
+      "component": "qemu-virtio-blk-mq",
+      "title": "Virtqueue multi-queue block device emulation",
+      "goal": "Virtqueue multi-queue block device emulation",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-blk-mq exits 0"
+      ],
+      "depends_on": [
+        "rbos-4241"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4243",
+      "tier": 1,
+      "layer": 3,
+      "component": "ext2-inode-extent-write",
+      "title": "Extent-tree allocation for file data writes",
+      "goal": "Extent-tree allocation for file data writes",
+      "accept": [
+        "ops-core/verify.sh ext2-inode-extent-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-4242"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4244",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-fpu-lazy-context-switch",
+      "title": "Lazy FPU/SIMD state save and restore",
+      "goal": "Lazy FPU/SIMD state save and restore",
+      "accept": [
+        "ops-core/verify.sh x86-fpu-lazy-context-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-4243"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4245",
+      "tier": 2,
+      "layer": 3,
+      "component": "vfs-io-uring-poll-arm",
+      "title": "Poll-arm and multishot readiness for io_uring",
+      "goal": "Poll-arm and multishot readiness for io_uring",
+      "accept": [
+        "ops-core/verify.sh vfs-io-uring-poll-arm exits 0"
+      ],
+      "depends_on": [
+        "rbos-4244"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4246",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-dynamic-linker-tls",
+      "title": "Dynamic linker TLS and symbol resolution",
+      "goal": "Dynamic linker TLS and symbol resolution",
+      "accept": [
+        "ops-core/verify.sh userland-dynamic-linker-tls exits 0"
+      ],
+      "depends_on": [
+        "rbos-4245"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4247",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kvm-update-memlog",
+      "title": "KVM dirty-page memslot logging update",
+      "goal": "KVM dirty-page memslot logging update",
+      "accept": [
+        "ops-core/verify.sh x86-kvm-update-memlog exits 0"
+      ],
+      "depends_on": [
+        "rbos-4246"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4248",
+      "tier": 1,
+      "layer": 1,
+      "component": "mm-page-compaction-migrate",
+      "title": "Pageblock compaction and migration",
+      "goal": "Pageblock compaction and migration",
+      "accept": [
+        "ops-core/verify.sh mm-page-compaction-migrate exits 0"
+      ],
+      "depends_on": [
+        "rbos-4247"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4249",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vmm-pud-hugepage-fault",
+      "title": "x86 1GiB PUD Huge-Page Fault Handling",
+      "goal": "x86 1GiB PUD Huge-Page Fault Handling",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-pud-hugepage-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-4248"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4250",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vmm-tlb-shootdown-batch",
+      "title": "x86 Batched Cross-CPU TLB Shootdown",
+      "goal": "x86 Batched Cross-CPU TLB Shootdown",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-tlb-shootdown-batch exits 0"
+      ],
+      "depends_on": [
+        "rbos-4249"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4251",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-idt-exception-stack-switch",
+      "title": "x86 IST Exception Stack Switching",
+      "goal": "x86 IST Exception Stack Switching",
+      "accept": [
+        "ops-core/verify.sh x86-idt-exception-stack-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-4250"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4252",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-seccomp-bpf-filter",
+      "title": "x86 Seccomp BPF Syscall Filter",
+      "goal": "x86 Seccomp BPF Syscall Filter",
+      "accept": [
+        "ops-core/verify.sh x86-seccomp-bpf-filter exits 0"
+      ],
+      "depends_on": [
+        "rbos-4251"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4253",
+      "tier": 2,
+      "layer": 5,
+      "component": "virtio-net-rx-zerocopy",
+      "title": "VirtIO-Net Zero-Copy RX Buffer Handoff",
+      "goal": "VirtIO-Net Zero-Copy RX Buffer Handoff",
+      "accept": [
+        "ops-core/verify.sh virtio-net-rx-zerocopy exits 0"
+      ],
+      "depends_on": [
+        "rbos-4252"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4254",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-epoll-edge-trigger",
+      "title": "VFS Epoll Edge-Triggered Wakeup Semantics",
+      "goal": "VFS Epoll Edge-Triggered Wakeup Semantics",
+      "accept": [
+        "ops-core/verify.sh vfs-epoll-edge-trigger exits 0"
+      ],
+      "depends_on": [
+        "rbos-4253"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4255",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-elf-relro-loader",
+      "title": "Userland ELF RELRO and GNU_STACK Enforcement",
+      "goal": "Userland ELF RELRO and GNU_STACK Enforcement",
+      "accept": [
+        "ops-core/verify.sh userland-elf-relro-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-4254"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4256",
+      "tier": 1,
+      "layer": 2,
+      "component": "qemu-virtio-9p-share",
+      "title": "QEMU VirtIO-9P Host Directory Sharing",
+      "goal": "QEMU VirtIO-9P Host Directory Sharing",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-9p-share exits 0"
+      ],
+      "depends_on": [
+        "rbos-4255"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4257",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-mm-rmap-folio-batch-migrate",
+      "title": "Batch rmap migration of anonymous folios",
+      "goal": "Batch rmap migration of anonymous folios",
+      "accept": [
+        "ops-core/verify.sh x86-mm-rmap-folio-batch-migrate exits 0"
+      ],
+      "depends_on": [
+        "rbos-4256"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4258",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-mm-anon-folio-thp-split-lock",
+      "title": "Lock-scoped anonymous THP partial split",
+      "goal": "Lock-scoped anonymous THP partial split",
+      "accept": [
+        "ops-core/verify.sh x86-mm-anon-folio-thp-split-lock exits 0"
+      ],
+      "depends_on": [
+        "rbos-4257"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4259",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-mm-numa-autonuma-fault-policy",
+      "title": "AutoNUMA fault-time migration policy",
+      "goal": "AutoNUMA fault-time migration policy",
+      "accept": [
+        "ops-core/verify.sh x86-mm-numa-autonuma-fault-policy exits 0"
+      ],
+      "depends_on": [
+        "rbos-4258"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4260",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-driver-pci-aer-fatal-reset",
+      "title": "PCIe AER fatal error reset recovery",
+      "goal": "PCIe AER fatal error reset recovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-aer-fatal-reset exits 0"
+      ],
+      "depends_on": [
+        "rbos-4259"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4261",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-driver-virtio-blk-write-cache-flush",
+      "title": "Virtio-blk write-cache and flush semantics",
+      "goal": "Virtio-blk write-cache and flush semantics",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-write-cache-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-4260"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4262",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-vfs-idmapped-mount-propagation",
+      "title": "ID-mapped mount and propagation rules",
+      "goal": "ID-mapped mount and propagation rules",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-idmapped-mount-propagation exits 0"
+      ],
+      "depends_on": [
+        "rbos-4261"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4263",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-vfs-fallocate-punch-hole-range",
+      "title": "Fallocate punch-hole and zero-range operations",
+      "goal": "Fallocate punch-hole and zero-range operations",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fallocate-punch-hole-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-4262"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4264",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-userland-futex-requeue-pi-owner",
+      "title": "Futex requeue-PI owner handoff",
+      "goal": "Futex requeue-PI owner handoff",
+      "accept": [
+        "ops-core/verify.sh x86-userland-futex-requeue-pi-owner exits 0"
+      ],
+      "depends_on": [
+        "rbos-4263"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4265",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-qemu-virtio-scsi-request-queue",
+      "title": "QEMU virtio-scsi request queue driver",
+      "goal": "QEMU virtio-scsi request queue driver",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-virtio-scsi-request-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-4264"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4266",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-vhost-net-user-backend-harness",
+      "title": "QEMU vhost-net userspace backend harness",
+      "goal": "QEMU vhost-net userspace backend harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-vhost-net-user-backend-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4265"
       ],
       "status": "pending",
       "timeout_min": 120
