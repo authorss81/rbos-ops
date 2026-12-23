@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 5989,
+  "pending": 6008,
   "completed": 29,
   "phases": [
     {
@@ -96478,6 +96478,310 @@
       ],
       "depends_on": [
         "rbos-6022"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6024",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-page-table-walker",
+      "title": "x86-64 Page-Table Walker and Kernel Virtual Address Layout",
+      "goal": "x86-64 Page-Table Walker and Kernel Virtual Address Layout",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-walker exits 0"
+      ],
+      "depends_on": [
+        "rbos-6023"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6025",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-smp-tlb-shootdown",
+      "title": "SMP TLB Shootdown with Per-CPU IPI Batching and Completion",
+      "goal": "SMP TLB Shootdown with Per-CPU IPI Batching and Completion",
+      "accept": [
+        "ops-core/verify.sh x86-smp-tlb-shootdown exits 0"
+      ],
+      "depends_on": [
+        "rbos-6024"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6026",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-cpu-affinity-balance",
+      "title": "Scheduler CPU Affinity, Task Migration and Idle Load Balancing",
+      "goal": "Scheduler CPU Affinity, Task Migration and Idle Load Balancing",
+      "accept": [
+        "ops-core/verify.sh x86-sched-cpu-affinity-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-6025"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6027",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-smp-fs-stress-harness",
+      "title": "QEMU SMP and Filesystem Stress Determinism Harness",
+      "goal": "QEMU SMP and Filesystem Stress Determinism Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-smp-fs-stress-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-6026"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6028",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-paging-nx-wx",
+      "title": "Enforce NX/W^X page permissions in kernel and user mappings",
+      "goal": "Enforce NX/W^X page permissions in kernel and user mappings",
+      "accept": [
+        "ops-core/verify.sh x86-paging-nx-wx exits 0"
+      ],
+      "depends_on": [
+        "rbos-6027"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6029",
+      "tier": 1,
+      "layer": 2,
+      "component": "irq-apic-timer-tick",
+      "title": "Program local APIC timer for periodic scheduler ticks",
+      "goal": "Program local APIC timer for periodic scheduler ticks",
+      "accept": [
+        "ops-core/verify.sh irq-apic-timer-tick exits 0"
+      ],
+      "depends_on": [
+        "rbos-6028"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6030",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-tmpfs-inode-writeback",
+      "title": "Implement tmpfs inode allocation and page-backed writes",
+      "goal": "Implement tmpfs inode allocation and page-backed writes",
+      "accept": [
+        "ops-core/verify.sh fs-tmpfs-inode-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-6029"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6031",
+      "tier": 2,
+      "layer": 2,
+      "component": "sched-sleep-wakeup-queues",
+      "title": "Add timed sleep and wakeup wait queues to scheduler",
+      "goal": "Add timed sleep and wakeup wait queues to scheduler",
+      "accept": [
+        "ops-core/verify.sh sched-sleep-wakeup-queues exits 0"
+      ],
+      "depends_on": [
+        "rbos-6030"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6032",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-init-reaper-service",
+      "title": "Add init process reaping and orphan reparenting service",
+      "goal": "Add init process reaping and orphan reparenting service",
+      "accept": [
+        "ops-core/verify.sh userland-init-reaper-service exits 0"
+      ],
+      "depends_on": [
+        "rbos-6031"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6033",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-tss-rsp0-stack",
+      "title": "x86-64 TSS RSP0 Ring-Transition Stack Switch",
+      "goal": "x86-64 TSS RSP0 Ring-Transition Stack Switch",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-tss-rsp0-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-6032"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6034",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-cow-page-fault-handler",
+      "title": "x86 Copy-on-Write Page Fault Resolution",
+      "goal": "x86 Copy-on-Write Page Fault Resolution",
+      "accept": [
+        "ops-core/verify.sh x86-cow-page-fault-handler exits 0"
+      ],
+      "depends_on": [
+        "rbos-6033"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6035",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-workqueue-deferred",
+      "title": "Kernel Deferred Workqueue with Bounded Worker Threads",
+      "goal": "Kernel Deferred Workqueue with Bounded Worker Threads",
+      "accept": [
+        "ops-core/verify.sh kernel-workqueue-deferred exits 0"
+      ],
+      "depends_on": [
+        "rbos-6034"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6036",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-rng-entropy-pool",
+      "title": "Virtio-RNG Device Driver and Kernel Entropy Pool",
+      "goal": "Virtio-RNG Device Driver and Kernel Entropy Pool",
+      "accept": [
+        "ops-core/verify.sh virtio-rng-entropy-pool exits 0"
+      ],
+      "depends_on": [
+        "rbos-6035"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6037",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-fallocate-sparse-hole",
+      "title": "VFS fallocate Sparse Holes and Punch-Hole Support",
+      "goal": "VFS fallocate Sparse Holes and Punch-Hole Support",
+      "accept": [
+        "ops-core/verify.sh vfs-fallocate-sparse-hole exits 0"
+      ],
+      "depends_on": [
+        "rbos-6036"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6038",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-inode-extents-map",
+      "title": "ext2 Inode Direct and Indirect Block Mapping",
+      "goal": "ext2 Inode Direct and Indirect Block Mapping",
+      "accept": [
+        "ops-core/verify.sh ext2-inode-extents-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-6037"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6039",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-tls-thread-local",
+      "title": "Userland Thread-Local Storage and TLS Variants",
+      "goal": "Userland Thread-Local Storage and TLS Variants",
+      "accept": [
+        "ops-core/verify.sh userland-tls-thread-local exits 0"
+      ],
+      "depends_on": [
+        "rbos-6038"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6040",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-shell-pipeline-redirect",
+      "title": "Userland Shell Pipelines and Descriptor Redirection",
+      "goal": "Userland Shell Pipelines and Descriptor Redirection",
+      "accept": [
+        "ops-core/verify.sh userland-shell-pipeline-redirect exits 0"
+      ],
+      "depends_on": [
+        "rbos-6039"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6041",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-signal-frame-rt",
+      "title": "Userland Real-Time Signal Frame Delivery",
+      "goal": "Userland Real-Time Signal Frame Delivery",
+      "accept": [
+        "ops-core/verify.sh userland-signal-frame-rt exits 0"
+      ],
+      "depends_on": [
+        "rbos-6040"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6042",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-nvme-rootfs-smoke",
+      "title": "QEMU NVMe Root Filesystem Boot Smoke Harness",
+      "goal": "QEMU NVMe Root Filesystem Boot Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-nvme-rootfs-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6041"
       ],
       "status": "pending",
       "timeout_min": 120
