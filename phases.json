@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4938,
+  "pending": 4966,
   "completed": 29,
   "phases": [
     {
@@ -79662,6 +79662,454 @@
       ],
       "depends_on": [
         "rbos-4971"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4973",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-pci-enumeration-bars",
+      "title": "PCI bus enumeration and BAR assignment",
+      "goal": "PCI bus enumeration and BAR assignment",
+      "accept": [
+        "ops-core/verify.sh x86-pci-enumeration-bars exits 0"
+      ],
+      "depends_on": [
+        "rbos-4972"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4974",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-acpi-madt-lapic",
+      "title": "ACPI MADT LAPIC discovery",
+      "goal": "ACPI MADT LAPIC discovery",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-madt-lapic exits 0"
+      ],
+      "depends_on": [
+        "rbos-4973"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4975",
+      "tier": 1,
+      "layer": 3,
+      "component": "fs-vfs-dentry-cache",
+      "title": "VFS dentry cache with LRU reclaim",
+      "goal": "VFS dentry cache with LRU reclaim",
+      "accept": [
+        "ops-core/verify.sh fs-vfs-dentry-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-4974"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4976",
+      "tier": 1,
+      "layer": 3,
+      "component": "fs-vfs-inode-page-cache",
+      "title": "VFS inode and page cache integration",
+      "goal": "VFS inode and page cache integration",
+      "accept": [
+        "ops-core/verify.sh fs-vfs-inode-page-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-4975"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4977",
+      "tier": 1,
+      "layer": 3,
+      "component": "drivers-block-virtio-blk-queue",
+      "title": "Virtio-blk request queue",
+      "goal": "Virtio-blk request queue",
+      "accept": [
+        "ops-core/verify.sh drivers-block-virtio-blk-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-4976"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4978",
+      "tier": 2,
+      "layer": 3,
+      "component": "drivers-net-virtio-net-stack",
+      "title": "Virtio-net RX/TX rings",
+      "goal": "Virtio-net RX/TX rings",
+      "accept": [
+        "ops-core/verify.sh drivers-net-virtio-net-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-4977"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4979",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-boot-initramfs-selftest",
+      "title": "QEMU boot to initramfs self-test",
+      "goal": "QEMU boot to initramfs self-test",
+      "accept": [
+        "ops-core/verify.sh qemu-boot-initramfs-selftest exits 0"
+      ],
+      "depends_on": [
+        "rbos-4978"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4980",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-scheduler-preempt-tick",
+      "title": "Preemptive tick scheduler with priorities",
+      "goal": "Preemptive tick scheduler with priorities",
+      "accept": [
+        "ops-core/verify.sh x86-scheduler-preempt-tick exits 0"
+      ],
+      "depends_on": [
+        "rbos-4979"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4981",
+      "tier": 1,
+      "layer": 1,
+      "component": "boot-x86-64-linux-bzimage-entry",
+      "title": "Linux bzImage direct boot protocol",
+      "goal": "Linux bzImage direct boot protocol",
+      "accept": [
+        "ops-core/verify.sh boot-x86-64-linux-bzimage-entry exits 0"
+      ],
+      "depends_on": [
+        "rbos-4980"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4982",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-getrandom-crng-syscall",
+      "title": "getrandom CRNG syscall path",
+      "goal": "getrandom CRNG syscall path",
+      "accept": [
+        "ops-core/verify.sh kernel-getrandom-crng-syscall exits 0"
+      ],
+      "depends_on": [
+        "rbos-4981"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4983",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-firmware-request-sysfs",
+      "title": "Firmware request sysfs fallback",
+      "goal": "Firmware request sysfs fallback",
+      "accept": [
+        "ops-core/verify.sh kernel-firmware-request-sysfs exits 0"
+      ],
+      "depends_on": [
+        "rbos-4982"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4984",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-vmxnet3-pci-net",
+      "title": "VMXNET3 PCI network driver",
+      "goal": "VMXNET3 PCI network driver",
+      "accept": [
+        "ops-core/verify.sh driver-vmxnet3-pci-net exits 0"
+      ],
+      "depends_on": [
+        "rbos-4983"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4985",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-vmware-svga-framebuffer",
+      "title": "VMware SVGA framebuffer driver",
+      "goal": "VMware SVGA framebuffer driver",
+      "accept": [
+        "ops-core/verify.sh driver-vmware-svga-framebuffer exits 0"
+      ],
+      "depends_on": [
+        "rbos-4984"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4986",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-nilfs2-readonly-checkpoint",
+      "title": "NILFS2 read-only checkpoint mount",
+      "goal": "NILFS2 read-only checkpoint mount",
+      "accept": [
+        "ops-core/verify.sh fs-nilfs2-readonly-checkpoint exits 0"
+      ],
+      "depends_on": [
+        "rbos-4985"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4987",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-hfsplus-readonly-catalog",
+      "title": "HFS+ read-only catalog and extents",
+      "goal": "HFS+ read-only catalog and extents",
+      "accept": [
+        "ops-core/verify.sh vfs-hfsplus-readonly-catalog exits 0"
+      ],
+      "depends_on": [
+        "rbos-4986"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4988",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-perf-stat-counter-sampler",
+      "title": "perf stat counter sampler",
+      "goal": "perf stat counter sampler",
+      "accept": [
+        "ops-core/verify.sh userland-perf-stat-counter-sampler exits 0"
+      ],
+      "depends_on": [
+        "rbos-4987"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4989",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-vmxnet3-net-smoke",
+      "title": "QEMU VMXNET3 network smoke",
+      "goal": "QEMU VMXNET3 network smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-vmxnet3-net-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4988"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4990",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-nilfs2-readonly-smoke",
+      "title": "QEMU NILFS2 read-only smoke",
+      "goal": "QEMU NILFS2 read-only smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-nilfs2-readonly-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4989"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4991",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-preempt-rcu-quiescent-state",
+      "title": "Preemptible RCU quiescent-state reporting for kernel threads",
+      "goal": "Preemptible RCU quiescent-state reporting for kernel threads",
+      "accept": [
+        "ops-core/verify.sh kernel-preempt-rcu-quiescent-state exits 0"
+      ],
+      "depends_on": [
+        "rbos-4990"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4992",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-kmem-cgroup-charge",
+      "title": "Kernel memory cgroup page and slab charging with overage reclaim",
+      "goal": "Kernel memory cgroup page and slab charging with overage reclaim",
+      "accept": [
+        "ops-core/verify.sh mm-kmem-cgroup-charge exits 0"
+      ],
+      "depends_on": [
+        "rbos-4991"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4993",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-reclaim-lru-gen",
+      "title": "Multi-generation LRU page reclaim with active/inactive list promotion",
+      "goal": "Multi-generation LRU page reclaim with active/inactive list promotion",
+      "accept": [
+        "ops-core/verify.sh mm-page-reclaim-lru-gen exits 0"
+      ],
+      "depends_on": [
+        "rbos-4992"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4994",
+      "tier": 2,
+      "layer": 3,
+      "component": "vfs-dcache-lru-shrink",
+      "title": "VFS dentry cache LRU shrinker and negative-dentry expiry",
+      "goal": "VFS dentry cache LRU shrinker and negative-dentry expiry",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-lru-shrink exits 0"
+      ],
+      "depends_on": [
+        "rbos-4993"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4995",
+      "tier": 2,
+      "layer": 3,
+      "component": "fs-btrfs-readonly-chunk-tree",
+      "title": "Btrfs read-only chunk-tree and block-group mapping",
+      "goal": "Btrfs read-only chunk-tree and block-group mapping",
+      "accept": [
+        "ops-core/verify.sh fs-btrfs-readonly-chunk-tree exits 0"
+      ],
+      "depends_on": [
+        "rbos-4994"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4996",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-rng-pool",
+      "title": "Virtio RNG driver feeding kernel entropy pool",
+      "goal": "Virtio RNG driver feeding kernel entropy pool",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-rng-pool exits 0"
+      ],
+      "depends_on": [
+        "rbos-4995"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4997",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-input-event-queue",
+      "title": "Virtio input device event queue for keyboard and pointer",
+      "goal": "Virtio input device event queue for keyboard and pointer",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-input-event-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-4996"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4998",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-awk-regex-vm",
+      "title": "Userland awk interpreter with Thompson NFA regex engine",
+      "goal": "Userland awk interpreter with Thompson NFA regex engine",
+      "accept": [
+        "ops-core/verify.sh userland-awk-regex-vm exits 0"
+      ],
+      "depends_on": [
+        "rbos-4997"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4999",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-rng-smoke",
+      "title": "QEMU smoke test for virtio-rng entropy seeding",
+      "goal": "QEMU smoke test for virtio-rng entropy seeding",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-rng-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4998"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5000",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-btrfs-readonly-smoke",
+      "title": "QEMU smoke test for read-only Btrfs image access",
+      "goal": "QEMU smoke test for read-only Btrfs image access",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-btrfs-readonly-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4999"
       ],
       "status": "pending",
       "timeout_min": 120
