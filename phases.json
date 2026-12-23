@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4365,
+  "pending": 4392,
   "completed": 29,
   "phases": [
     {
@@ -70494,6 +70494,438 @@
       ],
       "depends_on": [
         "rbos-4398"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4400",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-page-table-empty-reclaim",
+      "title": "Reclaim Empty User Page-Table Pages",
+      "goal": "Reclaim Empty User Page-Table Pages",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-table-empty-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-4399"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4401",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-blk-polled-completion",
+      "title": "Polled and Interrupt VirtIO-Block Completion Handoff",
+      "goal": "Polled and Interrupt VirtIO-Block Completion Handoff",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-polled-completion exits 0"
+      ],
+      "depends_on": [
+        "rbos-4400"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4402",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-fs-ext4-extent-write-commit",
+      "title": "Ext4 Extent Allocation and Metadata Write Commit",
+      "goal": "Ext4 Extent Allocation and Metadata Write Commit",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext4-extent-write-commit exits 0"
+      ],
+      "depends_on": [
+        "rbos-4401"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4403",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-open-by-handle-export",
+      "title": "VFS Export Operations and Open-by-Handle",
+      "goal": "VFS Export Operations and Open-by-Handle",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-open-by-handle-export exits 0"
+      ],
+      "depends_on": [
+        "rbos-4402"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4404",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-pthread-cancel-cleanup",
+      "title": "POSIX Thread Cancellation and Cleanup Handlers",
+      "goal": "POSIX Thread Cancellation and Cleanup Handlers",
+      "accept": [
+        "ops-core/verify.sh x86-userland-pthread-cancel-cleanup exits 0"
+      ],
+      "depends_on": [
+        "rbos-4403"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4405",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-snapshot-restore-harness",
+      "title": "QEMU Snapshot and Restore Boot Harness",
+      "goal": "QEMU Snapshot and Restore Boot Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-snapshot-restore-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4404"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4406",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-irq-msi-x-vector-mask-unmask",
+      "title": "MSI-X Per-Vector Mask and Unmask Synchronization",
+      "goal": "MSI-X Per-Vector Mask and Unmask Synchronization",
+      "accept": [
+        "ops-core/verify.sh x86-irq-msi-x-vector-mask-unmask exits 0"
+      ],
+      "depends_on": [
+        "rbos-4405"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4407",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-pi-boost-chain",
+      "title": "Transitive Priority-Inheritance Boost Chains",
+      "goal": "Transitive Priority-Inheritance Boost Chains",
+      "accept": [
+        "ops-core/verify.sh x86-sched-pi-boost-chain exits 0"
+      ],
+      "depends_on": [
+        "rbos-4406"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4408",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-ipc-memfd-seals",
+      "title": "memfd Sealing and Shrink Prevention",
+      "goal": "memfd Sealing and Shrink Prevention",
+      "accept": [
+        "ops-core/verify.sh x86-ipc-memfd-seals exits 0"
+      ],
+      "depends_on": [
+        "rbos-4407"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4409",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-cgroup2-memory-smoke",
+      "title": "QEMU cgroup v2 Memory Pressure Smoke Harness",
+      "goal": "QEMU cgroup v2 Memory Pressure Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-cgroup2-memory-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4408"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4410",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-vmm-kaslr-direct-map-randomization",
+      "title": "Randomize direct-map and kernel image base separately",
+      "goal": "Randomize direct-map and kernel image base separately",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-kaslr-direct-map-randomization exits 0"
+      ],
+      "depends_on": [
+        "rbos-4409"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4411",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-irq-ioapic-msi-route",
+      "title": "Add IOAPIC MSI route programming and teardown",
+      "goal": "Add IOAPIC MSI route programming and teardown",
+      "accept": [
+        "ops-core/verify.sh x86-irq-ioapic-msi-route exits 0"
+      ],
+      "depends_on": [
+        "rbos-4410"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4412",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-nvme-admin-queue-init",
+      "title": "Initialize NVMe admin queue and identify namespace",
+      "goal": "Initialize NVMe admin queue and identify namespace",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-admin-queue-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-4411"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4413",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-fs-tmpfs-hole-punch",
+      "title": "Support hole punching in tmpfs files",
+      "goal": "Support hole punching in tmpfs files",
+      "accept": [
+        "ops-core/verify.sh x86-fs-tmpfs-hole-punch exits 0"
+      ],
+      "depends_on": [
+        "rbos-4412"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4414",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-fanotify-mark-queue",
+      "title": "Add fanotify mark registration and event queue",
+      "goal": "Add fanotify mark registration and event queue",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fanotify-mark-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-4413"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4415",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-ipc-pipe-ring-wakeup",
+      "title": "Implement ring-buffer pipe wakeups without lost readiness",
+      "goal": "Implement ring-buffer pipe wakeups without lost readiness",
+      "accept": [
+        "ops-core/verify.sh x86-ipc-pipe-ring-wakeup exits 0"
+      ],
+      "depends_on": [
+        "rbos-4414"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4416",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-net-smoke",
+      "title": "Boot and validate virtio-net packet flow in QEMU",
+      "goal": "Boot and validate virtio-net packet flow in QEMU",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-net-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4415"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4417",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-nvme-fsync-harness",
+      "title": "Validate NVMe mount, write, and fsync durability in QEMU",
+      "goal": "Validate NVMe mount, write, and fsync durability in QEMU",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-nvme-fsync-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4416"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4418",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-gdt-tss-ring-transition",
+      "title": "GDT/TSS Ring-3 User Transition State Setup",
+      "goal": "GDT/TSS Ring-3 User Transition State Setup",
+      "accept": [
+        "ops-core/verify.sh x86-arch-gdt-tss-ring-transition exits 0"
+      ],
+      "depends_on": [
+        "rbos-4417"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4419",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-timer-lapic-periodic-tick",
+      "title": "Local APIC Periodic Timer Tick and Calibration",
+      "goal": "Local APIC Periodic Timer Tick and Calibration",
+      "accept": [
+        "ops-core/verify.sh x86-timer-lapic-periodic-tick exits 0"
+      ],
+      "depends_on": [
+        "rbos-4418"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4420",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-physical-frame-refcount-reclaim",
+      "title": "Physical Frame Refcounts and Reclaim Accounting",
+      "goal": "Physical Frame Refcounts and Reclaim Accounting",
+      "accept": [
+        "ops-core/verify.sh x86-mm-physical-frame-refcount-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-4419"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4421",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-irq-vector-allocator-msi",
+      "title": "Interrupt Vector Allocator and MSI Routing Table",
+      "goal": "Interrupt Vector Allocator and MSI Routing Table",
+      "accept": [
+        "ops-core/verify.sh x86-irq-vector-allocator-msi exits 0"
+      ],
+      "depends_on": [
+        "rbos-4420"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4422",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-virtio-blk-writeback-flush",
+      "title": "Virtio-Blk Writeback Cache and Flush Command Support",
+      "goal": "Virtio-Blk Writeback Cache and Flush Command Support",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-writeback-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-4421"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4423",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-fs-ext4-journal-recovery-replay",
+      "title": "Ext4 Journal Recovery and Transaction Replay",
+      "goal": "Ext4 Journal Recovery and Transaction Replay",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext4-journal-recovery-replay exits 0"
+      ],
+      "depends_on": [
+        "rbos-4422"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4424",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-dcache-inode-eviction",
+      "title": "VFS Dentry Cache LRU and Inode Eviction",
+      "goal": "VFS Dentry Cache LRU and Inode Eviction",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-dcache-inode-eviction exits 0"
+      ],
+      "depends_on": [
+        "rbos-4423"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4425",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-elf-dynamic-tls-init",
+      "title": "ELF Dynamic TLS Variant II Initialization",
+      "goal": "ELF Dynamic TLS Variant II Initialization",
+      "accept": [
+        "ops-core/verify.sh x86-userland-elf-dynamic-tls-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-4424"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4426",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-futex-robust-list",
+      "title": "Futex Robust List Ownership Cleanup",
+      "goal": "Futex Robust List Ownership Cleanup",
+      "accept": [
+        "ops-core/verify.sh x86-userland-futex-robust-list exits 0"
+      ],
+      "depends_on": [
+        "rbos-4425"
       ],
       "status": "pending",
       "timeout_min": 120
