@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 5212,
+  "pending": 5238,
   "completed": 29,
   "phases": [
     {
@@ -84046,6 +84046,422 @@
       ],
       "depends_on": [
         "rbos-5245"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5247",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-fsgsbase-swap",
+      "title": "x86-64 FSGSBASE context swap and CR4 enablement",
+      "goal": "x86-64 FSGSBASE context swap and CR4 enablement",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-fsgsbase-swap exits 0"
+      ],
+      "depends_on": [
+        "rbos-5246"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5248",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-hugetlb-demote-split",
+      "title": "HugeTLB 2MB page demotion and split on fault",
+      "goal": "HugeTLB 2MB page demotion and split on fault",
+      "accept": [
+        "ops-core/verify.sh mm-hugetlb-demote-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-5247"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5249",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-kasan-shadow-poison",
+      "title": "KASAN shadow memory poisoning for slab and stack objects",
+      "goal": "KASAN shadow memory poisoning for slab and stack objects",
+      "accept": [
+        "ops-core/verify.sh mm-kasan-shadow-poison exits 0"
+      ],
+      "depends_on": [
+        "rbos-5248"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5250",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-iommu-sva-pasid-bind",
+      "title": "IOMMU shared virtual address PASID bind and unbind",
+      "goal": "IOMMU shared virtual address PASID bind and unbind",
+      "accept": [
+        "ops-core/verify.sh driver-iommu-sva-pasid-bind exits 0"
+      ],
+      "depends_on": [
+        "rbos-5249"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5251",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fhandle-export-reconnect",
+      "title": "VFS file-handle export and exportfs reconnect path",
+      "goal": "VFS file-handle export and exportfs reconnect path",
+      "accept": [
+        "ops-core/verify.sh vfs-fhandle-export-reconnect exits 0"
+      ],
+      "depends_on": [
+        "rbos-5250"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5252",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-btrfs-scrub-repair",
+      "title": "Btrfs scrub data checksum verification and mirror repair",
+      "goal": "Btrfs scrub data checksum verification and mirror repair",
+      "accept": [
+        "ops-core/verify.sh fs-btrfs-scrub-repair exits 0"
+      ],
+      "depends_on": [
+        "rbos-5251"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5253",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-cgroup-psi-pressure",
+      "title": "Per-cgroup PSI CPU, memory and IO pressure tracking",
+      "goal": "Per-cgroup PSI CPU, memory and IO pressure tracking",
+      "accept": [
+        "ops-core/verify.sh kernel-cgroup-psi-pressure exits 0"
+      ],
+      "depends_on": [
+        "rbos-5252"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5254",
+      "tier": 1,
+      "layer": 5,
+      "component": "net-tcp-sack-reneging",
+      "title": "TCP SACK reneging detection and retransmission recovery",
+      "goal": "TCP SACK reneging detection and retransmission recovery",
+      "accept": [
+        "ops-core/verify.sh net-tcp-sack-reneging exits 0"
+      ],
+      "depends_on": [
+        "rbos-5253"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5255",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-ldso-audit-preload",
+      "title": "Dynamic linker LD_AUDIT and LD_PRELOAD ordering support",
+      "goal": "Dynamic linker LD_AUDIT and LD_PRELOAD ordering support",
+      "accept": [
+        "ops-core/verify.sh userland-ldso-audit-preload exits 0"
+      ],
+      "depends_on": [
+        "rbos-5254"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5256",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-hyperv-synic-smoke",
+      "title": "QEMU Hyper-V synthetic interrupt controller boot smoke test",
+      "goal": "QEMU Hyper-V synthetic interrupt controller boot smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-hyperv-synic-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5255"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5257",
+      "tier": 1,
+      "layer": 1,
+      "component": "qemu-rbos-virtio-rng-pci-smoke",
+      "title": "QEMU virtio-rng PCI boot and entropy smoke",
+      "goal": "QEMU virtio-rng PCI boot and entropy smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-rng-pci-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5256"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5258",
+      "tier": 2,
+      "layer": 3,
+      "component": "mm-kasan-quarantine-uaf",
+      "title": "KASAN quarantine and use-after-free reporting",
+      "goal": "KASAN quarantine and use-after-free reporting",
+      "accept": [
+        "ops-core/verify.sh mm-kasan-quarantine-uaf exits 0"
+      ],
+      "depends_on": [
+        "rbos-5257"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5259",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-virtio-gpu-2d-scanout",
+      "title": "Virtio-gpu 2D resource and framebuffer scanout driver",
+      "goal": "Virtio-gpu 2D resource and framebuffer scanout driver",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-2d-scanout exits 0"
+      ],
+      "depends_on": [
+        "rbos-5258"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5260",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-ext4-fiemap-extent-map",
+      "title": "Ext4 FIEMAP extent reporting including holes and unwritten extents",
+      "goal": "Ext4 FIEMAP extent reporting including holes and unwritten extents",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-fiemap-extent-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-5259"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5261",
+      "tier": 1,
+      "layer": 5,
+      "component": "kernel-cgroup-pids-controller",
+      "title": "Cgroup v2 pids controller with hierarchical limits",
+      "goal": "Cgroup v2 pids controller with hierarchical limits",
+      "accept": [
+        "ops-core/verify.sh kernel-cgroup-pids-controller exits 0"
+      ],
+      "depends_on": [
+        "rbos-5260"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5262",
+      "tier": 2,
+      "layer": 5,
+      "component": "net-tcp-rfc6675-sack-pipe",
+      "title": "RFC 6675 SACK scoreboard pipe estimation and loss recovery",
+      "goal": "RFC 6675 SACK scoreboard pipe estimation and loss recovery",
+      "accept": [
+        "ops-core/verify.sh net-tcp-rfc6675-sack-pipe exits 0"
+      ],
+      "depends_on": [
+        "rbos-5261"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5263",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-idt-ist-stacks",
+      "title": "IDT IST stack wiring for critical exceptions",
+      "goal": "IDT IST stack wiring for critical exceptions",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-idt-ist-stacks exits 0"
+      ],
+      "depends_on": [
+        "rbos-5262"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5264",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-demand-page-anon",
+      "title": "Anonymous demand paging on user page fault",
+      "goal": "Anonymous demand paging on user page fault",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-demand-page-anon exits 0"
+      ],
+      "depends_on": [
+        "rbos-5263"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5265",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-buddy-free-list-coalesce",
+      "title": "Buddy allocator free-list coalescing",
+      "goal": "Buddy allocator free-list coalescing",
+      "accept": [
+        "ops-core/verify.sh mm-buddy-free-list-coalesce exits 0"
+      ],
+      "depends_on": [
+        "rbos-5264"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5266",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-sched-preempt-tick",
+      "title": "Preemptive timer-tick scheduler switching",
+      "goal": "Preemptive timer-tick scheduler switching",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-preempt-tick exits 0"
+      ],
+      "depends_on": [
+        "rbos-5265"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5267",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-blk-read-poll",
+      "title": "Virtio-blk polled read path",
+      "goal": "Virtio-blk polled read path",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-read-poll exits 0"
+      ],
+      "depends_on": [
+        "rbos-5266"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5268",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-stat-path-walk",
+      "title": "VFS path walk and stat syscall",
+      "goal": "VFS path walk and stat syscall",
+      "accept": [
+        "ops-core/verify.sh vfs-stat-path-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-5267"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5269",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-tmpfs-create-read-write",
+      "title": "Tmpfs file create/read/write basics",
+      "goal": "Tmpfs file create/read/write basics",
+      "accept": [
+        "ops-core/verify.sh fs-tmpfs-create-read-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-5268"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5270",
+      "tier": 2,
+      "layer": 5,
+      "component": "net-arp-request-reply-cache",
+      "title": "ARP request/reply resolution cache",
+      "goal": "ARP request/reply resolution cache",
+      "accept": [
+        "ops-core/verify.sh net-arp-request-reply-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-5269"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5271",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-init-elf-exec",
+      "title": "Init process ELF load and exec",
+      "goal": "Init process ELF load and exec",
+      "accept": [
+        "ops-core/verify.sh userland-init-elf-exec exits 0"
+      ],
+      "depends_on": [
+        "rbos-5270"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5272",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-net-arp-smoke",
+      "title": "QEMU virtio-net ARP smoke harness",
+      "goal": "QEMU virtio-net ARP smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-net-arp-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5271"
       ],
       "status": "pending",
       "timeout_min": 120
