@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4161,
+  "pending": 4184,
   "completed": 29,
   "phases": [
     {
@@ -67140,6 +67140,374 @@
       ],
       "depends_on": [
         "rbos-4189"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4191",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-gdt-tss-ist-reload",
+      "title": "Reload GDT/TSS with IST stacks on CPU hotplug",
+      "goal": "Reload GDT/TSS with IST stacks on CPU hotplug",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-gdt-tss-ist-reload exits 0"
+      ],
+      "depends_on": [
+        "rbos-4190"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4192",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-buddy-pfn-refcount",
+      "title": "Buddy PFN refcount and free-page accounting",
+      "goal": "Buddy PFN refcount and free-page accounting",
+      "accept": [
+        "ops-core/verify.sh x86-mm-buddy-pfn-refcount exits 0"
+      ],
+      "depends_on": [
+        "rbos-4191"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4193",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-kmremap-vmalloc-sync",
+      "title": "Synchronize vmalloc mappings across kernel page tables",
+      "goal": "Synchronize vmalloc mappings across kernel page tables",
+      "accept": [
+        "ops-core/verify.sh x86-mm-kmremap-vmalloc-sync exits 0"
+      ],
+      "depends_on": [
+        "rbos-4192"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4194",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-sched-fair-vruntime-preempt",
+      "title": "Fair-class vruntime selection and preemption",
+      "goal": "Fair-class vruntime selection and preemption",
+      "accept": [
+        "ops-core/verify.sh x86-sched-fair-vruntime-preempt exits 0"
+      ],
+      "depends_on": [
+        "rbos-4193"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4195",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-pci-msi-vector-route",
+      "title": "PCI MSI/MSI-X vector allocation and routing",
+      "goal": "PCI MSI/MSI-X vector allocation and routing",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-msi-vector-route exits 0"
+      ],
+      "depends_on": [
+        "rbos-4194"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4196",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-elf-auxv-tls-init",
+      "title": "ELF auxiliary vector and TLS initialization",
+      "goal": "ELF auxiliary vector and TLS initialization",
+      "accept": [
+        "ops-core/verify.sh userland-elf-auxv-tls-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-4195"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4197",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-fork-address-space-clone",
+      "title": "Fork with copy-on-write address-space clone",
+      "goal": "Fork with copy-on-write address-space clone",
+      "accept": [
+        "ops-core/verify.sh userland-fork-address-space-clone exits 0"
+      ],
+      "depends_on": [
+        "rbos-4196"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4198",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-initramfs-ext4-boot-harness",
+      "title": "QEMU boot harness for initramfs and ext4 rootfs",
+      "goal": "QEMU boot harness for initramfs and ext4 rootfs",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-initramfs-ext4-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4197"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4199",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-early-numa-node-memblock",
+      "title": "Early NUMA Node-Aware Memblock Reservation",
+      "goal": "Early NUMA Node-Aware Memblock Reservation",
+      "accept": [
+        "ops-core/verify.sh x86-mm-early-numa-node-memblock exits 0"
+      ],
+      "depends_on": [
+        "rbos-4198"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4200",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-ibrs-ibpb-mitigation",
+      "title": "x86-64 IBRS/IBPB Speculation Barrier Support",
+      "goal": "x86-64 IBRS/IBPB Speculation Barrier Support",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-ibrs-ibpb-mitigation exits 0"
+      ],
+      "depends_on": [
+        "rbos-4199"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4201",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-irq-msi-x-pending-bit-scan",
+      "title": "MSI-X Pending Bit Array Scan and Drain",
+      "goal": "MSI-X Pending Bit Array Scan and Drain",
+      "accept": [
+        "ops-core/verify.sh x86-irq-msi-x-pending-bit-scan exits 0"
+      ],
+      "depends_on": [
+        "rbos-4200"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4202",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-pci-aspm-l1-link-power",
+      "title": "PCIe ASPM L1 Link Power State Management",
+      "goal": "PCIe ASPM L1 Link Power State Management",
+      "accept": [
+        "ops-core/verify.sh driver-pci-aspm-l1-link-power exits 0"
+      ],
+      "depends_on": [
+        "rbos-4201"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4203",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-cfs-bandwidth-period-throttle",
+      "title": "CFS Bandwidth Quota Period Throttling",
+      "goal": "CFS Bandwidth Quota Period Throttling",
+      "accept": [
+        "ops-core/verify.sh x86-sched-cfs-bandwidth-period-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-4202"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4204",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-namei-oplock-break-race",
+      "title": "namei Open-File-Description Lock Break Race Handling",
+      "goal": "namei Open-File-Description Lock Break Race Handling",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-namei-oplock-break-race exits 0"
+      ],
+      "depends_on": [
+        "rbos-4203"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4205",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-fs-ext4-ea-inode-consistency",
+      "title": "ext4 Extended Attribute and Inode Consistency",
+      "goal": "ext4 Extended Attribute and Inode Consistency",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext4-ea-inode-consistency exits 0"
+      ],
+      "depends_on": [
+        "rbos-4204"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4206",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-libc-getent-group-database",
+      "title": "libc getent Group Database Lookup",
+      "goal": "libc getent Group Database Lookup",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-getent-group-database exits 0"
+      ],
+      "depends_on": [
+        "rbos-4205"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4207",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-journald-socket-stream-collector",
+      "title": "journald Unix Socket Stream Collector",
+      "goal": "journald Unix Socket Stream Collector",
+      "accept": [
+        "ops-core/verify.sh userland-journald-socket-stream-collector exits 0"
+      ],
+      "depends_on": [
+        "rbos-4206"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4208",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-dma-bounce-coherency-harness",
+      "title": "QEMU DMA Bounce Buffer Coherency Boot Harness",
+      "goal": "QEMU DMA Bounce Buffer Coherency Boot Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-dma-bounce-coherency-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4207"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4209",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-page-table-isolation",
+      "title": "Per-process kernel mapping isolation",
+      "goal": "Per-process kernel mapping isolation",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-isolation exits 0"
+      ],
+      "depends_on": [
+        "rbos-4208"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4210",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-smp-cpu-hotplug-state",
+      "title": "SMP CPU hotplug state machine",
+      "goal": "SMP CPU hotplug state machine",
+      "accept": [
+        "ops-core/verify.sh x86-smp-cpu-hotplug-state exits 0"
+      ],
+      "depends_on": [
+        "rbos-4209"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4211",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-irq-ioapic-routing",
+      "title": "IOAPIC interrupt routing table",
+      "goal": "IOAPIC interrupt routing table",
+      "accept": [
+        "ops-core/verify.sh x86-irq-ioapic-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-4210"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4212",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-init-signal-reaping",
+      "title": "Init process orphan reaping",
+      "goal": "Init process orphan reaping",
+      "accept": [
+        "ops-core/verify.sh userland-init-signal-reaping exits 0"
+      ],
+      "depends_on": [
+        "rbos-4211"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4213",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-smp-acpi-boot-matrix",
+      "title": "QEMU SMP ACPI boot matrix",
+      "goal": "QEMU SMP ACPI boot matrix",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-smp-acpi-boot-matrix exits 0"
+      ],
+      "depends_on": [
+        "rbos-4212"
       ],
       "status": "pending",
       "timeout_min": 120
