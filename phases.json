@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6402,
+  "pending": 6428,
   "completed": 29,
   "phases": [
     {
@@ -103086,6 +103086,422 @@
       ],
       "depends_on": [
         "rbos-6435"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6437",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-pmm-page-owner-lockless-free",
+      "title": "Lockless page-owner free list reclamation",
+      "goal": "Lockless page-owner free list reclamation",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-page-owner-lockless-free exits 0"
+      ],
+      "depends_on": [
+        "rbos-6436"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6438",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-tlb-shootdown-generation-counter",
+      "title": "Generation-based lazy TLB shootdown",
+      "goal": "Generation-based lazy TLB shootdown",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-tlb-shootdown-generation-counter exits 0"
+      ],
+      "depends_on": [
+        "rbos-6437"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6439",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-virtio-pci-admin-command-queue",
+      "title": "Virtio PCI admin command queue",
+      "goal": "Virtio PCI admin command queue",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-pci-admin-command-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-6438"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6440",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-pcie-obff-coalescing",
+      "title": "PCIe OBFF and LTR power-state coalescing",
+      "goal": "PCIe OBFF and LTR power-state coalescing",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pcie-obff-coalescing exits 0"
+      ],
+      "depends_on": [
+        "rbos-6439"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6441",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-ext4-io-uring-writeback",
+      "title": "Ext4 io_uring buffered write and fsync batching",
+      "goal": "Ext4 io_uring buffered write and fsync batching",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-io-uring-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-6440"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6442",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-mount-setattr-idmap-recursive",
+      "title": "Recursive mount_setattr idmapped propagation",
+      "goal": "Recursive mount_setattr idmapped propagation",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-setattr-idmap-recursive exits 0"
+      ],
+      "depends_on": [
+        "rbos-6441"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6443",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-pthread-rwlock-pi-robust",
+      "title": "Robust PI-aware pthread rwlock",
+      "goal": "Robust PI-aware pthread rwlock",
+      "accept": [
+        "ops-core/verify.sh userland-libc-pthread-rwlock-pi-robust exits 0"
+      ],
+      "depends_on": [
+        "rbos-6442"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6444",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-libc-resolv-dns-over-tls",
+      "title": "Resolver DNS-over-TLS transport",
+      "goal": "Resolver DNS-over-TLS transport",
+      "accept": [
+        "ops-core/verify.sh userland-libc-resolv-dns-over-tls exits 0"
+      ],
+      "depends_on": [
+        "rbos-6443"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6445",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-smp-virtio-net-xdp-smoke",
+      "title": "QEMU SMP virtio-net XDP redirect smoke",
+      "goal": "QEMU SMP virtio-net XDP redirect smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-smp-virtio-net-xdp-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6444"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6446",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-smp-virtiofs-dax-smoke",
+      "title": "QEMU SMP virtiofs DAX coherence smoke",
+      "goal": "QEMU SMP virtiofs DAX coherence smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-smp-virtiofs-dax-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6445"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6447",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-hpet-clockevent-broadcast",
+      "title": "HPET clockevent and timer broadcast support",
+      "goal": "HPET clockevent and timer broadcast support",
+      "accept": [
+        "ops-core/verify.sh x86-hpet-clockevent-broadcast exits 0"
+      ],
+      "depends_on": [
+        "rbos-6446"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6448",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-pmm-numa-node-allocator",
+      "title": "NUMA-aware physical page allocator",
+      "goal": "NUMA-aware physical page allocator",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-numa-node-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-6447"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6449",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-userfaultfd-register",
+      "title": "Userfaultfd registration and fault delivery",
+      "goal": "Userfaultfd registration and fault delivery",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-userfaultfd-register exits 0"
+      ],
+      "depends_on": [
+        "rbos-6448"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6450",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-msi-x-vector-domain",
+      "title": "MSI-X vector domain and interrupt affinity",
+      "goal": "MSI-X vector domain and interrupt affinity",
+      "accept": [
+        "ops-core/verify.sh x86-driver-msi-x-vector-domain exits 0"
+      ],
+      "depends_on": [
+        "rbos-6449"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6451",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-virtio-blk-multi-queue",
+      "title": "Virtio-blk multi-queue request handling",
+      "goal": "Virtio-blk multi-queue request handling",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-multi-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-6450"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6452",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-getaddrinfo-srv",
+      "title": "libc getaddrinfo with SRV and resolver fallback",
+      "goal": "libc getaddrinfo with SRV and resolver fallback",
+      "accept": [
+        "ops-core/verify.sh userland-libc-getaddrinfo-srv exits 0"
+      ],
+      "depends_on": [
+        "rbos-6451"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6453",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-acpi-srat-numa-memory",
+      "title": "ACPI SRAT NUMA memory topology discovery",
+      "goal": "ACPI SRAT NUMA memory topology discovery",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-srat-numa-memory exits 0"
+      ],
+      "depends_on": [
+        "rbos-6452"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6454",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-pmm-page-zeroing-buddy",
+      "title": "Buddy allocator page zeroing on free",
+      "goal": "Buddy allocator page zeroing on free",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-page-zeroing-buddy exits 0"
+      ],
+      "depends_on": [
+        "rbos-6453"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6455",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-thp-collapse-pmd",
+      "title": "Transparent huge page PMD collapse",
+      "goal": "Transparent huge page PMD collapse",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-thp-collapse-pmd exits 0"
+      ],
+      "depends_on": [
+        "rbos-6454"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6456",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-thp-split-pte",
+      "title": "Transparent huge page split to PTEs",
+      "goal": "Transparent huge page split to PTEs",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-thp-split-pte exits 0"
+      ],
+      "depends_on": [
+        "rbos-6455"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6457",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-pci-msi-vector-alloc",
+      "title": "PCI MSI vector allocator and routing",
+      "goal": "PCI MSI vector allocator and routing",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-msi-vector-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-6456"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6458",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-scsi-cmdq",
+      "title": "Virtio SCSI command queue submission",
+      "goal": "Virtio SCSI command queue submission",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-scsi-cmdq exits 0"
+      ],
+      "depends_on": [
+        "rbos-6457"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6459",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-scsi-lun-scan",
+      "title": "Virtio SCSI LUN discovery and block registration",
+      "goal": "Virtio SCSI LUN discovery and block registration",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-scsi-lun-scan exits 0"
+      ],
+      "depends_on": [
+        "rbos-6458"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6460",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-inode-writeback-dirtytime",
+      "title": "VFS dirty time writeback tracking",
+      "goal": "VFS dirty time writeback tracking",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-writeback-dirtytime exits 0"
+      ],
+      "depends_on": [
+        "rbos-6459"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6461",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-ext4-fscrypt-keyring",
+      "title": "Ext4 fscrypt keyring integration",
+      "goal": "Ext4 fscrypt keyring integration",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-fscrypt-keyring exits 0"
+      ],
+      "depends_on": [
+        "rbos-6460"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6462",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-smp-virtio-rng-smoke",
+      "title": "QEMU SMP virtio-rng boot smoke test",
+      "goal": "QEMU SMP virtio-rng boot smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-smp-virtio-rng-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6461"
       ],
       "status": "pending",
       "timeout_min": 120
