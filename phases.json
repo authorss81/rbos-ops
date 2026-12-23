@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4995,
+  "pending": 5023,
   "completed": 29,
   "phases": [
     {
@@ -80574,6 +80574,454 @@
       ],
       "depends_on": [
         "rbos-5028"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5030",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-msr-access-filter",
+      "title": "x86-64 MSR Read/Write Filtering and Safe Access Helpers",
+      "goal": "x86-64 MSR Read/Write Filtering and Safe Access Helpers",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-msr-access-filter exits 0"
+      ],
+      "depends_on": [
+        "rbos-5029"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5031",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-folio-batch-migration",
+      "title": "Batch Folio Migration and TLB Range Flush",
+      "goal": "Batch Folio Migration and TLB Range Flush",
+      "accept": [
+        "ops-core/verify.sh mm-folio-batch-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-5030"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5032",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-sched-psi-pressure",
+      "title": "Pressure Stall Information (PSI) Accounting",
+      "goal": "Pressure Stall Information (PSI) Accounting",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-psi-pressure exits 0"
+      ],
+      "depends_on": [
+        "rbos-5031"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5033",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-memcg-pressure-notify",
+      "title": "Memory Cgroup Pressure Notification Events",
+      "goal": "Memory Cgroup Pressure Notification Events",
+      "accept": [
+        "ops-core/verify.sh kernel-memcg-pressure-notify exits 0"
+      ],
+      "depends_on": [
+        "rbos-5032"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5034",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-scsi-multiqueue",
+      "title": "VirtIO-SCSI Multiqueue Request Submission",
+      "goal": "VirtIO-SCSI Multiqueue Request Submission",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-scsi-multiqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-5033"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5035",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-rss-hash-steering",
+      "title": "VirtIO-Net RSS Hash Steering",
+      "goal": "VirtIO-Net RSS Hash Steering",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rss-hash-steering exits 0"
+      ],
+      "depends_on": [
+        "rbos-5034"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5036",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-btrfs-readonly-inode-lookup",
+      "title": "Btrfs Read-Only Inode Lookup and Directory Enumeration",
+      "goal": "Btrfs Read-Only Inode Lookup and Directory Enumeration",
+      "accept": [
+        "ops-core/verify.sh fs-btrfs-readonly-inode-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-5035"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5037",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-xfs-readonly-inode-lookup",
+      "title": "XFS Read-Only Inode Lookup and Directory Iteration",
+      "goal": "XFS Read-Only Inode Lookup and Directory Iteration",
+      "accept": [
+        "ops-core/verify.sh fs-xfs-readonly-inode-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-5036"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5038",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-vfs-writeback-cgroup-throttle",
+      "title": "Cgroup-Aware Writeback Throttling",
+      "goal": "Cgroup-Aware Writeback Throttling",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-writeback-cgroup-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-5037"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5039",
+      "tier": 2,
+      "layer": 1,
+      "component": "kernel-timer-hrtimer-highres",
+      "title": "High-Resolution Timer Wheel and Per-CPU Clock Event Programming",
+      "goal": "High-Resolution Timer Wheel and Per-CPU Clock Event Programming",
+      "accept": [
+        "ops-core/verify.sh kernel-timer-hrtimer-highres exits 0"
+      ],
+      "depends_on": [
+        "rbos-5038"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5040",
+      "tier": 2,
+      "layer": 1,
+      "component": "kernel-irq-threaded-handler",
+      "title": "Threaded IRQ Handlers with Hard/Soft Top-Half Chaining",
+      "goal": "Threaded IRQ Handlers with Hard/Soft Top-Half Chaining",
+      "accept": [
+        "ops-core/verify.sh kernel-irq-threaded-handler exits 0"
+      ],
+      "depends_on": [
+        "rbos-5039"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5041",
+      "tier": 2,
+      "layer": 1,
+      "component": "kernel-cgroup-pids-limit",
+      "title": "PID Controller with Hierarchical Fork Accounting and Limit Enforcement",
+      "goal": "PID Controller with Hierarchical Fork Accounting and Limit Enforcement",
+      "accept": [
+        "ops-core/verify.sh kernel-cgroup-pids-limit exits 0"
+      ],
+      "depends_on": [
+        "rbos-5040"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5042",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-folio-large-anon-fault",
+      "title": "Large Folio Anonymous Fault Allocation and PTE Mapping",
+      "goal": "Large Folio Anonymous Fault Allocation and PTE Mapping",
+      "accept": [
+        "ops-core/verify.sh mm-folio-large-anon-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-5041"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5043",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-khugepaged-collapse-daemon",
+      "title": "khugepaged Background Anonymous THP Collapse Daemon",
+      "goal": "khugepaged Background Anonymous THP Collapse Daemon",
+      "accept": [
+        "ops-core/verify.sh mm-khugepaged-collapse-daemon exits 0"
+      ],
+      "depends_on": [
+        "rbos-5042"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5044",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-gpu-virgl-cmd-submit",
+      "title": "Virtio-GPU Virgl Command Submission and Fence Completion",
+      "goal": "Virtio-GPU Virgl Command Submission and Fence Completion",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-virgl-cmd-submit exits 0"
+      ],
+      "depends_on": [
+        "rbos-5043"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5045",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-f2fs-gc-segment-cleaner",
+      "title": "F2FS Background Segment Cleaner and Victim Selection",
+      "goal": "F2FS Background Segment Cleaner and Victim Selection",
+      "accept": [
+        "ops-core/verify.sh fs-f2fs-gc-segment-cleaner exits 0"
+      ],
+      "depends_on": [
+        "rbos-5044"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5046",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-overlayfs-copy-up-whiteout",
+      "title": "OverlayFS Copy-Up, Whiteouts, and Directory Merge Semantics",
+      "goal": "OverlayFS Copy-Up, Whiteouts, and Directory Merge Semantics",
+      "accept": [
+        "ops-core/verify.sh fs-overlayfs-copy-up-whiteout exits 0"
+      ],
+      "depends_on": [
+        "rbos-5045"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5047",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-cron-scheduler-daemon",
+      "title": "Userland Cron Daemon with Crontab Parsing and Job Spawning",
+      "goal": "Userland Cron Daemon with Crontab Parsing and Job Spawning",
+      "accept": [
+        "ops-core/verify.sh x86-userland-cron-scheduler-daemon exits 0"
+      ],
+      "depends_on": [
+        "rbos-5046"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5048",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-ext4-readonly-smoke",
+      "title": "QEMU Ext4 Read-Only Root Mount and Inode Lookup Smoke Test",
+      "goal": "QEMU Ext4 Read-Only Root Mount and Inode Lookup Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-ext4-readonly-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5047"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5049",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-rcu-grace-period-callback",
+      "title": "RCU Grace Period and Callback Dispatch",
+      "goal": "RCU Grace Period and Callback Dispatch",
+      "accept": [
+        "ops-core/verify.sh kernel-rcu-grace-period-callback exits 0"
+      ],
+      "depends_on": [
+        "rbos-5048"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5050",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-sched-deadline-edf-bandwidth",
+      "title": "SCHED_DEADLINE EDF Admission and Bandwidth Enforcement",
+      "goal": "SCHED_DEADLINE EDF Admission and Bandwidth Enforcement",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-deadline-edf-bandwidth exits 0"
+      ],
+      "depends_on": [
+        "rbos-5049"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5051",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-futex-requeue-pi",
+      "title": "Futex Requeue-PI and Priority Inheritance Chain Walk",
+      "goal": "Futex Requeue-PI and Priority Inheritance Chain Walk",
+      "accept": [
+        "ops-core/verify.sh kernel-futex-requeue-pi exits 0"
+      ],
+      "depends_on": [
+        "rbos-5050"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5052",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-madvise-collapse-file-thp",
+      "title": "MADV_COLLAPSE for File-Backed THP",
+      "goal": "MADV_COLLAPSE for File-Backed THP",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-madvise-collapse-file-thp exits 0"
+      ],
+      "depends_on": [
+        "rbos-5051"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5053",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-virtio-net-rx-coalescing",
+      "title": "Virtio-Net RX Coalescing and Interrupt Moderation",
+      "goal": "Virtio-Net RX Coalescing and Interrupt Moderation",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rx-coalescing exits 0"
+      ],
+      "depends_on": [
+        "rbos-5052"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5054",
+      "tier": 1,
+      "layer": 4,
+      "component": "fs-btrfs-readonly-superblock-mirror",
+      "title": "Btrfs Read-Only Superblock Mirror Fallback",
+      "goal": "Btrfs Read-Only Superblock Mirror Fallback",
+      "accept": [
+        "ops-core/verify.sh fs-btrfs-readonly-superblock-mirror exits 0"
+      ],
+      "depends_on": [
+        "rbos-5053"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5055",
+      "tier": 1,
+      "layer": 4,
+      "component": "fs-xfs-readonly-ag-btree-lookup",
+      "title": "XFS Read-Only Allocation Group B-tree Lookup",
+      "goal": "XFS Read-Only Allocation Group B-tree Lookup",
+      "accept": [
+        "ops-core/verify.sh fs-xfs-readonly-ag-btree-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-5054"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5056",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-udev-hotplug-daemon",
+      "title": "Userland Device Hotplug Event Daemon",
+      "goal": "Userland Device Hotplug Event Daemon",
+      "accept": [
+        "ops-core/verify.sh x86-userland-udev-hotplug-daemon exits 0"
+      ],
+      "depends_on": [
+        "rbos-5055"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5057",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-f2fs-gc-segment-cleaner-smoke",
+      "title": "QEMU F2FS GC Segment Cleaner Smoke Boot",
+      "goal": "QEMU F2FS GC Segment Cleaner Smoke Boot",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-f2fs-gc-segment-cleaner-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5056"
       ],
       "status": "pending",
       "timeout_min": 120
