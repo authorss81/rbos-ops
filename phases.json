@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 5860,
+  "pending": 5885,
   "completed": 29,
   "phases": [
     {
@@ -94414,6 +94414,406 @@
       ],
       "depends_on": [
         "rbos-5893"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5895",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-pcid-invpcid",
+      "title": "x86-64 PCID/INVPCID address-space tagging and targeted TLB invalidation",
+      "goal": "x86-64 PCID/INVPCID address-space tagging and targeted TLB invalidation",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-pcid-invpcid exits 0"
+      ],
+      "depends_on": [
+        "rbos-5894"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5896",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-transparent-hugepage-khugepaged",
+      "title": "2MiB transparent huge pages, khugepaged collapse, and split-on-mprotect",
+      "goal": "2MiB transparent huge pages, khugepaged collapse, and split-on-mprotect",
+      "accept": [
+        "ops-core/verify.sh mm-transparent-hugepage-khugepaged exits 0"
+      ],
+      "depends_on": [
+        "rbos-5895"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5897",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-kfence-allocation",
+      "title": "KFence sampled guard-page allocator with redzones and fault reports",
+      "goal": "KFence sampled guard-page allocator with redzones and fault reports",
+      "accept": [
+        "ops-core/verify.sh mm-kfence-allocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-5896"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5898",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-rcu-read-copy-update",
+      "title": "Kernel RCU read-side critical sections, grace periods, and call_rcu callbacks",
+      "goal": "Kernel RCU read-side critical sections, grace periods, and call_rcu callbacks",
+      "accept": [
+        "ops-core/verify.sh kernel-rcu-read-copy-update exits 0"
+      ],
+      "depends_on": [
+        "rbos-5897"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5899",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-eevdf-virtual-deadline",
+      "title": "EEVDF scheduler eligibility, virtual deadlines, and latency-nice controls",
+      "goal": "EEVDF scheduler eligibility, virtual deadlines, and latency-nice controls",
+      "accept": [
+        "ops-core/verify.sh sched-eevdf-virtual-deadline exits 0"
+      ],
+      "depends_on": [
+        "rbos-5898"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5900",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-vsock-transport",
+      "title": "VirtIO-VSOCK PCI transport with RX/TX virtqueues and credit flow control",
+      "goal": "VirtIO-VSOCK PCI transport with RX/TX virtqueues and credit flow control",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-vsock-transport exits 0"
+      ],
+      "depends_on": [
+        "rbos-5899"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5901",
+      "tier": 2,
+      "layer": 4,
+      "component": "net-vsock-socket-api",
+      "title": "AF_VSOCK stream sockets with connect/listen/accept and poll readiness",
+      "goal": "AF_VSOCK stream sockets with connect/listen/accept and poll readiness",
+      "accept": [
+        "ops-core/verify.sh net-vsock-socket-api exits 0"
+      ],
+      "depends_on": [
+        "rbos-5900"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5902",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-tmpfs-extended-attributes",
+      "title": "tmpfs extended attributes with VFS xattr dispatch and permissions",
+      "goal": "tmpfs extended attributes with VFS xattr dispatch and permissions",
+      "accept": [
+        "ops-core/verify.sh fs-tmpfs-extended-attributes exits 0"
+      ],
+      "depends_on": [
+        "rbos-5901"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5903",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fanotify-inotify",
+      "title": "Inotify watch descriptors and fsnotify VFS event delivery",
+      "goal": "Inotify watch descriptors and fsnotify VFS event delivery",
+      "accept": [
+        "ops-core/verify.sh vfs-fanotify-inotify exits 0"
+      ],
+      "depends_on": [
+        "rbos-5902"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5904",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-thp-khugepaged-smoke",
+      "title": "QEMU x86-64 THP and khugepaged boot-to-userland smoke test",
+      "goal": "QEMU x86-64 THP and khugepaged boot-to-userland smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-thp-khugepaged-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5903"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5905",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-rdtscp-aux",
+      "title": "x86-64 RDTSCP and TSC_AUX per-CPU timestamp tracking",
+      "goal": "x86-64 RDTSCP and TSC_AUX per-CPU timestamp tracking",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-rdtscp-aux exits 0"
+      ],
+      "depends_on": [
+        "rbos-5904"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5906",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-pud-hugepage-split",
+      "title": "1 GiB PUD hugepage split into 2 MiB PMD mappings on demand",
+      "goal": "1 GiB PUD hugepage split into 2 MiB PMD mappings on demand",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-pud-hugepage-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-5905"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5907",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-dirty-log-write-protect",
+      "title": "VMA dirty logging through write-protected PTEs and a dirty bitmap",
+      "goal": "VMA dirty logging through write-protected PTEs and a dirty bitmap",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-dirty-log-write-protect exits 0"
+      ],
+      "depends_on": [
+        "rbos-5906"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5908",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-sporadic-server",
+      "title": "Sporadic task server with execution budget and timer replenishment",
+      "goal": "Sporadic task server with execution budget and timer replenishment",
+      "accept": [
+        "ops-core/verify.sh sched-sporadic-server exits 0"
+      ],
+      "depends_on": [
+        "rbos-5907"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5909",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-blocking-notifier-chain",
+      "title": "Priority-ordered atomic and blocking kernel notifier chains",
+      "goal": "Priority-ordered atomic and blocking kernel notifier chains",
+      "accept": [
+        "ops-core/verify.sh kernel-blocking-notifier-chain exits 0"
+      ],
+      "depends_on": [
+        "rbos-5908"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5910",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-gpu-display-info",
+      "title": "VirtIO-GPU display info, EDID, and scanout hotplug reporting",
+      "goal": "VirtIO-GPU display info, EDID, and scanout hotplug reporting",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-display-info exits 0"
+      ],
+      "depends_on": [
+        "rbos-5909"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5911",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-scsi-sense-recovery",
+      "title": "VirtIO-SCSI CHECK CONDITION sense decoding and LUN recovery",
+      "goal": "VirtIO-SCSI CHECK CONDITION sense decoding and LUN recovery",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-scsi-sense-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-5910"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5912",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-name-to-handle-open-by-handle",
+      "title": "VFS export file handles through name_to_handle_at and open_by_handle_at",
+      "goal": "VFS export file handles through name_to_handle_at and open_by_handle_at",
+      "accept": [
+        "ops-core/verify.sh vfs-name-to-handle-open-by-handle exits 0"
+      ],
+      "depends_on": [
+        "rbos-5911"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5913",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-dlmopen-namespace",
+      "title": "dlmopen isolated dynamic-linker namespaces with scoped TLS and fini ordering",
+      "goal": "dlmopen isolated dynamic-linker namespaces with scoped TLS and fini ordering",
+      "accept": [
+        "ops-core/verify.sh userland-dlmopen-namespace exits 0"
+      ],
+      "depends_on": [
+        "rbos-5912"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5914",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-name-to-handle-smoke",
+      "title": "Headless QEMU x86-64 smoke for export handles and stale-handle detection",
+      "goal": "Headless QEMU x86-64 smoke for export handles and stale-handle detection",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-name-to-handle-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5913"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5915",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-slub-per-cpu-partial",
+      "title": "SLUB Per-CPU Partial Slab Lists",
+      "goal": "SLUB Per-CPU Partial Slab Lists",
+      "accept": [
+        "ops-core/verify.sh mm-slub-per-cpu-partial exits 0"
+      ],
+      "depends_on": [
+        "rbos-5914"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5916",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-workqueue-delayed-timer",
+      "title": "Delayed Workqueue Timer Wheel Integration",
+      "goal": "Delayed Workqueue Timer Wheel Integration",
+      "accept": [
+        "ops-core/verify.sh kernel-workqueue-delayed-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-5915"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5917",
+      "tier": 2,
+      "layer": 4,
+      "component": "net-tcp-sack-loss-recovery",
+      "title": "TCP SACK-Based Loss Recovery",
+      "goal": "TCP SACK-Based Loss Recovery",
+      "accept": [
+        "ops-core/verify.sh net-tcp-sack-loss-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-5916"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5918",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-proc-self-fd-readlink",
+      "title": "Userland procfs Self FD Readlink",
+      "goal": "Userland procfs Self FD Readlink",
+      "accept": [
+        "ops-core/verify.sh userland-proc-self-fd-readlink exits 0"
+      ],
+      "depends_on": [
+        "rbos-5917"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5919",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-x86-64-msix-pci-smoke",
+      "title": "QEMU x86-64 MSI-X PCI Smoke Boot",
+      "goal": "QEMU x86-64 MSI-X PCI Smoke Boot",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-msix-pci-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5918"
       ],
       "status": "pending",
       "timeout_min": 120
