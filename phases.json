@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6036,
+  "pending": 6063,
   "completed": 29,
   "phases": [
     {
@@ -97230,6 +97230,438 @@
       ],
       "depends_on": [
         "rbos-6069"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6071",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-x2apic-msr-mode",
+      "title": "x86-64 x2APIC MSR Mode Enablement with Self-IPI and EOI",
+      "goal": "x86-64 x2APIC MSR Mode Enablement with Self-IPI and EOI",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-x2apic-msr-mode exits 0"
+      ],
+      "depends_on": [
+        "rbos-6070"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6072",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-page-table-accounting",
+      "title": "Per-Process Page-Table Page Accounting and Reclaim Pressure",
+      "goal": "Per-Process Page-Table Page Accounting and Reclaim Pressure",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-6071"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6073",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-alloc-numa-demotion",
+      "title": "NUMA Page Demotion and Remote-Node Migration Policy",
+      "goal": "NUMA Page Demotion and Remote-Node Migration Policy",
+      "accept": [
+        "ops-core/verify.sh mm-page-alloc-numa-demotion exits 0"
+      ],
+      "depends_on": [
+        "rbos-6072"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6074",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-vma-remap-file-pages",
+      "title": "File-Backed mremap Page-Table Move and Unmap Semantics",
+      "goal": "File-Backed mremap Page-Table Move and Unmap Semantics",
+      "accept": [
+        "ops-core/verify.sh mm-vma-remap-file-pages exits 0"
+      ],
+      "depends_on": [
+        "rbos-6073"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6075",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-epoll-exclusive-wakeup",
+      "title": "EPOLLEXCLUSIVE Wait-Queue Registration and Wakeup Throttling",
+      "goal": "EPOLLEXCLUSIVE Wait-Queue Registration and Wakeup Throttling",
+      "accept": [
+        "ops-core/verify.sh kernel-epoll-exclusive-wakeup exits 0"
+      ],
+      "depends_on": [
+        "rbos-6074"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6076",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-gpu-blob-resource",
+      "title": "VirtIO-GPU Blob Resources with UUID and Host-Visible Mapping",
+      "goal": "VirtIO-GPU Blob Resources with UUID and Host-Visible Mapping",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-blob-resource exits 0"
+      ],
+      "depends_on": [
+        "rbos-6075"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6077",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-xhci-isochronous-audio",
+      "title": "xHCI Isochronous Transfer Rings for USB Audio Streaming",
+      "goal": "xHCI Isochronous Transfer Rings for USB Audio Streaming",
+      "accept": [
+        "ops-core/verify.sh driver-xhci-isochronous-audio exits 0"
+      ],
+      "depends_on": [
+        "rbos-6076"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6078",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-mount-setattr-reconfigure",
+      "title": "VFS Mount Reconfiguration and Attribute Updates via fsconfig",
+      "goal": "VFS Mount Reconfiguration and Attribute Updates via fsconfig",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-setattr-reconfigure exits 0"
+      ],
+      "depends_on": [
+        "rbos-6077"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6079",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-ifunc-resolver",
+      "title": "ELF64 IFUNC Resolver Dispatch in Userland Dynamic Loader",
+      "goal": "ELF64 IFUNC Resolver Dispatch in Userland Dynamic Loader",
+      "accept": [
+        "ops-core/verify.sh userland-libc-ifunc-resolver exits 0"
+      ],
+      "depends_on": [
+        "rbos-6078"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6080",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-x2apic-smp-smoke",
+      "title": "QEMU x86-64 x2APIC SMP Boot and IPI Smoke Harness",
+      "goal": "QEMU x86-64 x2APIC SMP Boot and IPI Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-x2apic-smp-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6079"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6081",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-mtrr-pat-memtype",
+      "title": "x86-64 MTRR & PAT Memory-Type Programming",
+      "goal": "x86-64 MTRR & PAT Memory-Type Programming",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-mtrr-pat-memtype exits 0"
+      ],
+      "depends_on": [
+        "rbos-6080"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6082",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-hugepage-khugepaged-scan",
+      "title": "Transparent Hugepage khugepaged Background Scanner",
+      "goal": "Transparent Hugepage khugepaged Background Scanner",
+      "accept": [
+        "ops-core/verify.sh mm-hugepage-khugepaged-scan exits 0"
+      ],
+      "depends_on": [
+        "rbos-6081"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6083",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-hugepage-madv-collapse",
+      "title": "madvise(MADV_COLLAPSE) Synchronous Hugepage Collapse",
+      "goal": "madvise(MADV_COLLAPSE) Synchronous Hugepage Collapse",
+      "accept": [
+        "ops-core/verify.sh mm-hugepage-madv-collapse exits 0"
+      ],
+      "depends_on": [
+        "rbos-6082"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6084",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-futex-pi-waitv",
+      "title": "Futex PI Waitv Multiple-Waiter Support",
+      "goal": "Futex PI Waitv Multiple-Waiter Support",
+      "accept": [
+        "ops-core/verify.sh kernel-futex-pi-waitv exits 0"
+      ],
+      "depends_on": [
+        "rbos-6083"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6085",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-gpu-fence-pass",
+      "title": "virtio-gpu Host Fence Passing & Out-Fence Signaling",
+      "goal": "virtio-gpu Host Fence Passing & Out-Fence Signaling",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-fence-pass exits 0"
+      ],
+      "depends_on": [
+        "rbos-6084"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6086",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-sgl-dma-map",
+      "title": "NVMe Scatter-Gather List DMA Mapping",
+      "goal": "NVMe Scatter-Gather List DMA Mapping",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-sgl-dma-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-6085"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6087",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-idmapped-mount-acl",
+      "title": "idmapped Mount UID/GID Translation with POSIX ACLs",
+      "goal": "idmapped Mount UID/GID Translation with POSIX ACLs",
+      "accept": [
+        "ops-core/verify.sh vfs-idmapped-mount-acl exits 0"
+      ],
+      "depends_on": [
+        "rbos-6086"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6088",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-fuse-request-queue",
+      "title": "FUSE Request Queue and Reply Dispatch",
+      "goal": "FUSE Request Queue and Reply Dispatch",
+      "accept": [
+        "ops-core/verify.sh fs-fuse-request-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-6087"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6089",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-ldso-tls-dtv",
+      "title": "Dynamic Linker TLS & DTV Allocation",
+      "goal": "Dynamic Linker TLS & DTV Allocation",
+      "accept": [
+        "ops-core/verify.sh userland-ldso-tls-dtv exits 0"
+      ],
+      "depends_on": [
+        "rbos-6088"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6090",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-ovmf-acpi-smoke",
+      "title": "QEMU x86-64 OVMF ACPI Boot Smoke Harness",
+      "goal": "QEMU x86-64 OVMF ACPI Boot Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-ovmf-acpi-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6089"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6091",
+      "tier": 1,
+      "layer": 2,
+      "component": "sim-virtio-net",
+      "title": "Tier 1 OS Simulator: Virtio-net Queue, MAC Filter & Packet Ring",
+      "goal": "Tier 1 OS Simulator: Virtio-net Queue, MAC Filter & Packet Ring",
+      "accept": [
+        "ops-core/verify.sh sim-virtio-net exits 0"
+      ],
+      "depends_on": [
+        "rbos-6090"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6092",
+      "tier": 1,
+      "layer": 2,
+      "component": "sim-block-device",
+      "title": "Tier 1 OS Simulator: RAM-backed Block Device with Multi-queue I/O",
+      "goal": "Tier 1 OS Simulator: RAM-backed Block Device with Multi-queue I/O",
+      "accept": [
+        "ops-core/verify.sh sim-block-device exits 0"
+      ],
+      "depends_on": [
+        "rbos-6091"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6093",
+      "tier": 1,
+      "layer": 3,
+      "component": "sim-interrupt-controller",
+      "title": "Tier 1 OS Simulator: PLIC/APIC Interrupt Routing Model",
+      "goal": "Tier 1 OS Simulator: PLIC/APIC Interrupt Routing Model",
+      "accept": [
+        "ops-core/verify.sh sim-interrupt-controller exits 0"
+      ],
+      "depends_on": [
+        "rbos-6092"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6094",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-object-refcount",
+      "title": "Kernel Object Refcount Hardening & Use-after-free Guards",
+      "goal": "Kernel Object Refcount Hardening & Use-after-free Guards",
+      "accept": [
+        "ops-core/verify.sh kernel-object-refcount exits 0"
+      ],
+      "depends_on": [
+        "rbos-6093"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6095",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-path-walk-cache",
+      "title": "VFS Dentry Scale & Path-walk RCU-style Cache",
+      "goal": "VFS Dentry Scale & Path-walk RCU-style Cache",
+      "accept": [
+        "ops-core/verify.sh vfs-path-walk-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-6094"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6096",
+      "tier": 1,
+      "layer": 5,
+      "component": "driver-virtio-blk-flush",
+      "title": "Virtio-blk Request Merging & Flush Barrier Support",
+      "goal": "Virtio-blk Request Merging & Flush Barrier Support",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-6095"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6097",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-x86-64-virtio-smoke",
+      "title": "QEMU x86_64 Boot Smoke: Virtio Console, Block & Interrupts",
+      "goal": "QEMU x86_64 Boot Smoke: Virtio Console, Block & Interrupts",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-virtio-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6096"
       ],
       "status": "pending",
       "timeout_min": 120
