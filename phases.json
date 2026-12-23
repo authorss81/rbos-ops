@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6332,
+  "pending": 6357,
   "completed": 29,
   "phases": [
     {
@@ -101966,6 +101966,406 @@
       ],
       "depends_on": [
         "rbos-6365"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6367",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-vmx-ept-access-bit",
+      "title": "x86-64 VMX EPT Accessed and Dirty Bit Tracking",
+      "goal": "x86-64 VMX EPT Accessed and Dirty Bit Tracking",
+      "accept": [
+        "ops-core/verify.sh x86-arch-vmx-ept-access-bit exits 0"
+      ],
+      "depends_on": [
+        "rbos-6366"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6368",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-vma-reader-lock",
+      "title": "VMA Reader Lock and Concurrent Page-Fault Walk",
+      "goal": "VMA Reader Lock and Concurrent Page-Fault Walk",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-reader-lock exits 0"
+      ],
+      "depends_on": [
+        "rbos-6367"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6369",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-sched-smt-core-scheduling",
+      "title": "SMT Core Scheduling with Cookie Matching",
+      "goal": "SMT Core Scheduling with Cookie Matching",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-smt-core-scheduling exits 0"
+      ],
+      "depends_on": [
+        "rbos-6368"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6370",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-e1000-rx-descriptor-refill",
+      "title": "e1000 RX Descriptor Refill and Allocation Failure Recovery",
+      "goal": "e1000 RX Descriptor Refill and Allocation Failure Recovery",
+      "accept": [
+        "ops-core/verify.sh driver-e1000-rx-descriptor-refill exits 0"
+      ],
+      "depends_on": [
+        "rbos-6369"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6371",
+      "tier": 1,
+      "layer": 4,
+      "component": "fs-ext4-dir-entry-coalesce-tail",
+      "title": "ext4 Directory Entry Tail Coalescing and Rec_len Merge",
+      "goal": "ext4 Directory Entry Tail Coalescing and Rec_len Merge",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-dir-entry-coalesce-tail exits 0"
+      ],
+      "depends_on": [
+        "rbos-6370"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6372",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-page-cache-readahead-adaptive",
+      "title": "VFS Adaptive Page-Cache Readahead Window",
+      "goal": "VFS Adaptive Page-Cache Readahead Window",
+      "accept": [
+        "ops-core/verify.sh vfs-page-cache-readahead-adaptive exits 0"
+      ],
+      "depends_on": [
+        "rbos-6371"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6373",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-pthread-spin-adaptive",
+      "title": "libc Adaptive Spinning for Pthread Mutexes and Futexes",
+      "goal": "libc Adaptive Spinning for Pthread Mutexes and Futexes",
+      "accept": [
+        "ops-core/verify.sh userland-libc-pthread-spin-adaptive exits 0"
+      ],
+      "depends_on": [
+        "rbos-6372"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6374",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-iconv-utf8-stateful",
+      "title": "libc Stateful iconv UTF-8/UTF-16/ISO-8859 Conversion",
+      "goal": "libc Stateful iconv UTF-8/UTF-16/ISO-8859 Conversion",
+      "accept": [
+        "ops-core/verify.sh userland-libc-iconv-utf8-stateful exits 0"
+      ],
+      "depends_on": [
+        "rbos-6373"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6375",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-smp-smt-core-sched-smoke",
+      "title": "QEMU x86-64 SMP: SMT Core Scheduling Smoke Harness",
+      "goal": "QEMU x86-64 SMP: SMT Core Scheduling Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-smp-smt-core-sched-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6374"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6376",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-hpet-clockevent-calibration",
+      "title": "Calibrate HPET against TSC for stable clockevents",
+      "goal": "Calibrate HPET against TSC for stable clockevents",
+      "accept": [
+        "ops-core/verify.sh x86-hpet-clockevent-calibration exits 0"
+      ],
+      "depends_on": [
+        "rbos-6375"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6377",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-mm-page-fault-cow-anon",
+      "title": "Handle copy-on-write anonymous page faults",
+      "goal": "Handle copy-on-write anonymous page faults",
+      "accept": [
+        "ops-core/verify.sh kernel-mm-page-fault-cow-anon exits 0"
+      ],
+      "depends_on": [
+        "rbos-6376"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6378",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-sched-rq-push-pull-migration",
+      "title": "Add push-pull runqueue load balancing",
+      "goal": "Add push-pull runqueue load balancing",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-rq-push-pull-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-6377"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6379",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-net-rx-batching",
+      "title": "Batch virtio-net receive descriptor refills",
+      "goal": "Batch virtio-net receive descriptor refills",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rx-batching exits 0"
+      ],
+      "depends_on": [
+        "rbos-6378"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6380",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-libc-getaddrinfo-cancel",
+      "title": "Make getaddrinfo cancellation-safe",
+      "goal": "Make getaddrinfo cancellation-safe",
+      "accept": [
+        "ops-core/verify.sh userland-libc-getaddrinfo-cancel exits 0"
+      ],
+      "depends_on": [
+        "rbos-6379"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6381",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-libc-statx-birthtime",
+      "title": "Expose statx birth time through libc and tools",
+      "goal": "Expose statx birth time through libc and tools",
+      "accept": [
+        "ops-core/verify.sh userland-libc-statx-birthtime exits 0"
+      ],
+      "depends_on": [
+        "rbos-6380"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6382",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-smp-virtio-net-nvme-smoke",
+      "title": "Boot SMP QEMU with virtio-net and NVMe smoke tests",
+      "goal": "Boot SMP QEMU with virtio-net and NVMe smoke tests",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-smp-virtio-net-nvme-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6381"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6383",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-mm-page-fault-uffd-wp",
+      "title": "Userfaultfd write-protect fault delivery",
+      "goal": "Userfaultfd write-protect fault delivery",
+      "accept": [
+        "ops-core/verify.sh kernel-mm-page-fault-uffd-wp exits 0"
+      ],
+      "depends_on": [
+        "rbos-6382"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6384",
+      "tier": 2,
+      "layer": 1,
+      "component": "kernel-sched-dl-bandwidth-throttle",
+      "title": "Deadline scheduler bandwidth throttling",
+      "goal": "Deadline scheduler bandwidth throttling",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-dl-bandwidth-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-6383"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6385",
+      "tier": 2,
+      "layer": 1,
+      "component": "kernel-irq-threaded-affinity",
+      "title": "Threaded IRQ affinity and CPU hotplug",
+      "goal": "Threaded IRQ affinity and CPU hotplug",
+      "accept": [
+        "ops-core/verify.sh kernel-irq-threaded-affinity exits 0"
+      ],
+      "depends_on": [
+        "rbos-6384"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6386",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-nvme-io-poll-queue",
+      "title": "NVMe polled I/O queues",
+      "goal": "NVMe polled I/O queues",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-io-poll-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-6385"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6387",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-net-tso-offload",
+      "title": "Virtio-net TSO and checksum offload",
+      "goal": "Virtio-net TSO and checksum offload",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-tso-offload exits 0"
+      ],
+      "depends_on": [
+        "rbos-6386"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6388",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-fanotify-mount-mark",
+      "title": "Fanotify mount and filesystem marks",
+      "goal": "Fanotify mount and filesystem marks",
+      "accept": [
+        "ops-core/verify.sh vfs-fanotify-mount-mark exits 0"
+      ],
+      "depends_on": [
+        "rbos-6387"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6389",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-ext4-fallocate-insert-range",
+      "title": "ext4 fallocate insert range",
+      "goal": "ext4 fallocate insert range",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-fallocate-insert-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-6388"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6390",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-f2fs-checkpoint-merge",
+      "title": "F2FS checkpoint merge and recovery",
+      "goal": "F2FS checkpoint merge and recovery",
+      "accept": [
+        "ops-core/verify.sh fs-f2fs-checkpoint-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-6389"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6391",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-malloc-per-thread-arena",
+      "title": "Per-thread malloc arenas",
+      "goal": "Per-thread malloc arenas",
+      "accept": [
+        "ops-core/verify.sh userland-libc-malloc-per-thread-arena exits 0"
+      ],
+      "depends_on": [
+        "rbos-6390"
       ],
       "status": "pending",
       "timeout_min": 120
