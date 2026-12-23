@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4840,
+  "pending": 4866,
   "completed": 29,
   "phases": [
     {
@@ -78094,6 +78094,422 @@
       ],
       "depends_on": [
         "rbos-4873"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4875",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-early-idt-double-fault-ist",
+      "title": "Early IDT Double-Fault Handler with Dedicated IST Stack",
+      "goal": "Early IDT Double-Fault Handler with Dedicated IST Stack",
+      "accept": [
+        "ops-core/verify.sh x86-early-idt-double-fault-ist exits 0"
+      ],
+      "depends_on": [
+        "rbos-4874"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4876",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-allocator-zero-watermark",
+      "title": "Physical Page Allocator Zeroing and Low-Watermark Reserve",
+      "goal": "Physical Page Allocator Zeroing and Low-Watermark Reserve",
+      "accept": [
+        "ops-core/verify.sh mm-page-allocator-zero-watermark exits 0"
+      ],
+      "depends_on": [
+        "rbos-4875"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4877",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-ioapic-vector-polarity-trigger",
+      "title": "IOAPIC Redirection Entry Polarity and Trigger Programming",
+      "goal": "IOAPIC Redirection Entry Polarity and Trigger Programming",
+      "accept": [
+        "ops-core/verify.sh x86-ioapic-vector-polarity-trigger exits 0"
+      ],
+      "depends_on": [
+        "rbos-4876"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4878",
+      "tier": 1,
+      "layer": 3,
+      "component": "sched-idle-tickless-enter-exit",
+      "title": "Tickless Idle Entry and Exit State Machine",
+      "goal": "Tickless Idle Entry and Exit State Machine",
+      "accept": [
+        "ops-core/verify.sh sched-idle-tickless-enter-exit exits 0"
+      ],
+      "depends_on": [
+        "rbos-4877"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4879",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-8250-uart-rx-fifo-timeout",
+      "title": "8250/16550 UART RX FIFO and Timeout Interrupt Handling",
+      "goal": "8250/16550 UART RX FIFO and Timeout Interrupt Handling",
+      "accept": [
+        "ops-core/verify.sh driver-8250-uart-rx-fifo-timeout exits 0"
+      ],
+      "depends_on": [
+        "rbos-4878"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4880",
+      "tier": 2,
+      "layer": 4,
+      "component": "block-bio-request-merge-split",
+      "title": "Block I/O Request Merge and Split Scheduler",
+      "goal": "Block I/O Request Merge and Split Scheduler",
+      "accept": [
+        "ops-core/verify.sh block-bio-request-merge-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-4879"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4881",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-pathwalk-rcu-walk",
+      "title": "VFS RCU-Walk Fast Path for Path Resolution",
+      "goal": "VFS RCU-Walk Fast Path for Path Resolution",
+      "accept": [
+        "ops-core/verify.sh vfs-pathwalk-rcu-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-4880"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4882",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-page-cache-readahead-window",
+      "title": "VFS Page Cache Sequential Readahead Window",
+      "goal": "VFS Page Cache Sequential Readahead Window",
+      "accept": [
+        "ops-core/verify.sh vfs-page-cache-readahead-window exits 0"
+      ],
+      "depends_on": [
+        "rbos-4881"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4883",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-pid1-signalfd-reap",
+      "title": "PID 1 signalfd Reaper and Child Exit Notification",
+      "goal": "PID 1 signalfd Reaper and Child Exit Notification",
+      "accept": [
+        "ops-core/verify.sh userland-pid1-signalfd-reap exits 0"
+      ],
+      "depends_on": [
+        "rbos-4882"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4884",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-multiboot2-serial-smoke",
+      "title": "QEMU Multiboot2 Serial Boot Smoke Harness",
+      "goal": "QEMU Multiboot2 Serial Boot Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-multiboot2-serial-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4883"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4885",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-page-table-nx-wx-enforce",
+      "title": "Enforce NX/W^X on kernel and user mappings",
+      "goal": "Enforce NX/W^X on kernel and user mappings",
+      "accept": [
+        "ops-core/verify.sh x86-page-table-nx-wx-enforce exits 0"
+      ],
+      "depends_on": [
+        "rbos-4884"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4886",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-allocator-buddy-coalesce",
+      "title": "Buddy allocator free-block coalescing and order accounting",
+      "goal": "Buddy allocator free-block coalescing and order accounting",
+      "accept": [
+        "ops-core/verify.sh mm-page-allocator-buddy-coalesce exits 0"
+      ],
+      "depends_on": [
+        "rbos-4885"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4887",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-vma-anon-migration",
+      "title": "Anonymous VMA migration between zones",
+      "goal": "Anonymous VMA migration between zones",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-anon-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-4886"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4888",
+      "tier": 1,
+      "layer": 3,
+      "component": "sched-vruntime-place-order",
+      "title": "CFS-style vruntime placement and preemption order",
+      "goal": "CFS-style vruntime placement and preemption order",
+      "accept": [
+        "ops-core/verify.sh sched-vruntime-place-order exits 0"
+      ],
+      "depends_on": [
+        "rbos-4887"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4889",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-8250-uart-tx-dma-ring",
+      "title": "8250 UART TX ring buffer with DMA-friendly batching",
+      "goal": "8250 UART TX ring buffer with DMA-friendly batching",
+      "accept": [
+        "ops-core/verify.sh driver-8250-uart-tx-dma-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-4888"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4890",
+      "tier": 1,
+      "layer": 4,
+      "component": "block-virtio-blk-request-queue",
+      "title": "Virtio-blk request queue with completion tracking",
+      "goal": "Virtio-blk request queue with completion tracking",
+      "accept": [
+        "ops-core/verify.sh block-virtio-blk-request-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-4889"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4891",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-inode-writeback-dirty-tracking",
+      "title": "Dirty inode tracking and periodic writeback",
+      "goal": "Dirty inode tracking and periodic writeback",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-writeback-dirty-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-4890"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4892",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-init-session-reap-wait",
+      "title": "Init session leader reaping and wait status delivery",
+      "goal": "Init session leader reaping and wait status delivery",
+      "accept": [
+        "ops-core/verify.sh userland-init-session-reap-wait exits 0"
+      ],
+      "depends_on": [
+        "rbos-4891"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4893",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-pci-hotplug-smoke",
+      "title": "QEMU virtio-pci hotplug boot smoke test",
+      "goal": "QEMU virtio-pci hotplug boot smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-pci-hotplug-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4892"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4894",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-cpu-feature-xsave",
+      "title": "Enable XSAVE/XRSTOR state management",
+      "goal": "Enable XSAVE/XRSTOR state management",
+      "accept": [
+        "ops-core/verify.sh x86-cpu-feature-xsave exits 0"
+      ],
+      "depends_on": [
+        "rbos-4893"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4895",
+      "tier": 1,
+      "layer": 1,
+      "component": "mm-slab-percpu-cache",
+      "title": "Add per-CPU slab magazines",
+      "goal": "Add per-CPU slab magazines",
+      "accept": [
+        "ops-core/verify.sh mm-slab-percpu-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-4894"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4896",
+      "tier": 1,
+      "layer": 2,
+      "component": "sched-eevdf-lag-tracking",
+      "title": "Track EEVDF scheduling lag",
+      "goal": "Track EEVDF scheduling lag",
+      "accept": [
+        "ops-core/verify.sh sched-eevdf-lag-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-4895"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4897",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-apic-ipi-shootdown",
+      "title": "Implement cross-CPU TLB shootdown IPIs",
+      "goal": "Implement cross-CPU TLB shootdown IPIs",
+      "accept": [
+        "ops-core/verify.sh x86-apic-ipi-shootdown exits 0"
+      ],
+      "depends_on": [
+        "rbos-4896"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4898",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-pci-msi-x-table",
+      "title": "Program PCI MSI-X vectors",
+      "goal": "Program PCI MSI-X vectors",
+      "accept": [
+        "ops-core/verify.sh driver-pci-msi-x-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-4897"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4899",
+      "tier": 1,
+      "layer": 4,
+      "component": "block-bio-flush-fua",
+      "title": "Support block flush and FUA writes",
+      "goal": "Support block flush and FUA writes",
+      "accept": [
+        "ops-core/verify.sh block-bio-flush-fua exits 0"
+      ],
+      "depends_on": [
+        "rbos-4898"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4900",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-smp-scheduler-smoke",
+      "title": "Add QEMU SMP scheduler smoke test",
+      "goal": "Add QEMU SMP scheduler smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-smp-scheduler-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4899"
       ],
       "status": "pending",
       "timeout_min": 120
