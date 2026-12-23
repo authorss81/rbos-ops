@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4083,
+  "pending": 4109,
   "completed": 29,
   "phases": [
     {
@@ -65892,6 +65892,422 @@
       ],
       "depends_on": [
         "rbos-4111"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4113",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-sched-fair-cfs-vruntime",
+      "title": "CFS Virtual Runtime and Min-Vruntime Scheduling",
+      "goal": "CFS Virtual Runtime and Min-Vruntime Scheduling",
+      "accept": [
+        "ops-core/verify.sh x86-sched-fair-cfs-vruntime exits 0"
+      ],
+      "depends_on": [
+        "rbos-4112"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4114",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-slab-kmem-cache",
+      "title": "Slab Allocator with Per-CPU Magazine Caches",
+      "goal": "Slab Allocator with Per-CPU Magazine Caches",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-slab-kmem-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-4113"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4115",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-pci-msi-x-table",
+      "title": "PCI MSI-X Table Programming and Vector Teardown",
+      "goal": "PCI MSI-X Table Programming and Vector Teardown",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-msi-x-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-4114"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4116",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-fs-ext4-journal-replay",
+      "title": "EXT4 Journal Transaction Commit and Replay",
+      "goal": "EXT4 Journal Transaction Commit and Replay",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext4-journal-replay exits 0"
+      ],
+      "depends_on": [
+        "rbos-4115"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4117",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-vfs-dcache-inode-revalidate",
+      "title": "Dentry Cache Invalidation and Remote Revalidation",
+      "goal": "Dentry Cache Invalidation and Remote Revalidation",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-dcache-inode-revalidate exits 0"
+      ],
+      "depends_on": [
+        "rbos-4116"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4118",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-dynamic-linker-elf",
+      "title": "Userland ELF Dynamic Linker and Lazy PLT Binding",
+      "goal": "Userland ELF Dynamic Linker and Lazy PLT Binding",
+      "accept": [
+        "ops-core/verify.sh x86-userland-dynamic-linker-elf exits 0"
+      ],
+      "depends_on": [
+        "rbos-4117"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4119",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-systemd-style-init",
+      "title": "Userland Init Supervisor with Dependency Ordering",
+      "goal": "Userland Init Supervisor with Dependency Ordering",
+      "accept": [
+        "ops-core/verify.sh x86-userland-systemd-style-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-4118"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4120",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-multiqueue-net-boot-harness",
+      "title": "QEMU Harness for Virtio-Net Multi-Queue Boot",
+      "goal": "QEMU Harness for Virtio-Net Multi-Queue Boot",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-multiqueue-net-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4119"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4121",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-gdt-tss-ist-stack",
+      "title": "x86 GDT, TSS64 and IST Interrupt Stack Tables",
+      "goal": "x86 GDT, TSS64 and IST Interrupt Stack Tables",
+      "accept": [
+        "ops-core/verify.sh x86-arch-gdt-tss-ist-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-4120"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4122",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-page-table-pcid-asid",
+      "title": "PCID Address-Space IDs and Selective TLB Flushing",
+      "goal": "PCID Address-Space IDs and Selective TLB Flushing",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-pcid-asid exits 0"
+      ],
+      "depends_on": [
+        "rbos-4121"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4123",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-kaslr-kernel-image-randomize",
+      "title": "Kernel Image KASLR and Physical Relocation",
+      "goal": "Kernel Image KASLR and Physical Relocation",
+      "accept": [
+        "ops-core/verify.sh x86-mm-kaslr-kernel-image-randomize exits 0"
+      ],
+      "depends_on": [
+        "rbos-4122"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4124",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-rcu-callback-offload",
+      "title": "RCU Callback Offload to Dedicated Kthreads",
+      "goal": "RCU Callback Offload to Dedicated Kthreads",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-rcu-callback-offload exits 0"
+      ],
+      "depends_on": [
+        "rbos-4123"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4125",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-pci-resource-bridge-window",
+      "title": "PCI Bridge Memory and I/O Window Programming",
+      "goal": "PCI Bridge Memory and I/O Window Programming",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-resource-bridge-window exits 0"
+      ],
+      "depends_on": [
+        "rbos-4124"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4126",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-deadline-edf-admission",
+      "title": "Earliest-Deadline-First Admission and Runtime Enforcement",
+      "goal": "Earliest-Deadline-First Admission and Runtime Enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-sched-deadline-edf-admission exits 0"
+      ],
+      "depends_on": [
+        "rbos-4125"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4127",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-fs-ext4-inline-data",
+      "title": "ext4 Inline Data Storage for Small Files and Directories",
+      "goal": "ext4 Inline Data Storage for Small Files and Directories",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext4-inline-data exits 0"
+      ],
+      "depends_on": [
+        "rbos-4126"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4128",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-splice-pipe-buffer",
+      "title": "VFS Splice and Pipe Buffer Page Transfer",
+      "goal": "VFS Splice and Pipe Buffer Page Transfer",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-splice-pipe-buffer exits 0"
+      ],
+      "depends_on": [
+        "rbos-4127"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4129",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-elf-tls-dtv",
+      "title": "Userland ELF TLS and Dynamic Thread Vector Setup",
+      "goal": "Userland ELF TLS and Dynamic Thread Vector Setup",
+      "accept": [
+        "ops-core/verify.sh x86-userland-elf-tls-dtv exits 0"
+      ],
+      "depends_on": [
+        "rbos-4128"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4130",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-pci-aer-harness",
+      "title": "QEMU PCIe AER Error Injection and Recovery Harness",
+      "goal": "QEMU PCIe AER Error Injection and Recovery Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-pci-aer-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4129"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4131",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-arch-idt-exception-dispatch",
+      "title": "IDT and exception dispatch",
+      "goal": "IDT and exception dispatch",
+      "accept": [
+        "ops-core/verify.sh x86-arch-idt-exception-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-4130"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4132",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-buddy-pfn-allocator",
+      "title": "Buddy physical page allocator",
+      "goal": "Buddy physical page allocator",
+      "accept": [
+        "ops-core/verify.sh x86-mm-buddy-pfn-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-4131"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4133",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-demand-zero-page-fault",
+      "title": "Demand-zero anonymous page faults",
+      "goal": "Demand-zero anonymous page faults",
+      "accept": [
+        "ops-core/verify.sh x86-mm-demand-zero-page-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-4132"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4134",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-pci-enumeration-bars",
+      "title": "PCI enumeration and BAR sizing",
+      "goal": "PCI enumeration and BAR sizing",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-enumeration-bars exits 0"
+      ],
+      "depends_on": [
+        "rbos-4133"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4135",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-fs-ext4-superblock-inode-read",
+      "title": "Ext4 superblock and inode reader",
+      "goal": "Ext4 superblock and inode reader",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext4-superblock-inode-read exits 0"
+      ],
+      "depends_on": [
+        "rbos-4134"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4136",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-mount-namespace-pathwalk",
+      "title": "VFS mount tree and path walk",
+      "goal": "VFS mount tree and path walk",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-mount-namespace-pathwalk exits 0"
+      ],
+      "depends_on": [
+        "rbos-4135"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4137",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-static-elf-exec",
+      "title": "Static ELF64 process execution",
+      "goal": "Static ELF64 process execution",
+      "accept": [
+        "ops-core/verify.sh x86-userland-static-elf-exec exits 0"
+      ],
+      "depends_on": [
+        "rbos-4136"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4138",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-ext4-rootfs-boot",
+      "title": "QEMU ext4 rootfs boot harness",
+      "goal": "QEMU ext4 rootfs boot harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-ext4-rootfs-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-4137"
       ],
       "status": "pending",
       "timeout_min": 120
