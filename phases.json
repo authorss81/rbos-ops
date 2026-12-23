@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 5625,
+  "pending": 5650,
   "completed": 29,
   "phases": [
     {
@@ -90654,6 +90654,406 @@
       ],
       "depends_on": [
         "rbos-5658"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5660",
+      "tier": 1,
+      "layer": 2,
+      "component": "sched-preempt-tick",
+      "title": "Preemptive round-robin scheduler tick",
+      "goal": "Preemptive round-robin scheduler tick",
+      "accept": [
+        "ops-core/verify.sh sched-preempt-tick exits 0"
+      ],
+      "depends_on": [
+        "rbos-5659"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5661",
+      "tier": 1,
+      "layer": 2,
+      "component": "kmem-slab-small-objects",
+      "title": "Slab allocator for small kernel objects",
+      "goal": "Slab allocator for small kernel objects",
+      "accept": [
+        "ops-core/verify.sh kmem-slab-small-objects exits 0"
+      ],
+      "depends_on": [
+        "rbos-5660"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5662",
+      "tier": 1,
+      "layer": 3,
+      "component": "virtio-blk-pio-read",
+      "title": "Virtio-blk legacy read path for boot disk",
+      "goal": "Virtio-blk legacy read path for boot disk",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-pio-read exits 0"
+      ],
+      "depends_on": [
+        "rbos-5661"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5663",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-inode-read-cache",
+      "title": "Page-granular inode read cache for VFS",
+      "goal": "Page-granular inode read cache for VFS",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-read-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-5662"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5664",
+      "tier": 2,
+      "layer": 4,
+      "component": "ext2-readonly-mount",
+      "title": "Read-only ext2 mount and directory traversal",
+      "goal": "Read-only ext2 mount and directory traversal",
+      "accept": [
+        "ops-core/verify.sh ext2-readonly-mount exits 0"
+      ],
+      "depends_on": [
+        "rbos-5663"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5665",
+      "tier": 2,
+      "layer": 5,
+      "component": "elf-userspace-loader",
+      "title": "Load static ELF64 binaries into user address space",
+      "goal": "Load static ELF64 binaries into user address space",
+      "accept": [
+        "ops-core/verify.sh elf-userspace-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-5664"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5666",
+      "tier": 2,
+      "layer": 5,
+      "component": "syscall-read-write-pipe",
+      "title": "Basic pipe syscall with blocking read/write semantics",
+      "goal": "Basic pipe syscall with blocking read/write semantics",
+      "accept": [
+        "ops-core/verify.sh syscall-read-write-pipe exits 0"
+      ],
+      "depends_on": [
+        "rbos-5665"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5667",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-multiboot2-mmap-parse",
+      "title": "Parse Multiboot2 memory map into bootinfo",
+      "goal": "Parse Multiboot2 memory map into bootinfo",
+      "accept": [
+        "ops-core/verify.sh x86-multiboot2-mmap-parse exits 0"
+      ],
+      "depends_on": [
+        "rbos-5666"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5668",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-gdt-tss-ring3",
+      "title": "Install GDT, TSS, and ring3 segments",
+      "goal": "Install GDT, TSS, and ring3 segments",
+      "accept": [
+        "ops-core/verify.sh x86-gdt-tss-ring3 exits 0"
+      ],
+      "depends_on": [
+        "rbos-5667"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5669",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-frame-allocator-bitmap",
+      "title": "Manage physical frames with a bitmap allocator",
+      "goal": "Manage physical frames with a bitmap allocator",
+      "accept": [
+        "ops-core/verify.sh x86-frame-allocator-bitmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-5668"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5670",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-four-level-paging",
+      "title": "Build four-level paging and higher-half direct map",
+      "goal": "Build four-level paging and higher-half direct map",
+      "accept": [
+        "ops-core/verify.sh x86-four-level-paging exits 0"
+      ],
+      "depends_on": [
+        "rbos-5669"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5671",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-uart-16550-console",
+      "title": "Drive 16550 UART as kernel console",
+      "goal": "Drive 16550 UART as kernel console",
+      "accept": [
+        "ops-core/verify.sh x86-uart-16550-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-5670"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5672",
+      "tier": 2,
+      "layer": 5,
+      "component": "cpio-initramfs-mount",
+      "title": "Load cpio newc initramfs as rootfs",
+      "goal": "Load cpio newc initramfs as rootfs",
+      "accept": [
+        "ops-core/verify.sh cpio-initramfs-mount exits 0"
+      ],
+      "depends_on": [
+        "rbos-5671"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5673",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-ring3-init-hello",
+      "title": "Run a minimal ring3 init image",
+      "goal": "Run a minimal ring3 init image",
+      "accept": [
+        "ops-core/verify.sh userland-ring3-init-hello exits 0"
+      ],
+      "depends_on": [
+        "rbos-5672"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5674",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-isa-debug-exit-status",
+      "title": "Expose deterministic QEMU test exit codes",
+      "goal": "Expose deterministic QEMU test exit codes",
+      "accept": [
+        "ops-core/verify.sh qemu-isa-debug-exit-status exits 0"
+      ],
+      "depends_on": [
+        "rbos-5673"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5675",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-cpuid-feature-probe",
+      "title": "Tier 1 Layer 1: CPUID Feature Probing and Safe Dispatch Guards",
+      "goal": "Tier 1 Layer 1: CPUID Feature Probing and Safe Dispatch Guards",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-cpuid-feature-probe exits 0"
+      ],
+      "depends_on": [
+        "rbos-5674"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5676",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-syscall-entry-msr",
+      "title": "Tier 1 Layer 1: LSTAR/STAR MSR Syscall Entry and Register Save Frame",
+      "goal": "Tier 1 Layer 1: LSTAR/STAR MSR Syscall Entry and Register Save Frame",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-syscall-entry-msr exits 0"
+      ],
+      "depends_on": [
+        "rbos-5675"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5677",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-hpet-timer",
+      "title": "Tier 2 Layer 1: HPET MMIO Discovery and Monotonic Ticker Source",
+      "goal": "Tier 2 Layer 1: HPET MMIO Discovery and Monotonic Ticker Source",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-hpet-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-5676"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5678",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-page-table-urgent-reclaim",
+      "title": "Tier 2 Layer 2: Page-Table Walk Urgent Reclaim for Fork and mmap",
+      "goal": "Tier 2 Layer 2: Page-Table Walk Urgent Reclaim for Fork and mmap",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-urgent-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-5677"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5679",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-rng-char-device",
+      "title": "Tier 2 Layer 4: VirtIO RNG Entropy Device and Character Interface",
+      "goal": "Tier 2 Layer 4: VirtIO RNG Entropy Device and Character Interface",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-rng-char-device exits 0"
+      ],
+      "depends_on": [
+        "rbos-5678"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5680",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-file-position-shared-lock",
+      "title": "Tier 2 Layer 5: Shared File-Description Offset Serialization",
+      "goal": "Tier 2 Layer 5: Shared File-Description Offset Serialization",
+      "accept": [
+        "ops-core/verify.sh vfs-file-position-shared-lock exits 0"
+      ],
+      "depends_on": [
+        "rbos-5679"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5681",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-tmpfs-mknod-special-files",
+      "title": "Tier 2 Layer 5: tmpfs Character and Block Special Node Support",
+      "goal": "Tier 2 Layer 5: tmpfs Character and Block Special Node Support",
+      "accept": [
+        "ops-core/verify.sh fs-tmpfs-mknod-special-files exits 0"
+      ],
+      "depends_on": [
+        "rbos-5680"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5682",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-mount-bind-propagation",
+      "title": "Tier 2 Layer 5: Bind Mounts and Mount Peer Propagation",
+      "goal": "Tier 2 Layer 5: Bind Mounts and Mount Peer Propagation",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-bind-propagation exits 0"
+      ],
+      "depends_on": [
+        "rbos-5681"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5683",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-coreutils-dd",
+      "title": "Tier 2 Layer 6: rbos coreutils dd with Sparse and Count Options",
+      "goal": "Tier 2 Layer 6: rbos coreutils dd with Sparse and Count Options",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-coreutils-dd exits 0"
+      ],
+      "depends_on": [
+        "rbos-5682"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5684",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-panic-reboot-smoke",
+      "title": "Tier 2 Layer 6: QEMU Panic Handler and Reboot Smoke Harness",
+      "goal": "Tier 2 Layer 6: QEMU Panic Handler and Reboot Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-panic-reboot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5683"
       ],
       "status": "pending",
       "timeout_min": 120
