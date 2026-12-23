@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6279,
+  "pending": 6305,
   "completed": 29,
   "phases": [
     {
@@ -101118,6 +101118,422 @@
       ],
       "depends_on": [
         "rbos-6312"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6314",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-vmm-page-idle-tracking",
+      "title": "Idle-page tracking with PTE accessed-bit sampling",
+      "goal": "Idle-page tracking with PTE accessed-bit sampling",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-idle-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-6313"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6315",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-vmm-writeback-throttle",
+      "title": "Dirty-page writeback throttling for user mappings",
+      "goal": "Dirty-page writeback throttling for user mappings",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-writeback-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-6314"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6316",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-dentry-shrinker",
+      "title": "Dentry and inode cache shrinker",
+      "goal": "Dentry and inode cache shrinker",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-dentry-shrinker exits 0"
+      ],
+      "depends_on": [
+        "rbos-6315"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6317",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-open-file-lock",
+      "title": "Advisory open-file description locks",
+      "goal": "Advisory open-file description locks",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-open-file-lock exits 0"
+      ],
+      "depends_on": [
+        "rbos-6316"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6318",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-driver-virtio-net-mq",
+      "title": "Virtio-net multiqueue receive steering",
+      "goal": "Virtio-net multiqueue receive steering",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-net-mq exits 0"
+      ],
+      "depends_on": [
+        "rbos-6317"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6319",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-driver-virtio-blk-flush",
+      "title": "Virtio-blk write cache flush barrier",
+      "goal": "Virtio-blk write cache flush barrier",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-6318"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6320",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-posix-spawn-flags",
+      "title": "POSIX spawn file-action support",
+      "goal": "POSIX spawn file-action support",
+      "accept": [
+        "ops-core/verify.sh x86-userland-posix-spawn-flags exits 0"
+      ],
+      "depends_on": [
+        "rbos-6319"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6321",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-signal-altstack",
+      "title": "Signal delivery on alternate stacks",
+      "goal": "Signal delivery on alternate stacks",
+      "accept": [
+        "ops-core/verify.sh x86-userland-signal-altstack exits 0"
+      ],
+      "depends_on": [
+        "rbos-6320"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6322",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-snapshot-replay-harness",
+      "title": "QEMU snapshot and deterministic replay harness",
+      "goal": "QEMU snapshot and deterministic replay harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-snapshot-replay-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-6321"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6323",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-tickless-idle",
+      "title": "Tier 2 Layer 3: Tickless idle with deadline timer and per-CPU wake accounting",
+      "goal": "Tier 2 Layer 3: Tickless idle with deadline timer and per-CPU wake accounting",
+      "accept": [
+        "ops-core/verify.sh x86-sched-tickless-idle exits 0"
+      ],
+      "depends_on": [
+        "rbos-6322"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6324",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-pci-modern",
+      "title": "Tier 2 Driver: VirtIO PCI modern capability parsing and per-queue notification",
+      "goal": "Tier 2 Driver: VirtIO PCI modern capability parsing and per-queue notification",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-pci-modern exits 0"
+      ],
+      "depends_on": [
+        "rbos-6323"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6325",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-ps2-i8042",
+      "title": "Tier 2 Driver: i8042 PS/2 keyboard and auxiliary mouse fallback driver",
+      "goal": "Tier 2 Driver: i8042 PS/2 keyboard and auxiliary mouse fallback driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ps2-i8042 exits 0"
+      ],
+      "depends_on": [
+        "rbos-6324"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6326",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-inotify-watch",
+      "title": "Tier 2 VFS: inotify watch descriptors and event queue",
+      "goal": "Tier 2 VFS: inotify watch descriptors and event queue",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-inotify-watch exits 0"
+      ],
+      "depends_on": [
+        "rbos-6325"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6327",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-shmem-tmpfs",
+      "title": "Tier 2 VFS: shmem-backed tmpfs mount with sparse files and mmap",
+      "goal": "Tier 2 VFS: shmem-backed tmpfs mount with sparse files and mmap",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-shmem-tmpfs exits 0"
+      ],
+      "depends_on": [
+        "rbos-6326"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6328",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-elf-interpreter",
+      "title": "Tier 2 Layer 6: ELF64 PT_INTERP dynamic loader handoff",
+      "goal": "Tier 2 Layer 6: ELF64 PT_INTERP dynamic loader handoff",
+      "accept": [
+        "ops-core/verify.sh x86-userland-elf-interpreter exits 0"
+      ],
+      "depends_on": [
+        "rbos-6327"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6329",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-pipe-splice",
+      "title": "Tier 2 Userland: splice and sendfile zero-copy pipe transfer syscalls",
+      "goal": "Tier 2 Userland: splice and sendfile zero-copy pipe transfer syscalls",
+      "accept": [
+        "ops-core/verify.sh x86-userland-pipe-splice exits 0"
+      ],
+      "depends_on": [
+        "rbos-6328"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6330",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-smp-fault-injection",
+      "title": "Tier 2 QEMU: deterministic SMP fault and allocation-failure injection harness",
+      "goal": "Tier 2 QEMU: deterministic SMP fault and allocation-failure injection harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-smp-fault-injection exits 0"
+      ],
+      "depends_on": [
+        "rbos-6329"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6331",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vmm-numa-page-migration",
+      "title": "NUMA-aware page migration with COW and TLB shootdown",
+      "goal": "NUMA-aware page migration with COW and TLB shootdown",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-numa-page-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-6330"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6332",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-nvme-multiqueue",
+      "title": "NVMe admin and per-CPU I/O submission/completion queues",
+      "goal": "NVMe admin and per-CPU I/O submission/completion queues",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-multiqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-6331"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6333",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-xhci-urb-scheduling",
+      "title": "xHCI transfer rings and USB request scheduling",
+      "goal": "xHCI transfer rings and USB request scheduling",
+      "accept": [
+        "ops-core/verify.sh x86-driver-xhci-urb-scheduling exits 0"
+      ],
+      "depends_on": [
+        "rbos-6332"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6334",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-tls-dynamic-linker",
+      "title": "ELF dynamic linker with TLS relocations and init ordering",
+      "goal": "ELF dynamic linker with TLS relocations and init ordering",
+      "accept": [
+        "ops-core/verify.sh x86-userland-tls-dynamic-linker exits 0"
+      ],
+      "depends_on": [
+        "rbos-6333"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6335",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-futex-pi-mutex",
+      "title": "Priority-inheritance futexes and robust mutex cleanup",
+      "goal": "Priority-inheritance futexes and robust mutex cleanup",
+      "accept": [
+        "ops-core/verify.sh x86-userland-futex-pi-mutex exits 0"
+      ],
+      "depends_on": [
+        "rbos-6334"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6336",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-edf-deadline",
+      "title": "Earliest-deadline-first scheduling class with admission control",
+      "goal": "Earliest-deadline-first scheduling class with admission control",
+      "accept": [
+        "ops-core/verify.sh x86-sched-edf-deadline exits 0"
+      ],
+      "depends_on": [
+        "rbos-6335"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6337",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-kaslr-kernel-relocation",
+      "title": "Kernel KASLR physical and virtual relocation",
+      "goal": "Kernel KASLR physical and virtual relocation",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-kaslr-kernel-relocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-6336"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6338",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-driver-msix-vector-alloc",
+      "title": "PCI MSI-X table programming and vector allocation",
+      "goal": "PCI MSI-X table programming and vector allocation",
+      "accept": [
+        "ops-core/verify.sh x86-driver-msix-vector-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-6337"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6339",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-qemu-tcg-virtio-fs-daemon",
+      "title": "QEMU virtio-fs share daemon and guest mount harness",
+      "goal": "QEMU virtio-fs share daemon and guest mount harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-tcg-virtio-fs-daemon exits 0"
+      ],
+      "depends_on": [
+        "rbos-6338"
       ],
       "status": "pending",
       "timeout_min": 120
