@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4591,
+  "pending": 4620,
   "completed": 29,
   "phases": [
     {
@@ -74110,6 +74110,470 @@
       ],
       "depends_on": [
         "rbos-4624"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4626",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-tsc-deadline-clock",
+      "title": "x86 invariant-TSC deadline clockevent and broadcast fallback",
+      "goal": "x86 invariant-TSC deadline clockevent and broadcast fallback",
+      "accept": [
+        "ops-core/verify.sh x86-tsc-deadline-clock exits 0"
+      ],
+      "depends_on": [
+        "rbos-4625"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4627",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vdso-vvar-seqlock",
+      "title": "VVAR seqlock clock publication and vDSO fast path",
+      "goal": "VVAR seqlock clock publication and vDSO fast path",
+      "accept": [
+        "ops-core/verify.sh x86-vdso-vvar-seqlock exits 0"
+      ],
+      "depends_on": [
+        "rbos-4626"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4628",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-cstate-mwait-idle",
+      "title": "ACPI C-state and MONITOR/MWAIT idle driver",
+      "goal": "ACPI C-state and MONITOR/MWAIT idle driver",
+      "accept": [
+        "ops-core/verify.sh x86-cstate-mwait-idle exits 0"
+      ],
+      "depends_on": [
+        "rbos-4627"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4629",
+      "tier": 2,
+      "layer": 3,
+      "component": "pci-doe-discovery",
+      "title": "PCIe Data Object Exchange capability and mailbox transport",
+      "goal": "PCIe Data Object Exchange capability and mailbox transport",
+      "accept": [
+        "ops-core/verify.sh pci-doe-discovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-4628"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4630",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-scsi-request-queue",
+      "title": "VirtIO-SCSI HBA request queues with tagged commands",
+      "goal": "VirtIO-SCSI HBA request queues with tagged commands",
+      "accept": [
+        "ops-core/verify.sh virtio-scsi-request-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-4629"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4631",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-posix-acl-inheritance",
+      "title": "POSIX ACL storage, evaluation, and default inheritance",
+      "goal": "POSIX ACL storage, evaluation, and default inheritance",
+      "accept": [
+        "ops-core/verify.sh vfs-posix-acl-inheritance exits 0"
+      ],
+      "depends_on": [
+        "rbos-4630"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4632",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-autofs4-trigger",
+      "title": "Autofs4 VFS automount trigger and expiry",
+      "goal": "Autofs4 VFS automount trigger and expiry",
+      "accept": [
+        "ops-core/verify.sh vfs-autofs4-trigger exits 0"
+      ],
+      "depends_on": [
+        "rbos-4631"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4633",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-coredump-core-pattern",
+      "title": "Core dump generation with core_pattern pipe helper",
+      "goal": "Core dump generation with core_pattern pipe helper",
+      "accept": [
+        "ops-core/verify.sh userland-coredump-core-pattern exits 0"
+      ],
+      "depends_on": [
+        "rbos-4632"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4634",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-tsc-deadline-clock-smoke",
+      "title": "QEMU TSC-deadline clockevent and CPU hotplug smoke test",
+      "goal": "QEMU TSC-deadline clockevent and CPU hotplug smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-tsc-deadline-clock-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4633"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4635",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-vdso-vvar-smoke",
+      "title": "QEMU VVAR seqlock and vDSO clock coherence smoke test",
+      "goal": "QEMU VVAR seqlock and vDSO clock coherence smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-vdso-vvar-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4634"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4636",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-page-table-pat-memtype",
+      "title": "Page-table PAT memory-type attribute encoding",
+      "goal": "Page-table PAT memory-type attribute encoding",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-pat-memtype exits 0"
+      ],
+      "depends_on": [
+        "rbos-4635"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4637",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-net-tx-complete",
+      "title": "Virtio-net transmit queue completion and descriptor reclaim",
+      "goal": "Virtio-net transmit queue completion and descriptor reclaim",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-net-tx-complete exits 0"
+      ],
+      "depends_on": [
+        "rbos-4636"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4638",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-nvme-tcp-c2h-data-digest",
+      "title": "NVMe/TCP controller-to-host data digest verification",
+      "goal": "NVMe/TCP controller-to-host data digest verification",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-tcp-c2h-data-digest exits 0"
+      ],
+      "depends_on": [
+        "rbos-4637"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4639",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-pmu-ibs-rdpmc-sampling",
+      "title": "AMD IBS sampling via RDPMC fixed counters",
+      "goal": "AMD IBS sampling via RDPMC fixed counters",
+      "accept": [
+        "ops-core/verify.sh x86-pmu-ibs-rdpmc-sampling exits 0"
+      ],
+      "depends_on": [
+        "rbos-4638"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4640",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fs-ext4-fallocate-zero-range",
+      "title": "Ext4 FALLOC_FL_ZERO_RANGE support",
+      "goal": "Ext4 FALLOC_FL_ZERO_RANGE support",
+      "accept": [
+        "ops-core/verify.sh vfs-fs-ext4-fallocate-zero-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-4639"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4641",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fs-overlayfs-metacopy-up",
+      "title": "Overlayfs metadata-only copy-up with metacopy",
+      "goal": "Overlayfs metadata-only copy-up with metacopy",
+      "accept": [
+        "ops-core/verify.sh vfs-fs-overlayfs-metacopy-up exits 0"
+      ],
+      "depends_on": [
+        "rbos-4640"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4642",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-seccomp-tsync-notify",
+      "title": "Seccomp user-notification TSYNC thread synchronization",
+      "goal": "Seccomp user-notification TSYNC thread synchronization",
+      "accept": [
+        "ops-core/verify.sh userland-seccomp-tsync-notify exits 0"
+      ],
+      "depends_on": [
+        "rbos-4641"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4643",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-driver-virtio-9p-open-by-handle",
+      "title": "Virtio-9p open-by-handle file lookup",
+      "goal": "Virtio-9p open-by-handle file lookup",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-9p-open-by-handle exits 0"
+      ],
+      "depends_on": [
+        "rbos-4642"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4644",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-net-tx-smoke",
+      "title": "QEMU virtio-net TX completion smoke test",
+      "goal": "QEMU virtio-net TX completion smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-net-tx-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4643"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4645",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-nvme-tcp-c2h-digest-smoke",
+      "title": "QEMU NVMe/TCP C2H data digest smoke test",
+      "goal": "QEMU NVMe/TCP C2H data digest smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-nvme-tcp-c2h-digest-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4644"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4646",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-apic-x2apic-ipi-cluster",
+      "title": "x2APIC Cluster IPI and Targeted Reschedule Delivery",
+      "goal": "x2APIC Cluster IPI and Targeted Reschedule Delivery",
+      "accept": [
+        "ops-core/verify.sh x86-apic-x2apic-ipi-cluster exits 0"
+      ],
+      "depends_on": [
+        "rbos-4645"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4647",
+      "tier": 2,
+      "layer": 4,
+      "component": "pci-aer-firmware-first-recovery",
+      "title": "PCIe AER Firmware-First Recovery Handshake",
+      "goal": "PCIe AER Firmware-First Recovery Handshake",
+      "accept": [
+        "ops-core/verify.sh pci-aer-firmware-first-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-4646"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4648",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-blk-poll-completion",
+      "title": "Virtio-Blk Polled Completion on Dedicated Queues",
+      "goal": "Virtio-Blk Polled Completion on Dedicated Queues",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-poll-completion exits 0"
+      ],
+      "depends_on": [
+        "rbos-4647"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4649",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-xhci-streams-transfer",
+      "title": "xHCI Bulk Stream Transfer Rings",
+      "goal": "xHCI Bulk Stream Transfer Rings",
+      "accept": [
+        "ops-core/verify.sh x86-driver-xhci-streams-transfer exits 0"
+      ],
+      "depends_on": [
+        "rbos-4648"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4650",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fs-ext4-verity-merkle-read",
+      "title": "Ext4 fs-verity Merkle Tree Read and Verification",
+      "goal": "Ext4 fs-verity Merkle Tree Read and Verification",
+      "accept": [
+        "ops-core/verify.sh vfs-fs-ext4-verity-merkle-read exits 0"
+      ],
+      "depends_on": [
+        "rbos-4649"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4651",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fs-overlayfs-verity-merge",
+      "title": "Overlayfs fs-verity Metadata and Read Merge",
+      "goal": "Overlayfs fs-verity Metadata and Read Merge",
+      "accept": [
+        "ops-core/verify.sh vfs-fs-overlayfs-verity-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-4650"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4652",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fs-f2fs-gc-victim-select",
+      "title": "F2FS Greedy GC Victim Selection and Dirty Segment Tracking",
+      "goal": "F2FS Greedy GC Victim Selection and Dirty Segment Tracking",
+      "accept": [
+        "ops-core/verify.sh vfs-fs-f2fs-gc-victim-select exits 0"
+      ],
+      "depends_on": [
+        "rbos-4651"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4653",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-io-uring-opcode-sendmsg-zc",
+      "title": "io_uring IORING_OP_SENDMSG_ZC Submission and Notification",
+      "goal": "io_uring IORING_OP_SENDMSG_ZC Submission and Notification",
+      "accept": [
+        "ops-core/verify.sh userland-io-uring-opcode-sendmsg-zc exits 0"
+      ],
+      "depends_on": [
+        "rbos-4652"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4654",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-libc-getent-thread-safe",
+      "title": "Thread-Safe libc getent Database Lookups",
+      "goal": "Thread-Safe libc getent Database Lookups",
+      "accept": [
+        "ops-core/verify.sh userland-libc-getent-thread-safe exits 0"
+      ],
+      "depends_on": [
+        "rbos-4653"
       ],
       "status": "pending",
       "timeout_min": 120
