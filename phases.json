@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 5885,
+  "pending": 5911,
   "completed": 29,
   "phases": [
     {
@@ -94814,6 +94814,422 @@
       ],
       "depends_on": [
         "rbos-5918"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5920",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-shadow-stack-user-fault",
+      "title": "x86-64: User Shadow-Stack Fault Handling and CET Recovery",
+      "goal": "x86-64: User Shadow-Stack Fault Handling and CET Recovery",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-shadow-stack-user-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-5919"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5921",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-page-table-isolation",
+      "title": "x86 VMM: Kernel/User Page-Table Isolation and PTI Toggle",
+      "goal": "x86 VMM: Kernel/User Page-Table Isolation and PTI Toggle",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-table-isolation exits 0"
+      ],
+      "depends_on": [
+        "rbos-5920"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5922",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-rmap-anon-vma-interval-tree",
+      "title": "mm: Anonymous VMA Interval Tree and Reverse-Mapping Lookup",
+      "goal": "mm: Anonymous VMA Interval Tree and Reverse-Mapping Lookup",
+      "accept": [
+        "ops-core/verify.sh mm-rmap-anon-vma-interval-tree exits 0"
+      ],
+      "depends_on": [
+        "rbos-5921"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5923",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-printk-rate-limit-burst",
+      "title": "Kernel: printk Rate Limiting with Burst Suppression",
+      "goal": "Kernel: printk Rate Limiting with Burst Suppression",
+      "accept": [
+        "ops-core/verify.sh kernel-printk-rate-limit-burst exits 0"
+      ],
+      "depends_on": [
+        "rbos-5922"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5924",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-kcsan-data-race-report",
+      "title": "Kernel: KCSAN-Style Data-Race Detection and Reporting",
+      "goal": "Kernel: KCSAN-Style Data-Race Detection and Reporting",
+      "accept": [
+        "ops-core/verify.sh kernel-kcsan-data-race-report exits 0"
+      ],
+      "depends_on": [
+        "rbos-5923"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5925",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-usb-hid-multitouch",
+      "title": "USB HID: Multitouch Digitizer Report Parser and Input Events",
+      "goal": "USB HID: Multitouch Digitizer Report Parser and Input Events",
+      "accept": [
+        "ops-core/verify.sh driver-usb-hid-multitouch exits 0"
+      ],
+      "depends_on": [
+        "rbos-5924"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5926",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-fs-verity-dm-verity-table",
+      "title": "VFS: fs-verity and dm-verity Table Validation",
+      "goal": "VFS: fs-verity and dm-verity Table Validation",
+      "accept": [
+        "ops-core/verify.sh vfs-fs-verity-dm-verity-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-5925"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5927",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-erofs-compressed-tail-packing",
+      "title": "EROFS: Compressed Tail-Packing and Inline Data Read Path",
+      "goal": "EROFS: Compressed Tail-Packing and Inline Data Read Path",
+      "accept": [
+        "ops-core/verify.sh fs-erofs-compressed-tail-packing exits 0"
+      ],
+      "depends_on": [
+        "rbos-5926"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5928",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-musl-thread-stack-guard",
+      "title": "Userland: Thread Stack Guard Pages and Stack-Clash Probing",
+      "goal": "Userland: Thread Stack Guard Pages and Stack-Clash Probing",
+      "accept": [
+        "ops-core/verify.sh userland-musl-thread-stack-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-5927"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5929",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-acpi-srat-numa-smoke",
+      "title": "QEMU Smoke: x86-64 ACPI SRAT NUMA Topology and Memory Affinity",
+      "goal": "QEMU Smoke: x86-64 ACPI SRAT NUMA Topology and Memory Affinity",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-acpi-srat-numa-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5928"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5930",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-ibt-endbr-tracking",
+      "title": "x86-64 CET IBT indirect branch tracking and ENDBR enforcement",
+      "goal": "x86-64 CET IBT indirect branch tracking and ENDBR enforcement",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-ibt-endbr-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-5929"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5931",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-zsmalloc-allocator",
+      "title": "zsmalloc compressed-page pool with size-class page linking",
+      "goal": "zsmalloc compressed-page pool with size-class page linking",
+      "accept": [
+        "ops-core/verify.sh mm-zsmalloc-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-5930"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5932",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-rmap-file-page-reclaim",
+      "title": "File-backed rmap reverse mapping and clean page reclaim",
+      "goal": "File-backed rmap reverse mapping and clean page reclaim",
+      "accept": [
+        "ops-core/verify.sh mm-rmap-file-page-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-5931"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5933",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-kprobes-breakpoint-handler",
+      "title": "Kprobes INT3 breakpoint handler and single-step rearm",
+      "goal": "Kprobes INT3 breakpoint handler and single-step rearm",
+      "accept": [
+        "ops-core/verify.sh kernel-kprobes-breakpoint-handler exits 0"
+      ],
+      "depends_on": [
+        "rbos-5932"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5934",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-rcu-expedited-gp",
+      "title": "Expedited RCU grace periods via IPI-driven quiescent states",
+      "goal": "Expedited RCU grace periods via IPI-driven quiescent states",
+      "accept": [
+        "ops-core/verify.sh kernel-rcu-expedited-gp exits 0"
+      ],
+      "depends_on": [
+        "rbos-5933"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5935",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-usb-xhci-scratchpad",
+      "title": "xHCI scratchpad buffers and command ring initialization",
+      "goal": "xHCI scratchpad buffers and command ring initialization",
+      "accept": [
+        "ops-core/verify.sh driver-usb-xhci-scratchpad exits 0"
+      ],
+      "depends_on": [
+        "rbos-5934"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5936",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-iommu-map",
+      "title": "VirtIO-IOMMU map/unmap requests and IOTLB invalidation",
+      "goal": "VirtIO-IOMMU map/unmap requests and IOTLB invalidation",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-iommu-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-5935"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5937",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-squashfs-xz-decompressor",
+      "title": "SquashFS XZ-compressed data block decompression",
+      "goal": "SquashFS XZ-compressed data block decompression",
+      "accept": [
+        "ops-core/verify.sh fs-squashfs-xz-decompressor exits 0"
+      ],
+      "depends_on": [
+        "rbos-5936"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5938",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-elf-tls-dtv-resize",
+      "title": "ELF TLS dynamic thread vector resizing with dlopen modules",
+      "goal": "ELF TLS dynamic thread vector resizing with dlopen modules",
+      "accept": [
+        "ops-core/verify.sh userland-elf-tls-dtv-resize exits 0"
+      ],
+      "depends_on": [
+        "rbos-5937"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5939",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-nvme-boot-smoke",
+      "title": "QEMU x86-64 NVMe boot-to-userland smoke test",
+      "goal": "QEMU x86-64 NVMe boot-to-userland smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-nvme-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5938"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5940",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-smap-usercopy-fixup",
+      "title": "x86-64 SMAP-safe user copy with exception-table fixup",
+      "goal": "x86-64 SMAP-safe user copy with exception-table fixup",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-smap-usercopy-fixup exits 0"
+      ],
+      "depends_on": [
+        "rbos-5939"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5941",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-khugep-collapse",
+      "title": "Transparent hugepage collapse for anonymous VMAs",
+      "goal": "Transparent hugepage collapse for anonymous VMAs",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-khugep-collapse exits 0"
+      ],
+      "depends_on": [
+        "rbos-5940"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5942",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-owner-stack-trace",
+      "title": "Page owner tracking with bounded stack depot",
+      "goal": "Page owner tracking with bounded stack depot",
+      "accept": [
+        "ops-core/verify.sh mm-page-owner-stack-trace exits 0"
+      ],
+      "depends_on": [
+        "rbos-5941"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5943",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-futex-pi-chain-walk",
+      "title": "Priority-inheritance futex waiter chain walking and requeue",
+      "goal": "Priority-inheritance futex waiter chain walking and requeue",
+      "accept": [
+        "ops-core/verify.sh kernel-futex-pi-chain-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-5942"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5944",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-ext4-journal-checkpoint",
+      "title": "ext4 journal checkpointing and recovery replay verification",
+      "goal": "ext4 journal checkpointing and recovery replay verification",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-journal-checkpoint exits 0"
+      ],
+      "depends_on": [
+        "rbos-5943"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5945",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-virtio-blk-boot-smoke",
+      "title": "QEMU x86-64 virtio-blk rootfs boot smoke test",
+      "goal": "QEMU x86-64 virtio-blk rootfs boot smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-virtio-blk-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5944"
       ],
       "status": "pending",
       "timeout_min": 120
