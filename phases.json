@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 5473,
+  "pending": 5493,
   "completed": 29,
   "phases": [
     {
@@ -88222,6 +88222,326 @@
       ],
       "depends_on": [
         "rbos-5506"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5508",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-serial-com1-irq",
+      "title": "16550 COM1 interrupt-driven serial driver",
+      "goal": "16550 COM1 interrupt-driven serial driver",
+      "accept": [
+        "ops-core/verify.sh x86-serial-com1-irq exits 0"
+      ],
+      "depends_on": [
+        "rbos-5507"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5509",
+      "tier": 1,
+      "layer": 2,
+      "component": "sys-mmap-file-backing",
+      "title": "File-backed mmap syscall",
+      "goal": "File-backed mmap syscall",
+      "accept": [
+        "ops-core/verify.sh sys-mmap-file-backing exits 0"
+      ],
+      "depends_on": [
+        "rbos-5508"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5510",
+      "tier": 2,
+      "layer": 3,
+      "component": "qemu-virtio-blk-multiqueue",
+      "title": "Virtio-blk multiqueue driver",
+      "goal": "Virtio-blk multiqueue driver",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-blk-multiqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-5509"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5511",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-x2apic-cluster",
+      "title": "x86-64 X2APIC Mode and Cluster IPI Routing",
+      "goal": "x86-64 X2APIC Mode and Cluster IPI Routing",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-x2apic-cluster exits 0"
+      ],
+      "depends_on": [
+        "rbos-5510"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5512",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-kfence-guard-pages",
+      "title": "KFENCE-Style Guarded Sampling Allocator",
+      "goal": "KFENCE-Style Guarded Sampling Allocator",
+      "accept": [
+        "ops-core/verify.sh mm-kfence-guard-pages exits 0"
+      ],
+      "depends_on": [
+        "rbos-5511"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5513",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-smp-call-function",
+      "title": "SMP Cross-CPU Call-Function and Stop-Machine Framework",
+      "goal": "SMP Cross-CPU Call-Function and Stop-Machine Framework",
+      "accept": [
+        "ops-core/verify.sh kernel-smp-call-function exits 0"
+      ],
+      "depends_on": [
+        "rbos-5512"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5514",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-open-by-handle-at",
+      "title": "open_by_handle_at and File Handle Export",
+      "goal": "open_by_handle_at and File Handle Export",
+      "accept": [
+        "ops-core/verify.sh vfs-open-by-handle-at exits 0"
+      ],
+      "depends_on": [
+        "rbos-5513"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5515",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fallocate-collapse-range",
+      "title": "VFS fallocate Collapse and Zero Range",
+      "goal": "VFS fallocate Collapse and Zero Range",
+      "accept": [
+        "ops-core/verify.sh vfs-fallocate-collapse-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-5514"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5516",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-shell-command-substitution",
+      "title": "POSIX Shell Command Substitution and Here-Strings",
+      "goal": "POSIX Shell Command Substitution and Here-Strings",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-shell-command-substitution exits 0"
+      ],
+      "depends_on": [
+        "rbos-5515"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5517",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-rbos-procps-monitor",
+      "title": "Procfs-Backed ps and top Utilities",
+      "goal": "Procfs-Backed ps and top Utilities",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-procps-monitor exits 0"
+      ],
+      "depends_on": [
+        "rbos-5516"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5518",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-pvpanic-smoke",
+      "title": "QEMU pvpanic Boot and Panic Notification Smoke",
+      "goal": "QEMU pvpanic Boot and Panic Notification Smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-pvpanic-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5517"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5519",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-kexec-file-load-relocatable",
+      "title": "Load relocatable kernel images through kexec_file_load",
+      "goal": "Load relocatable kernel images through kexec_file_load",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-kexec-file-load-relocatable exits 0"
+      ],
+      "depends_on": [
+        "rbos-5518"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5520",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-hibernation-snapshot-image",
+      "title": "Write and restore hibernation snapshot images",
+      "goal": "Write and restore hibernation snapshot images",
+      "accept": [
+        "ops-core/verify.sh x86-mm-hibernation-snapshot-image exits 0"
+      ],
+      "depends_on": [
+        "rbos-5519"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5521",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-gpu-context-init",
+      "title": "Initialize virtio-gpu 3D rendering contexts",
+      "goal": "Initialize virtio-gpu 3D rendering contexts",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-context-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-5520"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5522",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-net-udp-gso-offload",
+      "title": "Emit UDP GSO packets through virtio-net segmentation offload",
+      "goal": "Emit UDP GSO packets through virtio-net segmentation offload",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-udp-gso-offload exits 0"
+      ],
+      "depends_on": [
+        "rbos-5521"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5523",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-io-uring-register-restrictions",
+      "title": "Enforce io_uring registered restrictions",
+      "goal": "Enforce io_uring registered restrictions",
+      "accept": [
+        "ops-core/verify.sh vfs-io-uring-register-restrictions exits 0"
+      ],
+      "depends_on": [
+        "rbos-5522"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5524",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-copy-file-range-cross-fs-fallback",
+      "title": "Copy file ranges across filesystem boundaries",
+      "goal": "Copy file ranges across filesystem boundaries",
+      "accept": [
+        "ops-core/verify.sh vfs-copy-file-range-cross-fs-fallback exits 0"
+      ],
+      "depends_on": [
+        "rbos-5523"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5525",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-dcache-automount-expire",
+      "title": "Expire idle automount dentries safely",
+      "goal": "Expire idle automount dentries safely",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-automount-expire exits 0"
+      ],
+      "depends_on": [
+        "rbos-5524"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5526",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-ntp-slew-clock-discipline",
+      "title": "Slew the system clock from NTP samples",
+      "goal": "Slew the system clock from NTP samples",
+      "accept": [
+        "ops-core/verify.sh userland-ntp-slew-clock-discipline exits 0"
+      ],
+      "depends_on": [
+        "rbos-5525"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5527",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-kexec-file-load-smoke",
+      "title": "Smoke-test kexec_file_load handoff under QEMU",
+      "goal": "Smoke-test kexec_file_load handoff under QEMU",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-kexec-file-load-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5526"
       ],
       "status": "pending",
       "timeout_min": 120
