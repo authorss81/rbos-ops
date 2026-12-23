@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 5111,
+  "pending": 5136,
   "completed": 29,
   "phases": [
     {
@@ -82430,6 +82430,406 @@
       ],
       "depends_on": [
         "rbos-5144"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5146",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-task-work-exit-hook",
+      "title": "Per-Task Work Callbacks on Exit-to-User",
+      "goal": "Per-Task Work Callbacks on Exit-to-User",
+      "accept": [
+        "ops-core/verify.sh kernel-task-work-exit-hook exits 0"
+      ],
+      "depends_on": [
+        "rbos-5145"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5147",
+      "tier": 2,
+      "layer": 1,
+      "component": "kernel-usermode-helper-spawn",
+      "title": "Kernel Usermode Helper Spawn and Wait",
+      "goal": "Kernel Usermode Helper Spawn and Wait",
+      "accept": [
+        "ops-core/verify.sh kernel-usermode-helper-spawn exits 0"
+      ],
+      "depends_on": [
+        "rbos-5146"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5148",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-vma-guard-install",
+      "title": "VMA Guard Pages with MADV_GUARD_INSTALL and MADV_GUARD_REMOVE",
+      "goal": "VMA Guard Pages with MADV_GUARD_INSTALL and MADV_GUARD_REMOVE",
+      "accept": [
+        "ops-core/verify.sh mm-vma-guard-install exits 0"
+      ],
+      "depends_on": [
+        "rbos-5147"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5149",
+      "tier": 2,
+      "layer": 3,
+      "component": "ipc-unix-socket-scm-rights",
+      "title": "AF_UNIX SCM_RIGHTS Descriptor Passing and Garbage Collection",
+      "goal": "AF_UNIX SCM_RIGHTS Descriptor Passing and Garbage Collection",
+      "accept": [
+        "ops-core/verify.sh ipc-unix-socket-scm-rights exits 0"
+      ],
+      "depends_on": [
+        "rbos-5148"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5150",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-clk-fixed-rate-framework",
+      "title": "Common Clock Framework with Fixed-Rate, Factor, and Gate Clocks",
+      "goal": "Common Clock Framework with Fixed-Rate, Factor, and Gate Clocks",
+      "accept": [
+        "ops-core/verify.sh driver-clk-fixed-rate-framework exits 0"
+      ],
+      "depends_on": [
+        "rbos-5149"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5151",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-watchdog-pretimeout",
+      "title": "Watchdog Pretimeout Notification and Governor Hooks",
+      "goal": "Watchdog Pretimeout Notification and Governor Hooks",
+      "accept": [
+        "ops-core/verify.sh driver-watchdog-pretimeout exits 0"
+      ],
+      "depends_on": [
+        "rbos-5150"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5152",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-lseek-seek-hole-data",
+      "title": "VFS SEEK_DATA and SEEK_HOLE Sparse File Semantics",
+      "goal": "VFS SEEK_DATA and SEEK_HOLE Sparse File Semantics",
+      "accept": [
+        "ops-core/verify.sh vfs-lseek-seek-hole-data exits 0"
+      ],
+      "depends_on": [
+        "rbos-5151"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5153",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-setxattrat-family",
+      "title": "VFS setxattrat, getxattrat, and listxattrat Syscalls",
+      "goal": "VFS setxattrat, getxattrat, and listxattrat Syscalls",
+      "accept": [
+        "ops-core/verify.sh vfs-setxattrat-family exits 0"
+      ],
+      "depends_on": [
+        "rbos-5152"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5154",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-libc-atexit-dso-order",
+      "title": "libc atexit, on_exit, and quick_exit with DSO Ordering",
+      "goal": "libc atexit, on_exit, and quick_exit with DSO Ordering",
+      "accept": [
+        "ops-core/verify.sh userland-libc-atexit-dso-order exits 0"
+      ],
+      "depends_on": [
+        "rbos-5153"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5155",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-vma-guard-install-smoke",
+      "title": "QEMU rbOS VMA Guard Install/Remove Smoke Harness",
+      "goal": "QEMU rbOS VMA Guard Install/Remove Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-vma-guard-install-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5154"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5156",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-signal-delivery-frame",
+      "title": "Deliver signals via user signal trampoline frames",
+      "goal": "Deliver signals via user signal trampoline frames",
+      "accept": [
+        "ops-core/verify.sh kernel-signal-delivery-frame exits 0"
+      ],
+      "depends_on": [
+        "rbos-5155"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5157",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-timerfd-posix-clock",
+      "title": "Add timerfd with CLOCK_MONOTONIC and CLOCK_REALTIME",
+      "goal": "Add timerfd with CLOCK_MONOTONIC and CLOCK_REALTIME",
+      "accept": [
+        "ops-core/verify.sh kernel-timerfd-posix-clock exits 0"
+      ],
+      "depends_on": [
+        "rbos-5156"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5158",
+      "tier": 2,
+      "layer": 3,
+      "component": "vfs-rename-exchange-noreplace",
+      "title": "Add RENAME_EXCHANGE and RENAME_NOREPLACE semantics",
+      "goal": "Add RENAME_EXCHANGE and RENAME_NOREPLACE semantics",
+      "accept": [
+        "ops-core/verify.sh vfs-rename-exchange-noreplace exits 0"
+      ],
+      "depends_on": [
+        "rbos-5157"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5159",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-coreutils-statx-print",
+      "title": "Add statx support to userland file metadata tools",
+      "goal": "Add statx support to userland file metadata tools",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-statx-print exits 0"
+      ],
+      "depends_on": [
+        "rbos-5158"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5160",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-futex-wake-smoke",
+      "title": "Add QEMU smoke test for futex wait and wake",
+      "goal": "Add QEMU smoke test for futex wait and wake",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-futex-wake-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5159"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5161",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-tsx-rtm-abort",
+      "title": "x86-64 TSX RTM Abort Handling and Fallback Path",
+      "goal": "x86-64 TSX RTM Abort Handling and Fallback Path",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-tsx-rtm-abort exits 0"
+      ],
+      "depends_on": [
+        "rbos-5160"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5162",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-lockdep-irq-trace",
+      "title": "Lockdep IRQ-State Tracking and Held-Lock Traceback",
+      "goal": "Lockdep IRQ-State Tracking and Held-Lock Traceback",
+      "accept": [
+        "ops-core/verify.sh kernel-lockdep-irq-trace exits 0"
+      ],
+      "depends_on": [
+        "rbos-5161"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5163",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-folio-memcg-charge-split",
+      "title": "Memcg-Aware Folio Charge Transfer Across Folio Splits",
+      "goal": "Memcg-Aware Folio Charge Transfer Across Folio Splits",
+      "accept": [
+        "ops-core/verify.sh mm-folio-memcg-charge-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-5162"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5164",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-futex-numa-rebind",
+      "title": "Futex NUMA-Aware Hash Rebind and Wake Routing",
+      "goal": "Futex NUMA-Aware Hash Rebind and Wake Routing",
+      "accept": [
+        "ops-core/verify.sh kernel-futex-numa-rebind exits 0"
+      ],
+      "depends_on": [
+        "rbos-5163"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5165",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-can-rx-filter",
+      "title": "VirtIO-CAN Receive Filter Programming and Filtered RX Rings",
+      "goal": "VirtIO-CAN Receive Filter Programming and Filtered RX Rings",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-can-rx-filter exits 0"
+      ],
+      "depends_on": [
+        "rbos-5164"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5166",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-sanitize-crypto-erase",
+      "title": "NVMe Sanitize and Crypto Erase Command Support",
+      "goal": "NVMe Sanitize and Crypto Erase Command Support",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-sanitize-crypto-erase exits 0"
+      ],
+      "depends_on": [
+        "rbos-5165"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5167",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-casefold-unicode-folding",
+      "title": "VFS Unicode Casefold Directory Lookup and Name Folding",
+      "goal": "VFS Unicode Casefold Directory Lookup and Name Folding",
+      "accept": [
+        "ops-core/verify.sh vfs-casefold-unicode-folding exits 0"
+      ],
+      "depends_on": [
+        "rbos-5166"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5168",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-ntfs3-readonly-mft",
+      "title": "NTFS3 Read-Only MFT Parsing and Attribute Enumeration",
+      "goal": "NTFS3 Read-Only MFT Parsing and Attribute Enumeration",
+      "accept": [
+        "ops-core/verify.sh fs-ntfs3-readonly-mft exits 0"
+      ],
+      "depends_on": [
+        "rbos-5167"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5169",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-libc-iconv-utf8-transcode",
+      "title": "libc iconv UTF-8 and Legacy Codeset Transcoding",
+      "goal": "libc iconv UTF-8 and Legacy Codeset Transcoding",
+      "accept": [
+        "ops-core/verify.sh userland-libc-iconv-utf8-transcode exits 0"
+      ],
+      "depends_on": [
+        "rbos-5168"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5170",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-can-smoke",
+      "title": "QEMU VirtIO-CAN Boot and RX Filter Smoke Harness",
+      "goal": "QEMU VirtIO-CAN Boot and RX Filter Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-can-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5169"
       ],
       "status": "pending",
       "timeout_min": 120
