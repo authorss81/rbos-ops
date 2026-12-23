@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 5268,
+  "pending": 5291,
   "completed": 29,
   "phases": [
     {
@@ -84942,6 +84942,374 @@
       ],
       "depends_on": [
         "rbos-5301"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5303",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-ibt-shadow-stack",
+      "title": "x86-64 CET IBT and shadow-stack bring-up",
+      "goal": "x86-64 CET IBT and shadow-stack bring-up",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-ibt-shadow-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-5302"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5304",
+      "tier": 1,
+      "layer": 1,
+      "component": "boot-x86-64-multiboot2-efi-handoff",
+      "title": "Multiboot2 and EFI handoff normalization",
+      "goal": "Multiboot2 and EFI handoff normalization",
+      "accept": [
+        "ops-core/verify.sh boot-x86-64-multiboot2-efi-handoff exits 0"
+      ],
+      "depends_on": [
+        "rbos-5303"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5305",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-memfd-seal-write",
+      "title": "memfd sealing and write-mode enforcement",
+      "goal": "memfd sealing and write-mode enforcement",
+      "accept": [
+        "ops-core/verify.sh mm-memfd-seal-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-5304"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5306",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-numa-mempolicy-bind",
+      "title": "NUMA node discovery and mempolicy binding",
+      "goal": "NUMA node discovery and mempolicy binding",
+      "accept": [
+        "ops-core/verify.sh mm-numa-mempolicy-bind exits 0"
+      ],
+      "depends_on": [
+        "rbos-5305"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5307",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-task-io-accounting",
+      "title": "Per-task block I/O accounting and throttling",
+      "goal": "Per-task block I/O accounting and throttling",
+      "accept": [
+        "ops-core/verify.sh kernel-task-io-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-5306"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5308",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-cgroup-memory-pressure",
+      "title": "cgroup v2 memory pressure and PSI accounting",
+      "goal": "cgroup v2 memory pressure and PSI accounting",
+      "accept": [
+        "ops-core/verify.sh kernel-cgroup-memory-pressure exits 0"
+      ],
+      "depends_on": [
+        "rbos-5307"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5309",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-sq-cq-interrupt",
+      "title": "NVMe submission/completion queue interrupt path",
+      "goal": "NVMe submission/completion queue interrupt path",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-sq-cq-interrupt exits 0"
+      ],
+      "depends_on": [
+        "rbos-5308"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5310",
+      "tier": 1,
+      "layer": 4,
+      "component": "fs-erofs-inline-data",
+      "title": "EROFS inline data and compressed cluster reads",
+      "goal": "EROFS inline data and compressed cluster reads",
+      "accept": [
+        "ops-core/verify.sh fs-erofs-inline-data exits 0"
+      ],
+      "depends_on": [
+        "rbos-5309"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5311",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fanotify-mark-mount",
+      "title": "fanotify mount and filesystem marks",
+      "goal": "fanotify mount and filesystem marks",
+      "accept": [
+        "ops-core/verify.sh vfs-fanotify-mark-mount exits 0"
+      ],
+      "depends_on": [
+        "rbos-5310"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5312",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-snapshot-migration-smoke",
+      "title": "QEMU snapshot and migration boot smoke harness",
+      "goal": "QEMU snapshot and migration boot smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-snapshot-migration-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5311"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5313",
+      "tier": 1,
+      "layer": 1,
+      "component": "boot-x86-64-acpi-madt-cpu-topology",
+      "title": "x86-64 ACPI MADT CPU topology discovery",
+      "goal": "x86-64 ACPI MADT CPU topology discovery",
+      "accept": [
+        "ops-core/verify.sh boot-x86-64-acpi-madt-cpu-topology exits 0"
+      ],
+      "depends_on": [
+        "rbos-5312"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5314",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-alloc-percpu-buddy-pcp",
+      "title": "Per-CPU page lists backed by buddy allocator",
+      "goal": "Per-CPU page lists backed by buddy allocator",
+      "accept": [
+        "ops-core/verify.sh mm-page-alloc-percpu-buddy-pcp exits 0"
+      ],
+      "depends_on": [
+        "rbos-5313"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5315",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-sched-eevdf-lag-vruntime",
+      "title": "EEVDF scheduler lag and virtual runtime tracking",
+      "goal": "EEVDF scheduler lag and virtual runtime tracking",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-eevdf-lag-vruntime exits 0"
+      ],
+      "depends_on": [
+        "rbos-5314"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5316",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-renameat2-exchange-whiteout",
+      "title": "VFS renameat2 RENAME_EXCHANGE and RENAME_WHITEOUT",
+      "goal": "VFS renameat2 RENAME_EXCHANGE and RENAME_WHITEOUT",
+      "accept": [
+        "ops-core/verify.sh vfs-renameat2-exchange-whiteout exits 0"
+      ],
+      "depends_on": [
+        "rbos-5315"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5317",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-init-posix-spawn-signal",
+      "title": "Userland init POSIX spawn and signal semantics",
+      "goal": "Userland init POSIX spawn and signal semantics",
+      "accept": [
+        "ops-core/verify.sh userland-init-posix-spawn-signal exits 0"
+      ],
+      "depends_on": [
+        "rbos-5316"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5318",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-9p-share-boot",
+      "title": "QEMU 9p host-share boot and file access smoke",
+      "goal": "QEMU 9p host-share boot and file access smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-9p-share-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-5317"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5319",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-xsave-fpu-state",
+      "title": "x86-64 XSAVE/XRSTOR FPU/SIMD context switching",
+      "goal": "x86-64 XSAVE/XRSTOR FPU/SIMD context switching",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-xsave-fpu-state exits 0"
+      ],
+      "depends_on": [
+        "rbos-5318"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5320",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-alloc-numa-zone-fallback",
+      "title": "NUMA-aware buddy allocator with zone fallback and per-node free lists",
+      "goal": "NUMA-aware buddy allocator with zone fallback and per-node free lists",
+      "accept": [
+        "ops-core/verify.sh mm-page-alloc-numa-zone-fallback exits 0"
+      ],
+      "depends_on": [
+        "rbos-5319"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5321",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-sched-bandwidth-throttle",
+      "title": "Per-task-group CPU bandwidth quota and throttling",
+      "goal": "Per-task-group CPU bandwidth quota and throttling",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-bandwidth-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-5320"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5322",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-vring-merging",
+      "title": "Virtio-net receive buffer merging and refill path",
+      "goal": "Virtio-net receive buffer merging and refill path",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-vring-merging exits 0"
+      ],
+      "depends_on": [
+        "rbos-5321"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5323",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-erofs-compressed-chunk-decode",
+      "title": "EROFS compressed cluster decoding with LZ4/LZMA support",
+      "goal": "EROFS compressed cluster decoding with LZ4/LZMA support",
+      "accept": [
+        "ops-core/verify.sh fs-erofs-compressed-chunk-decode exits 0"
+      ],
+      "depends_on": [
+        "rbos-5322"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5324",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-init-reap-subreaper",
+      "title": "PID 1 subreaper adoption and zombie reaping",
+      "goal": "PID 1 subreaper adoption and zombie reaping",
+      "accept": [
+        "ops-core/verify.sh userland-init-reap-subreaper exits 0"
+      ],
+      "depends_on": [
+        "rbos-5323"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5325",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-9p-writeback",
+      "title": "QEMU virtio-9p shared folder writeback cache test phase",
+      "goal": "QEMU virtio-9p shared folder writeback cache test phase",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-9p-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-5324"
       ],
       "status": "pending",
       "timeout_min": 120
