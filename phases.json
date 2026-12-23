@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4109,
+  "pending": 4131,
   "completed": 29,
   "phases": [
     {
@@ -66308,6 +66308,358 @@
       ],
       "depends_on": [
         "rbos-4137"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4139",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-arch-fpu-sse-context-switch",
+      "title": "x86-64 FPU/SSE lazy context switching with XSAVE state isolation",
+      "goal": "x86-64 FPU/SSE lazy context switching with XSAVE state isolation",
+      "accept": [
+        "ops-core/verify.sh x86-arch-fpu-sse-context-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-4138"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4140",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-cow-fork-page-fault",
+      "title": "Copy-on-write fork with refcounted PFN table and write-fault resolution",
+      "goal": "Copy-on-write fork with refcounted PFN table and write-fault resolution",
+      "accept": [
+        "ops-core/verify.sh x86-mm-cow-fork-page-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-4139"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4141",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-mmap-file-backed-fault",
+      "title": "File-backed mmap faults with page-cache lookup and dirty writeback",
+      "goal": "File-backed mmap faults with page-cache lookup and dirty writeback",
+      "accept": [
+        "ops-core/verify.sh x86-mm-mmap-file-backed-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-4140"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4142",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-signal-frame-altstack",
+      "title": "Signal delivery frames with SA_ONSTACK alternate stack support",
+      "goal": "Signal delivery frames with SA_ONSTACK alternate stack support",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-signal-frame-altstack exits 0"
+      ],
+      "depends_on": [
+        "rbos-4141"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4143",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-e1000-rx-tx-ring",
+      "title": "Intel e1000 Ethernet RX/TX descriptor rings and link-state driver",
+      "goal": "Intel e1000 Ethernet RX/TX descriptor rings and link-state driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-e1000-rx-tx-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-4142"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4144",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-fs-tmpfs-page-cache-writeback",
+      "title": "Tmpfs inode pages with shared page cache and writeback integration",
+      "goal": "Tmpfs inode pages with shared page cache and writeback integration",
+      "accept": [
+        "ops-core/verify.sh x86-fs-tmpfs-page-cache-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-4143"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4145",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-openat-rename-exchange",
+      "title": "VFS openat directory-fd resolution and RENAME_EXCHANGE semantics",
+      "goal": "VFS openat directory-fd resolution and RENAME_EXCHANGE semantics",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-openat-rename-exchange exits 0"
+      ],
+      "depends_on": [
+        "rbos-4144"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4146",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-env-arg-stack-layout",
+      "title": "Userland exec startup stack with argc, argv, envp, and auxv",
+      "goal": "Userland exec startup stack with argc, argv, envp, and auxv",
+      "accept": [
+        "ops-core/verify.sh x86-userland-env-arg-stack-layout exits 0"
+      ],
+      "depends_on": [
+        "rbos-4145"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4147",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-smp-preempt-signal-harness",
+      "title": "QEMU SMP preemption and signal-delivery integration harness",
+      "goal": "QEMU SMP preemption and signal-delivery integration harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-smp-preempt-signal-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4146"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4148",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-apic-timer-tickless",
+      "title": "Tickless LAPIC timer with one-shot deadline programming",
+      "goal": "Tickless LAPIC timer with one-shot deadline programming",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-apic-timer-tickless exits 0"
+      ],
+      "depends_on": [
+        "rbos-4147"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4149",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-pci-msi-x-vector-alloc",
+      "title": "PCI MSI-X table programming and per-CPU vector allocation",
+      "goal": "PCI MSI-X table programming and per-CPU vector allocation",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-msi-x-vector-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-4148"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4150",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-fs-ext2-journal-replay",
+      "title": "ext2 read-write mount with journal replay and block allocation",
+      "goal": "ext2 read-write mount with journal replay and block allocation",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext2-journal-replay exits 0"
+      ],
+      "depends_on": [
+        "rbos-4149"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4151",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-path-walk-rcu",
+      "title": "RCU path walk with rename seqlock retry",
+      "goal": "RCU path walk with rename seqlock retry",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-path-walk-rcu exits 0"
+      ],
+      "depends_on": [
+        "rbos-4150"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4152",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-fs-fuse-request-queue",
+      "title": "FUSE request queue and userspace daemon transport",
+      "goal": "FUSE request queue and userspace daemon transport",
+      "accept": [
+        "ops-core/verify.sh x86-fs-fuse-request-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-4151"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4153",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-posix-thread-tls",
+      "title": "POSIX threads with TLS, futex mutexes, and join semantics",
+      "goal": "POSIX threads with TLS, futex mutexes, and join semantics",
+      "accept": [
+        "ops-core/verify.sh x86-userland-posix-thread-tls exits 0"
+      ],
+      "depends_on": [
+        "rbos-4152"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4154",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-kvm-nested-virt-harness",
+      "title": "QEMU/KVM boot harness exercising RBOS under nested virtualization",
+      "goal": "QEMU/KVM boot harness exercising RBOS under nested virtualization",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-kvm-nested-virt-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4153"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4155",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-mm-page-fault-error-code-decode",
+      "title": "Decode x86 Page-Fault Error Codes and Route Faults to VMA Handlers",
+      "goal": "Decode x86 Page-Fault Error Codes and Route Faults to VMA Handlers",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-fault-error-code-decode exits 0"
+      ],
+      "depends_on": [
+        "rbos-4154"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4156",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-irq-ioapic-route-mask",
+      "title": "Program IOAPIC Redirection Entries with Masking and EOI Handling",
+      "goal": "Program IOAPIC Redirection Entries with Masking and EOI Handling",
+      "accept": [
+        "ops-core/verify.sh x86-irq-ioapic-route-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-4155"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4157",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-driver-pci-bus-master-dma",
+      "title": "Enable PCI Bus Mastering and Bounded DMA Buffer Mapping",
+      "goal": "Enable PCI Bus Mastering and Bounded DMA Buffer Mapping",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-bus-master-dma exits 0"
+      ],
+      "depends_on": [
+        "rbos-4156"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4158",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-fs-tmpfs-hardlink-rename",
+      "title": "Tmpfs Hard Links, Rename, and Link-Count Semantics",
+      "goal": "Tmpfs Hard Links, Rename, and Link-Count Semantics",
+      "accept": [
+        "ops-core/verify.sh x86-fs-tmpfs-hardlink-rename exits 0"
+      ],
+      "depends_on": [
+        "rbos-4157"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4159",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-ld-so-shared-lib-search",
+      "title": "Userland Dynamic Loader Shared Library Search and Loading",
+      "goal": "Userland Dynamic Loader Shared Library Search and Loading",
+      "accept": [
+        "ops-core/verify.sh x86-userland-ld-so-shared-lib-search exits 0"
+      ],
+      "depends_on": [
+        "rbos-4158"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4160",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-malloc-arena-free-list",
+      "title": "Userland Allocator Arena Free Lists and Coalescing",
+      "goal": "Userland Allocator Arena Free Lists and Coalescing",
+      "accept": [
+        "ops-core/verify.sh x86-userland-malloc-arena-free-list exits 0"
+      ],
+      "depends_on": [
+        "rbos-4159"
       ],
       "status": "pending",
       "timeout_min": 120
