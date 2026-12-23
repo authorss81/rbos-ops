@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 5420,
+  "pending": 5443,
   "completed": 29,
   "phases": [
     {
@@ -87374,6 +87374,374 @@
       ],
       "depends_on": [
         "rbos-5453"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5455",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mem-page-owner-tracking",
+      "title": "Track physical page ownership and reference counts",
+      "goal": "Track physical page ownership and reference counts",
+      "accept": [
+        "ops-core/verify.sh x86-mem-page-owner-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-5454"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5456",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-pci-msix-mask-table",
+      "title": "Program PCIe MSI-X capability and vector mask table",
+      "goal": "Program PCIe MSI-X capability and vector mask table",
+      "accept": [
+        "ops-core/verify.sh x86-pci-msix-mask-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-5455"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5457",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-apic-msi-vector-alloc",
+      "title": "Allocate and route x86 APIC MSI vectors",
+      "goal": "Allocate and route x86 APIC MSI vectors",
+      "accept": [
+        "ops-core/verify.sh x86-apic-msi-vector-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-5456"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5458",
+      "tier": 2,
+      "layer": 4,
+      "component": "kernel-workqueue-cancel-sync",
+      "title": "Support synchronous workqueue cancellation and draining",
+      "goal": "Support synchronous workqueue cancellation and draining",
+      "accept": [
+        "ops-core/verify.sh kernel-workqueue-cancel-sync exits 0"
+      ],
+      "depends_on": [
+        "rbos-5457"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5459",
+      "tier": 2,
+      "layer": 4,
+      "component": "kernel-signal-altstack-restore",
+      "title": "Restore alternate signal stacks across nested handlers",
+      "goal": "Restore alternate signal stacks across nested handlers",
+      "accept": [
+        "ops-core/verify.sh kernel-signal-altstack-restore exits 0"
+      ],
+      "depends_on": [
+        "rbos-5458"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5460",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-ext4-journal-revoke-credits",
+      "title": "Reserve ext4 journal credits for revoke records",
+      "goal": "Reserve ext4 journal credits for revoke records",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-journal-revoke-credits exits 0"
+      ],
+      "depends_on": [
+        "rbos-5459"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5461",
+      "tier": 2,
+      "layer": 6,
+      "component": "user-ldso-rpath-origin-expansion",
+      "title": "Expand $ORIGIN in userland dynamic loader search paths",
+      "goal": "Expand $ORIGIN in userland dynamic loader search paths",
+      "accept": [
+        "ops-core/verify.sh user-ldso-rpath-origin-expansion exits 0"
+      ],
+      "depends_on": [
+        "rbos-5460"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5462",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-iommu-dma-smoke",
+      "title": "Exercise mapped DMA through QEMU x86-64 IOMMU smoke test",
+      "goal": "Exercise mapped DMA through QEMU x86-64 IOMMU smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-iommu-dma-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5461"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5463",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-acpi-srat-numa-distance-table",
+      "title": "Parse ACPI SRAT and SLIT into NUMA node topology",
+      "goal": "Parse ACPI SRAT and SLIT into NUMA node topology",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-srat-numa-distance-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-5462"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5464",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-futex-pi-requeue-robust-list",
+      "title": "Implement PI futex requeue and robust-list cleanup",
+      "goal": "Implement PI futex requeue and robust-list cleanup",
+      "accept": [
+        "ops-core/verify.sh kernel-futex-pi-requeue-robust-list exits 0"
+      ],
+      "depends_on": [
+        "rbos-5463"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5465",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-posix-cpu-timer-overrun",
+      "title": "Track POSIX CPU timer overruns and signal delivery",
+      "goal": "Track POSIX CPU timer overruns and signal delivery",
+      "accept": [
+        "ops-core/verify.sh kernel-posix-cpu-timer-overrun exits 0"
+      ],
+      "depends_on": [
+        "rbos-5464"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5466",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-inode-dio-alignment-fallback",
+      "title": "Fallback buffered I/O for unaligned direct reads and writes",
+      "goal": "Fallback buffered I/O for unaligned direct reads and writes",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-dio-alignment-fallback exits 0"
+      ],
+      "depends_on": [
+        "rbos-5465"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5467",
+      "tier": 2,
+      "layer": 5,
+      "component": "user-ldso-audit-preload-ordering",
+      "title": "Honor LD_AUDIT and LD_PRELOAD ordering in the dynamic loader",
+      "goal": "Honor LD_AUDIT and LD_PRELOAD ordering in the dynamic loader",
+      "accept": [
+        "ops-core/verify.sh user-ldso-audit-preload-ordering exits 0"
+      ],
+      "depends_on": [
+        "rbos-5466"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5468",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-nvme-smoke",
+      "title": "Boot Redblue OS under QEMU and validate NVMe I/O",
+      "goal": "Boot Redblue OS under QEMU and validate NVMe I/O",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-nvme-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5467"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5469",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-acpi-madt-ioapic-routing",
+      "title": "Route legacy IRQs through ACPI MADT IOAPIC entries",
+      "goal": "Route legacy IRQs through ACPI MADT IOAPIC entries",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-madt-ioapic-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-5468"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5470",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-soft-dirty-write-protect",
+      "title": "Track user page writes with soft-dirty PTE protection",
+      "goal": "Track user page writes with soft-dirty PTE protection",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-soft-dirty-write-protect exits 0"
+      ],
+      "depends_on": [
+        "rbos-5469"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5471",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-timer-wheel-reprogram",
+      "title": "Maintain hierarchical timer wheel with safe reprogramming",
+      "goal": "Maintain hierarchical timer wheel with safe reprogramming",
+      "accept": [
+        "ops-core/verify.sh kernel-timer-wheel-reprogram exits 0"
+      ],
+      "depends_on": [
+        "rbos-5470"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5472",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-mount-shared-subtree-propagation",
+      "title": "Propagate mounts across shared peer groups",
+      "goal": "Propagate mounts across shared peer groups",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-shared-subtree-propagation exits 0"
+      ],
+      "depends_on": [
+        "rbos-5471"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5473",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-ext4-fscrypt-keyring-unlock",
+      "title": "Unlock ext4 encrypted directories with keyring keys",
+      "goal": "Unlock ext4 encrypted directories with keyring keys",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-fscrypt-keyring-unlock exits 0"
+      ],
+      "depends_on": [
+        "rbos-5472"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5474",
+      "tier": 1,
+      "layer": 5,
+      "component": "driver-nvme-admin-identify-controller",
+      "title": "Probe NVMe controllers and expose namespace block devices",
+      "goal": "Probe NVMe controllers and expose namespace block devices",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-admin-identify-controller exits 0"
+      ],
+      "depends_on": [
+        "rbos-5473"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5475",
+      "tier": 2,
+      "layer": 5,
+      "component": "driver-virtio-net-multiqueue-xdp",
+      "title": "Transmit and receive on multiple virtio-net queues with XDP",
+      "goal": "Transmit and receive on multiple virtio-net queues with XDP",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-multiqueue-xdp exits 0"
+      ],
+      "depends_on": [
+        "rbos-5474"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5476",
+      "tier": 1,
+      "layer": 6,
+      "component": "user-ldso-tls-dtv-resize",
+      "title": "Resize dynamic thread-vector storage for dlopen TLS modules",
+      "goal": "Resize dynamic thread-vector storage for dlopen TLS modules",
+      "accept": [
+        "ops-core/verify.sh user-ldso-tls-dtv-resize exits 0"
+      ],
+      "depends_on": [
+        "rbos-5475"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5477",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-scsi-boot-smoke",
+      "title": "Boot Redblue OS from a QEMU SCSI disk",
+      "goal": "Boot Redblue OS from a QEMU SCSI disk",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-scsi-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5476"
       ],
       "status": "pending",
       "timeout_min": 120
