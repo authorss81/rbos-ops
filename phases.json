@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4131,
+  "pending": 4161,
   "completed": 29,
   "phases": [
     {
@@ -66660,6 +66660,486 @@
       ],
       "depends_on": [
         "rbos-4159"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4161",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-apic-timer-tick-calibration",
+      "title": "Calibrate local APIC timer against PIT/HPET for stable kernel ticks",
+      "goal": "Calibrate local APIC timer against PIT/HPET for stable kernel ticks",
+      "accept": [
+        "ops-core/verify.sh x86-apic-timer-tick-calibration exits 0"
+      ],
+      "depends_on": [
+        "rbos-4160"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4162",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-smp-cpu-hotplug-startup",
+      "title": "Bring up secondary CPUs via INIT-SIPI-SIPI and per-CPU GDT/TSS",
+      "goal": "Bring up secondary CPUs via INIT-SIPI-SIPI and per-CPU GDT/TSS",
+      "accept": [
+        "ops-core/verify.sh x86-smp-cpu-hotplug-startup exits 0"
+      ],
+      "depends_on": [
+        "rbos-4161"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4163",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-ioapic-msi-routing",
+      "title": "Route PCI MSI/MSI-X and IOAPIC interrupts through per-CPU vectors",
+      "goal": "Route PCI MSI/MSI-X and IOAPIC interrupts through per-CPU vectors",
+      "accept": [
+        "ops-core/verify.sh x86-ioapic-msi-routing exits 0"
+      ],
+      "depends_on": [
+        "rbos-4162"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4164",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-dentry-cache-lru-reclaim",
+      "title": "Add an LRU dentry cache with shrinker-driven reclaim",
+      "goal": "Add an LRU dentry cache with shrinker-driven reclaim",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-cache-lru-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-4163"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4165",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-path-lookup-symlink-limit",
+      "title": "Harden path walk with symlink depth limits, NOFOLLOW, and mount crossing",
+      "goal": "Harden path walk with symlink depth limits, NOFOLLOW, and mount crossing",
+      "accept": [
+        "ops-core/verify.sh vfs-path-lookup-symlink-limit exits 0"
+      ],
+      "depends_on": [
+        "rbos-4164"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4166",
+      "tier": 2,
+      "layer": 4,
+      "component": "tmpfs-page-cache-writeback",
+      "title": "Implement tmpfs page cache with truncate and dirty-page accounting",
+      "goal": "Implement tmpfs page cache with truncate and dirty-page accounting",
+      "accept": [
+        "ops-core/verify.sh tmpfs-page-cache-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-4165"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4167",
+      "tier": 1,
+      "layer": 5,
+      "component": "elf-auxv-argv-stack-setup",
+      "title": "Build a proper ELF user stack with argv, envp, and auxiliary vector",
+      "goal": "Build a proper ELF user stack with argv, envp, and auxiliary vector",
+      "accept": [
+        "ops-core/verify.sh elf-auxv-argv-stack-setup exits 0"
+      ],
+      "depends_on": [
+        "rbos-4166"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4168",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-fork-cow-address-space-clone",
+      "title": "Implement fork with copy-on-write address-space cloning",
+      "goal": "Implement fork with copy-on-write address-space cloning",
+      "accept": [
+        "ops-core/verify.sh userland-fork-cow-address-space-clone exits 0"
+      ],
+      "depends_on": [
+        "rbos-4167"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4169",
+      "tier": 2,
+      "layer": 5,
+      "component": "syscall-seccomp-bpf-filter",
+      "title": "Add seccomp-BPF syscall filtering with per-thread filter stacks",
+      "goal": "Add seccomp-BPF syscall filtering with per-thread filter stacks",
+      "accept": [
+        "ops-core/verify.sh syscall-seccomp-bpf-filter exits 0"
+      ],
+      "depends_on": [
+        "rbos-4168"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4170",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-virtio-blk-multiqueue-smoke",
+      "title": "Exercise virtio-blk multi-queue I/O with a QEMU smoke test",
+      "goal": "Exercise virtio-blk multi-queue I/O with a QEMU smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-blk-multiqueue-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4169"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4171",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-early-console-lockless-log",
+      "title": "Lockless early console ring and panic-safe serial flush",
+      "goal": "Lockless early console ring and panic-safe serial flush",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-early-console-lockless-log exits 0"
+      ],
+      "depends_on": [
+        "rbos-4170"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4172",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-page-table-pprot-encrypt-bit",
+      "title": "Page-table protection bit propagation for memory encryption",
+      "goal": "Page-table protection bit propagation for memory encryption",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-pprot-encrypt-bit exits 0"
+      ],
+      "depends_on": [
+        "rbos-4171"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4173",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-pci-msi-x-table-pba",
+      "title": "PCI MSI-X table and PBA mapping with vector masking",
+      "goal": "PCI MSI-X table and PBA mapping with vector masking",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-msi-x-table-pba exits 0"
+      ],
+      "depends_on": [
+        "rbos-4172"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4174",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-cfs-load-balance-migration",
+      "title": "SMP load balancing with task migration and affinity checks",
+      "goal": "SMP load balancing with task migration and affinity checks",
+      "accept": [
+        "ops-core/verify.sh x86-sched-cfs-load-balance-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-4173"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4175",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-fs-ext4-metadata-checksum-seed",
+      "title": "Ext4 metadata checksum seed derivation and validation",
+      "goal": "Ext4 metadata checksum seed derivation and validation",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext4-metadata-checksum-seed exits 0"
+      ],
+      "depends_on": [
+        "rbos-4174"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4176",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-mount-id-shifted-overlay",
+      "title": "Overlay mount-id shifting for stacked filesystem identity",
+      "goal": "Overlay mount-id shifting for stacked filesystem identity",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-mount-id-shifted-overlay exits 0"
+      ],
+      "depends_on": [
+        "rbos-4175"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4177",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-posix-spawn-pdeathsig",
+      "title": "POSIX spawn with parent-death signal and pidfd handoff",
+      "goal": "POSIX spawn with parent-death signal and pidfd handoff",
+      "accept": [
+        "ops-core/verify.sh userland-posix-spawn-pdeathsig exits 0"
+      ],
+      "depends_on": [
+        "rbos-4176"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4178",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-printf-float-rounding",
+      "title": "Correctly rounded printf floating-point formatting",
+      "goal": "Correctly rounded printf floating-point formatting",
+      "accept": [
+        "ops-core/verify.sh userland-libc-printf-float-rounding exits 0"
+      ],
+      "depends_on": [
+        "rbos-4177"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4179",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-elf-core-dump-filter-pipe",
+      "title": "Core-dump filter program pipe and metadata handoff",
+      "goal": "Core-dump filter program pipe and metadata handoff",
+      "accept": [
+        "ops-core/verify.sh userland-elf-core-dump-filter-pipe exits 0"
+      ],
+      "depends_on": [
+        "rbos-4178"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4180",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-blk-io-timeout-harness",
+      "title": "QEMU virtio-blk I/O timeout and reset recovery harness",
+      "goal": "QEMU virtio-blk I/O timeout and reset recovery harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-blk-io-timeout-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4179"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4181",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-pfn-refcount-rmap-walk",
+      "title": "Refcounted PFN Table and Reverse-Mapping Walk",
+      "goal": "Refcounted PFN Table and Reverse-Mapping Walk",
+      "accept": [
+        "ops-core/verify.sh x86-mm-pfn-refcount-rmap-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-4180"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4182",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-slab-redzone-poison-debug",
+      "title": "Slab Debug Guard Pages, Redzones, and Poisoning",
+      "goal": "Slab Debug Guard Pages, Redzones, and Poisoning",
+      "accept": [
+        "ops-core/verify.sh x86-mm-slab-redzone-poison-debug exits 0"
+      ],
+      "depends_on": [
+        "rbos-4181"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4183",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-pci-msi-capability-route",
+      "title": "PCI MSI Capability Parsing and Interrupt Routing",
+      "goal": "PCI MSI Capability Parsing and Interrupt Routing",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-msi-capability-route exits 0"
+      ],
+      "depends_on": [
+        "rbos-4182"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4184",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-runqueue-load-weight",
+      "title": "Weighted Runqueue Accounting and Lag Tracking",
+      "goal": "Weighted Runqueue Accounting and Lag Tracking",
+      "accept": [
+        "ops-core/verify.sh x86-sched-runqueue-load-weight exits 0"
+      ],
+      "depends_on": [
+        "rbos-4183"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4185",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-fs-ext2-block-allocation-bitmap",
+      "title": "ext2 Block and Inode Bitmap Allocation",
+      "goal": "ext2 Block and Inode Bitmap Allocation",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext2-block-allocation-bitmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-4184"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4186",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-mount-propagation-shared-subtree",
+      "title": "VFS Mount Propagation with Shared Subtrees",
+      "goal": "VFS Mount Propagation with Shared Subtrees",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-mount-propagation-shared-subtree exits 0"
+      ],
+      "depends_on": [
+        "rbos-4185"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4187",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-pipe-atomic-write-append",
+      "title": "Atomic Pipe Writes and Append Semantics",
+      "goal": "Atomic Pipe Writes and Append Semantics",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-pipe-atomic-write-append exits 0"
+      ],
+      "depends_on": [
+        "rbos-4186"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4188",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-posix-condvar-futex-wake",
+      "title": "POSIX Condition Variables on Futex Wait/Wake",
+      "goal": "POSIX Condition Variables on Futex Wait/Wake",
+      "accept": [
+        "ops-core/verify.sh x86-userland-posix-condvar-futex-wake exits 0"
+      ],
+      "depends_on": [
+        "rbos-4187"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4189",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-initramfs-cpio-boot",
+      "title": "QEMU Initramfs CPIO Unpack and Init Handoff Harness",
+      "goal": "QEMU Initramfs CPIO Unpack and Init Handoff Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-initramfs-cpio-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-4188"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4190",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-pci-msi-route-harness",
+      "title": "QEMU PCI MSI Routing Boot Harness",
+      "goal": "QEMU PCI MSI Routing Boot Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-pci-msi-route-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4189"
       ],
       "status": "pending",
       "timeout_min": 120
