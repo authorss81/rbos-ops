@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 5291,
+  "pending": 5315,
   "completed": 29,
   "phases": [
     {
@@ -85310,6 +85310,390 @@
       ],
       "depends_on": [
         "rbos-5324"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5326",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-pku-pkey-thread",
+      "title": "x86-64 PKU per-thread protection keys and pkey_mprotect plumbing",
+      "goal": "x86-64 PKU per-thread protection keys and pkey_mprotect plumbing",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-pku-pkey-thread exits 0"
+      ],
+      "depends_on": [
+        "rbos-5325"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5327",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-ipc-mqueue-priority-notify",
+      "title": "POSIX message queues with priority ordering and async notification",
+      "goal": "POSIX message queues with priority ordering and async notification",
+      "accept": [
+        "ops-core/verify.sh kernel-ipc-mqueue-priority-notify exits 0"
+      ],
+      "depends_on": [
+        "rbos-5326"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5328",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-blk-mq-queue-affinity",
+      "title": "Virtio-blk multiqueue virtqueues with CPU affinity and request steering",
+      "goal": "Virtio-blk multiqueue virtqueues with CPU affinity and request steering",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-mq-queue-affinity exits 0"
+      ],
+      "depends_on": [
+        "rbos-5327"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5329",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dentry-negative-invalidation",
+      "title": "Negative dentry invalidation and RCU-safe shrinker walk",
+      "goal": "Negative dentry invalidation and RCU-safe shrinker walk",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-negative-invalidation exits 0"
+      ],
+      "depends_on": [
+        "rbos-5328"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5330",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-dynamic-loader-relro-bind-now",
+      "title": "Dynamic loader GNU_RELRO and BIND_NOW protection",
+      "goal": "Dynamic loader GNU_RELRO and BIND_NOW protection",
+      "accept": [
+        "ops-core/verify.sh userland-dynamic-loader-relro-bind-now exits 0"
+      ],
+      "depends_on": [
+        "rbos-5329"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5331",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-shell-job-control-pgrp",
+      "title": "Shell job control with process groups and terminal foreground ownership",
+      "goal": "Shell job control with process groups and terminal foreground ownership",
+      "accept": [
+        "ops-core/verify.sh userland-shell-job-control-pgrp exits 0"
+      ],
+      "depends_on": [
+        "rbos-5330"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5332",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-smp-tlb-shootdown-stress",
+      "title": "QEMU SMP TLB shootdown and IPI race stress phase",
+      "goal": "QEMU SMP TLB shootdown and IPI race stress phase",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-smp-tlb-shootdown-stress exits 0"
+      ],
+      "depends_on": [
+        "rbos-5331"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5333",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-alloc-page-owner-tracking",
+      "title": "Track per-page allocation ownership and free stacks",
+      "goal": "Track per-page allocation ownership and free stacks",
+      "accept": [
+        "ops-core/verify.sh mm-page-alloc-page-owner-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-5332"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5334",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-sched-eevdf-lag-slice",
+      "title": "Add EEVDF lag and slice accounting for runnable tasks",
+      "goal": "Add EEVDF lag and slice accounting for runnable tasks",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-eevdf-lag-slice exits 0"
+      ],
+      "depends_on": [
+        "rbos-5333"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5335",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-ipc-pidfd-poll-wakeup",
+      "title": "Support pidfd readiness polling and exit wakeups",
+      "goal": "Support pidfd readiness polling and exit wakeups",
+      "accept": [
+        "ops-core/verify.sh kernel-ipc-pidfd-poll-wakeup exits 0"
+      ],
+      "depends_on": [
+        "rbos-5334"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5336",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-xdp-zero-copy",
+      "title": "Add zero-copy XDP transmit path for virtio-net",
+      "goal": "Add zero-copy XDP transmit path for virtio-net",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-xdp-zero-copy exits 0"
+      ],
+      "depends_on": [
+        "rbos-5335"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5337",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-nvme-admin-queue-timeout",
+      "title": "Handle NVMe admin command timeouts and reset recovery",
+      "goal": "Handle NVMe admin command timeouts and reset recovery",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-admin-queue-timeout exits 0"
+      ],
+      "depends_on": [
+        "rbos-5336"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5338",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-path-mount-idmapped-walk",
+      "title": "Resolve path walks across idmapped mounts",
+      "goal": "Resolve path walks across idmapped mounts",
+      "accept": [
+        "ops-core/verify.sh vfs-path-mount-idmapped-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-5337"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5339",
+      "tier": 1,
+      "layer": 5,
+      "component": "fs-ext4-journal-fast-commit",
+      "title": "Fast-commit small metadata transactions in ext4 journal",
+      "goal": "Fast-commit small metadata transactions in ext4 journal",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-journal-fast-commit exits 0"
+      ],
+      "depends_on": [
+        "rbos-5338"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5340",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-ldso-init-array-order",
+      "title": "Ensure deterministic ELF init and fini ordering in ld.so",
+      "goal": "Ensure deterministic ELF init and fini ordering in ld.so",
+      "accept": [
+        "ops-core/verify.sh userland-ldso-init-array-order exits 0"
+      ],
+      "depends_on": [
+        "rbos-5339"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5341",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-riscv-hypervisor-vsbi",
+      "title": "Boot rbos under QEMU RISC-V hypervisor with SBI console",
+      "goal": "Boot rbos under QEMU RISC-V hypervisor with SBI console",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-riscv-hypervisor-vsbi exits 0"
+      ],
+      "depends_on": [
+        "rbos-5340"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5342",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-umip-emulate-str",
+      "title": "Emulate UMIP-protected SGDT, SIDT, SLDT, and STR instructions",
+      "goal": "Emulate UMIP-protected SGDT, SIDT, SLDT, and STR instructions",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-umip-emulate-str exits 0"
+      ],
+      "depends_on": [
+        "rbos-5341"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5343",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-alloc-zsmalloc-pool",
+      "title": "Zsmalloc size-class pool with compaction-safe handles",
+      "goal": "Zsmalloc size-class pool with compaction-safe handles",
+      "accept": [
+        "ops-core/verify.sh mm-page-alloc-zsmalloc-pool exits 0"
+      ],
+      "depends_on": [
+        "rbos-5342"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5344",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-posix-cpu-clock-timers",
+      "title": "POSIX CPU-clock timers for process and thread clocks",
+      "goal": "POSIX CPU-clock timers for process and thread clocks",
+      "accept": [
+        "ops-core/verify.sh kernel-posix-cpu-clock-timers exits 0"
+      ],
+      "depends_on": [
+        "rbos-5343"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5345",
+      "tier": 1,
+      "layer": 4,
+      "component": "fs-erofs-shared-xattr-blocks",
+      "title": "EROFS shared xattr block lookup",
+      "goal": "EROFS shared xattr block lookup",
+      "accept": [
+        "ops-core/verify.sh fs-erofs-shared-xattr-blocks exits 0"
+      ],
+      "depends_on": [
+        "rbos-5344"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5346",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-file-lock-ofd-conflict",
+      "title": "Open file description locks with owner conflict detection",
+      "goal": "Open file description locks with owner conflict detection",
+      "accept": [
+        "ops-core/verify.sh vfs-file-lock-ofd-conflict exits 0"
+      ],
+      "depends_on": [
+        "rbos-5345"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5347",
+      "tier": 2,
+      "layer": 5,
+      "component": "net-tcp-rack-loss-recovery",
+      "title": "TCP RACK loss detection and TLP probes",
+      "goal": "TCP RACK loss detection and TLP probes",
+      "accept": [
+        "ops-core/verify.sh net-tcp-rack-loss-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-5346"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5348",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-ldso-ifunc-resolver",
+      "title": "Dynamic loader GNU IFUNC resolver dispatch",
+      "goal": "Dynamic loader GNU IFUNC resolver dispatch",
+      "accept": [
+        "ops-core/verify.sh userland-ldso-ifunc-resolver exits 0"
+      ],
+      "depends_on": [
+        "rbos-5347"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5349",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-cpu-hotplug-smoke",
+      "title": "QEMU ACPI CPU hotplug boot smoke harness",
+      "goal": "QEMU ACPI CPU hotplug boot smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-cpu-hotplug-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5348"
       ],
       "status": "pending",
       "timeout_min": 120
