@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 5392,
+  "pending": 5420,
   "completed": 29,
   "phases": [
     {
@@ -86926,6 +86926,454 @@
       ],
       "depends_on": [
         "rbos-5425"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5427",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-percpu-irq-stack",
+      "title": "Per-CPU IRQ and IST Exception Stacks",
+      "goal": "Per-CPU IRQ and IST Exception Stacks",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-percpu-irq-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-5426"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5428",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-nofail-atomic-pool",
+      "title": "Nofail Atomic Allocation Reserve Pool",
+      "goal": "Nofail Atomic Allocation Reserve Pool",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-nofail-atomic-pool exits 0"
+      ],
+      "depends_on": [
+        "rbos-5427"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5429",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-slab-rcu-reclaim",
+      "title": "RCU-Deferred Slab Reclamation",
+      "goal": "RCU-Deferred Slab Reclamation",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-slab-rcu-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-5428"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5430",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-vmm-vma-lock-write-fault",
+      "title": "Per-VMA Locking for Write Faults",
+      "goal": "Per-VMA Locking for Write Faults",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-lock-write-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-5429"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5431",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-kernel-seccomp-filter-cache",
+      "title": "Seccomp Filter Decision Cache",
+      "goal": "Seccomp Filter Decision Cache",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-seccomp-filter-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-5430"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5432",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-driver-virtio-blk-polled-queue",
+      "title": "Polled Virtio-Blk Request Queue",
+      "goal": "Polled Virtio-Blk Request Queue",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-polled-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-5431"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5433",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-net-page-pool",
+      "title": "Virtio-Net RX Page Pool and Build-Skb Recycling",
+      "goal": "Virtio-Net RX Page Pool and Build-Skb Recycling",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-net-page-pool exits 0"
+      ],
+      "depends_on": [
+        "rbos-5432"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5434",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dcache-rename-seqlock",
+      "title": "Dcache Rename Seqlock for RCU Path Walking",
+      "goal": "Dcache Rename Seqlock for RCU Path Walking",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-rename-seqlock exits 0"
+      ],
+      "depends_on": [
+        "rbos-5433"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5435",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-rbos-shell-arith-expansion",
+      "title": "POSIX Shell Arithmetic Expansion",
+      "goal": "POSIX Shell Arithmetic Expansion",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-shell-arith-expansion exits 0"
+      ],
+      "depends_on": [
+        "rbos-5434"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5436",
+      "tier": 1,
+      "layer": 1,
+      "component": "boot-x86-64-efi-random-seed-handoff",
+      "title": "Hand off EFI RNG seed to kernel CRNG during x86-64 boot",
+      "goal": "Hand off EFI RNG seed to kernel CRNG during x86-64 boot",
+      "accept": [
+        "ops-core/verify.sh boot-x86-64-efi-random-seed-handoff exits 0"
+      ],
+      "depends_on": [
+        "rbos-5435"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5437",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-idle-page-tracking",
+      "title": "Track page-table Accessed/Dirty bits into a reclaimable page-idle bitmap",
+      "goal": "Track page-table Accessed/Dirty bits into a reclaimable page-idle bitmap",
+      "accept": [
+        "ops-core/verify.sh x86-mm-idle-page-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-5436"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5438",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-kernel-futex-wait-requeue-cancel",
+      "title": "Futex wait cancellation and requeue wakeup ordering",
+      "goal": "Futex wait cancellation and requeue wakeup ordering",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-futex-wait-requeue-cancel exits 0"
+      ],
+      "depends_on": [
+        "rbos-5437"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5439",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-driver-virtio-console-rx-copy",
+      "title": "Virtio-console RX descriptor refill and host-to-guest copy path",
+      "goal": "Virtio-console RX descriptor refill and host-to-guest copy path",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-console-rx-copy exits 0"
+      ],
+      "depends_on": [
+        "rbos-5438"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5440",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-balloon-stats",
+      "title": "Virtio-balloon statistics queue and tag reporting",
+      "goal": "Virtio-balloon statistics queue and tag reporting",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-balloon-stats exits 0"
+      ],
+      "depends_on": [
+        "rbos-5439"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5441",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-ext4-fiemap-extent-tree",
+      "title": "Ext4 FIEMAP support over extent tree mapping",
+      "goal": "Ext4 FIEMAP support over extent tree mapping",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-fiemap-extent-tree exits 0"
+      ],
+      "depends_on": [
+        "rbos-5440"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5442",
+      "tier": 1,
+      "layer": 5,
+      "component": "fs-fat32-lfn-checksum-slot",
+      "title": "FAT32 long-file-name checksum validation and slot assembly",
+      "goal": "FAT32 long-file-name checksum validation and slot assembly",
+      "accept": [
+        "ops-core/verify.sh fs-fat32-lfn-checksum-slot exits 0"
+      ],
+      "depends_on": [
+        "rbos-5441"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5443",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-readdir-cookie-rewind",
+      "title": "VFS directory cookie validation and rewind on seekdir",
+      "goal": "VFS directory cookie validation and rewind on seekdir",
+      "accept": [
+        "ops-core/verify.sh vfs-readdir-cookie-rewind exits 0"
+      ],
+      "depends_on": [
+        "rbos-5442"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5444",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-rbos-coreutils-od-hexdump-endian",
+      "title": "rbos coreutils od hexdump endian and width formatting",
+      "goal": "rbos coreutils od hexdump endian and width formatting",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-coreutils-od-hexdump-endian exits 0"
+      ],
+      "depends_on": [
+        "rbos-5443"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5445",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-idle-page-smoke",
+      "title": "QEMU x86-64 smoke harness for idle-page reclaim accounting",
+      "goal": "QEMU x86-64 smoke harness for idle-page reclaim accounting",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-idle-page-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5444"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5446",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vmm-uffd-feature-negotiate",
+      "title": "Userfaultfd API and feature negotiation",
+      "goal": "Userfaultfd API and feature negotiation",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-uffd-feature-negotiate exits 0"
+      ],
+      "depends_on": [
+        "rbos-5445"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5447",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vmm-pfnmap-remap-range",
+      "title": "PFNMAP VMA remap and special PTE fault handling",
+      "goal": "PFNMAP VMA remap and special PTE fault handling",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-pfnmap-remap-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-5446"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5448",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vmm-rmap-file-unmap",
+      "title": "File-backed reverse mapping and mapping truncation",
+      "goal": "File-backed reverse mapping and mapping truncation",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-rmap-file-unmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-5447"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5449",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-rseq-register",
+      "title": "Restartable sequence per-thread registration and abort",
+      "goal": "Restartable sequence per-thread registration and abort",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-rseq-register exits 0"
+      ],
+      "depends_on": [
+        "rbos-5448"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5450",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-futex-waitv-vector",
+      "title": "Futex waitv vector wait with deadlines",
+      "goal": "Futex waitv vector wait with deadlines",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-futex-waitv-vector exits 0"
+      ],
+      "depends_on": [
+        "rbos-5449"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5451",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-snd-pcm-queue",
+      "title": "VirtIO sound PCM and control virtqueue driver",
+      "goal": "VirtIO sound PCM and control virtqueue driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-snd-pcm-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-5450"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5452",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-file-lease-break-signal",
+      "title": "POSIX file lease break notification and downgrade",
+      "goal": "POSIX file lease break notification and downgrade",
+      "accept": [
+        "ops-core/verify.sh vfs-file-lease-break-signal exits 0"
+      ],
+      "depends_on": [
+        "rbos-5451"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5453",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-ext4-xattr-inode-body",
+      "title": "Ext4 inline extended attributes in inode body",
+      "goal": "Ext4 inline extended attributes in inode body",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-xattr-inode-body exits 0"
+      ],
+      "depends_on": [
+        "rbos-5452"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5454",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-rseq-smoke",
+      "title": "QEMU x86-64 rseq registration and abort smoke harness",
+      "goal": "QEMU x86-64 rseq registration and abort smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-rseq-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5453"
       ],
       "status": "pending",
       "timeout_min": 120
