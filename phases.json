@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 5680,
+  "pending": 5706,
   "completed": 29,
   "phases": [
     {
@@ -91534,6 +91534,422 @@
       ],
       "depends_on": [
         "rbos-5713"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5715",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-boot-gdt-tss-ist",
+      "title": "Install 64-bit GDT, per-CPU TSS and IST stacks",
+      "goal": "Install 64-bit GDT, per-CPU TSS and IST stacks",
+      "accept": [
+        "ops-core/verify.sh x86-boot-gdt-tss-ist exits 0"
+      ],
+      "depends_on": [
+        "rbos-5714"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5716",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-idt-trap-dispatch",
+      "title": "Route IDT exceptions and IRQs through a common trap frame",
+      "goal": "Route IDT exceptions and IRQs through a common trap frame",
+      "accept": [
+        "ops-core/verify.sh x86-idt-trap-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-5715"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5717",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-paging-four-level-map",
+      "title": "Map kernel and identity regions with 4-level x86-64 paging",
+      "goal": "Map kernel and identity regions with 4-level x86-64 paging",
+      "accept": [
+        "ops-core/verify.sh x86-paging-four-level-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-5716"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5718",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-acpi-madt-enum",
+      "title": "Enumerate ACPI MADT CPUs, IOAPICs and interrupt overrides",
+      "goal": "Enumerate ACPI MADT CPUs, IOAPICs and interrupt overrides",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-madt-enum exits 0"
+      ],
+      "depends_on": [
+        "rbos-5717"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5719",
+      "tier": 2,
+      "layer": 3,
+      "component": "drv-pci-config-enum",
+      "title": "Enumerate PCI devices through ACPI MCFG ECAM",
+      "goal": "Enumerate PCI devices through ACPI MCFG ECAM",
+      "accept": [
+        "ops-core/verify.sh drv-pci-config-enum exits 0"
+      ],
+      "depends_on": [
+        "rbos-5718"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5720",
+      "tier": 2,
+      "layer": 4,
+      "component": "drv-virtio-blk-queue",
+      "title": "Drive VirtIO block requests through split virtqueues",
+      "goal": "Drive VirtIO block requests through split virtqueues",
+      "accept": [
+        "ops-core/verify.sh drv-virtio-blk-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-5719"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5721",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dcache-invalidate",
+      "title": "Maintain VFS dentry cache with invalidation and shrink",
+      "goal": "Maintain VFS dentry cache with invalidation and shrink",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-invalidate exits 0"
+      ],
+      "depends_on": [
+        "rbos-5720"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5722",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-pagecache-writeback",
+      "title": "Add VFS page cache with dirty tracking and writeback",
+      "goal": "Add VFS page cache with dirty tracking and writeback",
+      "accept": [
+        "ops-core/verify.sh vfs-pagecache-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-5721"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5723",
+      "tier": 2,
+      "layer": 6,
+      "component": "user-elf-exec-loader",
+      "title": "Load static ELF64 user programs with auxv and stack setup",
+      "goal": "Load static ELF64 user programs with auxv and stack setup",
+      "accept": [
+        "ops-core/verify.sh user-elf-exec-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-5722"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5724",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-rng-pci",
+      "title": "Expose QEMU VirtIO RNG entropy to the kernel",
+      "goal": "Expose QEMU VirtIO RNG entropy to the kernel",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-rng-pci exits 0"
+      ],
+      "depends_on": [
+        "rbos-5723"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5725",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-dma-bounce-coherent",
+      "title": "x86 DMA: coherent bounce buffer and streaming map API",
+      "goal": "x86 DMA: coherent bounce buffer and streaming map API",
+      "accept": [
+        "ops-core/verify.sh x86-dma-bounce-coherent exits 0"
+      ],
+      "depends_on": [
+        "rbos-5724"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5726",
+      "tier": 2,
+      "layer": 4,
+      "component": "drv-virtio-net-rx",
+      "title": "VirtIO-net receive queue and NAPI-style polling",
+      "goal": "VirtIO-net receive queue and NAPI-style polling",
+      "accept": [
+        "ops-core/verify.sh drv-virtio-net-rx exits 0"
+      ],
+      "depends_on": [
+        "rbos-5725"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5727",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-flock-fcntl-locks",
+      "title": "VFS: advisory flock and POSIX record locks",
+      "goal": "VFS: advisory flock and POSIX record locks",
+      "accept": [
+        "ops-core/verify.sh vfs-flock-fcntl-locks exits 0"
+      ],
+      "depends_on": [
+        "rbos-5726"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5728",
+      "tier": 2,
+      "layer": 5,
+      "component": "user-posix-spawn-wait",
+      "title": "Userland: posix_spawn and waitpid process lifecycle",
+      "goal": "Userland: posix_spawn and waitpid process lifecycle",
+      "accept": [
+        "ops-core/verify.sh user-posix-spawn-wait exits 0"
+      ],
+      "depends_on": [
+        "rbos-5727"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5729",
+      "tier": 2,
+      "layer": 6,
+      "component": "user-elf-loader-reloc",
+      "title": "Userland ELF loader: PIE and dynamic relocation support",
+      "goal": "Userland ELF loader: PIE and dynamic relocation support",
+      "accept": [
+        "ops-core/verify.sh user-elf-loader-reloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-5728"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5730",
+      "tier": 2,
+      "layer": 1,
+      "component": "qemu-fw-cfg-platform-info",
+      "title": "QEMU fw_cfg platform info and boot order discovery",
+      "goal": "QEMU fw_cfg platform info and boot order discovery",
+      "accept": [
+        "ops-core/verify.sh qemu-fw-cfg-platform-info exits 0"
+      ],
+      "depends_on": [
+        "rbos-5729"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5731",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-local-apic-priority-eoi",
+      "title": "Local APIC priority masking, spurious vector handling, and EOI",
+      "goal": "Local APIC priority masking, spurious vector handling, and EOI",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-local-apic-priority-eoi exits 0"
+      ],
+      "depends_on": [
+        "rbos-5730"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5732",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-mlock-populate-unevictable",
+      "title": "mlock and munlock range population with unevictable accounting",
+      "goal": "mlock and munlock range population with unevictable accounting",
+      "accept": [
+        "ops-core/verify.sh x86-mm-mlock-populate-unevictable exits 0"
+      ],
+      "depends_on": [
+        "rbos-5731"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5733",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-softdirty-write-protect",
+      "title": "Soft-dirty PTE tracking with write-protect faults",
+      "goal": "Soft-dirty PTE tracking with write-protect faults",
+      "accept": [
+        "ops-core/verify.sh x86-mm-softdirty-write-protect exits 0"
+      ],
+      "depends_on": [
+        "rbos-5732"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5734",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-load-balance-idle-pull",
+      "title": "SMP idle load balancing with push-pull task migration",
+      "goal": "SMP idle load balancing with push-pull task migration",
+      "accept": [
+        "ops-core/verify.sh x86-sched-load-balance-idle-pull exits 0"
+      ],
+      "depends_on": [
+        "rbos-5733"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5735",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-ahci-ncq-command-completion",
+      "title": "AHCI native command queuing and completion handling",
+      "goal": "AHCI native command queuing and completion handling",
+      "accept": [
+        "ops-core/verify.sh driver-ahci-ncq-command-completion exits 0"
+      ],
+      "depends_on": [
+        "rbos-5734"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5736",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-gpu-resource-fence",
+      "title": "VirtIO-GPU 2D resource creation and fence completion",
+      "goal": "VirtIO-GPU 2D resource creation and fence completion",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-resource-fence exits 0"
+      ],
+      "depends_on": [
+        "rbos-5735"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5737",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-epoll-edge-trigger-ready",
+      "title": "epoll edge-triggered readiness and wakeup rearm",
+      "goal": "epoll edge-triggered readiness and wakeup rearm",
+      "accept": [
+        "ops-core/verify.sh vfs-epoll-edge-trigger-ready exits 0"
+      ],
+      "depends_on": [
+        "rbos-5736"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5738",
+      "tier": 1,
+      "layer": 5,
+      "component": "fs-ext2-file-truncate-reclaim",
+      "title": "Ext2 truncate with indirect block and bitmap reclamation",
+      "goal": "Ext2 truncate with indirect block and bitmap reclamation",
+      "accept": [
+        "ops-core/verify.sh fs-ext2-file-truncate-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-5737"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5739",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-rbos-coreutils-tsort",
+      "title": "rbos coreutils tsort topological ordering with cycle detection",
+      "goal": "rbos coreutils tsort topological ordering with cycle detection",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-coreutils-tsort exits 0"
+      ],
+      "depends_on": [
+        "rbos-5738"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5740",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-virtio-gpu-epoll-smoke",
+      "title": "QEMU x86-64 VirtIO-GPU and epoll readiness smoke",
+      "goal": "QEMU x86-64 VirtIO-GPU and epoll readiness smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-virtio-gpu-epoll-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5739"
       ],
       "status": "pending",
       "timeout_min": 120
