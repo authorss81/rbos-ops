@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4288,
+  "pending": 4317,
   "completed": 29,
   "phases": [
     {
@@ -69262,6 +69262,470 @@
       ],
       "depends_on": [
         "rbos-4321"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4323",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-arch-cpuid-feature-probe",
+      "title": "x86 CPUID Feature Discovery and Capability Mask",
+      "goal": "x86 CPUID Feature Discovery and Capability Mask",
+      "accept": [
+        "ops-core/verify.sh x86-arch-cpuid-feature-probe exits 0"
+      ],
+      "depends_on": [
+        "rbos-4322"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4324",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-arch-apic-lapic-timer-setup",
+      "title": "Local APIC Mapping and Periodic LAPIC Timer",
+      "goal": "Local APIC Mapping and Periodic LAPIC Timer",
+      "accept": [
+        "ops-core/verify.sh x86-arch-apic-lapic-timer-setup exits 0"
+      ],
+      "depends_on": [
+        "rbos-4323"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4325",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-fault-demand-zero",
+      "title": "Demand-Zero Anonymous Page Fault Handling",
+      "goal": "Demand-Zero Anonymous Page Fault Handling",
+      "accept": [
+        "ops-core/verify.sh mm-page-fault-demand-zero exits 0"
+      ],
+      "depends_on": [
+        "rbos-4324"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4326",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-pte-cow-fork",
+      "title": "Copy-on-Write Fork Page Table Sharing",
+      "goal": "Copy-on-Write Fork Page Table Sharing",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-pte-cow-fork exits 0"
+      ],
+      "depends_on": [
+        "rbos-4325"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4327",
+      "tier": 1,
+      "layer": 3,
+      "component": "sched-idle-halt-loop",
+      "title": "Idle Task HLT Loop and Wakeup Accounting",
+      "goal": "Idle Task HLT Loop and Wakeup Accounting",
+      "accept": [
+        "ops-core/verify.sh sched-idle-halt-loop exits 0"
+      ],
+      "depends_on": [
+        "rbos-4326"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4328",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-arch-tsc-calibration-delay",
+      "title": "TSC Calibration and Short Delay Primitives",
+      "goal": "TSC Calibration and Short Delay Primitives",
+      "accept": [
+        "ops-core/verify.sh x86-arch-tsc-calibration-delay exits 0"
+      ],
+      "depends_on": [
+        "rbos-4327"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4329",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-pci-bar-mmio-map",
+      "title": "PCI BAR Probing and MMIO Mapping",
+      "goal": "PCI BAR Probing and MMIO Mapping",
+      "accept": [
+        "ops-core/verify.sh driver-pci-bar-mmio-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-4328"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4330",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-ps2-controller-keyboard",
+      "title": "PS/2 Controller and Scancode Set 1 Keyboard Driver",
+      "goal": "PS/2 Controller and Scancode Set 1 Keyboard Driver",
+      "accept": [
+        "ops-core/verify.sh driver-ps2-controller-keyboard exits 0"
+      ],
+      "depends_on": [
+        "rbos-4329"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4331",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-tmpfs-inode-create-unlink",
+      "title": "tmpfs Inode Creation, Lookup, and Unlink",
+      "goal": "tmpfs Inode Creation, Lookup, and Unlink",
+      "accept": [
+        "ops-core/verify.sh vfs-tmpfs-inode-create-unlink exits 0"
+      ],
+      "depends_on": [
+        "rbos-4330"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4332",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-cpio-initramfs-boot",
+      "title": "QEMU Boot with CPIO initramfs and PID1 Userland",
+      "goal": "QEMU Boot with CPIO initramfs and PID1 Userland",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-cpio-initramfs-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-4331"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4333",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-arch-msr-safe-whitelist-access",
+      "title": "MSR access helpers with model-specific allowlist validation",
+      "goal": "MSR access helpers with model-specific allowlist validation",
+      "accept": [
+        "ops-core/verify.sh x86-arch-msr-safe-whitelist-access exits 0"
+      ],
+      "depends_on": [
+        "rbos-4332"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4334",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-slab-percpu-magazine-reclaim",
+      "title": "Per-CPU slab magazines with drain and reclaim",
+      "goal": "Per-CPU slab magazines with drain and reclaim",
+      "accept": [
+        "ops-core/verify.sh mm-slab-percpu-magazine-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-4333"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4335",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-tlb-remote-shootdown-flush",
+      "title": "Remote TLB shootdown via IPI for SMP page-table updates",
+      "goal": "Remote TLB shootdown via IPI for SMP page-table updates",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-tlb-remote-shootdown-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-4334"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4336",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-deadline-edf-replenish-timer",
+      "title": "SCHED_DEADLINE EDF scheduling with runtime replenishment timers",
+      "goal": "SCHED_DEADLINE EDF scheduling with runtime replenishment timers",
+      "accept": [
+        "ops-core/verify.sh sched-deadline-edf-replenish-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-4335"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4337",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-pci-msix-table-program-vectors",
+      "title": "PCI MSI-X vector programming and table entry setup",
+      "goal": "PCI MSI-X vector programming and table entry setup",
+      "accept": [
+        "ops-core/verify.sh driver-pci-msix-table-program-vectors exits 0"
+      ],
+      "depends_on": [
+        "rbos-4336"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4338",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dcache-shrink-lru-reclaim",
+      "title": "Dentry cache LRU shrinker and reclaim",
+      "goal": "Dentry cache LRU shrinker and reclaim",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-shrink-lru-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-4337"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4339",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-pthread-rwlock-reader-preference",
+      "title": "pthread_rwlock reader-preference policy and writer wakeup",
+      "goal": "pthread_rwlock reader-preference policy and writer wakeup",
+      "accept": [
+        "ops-core/verify.sh userland-pthread-rwlock-reader-preference exits 0"
+      ],
+      "depends_on": [
+        "rbos-4338"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4340",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-ldso-relro-bind-now",
+      "title": "Dynamic linker RELRO finalization and BIND_NOW resolution",
+      "goal": "Dynamic linker RELRO finalization and BIND_NOW resolution",
+      "accept": [
+        "ops-core/verify.sh userland-ldso-relro-bind-now exits 0"
+      ],
+      "depends_on": [
+        "rbos-4339"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4341",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-ovmf-uefi-boot-harness",
+      "title": "QEMU OVMF UEFI boot harness for bare-metal kernel image",
+      "goal": "QEMU OVMF UEFI boot harness for bare-metal kernel image",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-ovmf-uefi-boot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4340"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4342",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-arch-gdt-tss-kernel-stack",
+      "title": "Initialize GDT, per-CPU TSS, and double-fault IST stack",
+      "goal": "Initialize GDT, per-CPU TSS, and double-fault IST stack",
+      "accept": [
+        "ops-core/verify.sh x86-arch-gdt-tss-kernel-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-4341"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4343",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-pmm-buddy-coalesce-reclaim",
+      "title": "Add buddy allocator order coalescing and free-page accounting",
+      "goal": "Add buddy allocator order coalescing and free-page accounting",
+      "accept": [
+        "ops-core/verify.sh mm-pmm-buddy-coalesce-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-4342"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4344",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-direct-map-nx-write-protect",
+      "title": "Enforce NX and write-protect policy on kernel direct map and MMIO holes",
+      "goal": "Enforce NX and write-protect policy on kernel direct map and MMIO holes",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-direct-map-nx-write-protect exits 0"
+      ],
+      "depends_on": [
+        "rbos-4343"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4345",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-uart-16550-irq-rx-ring",
+      "title": "Implement 16550 UART interrupt-driven RX ring with polled fallback",
+      "goal": "Implement 16550 UART interrupt-driven RX ring with polled fallback",
+      "accept": [
+        "ops-core/verify.sh driver-uart-16550-irq-rx-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-4344"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4346",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-pci-msi-vector-allocator",
+      "title": "Allocate and route PCI MSI vectors through the x86 APIC",
+      "goal": "Allocate and route PCI MSI vectors through the x86 APIC",
+      "accept": [
+        "ops-core/verify.sh driver-pci-msi-vector-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-4345"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4347",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-inode-dentry-hash-lookup",
+      "title": "Add inode and dentry hash-table lookup with negative caching",
+      "goal": "Add inode and dentry hash-table lookup with negative caching",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-dentry-hash-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-4346"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4348",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-pipe-ring-blocking-wakeup",
+      "title": "Implement bounded pipe rings with blocking read/write and EOF wakeups",
+      "goal": "Implement bounded pipe rings with blocking read/write and EOF wakeups",
+      "accept": [
+        "ops-core/verify.sh vfs-pipe-ring-blocking-wakeup exits 0"
+      ],
+      "depends_on": [
+        "rbos-4347"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4349",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-elf-auxv-stack-layout",
+      "title": "Build SysV ABI initial user stack with argv, envp, and auxv",
+      "goal": "Build SysV ABI initial user stack with argv, envp, and auxv",
+      "accept": [
+        "ops-core/verify.sh userland-elf-auxv-stack-layout exits 0"
+      ],
+      "depends_on": [
+        "rbos-4348"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4350",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-libc-malloc-size-class-arena",
+      "title": "Implement size-class arena allocator with coalescing and mmap fallback",
+      "goal": "Implement size-class arena allocator with coalescing and mmap fallback",
+      "accept": [
+        "ops-core/verify.sh userland-libc-malloc-size-class-arena exits 0"
+      ],
+      "depends_on": [
+        "rbos-4349"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4351",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-smp-acpi-madt-boot",
+      "title": "Boot rbos under QEMU with ACPI MADT discovery and SMP bring-up",
+      "goal": "Boot rbos under QEMU with ACPI MADT discovery and SMP bring-up",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-smp-acpi-madt-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-4350"
       ],
       "status": "pending",
       "timeout_min": 120
