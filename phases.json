@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 5543,
+  "pending": 5572,
   "completed": 29,
   "phases": [
     {
@@ -89342,6 +89342,470 @@
       ],
       "depends_on": [
         "rbos-5576"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5578",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-kfence-sampling-guard",
+      "title": "KFENCE sampling allocator with guard pages and quarantine",
+      "goal": "KFENCE sampling allocator with guard pages and quarantine",
+      "accept": [
+        "ops-core/verify.sh x86-mm-kfence-sampling-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-5577"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5579",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-hwpoison-soft-offline",
+      "title": "Memory poison tracking with soft-offline page migration",
+      "goal": "Memory poison tracking with soft-offline page migration",
+      "accept": [
+        "ops-core/verify.sh x86-mm-hwpoison-soft-offline exits 0"
+      ],
+      "depends_on": [
+        "rbos-5578"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5580",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-ioprio-scheduler-class",
+      "title": "Per-task I/O priority classes and block request scheduling",
+      "goal": "Per-task I/O priority classes and block request scheduling",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-ioprio-scheduler-class exits 0"
+      ],
+      "depends_on": [
+        "rbos-5579"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5581",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-pmem-persistent-memory",
+      "title": "VirtIO-PMEM persistent memory region driver",
+      "goal": "VirtIO-PMEM persistent memory region driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-pmem-persistent-memory exits 0"
+      ],
+      "depends_on": [
+        "rbos-5580"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5582",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-open-by-handle-fhandle",
+      "title": "File handle export and open_by_handle_at syscall support",
+      "goal": "File handle export and open_by_handle_at syscall support",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-open-by-handle-fhandle exits 0"
+      ],
+      "depends_on": [
+        "rbos-5581"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5583",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-statmount-mountinfo",
+      "title": "statmount and listmount mount introspection syscalls",
+      "goal": "statmount and listmount mount introspection syscalls",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-statmount-mountinfo exits 0"
+      ],
+      "depends_on": [
+        "rbos-5582"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5584",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-name-to-handle-exportfs",
+      "title": "Exportfs handle cache and subtree mount export validation",
+      "goal": "Exportfs handle cache and subtree mount export validation",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-name-to-handle-exportfs exits 0"
+      ],
+      "depends_on": [
+        "rbos-5583"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5585",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-pipe-o-notification",
+      "title": "Pipe O_NOTIFICATION_PIPE packetized watch queue",
+      "goal": "Pipe O_NOTIFICATION_PIPE packetized watch queue",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-pipe-o-notification exits 0"
+      ],
+      "depends_on": [
+        "rbos-5584"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5586",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-lsof-proc-fd",
+      "title": "Userland lsof-compatible process file descriptor inspector",
+      "goal": "Userland lsof-compatible process file descriptor inspector",
+      "accept": [
+        "ops-core/verify.sh x86-userland-lsof-proc-fd exits 0"
+      ],
+      "depends_on": [
+        "rbos-5585"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5587",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-qemu-pty-job-control-harness",
+      "title": "QEMU PTY job-control and terminal-signal harness",
+      "goal": "QEMU PTY job-control and terminal-signal harness",
+      "accept": [
+        "ops-core/verify.sh x86-qemu-pty-job-control-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-5586"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5588",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-sched-pelt-util-clamp",
+      "title": "Per-Entity PELT Utilization Clamping and Clock Pinning",
+      "goal": "Per-Entity PELT Utilization Clamping and Clock Pinning",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-sched-pelt-util-clamp exits 0"
+      ],
+      "depends_on": [
+        "rbos-5587"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5589",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-khugepaged-defrag-scan",
+      "title": "khugepaged Compaction Scan and Hugepage Collapse Gating",
+      "goal": "khugepaged Compaction Scan and Hugepage Collapse Gating",
+      "accept": [
+        "ops-core/verify.sh x86-mm-khugepaged-defrag-scan exits 0"
+      ],
+      "depends_on": [
+        "rbos-5588"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5590",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-mlock-oon-protection",
+      "title": "mlock OOM-Killer Protection and Locked-Page Accounting",
+      "goal": "mlock OOM-Killer Protection and Locked-Page Accounting",
+      "accept": [
+        "ops-core/verify.sh x86-mm-mlock-oon-protection exits 0"
+      ],
+      "depends_on": [
+        "rbos-5589"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5591",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-net-xdp-batch-xmit",
+      "title": "VirtIO-Net XDP Batch Transmit and Completion Recycling",
+      "goal": "VirtIO-Net XDP Batch Transmit and Completion Recycling",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-xdp-batch-xmit exits 0"
+      ],
+      "depends_on": [
+        "rbos-5590"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5592",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-nvme-passthrough-prp-list",
+      "title": "NVMe Passthrough PRP List Chaining and SGL Fallback",
+      "goal": "NVMe Passthrough PRP List Chaining and SGL Fallback",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-passthrough-prp-list exits 0"
+      ],
+      "depends_on": [
+        "rbos-5591"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5593",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-renameat2-exchange-lock",
+      "title": "RENAME_EXCHANGE Atomic Swap Locking and Rollback",
+      "goal": "RENAME_EXCHANGE Atomic Swap Locking and Rollback",
+      "accept": [
+        "ops-core/verify.sh vfs-renameat2-exchange-lock exits 0"
+      ],
+      "depends_on": [
+        "rbos-5592"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5594",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-ext4-dio-unwritten-extent-split",
+      "title": "Ext4 Direct-I/O Unwritten Extent Splitting and Conversion",
+      "goal": "Ext4 Direct-I/O Unwritten Extent Splitting and Conversion",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-dio-unwritten-extent-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-5593"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5595",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-rbos-coreutils-split-filter",
+      "title": "rbos coreutils split Filter Mode and Suffix Generation",
+      "goal": "rbos coreutils split Filter Mode and Suffix Generation",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-coreutils-split-filter exits 0"
+      ],
+      "depends_on": [
+        "rbos-5594"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5596",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-9p-share-boot-smoke",
+      "title": "QEMU x86-64 9p Shared Folder Mount and Boot Smoke",
+      "goal": "QEMU x86-64 9p Shared Folder Mount and Boot Smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-9p-share-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5595"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5597",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-rcu-nocb-callback-wakeup",
+      "title": "RCU NOCB Per-CPU Callback Offload Wakeup",
+      "goal": "RCU NOCB Per-CPU Callback Offload Wakeup",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-rcu-nocb-callback-wakeup exits 0"
+      ],
+      "depends_on": [
+        "rbos-5596"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5598",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-tsx-fallback-context",
+      "title": "Intel TSX RTM Fallback Context Tracking",
+      "goal": "Intel TSX RTM Fallback Context Tracking",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-tsx-fallback-context exits 0"
+      ],
+      "depends_on": [
+        "rbos-5597"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5599",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-khugepaged-shmem-collapse",
+      "title": "khugepaged Shmem THP Collapse with Swap Cache Validation",
+      "goal": "khugepaged Shmem THP Collapse with Swap Cache Validation",
+      "accept": [
+        "ops-core/verify.sh x86-mm-khugepaged-shmem-collapse exits 0"
+      ],
+      "depends_on": [
+        "rbos-5598"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5600",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-nvme-sgl-prp-bounce",
+      "title": "NVMe PRP/SGL Bounce Buffer Handling for Unaligned I/O",
+      "goal": "NVMe PRP/SGL Bounce Buffer Handling for Unaligned I/O",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-sgl-prp-bounce exits 0"
+      ],
+      "depends_on": [
+        "rbos-5599"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5601",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-fanotify-permission-fd-reply",
+      "title": "fanotify Permission Event FD Passing and Reply Validation",
+      "goal": "fanotify Permission Event FD Passing and Reply Validation",
+      "accept": [
+        "ops-core/verify.sh vfs-fanotify-permission-fd-reply exits 0"
+      ],
+      "depends_on": [
+        "rbos-5600"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5602",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-ext4-fscrypt-key-policy",
+      "title": "Ext4 fscrypt Per-File Key Policy and Keyring Lookup",
+      "goal": "Ext4 fscrypt Per-File Key Policy and Keyring Lookup",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-fscrypt-key-policy exits 0"
+      ],
+      "depends_on": [
+        "rbos-5601"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5603",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-rbos-coreutils-pidof",
+      "title": "rbos Coreutils pidof Process Lookup",
+      "goal": "rbos Coreutils pidof Process Lookup",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-coreutils-pidof exits 0"
+      ],
+      "depends_on": [
+        "rbos-5602"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5604",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-init-subreaper-reap",
+      "title": "rbos init Subreaper Adoption and Orphan Reaping",
+      "goal": "rbos init Subreaper Adoption and Orphan Reaping",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-init-subreaper-reap exits 0"
+      ],
+      "depends_on": [
+        "rbos-5603"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5605",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-nvme-sgl-fanotify-smoke",
+      "title": "QEMU x86-64 NVMe SGL and fanotify Permission Smoke Boot",
+      "goal": "QEMU x86-64 NVMe SGL and fanotify Permission Smoke Boot",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-nvme-sgl-fanotify-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5604"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5606",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-ext4-fscrypt-smoke",
+      "title": "QEMU x86-64 Ext4 fscrypt Policy and Keyring Smoke Boot",
+      "goal": "QEMU x86-64 Ext4 fscrypt Policy and Keyring Smoke Boot",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-ext4-fscrypt-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5605"
       ],
       "status": "pending",
       "timeout_min": 120
