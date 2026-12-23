@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4260,
+  "pending": 4288,
   "completed": 29,
   "phases": [
     {
@@ -68814,6 +68814,454 @@
       ],
       "depends_on": [
         "rbos-4293"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4295",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-vmx-ept-pagewalk",
+      "title": "Intel VMX EPT four-level page walk and INVEPT invalidation",
+      "goal": "Intel VMX EPT four-level page walk and INVEPT invalidation",
+      "accept": [
+        "ops-core/verify.sh x86-arch-vmx-ept-pagewalk exits 0"
+      ],
+      "depends_on": [
+        "rbos-4294"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4296",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-buddy-pcp-batch-drain",
+      "title": "Per-CPU page list watermark batch drain and refill",
+      "goal": "Per-CPU page list watermark batch drain and refill",
+      "accept": [
+        "ops-core/verify.sh mm-buddy-pcp-batch-drain exits 0"
+      ],
+      "depends_on": [
+        "rbos-4295"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4297",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-tickless-nohz-idle-tick",
+      "title": "Tickless NOHZ idle tick stop and broadcast timer wakeup",
+      "goal": "Tickless NOHZ idle tick stop and broadcast timer wakeup",
+      "accept": [
+        "ops-core/verify.sh sched-tickless-nohz-idle-tick exits 0"
+      ],
+      "depends_on": [
+        "rbos-4296"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4298",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-gpu-fence-seq-wait",
+      "title": "VirtIO-GPU fence sequence allocation and completion wait",
+      "goal": "VirtIO-GPU fence sequence allocation and completion wait",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-fence-seq-wait exits 0"
+      ],
+      "depends_on": [
+        "rbos-4297"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4299",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-rx-batch-refill",
+      "title": "VirtIO-Net RX descriptor batch refill and coalesced notification",
+      "goal": "VirtIO-Net RX descriptor batch refill and coalesced notification",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rx-batch-refill exits 0"
+      ],
+      "depends_on": [
+        "rbos-4298"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4300",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-splice-pipe-to-file",
+      "title": "VFS splice and vmsplice between pipes, files and user pages",
+      "goal": "VFS splice and vmsplice between pipes, files and user pages",
+      "accept": [
+        "ops-core/verify.sh vfs-splice-pipe-to-file exits 0"
+      ],
+      "depends_on": [
+        "rbos-4299"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4301",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-dcache-rename-revalidate-race",
+      "title": "Dcache revalidation synchronization across concurrent rename",
+      "goal": "Dcache revalidation synchronization across concurrent rename",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-rename-revalidate-race exits 0"
+      ],
+      "depends_on": [
+        "rbos-4300"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4302",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-init-cgroup-v2-mount",
+      "title": "PID1 cgroup2 hierarchy mount and controller delegation",
+      "goal": "PID1 cgroup2 hierarchy mount and controller delegation",
+      "accept": [
+        "ops-core/verify.sh userland-init-cgroup-v2-mount exits 0"
+      ],
+      "depends_on": [
+        "rbos-4301"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4303",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-usercopy-stac-clac-guard",
+      "title": "SMAP-safe user copy primitives with STAC/CLAC guard",
+      "goal": "SMAP-safe user copy primitives with STAC/CLAC guard",
+      "accept": [
+        "ops-core/verify.sh x86-arch-usercopy-stac-clac-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-4302"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4304",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-arch-syscall-lstar-msr-setup",
+      "title": "Configure SYSCALL/SYSRET MSRs and entry trampoline",
+      "goal": "Configure SYSCALL/SYSRET MSRs and entry trampoline",
+      "accept": [
+        "ops-core/verify.sh x86-arch-syscall-lstar-msr-setup exits 0"
+      ],
+      "depends_on": [
+        "rbos-4303"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4305",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-arch-idt-double-fault-ist",
+      "title": "Allocate IST stacks and wire double-fault/NMI handlers",
+      "goal": "Allocate IST stacks and wire double-fault/NMI handlers",
+      "accept": [
+        "ops-core/verify.sh x86-arch-idt-double-fault-ist exits 0"
+      ],
+      "depends_on": [
+        "rbos-4304"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4306",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-phys-bitmap-page-allocator",
+      "title": "Implement bitmap physical page frame allocator with zone accounting",
+      "goal": "Implement bitmap physical page frame allocator with zone accounting",
+      "accept": [
+        "ops-core/verify.sh mm-phys-bitmap-page-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-4305"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4307",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-pte-user-mapping-alloc",
+      "title": "Create user page-table mappings with NX/WP/User bit enforcement",
+      "goal": "Create user page-table mappings with NX/WP/User bit enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-pte-user-mapping-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-4306"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4308",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-rbtree-runqueue-vruntime",
+      "title": "Maintain per-CPU CFS runqueue ordered by vruntime",
+      "goal": "Maintain per-CPU CFS runqueue ordered by vruntime",
+      "accept": [
+        "ops-core/verify.sh sched-rbtree-runqueue-vruntime exits 0"
+      ],
+      "depends_on": [
+        "rbos-4307"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4309",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-pci-msix-capability-parse",
+      "title": "Parse PCI MSI-X capability and enable table/BAR mapping",
+      "goal": "Parse PCI MSI-X capability and enable table/BAR mapping",
+      "accept": [
+        "ops-core/verify.sh driver-pci-msix-capability-parse exits 0"
+      ],
+      "depends_on": [
+        "rbos-4308"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4310",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-ahci-command-list-slot",
+      "title": "Manage AHCI command list and FIS receive slots",
+      "goal": "Manage AHCI command list and FIS receive slots",
+      "accept": [
+        "ops-core/verify.sh driver-ahci-command-list-slot exits 0"
+      ],
+      "depends_on": [
+        "rbos-4309"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4311",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ext2-directory-lookup",
+      "title": "Implement ext2 directory entry lookup and iteration",
+      "goal": "Implement ext2 directory entry lookup and iteration",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-directory-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-4310"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4312",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-elf-dynamic-loader-reloc",
+      "title": "Load dynamically linked ELF user programs with relocations",
+      "goal": "Load dynamically linked ELF user programs with relocations",
+      "accept": [
+        "ops-core/verify.sh userland-elf-dynamic-loader-reloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-4311"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4313",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-gdt-tss-iomap-bitmap",
+      "title": "x86-64 TSS I/O Permission Bitmap for User Port Access",
+      "goal": "x86-64 TSS I/O Permission Bitmap for User Port Access",
+      "accept": [
+        "ops-core/verify.sh x86-arch-gdt-tss-iomap-bitmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-4312"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4314",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-allocator-pcp-batch-drain",
+      "title": "Per-CPU Page Allocator High/Low Watermark Batch Drain",
+      "goal": "Per-CPU Page Allocator High/Low Watermark Batch Drain",
+      "accept": [
+        "ops-core/verify.sh mm-page-allocator-pcp-batch-drain exits 0"
+      ],
+      "depends_on": [
+        "rbos-4313"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4315",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-tlb-range-invalidate",
+      "title": "Range-Based x86 TLB Invalidation with PCID Preservation",
+      "goal": "Range-Based x86 TLB Invalidation with PCID Preservation",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-tlb-range-invalidate exits 0"
+      ],
+      "depends_on": [
+        "rbos-4314"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4316",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-rng-entropy-seed",
+      "title": "Virtio RNG Driver and Kernel Entropy Pool Seeding",
+      "goal": "Virtio RNG Driver and Kernel Entropy Pool Seeding",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-rng-entropy-seed exits 0"
+      ],
+      "depends_on": [
+        "rbos-4315"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4317",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-cgroup-v2-cpu-weight",
+      "title": "cgroup v2 CPU Weight and Bandwidth Control",
+      "goal": "cgroup v2 CPU Weight and Bandwidth Control",
+      "accept": [
+        "ops-core/verify.sh sched-cgroup-v2-cpu-weight exits 0"
+      ],
+      "depends_on": [
+        "rbos-4316"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4318",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-blk-request-queue-merge",
+      "title": "Virtio Block Request Queue Coalescing and Merge",
+      "goal": "Virtio Block Request Queue Coalescing and Merge",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-request-queue-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-4317"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4319",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-ext2-indirect-block-map",
+      "title": "ext2 Single, Double, and Triple Indirect Block Mapping",
+      "goal": "ext2 Single, Double, and Triple Indirect Block Mapping",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-indirect-block-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-4318"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4320",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-ext4-journal-checkpoint-replay",
+      "title": "ext4 JBD2 Journal Checkpoint and Replay Recovery",
+      "goal": "ext4 JBD2 Journal Checkpoint and Replay Recovery",
+      "accept": [
+        "ops-core/verify.sh vfs-ext4-journal-checkpoint-replay exits 0"
+      ],
+      "depends_on": [
+        "rbos-4319"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4321",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-ldso-symbol-versioning",
+      "title": "Dynamic Linker GNU Symbol Versioning Resolution",
+      "goal": "Dynamic Linker GNU Symbol Versioning Resolution",
+      "accept": [
+        "ops-core/verify.sh userland-ldso-symbol-versioning exits 0"
+      ],
+      "depends_on": [
+        "rbos-4320"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4322",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-9p-share-harness",
+      "title": "QEMU Virtio-9p Host Share Boot and I/O Harness",
+      "goal": "QEMU Virtio-9p Host Share Boot and I/O Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-9p-share-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4321"
       ],
       "status": "pending",
       "timeout_min": 120
