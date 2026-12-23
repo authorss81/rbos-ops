@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6379,
+  "pending": 6402,
   "completed": 29,
   "phases": [
     {
@@ -102718,6 +102718,374 @@
       ],
       "depends_on": [
         "rbos-6412"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6414",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-pmm-buddy-zone-merge",
+      "title": "Buddy allocator zone-aware block coalescing",
+      "goal": "Buddy allocator zone-aware block coalescing",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-buddy-zone-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-6413"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6415",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-slab-percpu-cache-drain",
+      "title": "Per-CPU slab magazine drain and refill",
+      "goal": "Per-CPU slab magazine drain and refill",
+      "accept": [
+        "ops-core/verify.sh x86-slab-percpu-cache-drain exits 0"
+      ],
+      "depends_on": [
+        "rbos-6414"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6416",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-tss-ist-interrupt-stack",
+      "title": "TSS IST stacks for double-fault and NMI handling",
+      "goal": "TSS IST stacks for double-fault and NMI handling",
+      "accept": [
+        "ops-core/verify.sh x86-tss-ist-interrupt-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-6415"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6417",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-pci-msix-vector-alloc",
+      "title": "PCI MSI-X table mapping and vector allocation",
+      "goal": "PCI MSI-X table mapping and vector allocation",
+      "accept": [
+        "ops-core/verify.sh x86-pci-msix-vector-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-6416"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6418",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-dcache-revalidate-shrink",
+      "title": "VFS dentry cache revalidation and shrinker",
+      "goal": "VFS dentry cache revalidation and shrinker",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-revalidate-shrink exits 0"
+      ],
+      "depends_on": [
+        "rbos-6417"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6419",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-posix-futex-waitv",
+      "title": "POSIX futex waitv and PI-aware wake operations",
+      "goal": "POSIX futex waitv and PI-aware wake operations",
+      "accept": [
+        "ops-core/verify.sh userland-posix-futex-waitv exits 0"
+      ],
+      "depends_on": [
+        "rbos-6418"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6420",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-vmm-pml4-rcu-reclaim",
+      "title": "RCU-deferred page-table teardown for unmapped PML4 trees",
+      "goal": "RCU-deferred page-table teardown for unmapped PML4 trees",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-pml4-rcu-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-6419"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6421",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-slab-kmem-cgroup-charge",
+      "title": "Per-cgroup slab accounting and reclaimable kmem charges",
+      "goal": "Per-cgroup slab accounting and reclaimable kmem charges",
+      "accept": [
+        "ops-core/verify.sh x86-slab-kmem-cgroup-charge exits 0"
+      ],
+      "depends_on": [
+        "rbos-6420"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6422",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-irq-msi-remote-affinity",
+      "title": "MSI/MSI-X remote interrupt affinity programming",
+      "goal": "MSI/MSI-X remote interrupt affinity programming",
+      "accept": [
+        "ops-core/verify.sh x86-irq-msi-remote-affinity exits 0"
+      ],
+      "depends_on": [
+        "rbos-6421"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6423",
+      "tier": 2,
+      "layer": 3,
+      "component": "virtio-net-rx-checksum-offload",
+      "title": "Virtio-net RX checksum validation and metadata propagation",
+      "goal": "Virtio-net RX checksum validation and metadata propagation",
+      "accept": [
+        "ops-core/verify.sh virtio-net-rx-checksum-offload exits 0"
+      ],
+      "depends_on": [
+        "rbos-6422"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6424",
+      "tier": 1,
+      "layer": 3,
+      "component": "qemu-virtio-rng-entropy-seed",
+      "title": "Virtio RNG driver and boot-time entropy seeding",
+      "goal": "Virtio RNG driver and boot-time entropy seeding",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-rng-entropy-seed exits 0"
+      ],
+      "depends_on": [
+        "rbos-6423"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6425",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-range-lock-extent-merge",
+      "title": "VFS byte-range lock extent coalescing and conflict diagnostics",
+      "goal": "VFS byte-range lock extent coalescing and conflict diagnostics",
+      "accept": [
+        "ops-core/verify.sh vfs-range-lock-extent-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-6424"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6426",
+      "tier": 1,
+      "layer": 4,
+      "component": "fs-f2fs-node-footer-crc",
+      "title": "F2FS node footer CRC32 validation and repair path",
+      "goal": "F2FS node footer CRC32 validation and repair path",
+      "accept": [
+        "ops-core/verify.sh fs-f2fs-node-footer-crc exits 0"
+      ],
+      "depends_on": [
+        "rbos-6425"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6427",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-malloc-thread-arena",
+      "title": "Per-thread malloc arenas with lock-free tcache",
+      "goal": "Per-thread malloc arenas with lock-free tcache",
+      "accept": [
+        "ops-core/verify.sh userland-libc-malloc-thread-arena exits 0"
+      ],
+      "depends_on": [
+        "rbos-6426"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6428",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-posix-ppoll-sigtimedwait",
+      "title": "POSIX ppoll and sigtimedwait syscall semantics",
+      "goal": "POSIX ppoll and sigtimedwait syscall semantics",
+      "accept": [
+        "ops-core/verify.sh userland-posix-ppoll-sigtimedwait exits 0"
+      ],
+      "depends_on": [
+        "rbos-6427"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6429",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-scsi-request-reset",
+      "title": "Virtio-SCSI request timeout and device reset recovery",
+      "goal": "Virtio-SCSI request timeout and device reset recovery",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-scsi-request-reset exits 0"
+      ],
+      "depends_on": [
+        "rbos-6428"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6430",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-pmm-page-poison-online",
+      "title": "PMM poison-online reclamation",
+      "goal": "PMM poison-online reclamation",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-page-poison-online exits 0"
+      ],
+      "depends_on": [
+        "rbos-6429"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6431",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-irq-vector-allocator",
+      "title": "Dynamic IRQ vector allocator",
+      "goal": "Dynamic IRQ vector allocator",
+      "accept": [
+        "ops-core/verify.sh x86-irq-vector-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-6430"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6432",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-pci-ecam-mmconfig",
+      "title": "PCI ECAM MMConfig access",
+      "goal": "PCI ECAM MMConfig access",
+      "accept": [
+        "ops-core/verify.sh x86-pci-ecam-mmconfig exits 0"
+      ],
+      "depends_on": [
+        "rbos-6431"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6433",
+      "tier": 1,
+      "layer": 3,
+      "component": "virtio-pci-modern-queue-notify",
+      "title": "Virtio PCI modern queue notify",
+      "goal": "Virtio PCI modern queue notify",
+      "accept": [
+        "ops-core/verify.sh virtio-pci-modern-queue-notify exits 0"
+      ],
+      "depends_on": [
+        "rbos-6432"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6434",
+      "tier": 2,
+      "layer": 4,
+      "component": "qemu-virtio-net-rx-mergeable-buffers",
+      "title": "Virtio net mergeable RX buffers",
+      "goal": "Virtio net mergeable RX buffers",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-net-rx-mergeable-buffers exits 0"
+      ],
+      "depends_on": [
+        "rbos-6433"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6435",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-mount-propagation-pivot",
+      "title": "Mount propagation and pivot root",
+      "goal": "Mount propagation and pivot root",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-propagation-pivot exits 0"
+      ],
+      "depends_on": [
+        "rbos-6434"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6436",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-posix-mqueue-notify",
+      "title": "POSIX message queue notification",
+      "goal": "POSIX message queue notification",
+      "accept": [
+        "ops-core/verify.sh userland-posix-mqueue-notify exits 0"
+      ],
+      "depends_on": [
+        "rbos-6435"
       ],
       "status": "pending",
       "timeout_min": 120
