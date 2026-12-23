@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 5493,
+  "pending": 5518,
   "completed": 29,
   "phases": [
     {
@@ -88542,6 +88542,406 @@
       ],
       "depends_on": [
         "rbos-5526"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5528",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-early-tsc-calibration",
+      "title": "Early TSC Frequency Calibration Against PIT/HPET Clocksource",
+      "goal": "Early TSC Frequency Calibration Against PIT/HPET Clocksource",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-early-tsc-calibration exits 0"
+      ],
+      "depends_on": [
+        "rbos-5527"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5529",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-smp-apic-id-handoff",
+      "title": "SMP AP Startup: APIC ID and BSP/AP Handoff State Machine",
+      "goal": "SMP AP Startup: APIC ID and BSP/AP Handoff State Machine",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-smp-apic-id-handoff exits 0"
+      ],
+      "depends_on": [
+        "rbos-5528"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5530",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-page-pool-batch-refill",
+      "title": "Per-CPU Page Pool Batch Refill and Drain Paths",
+      "goal": "Per-CPU Page Pool Batch Refill and Drain Paths",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-pool-batch-refill exits 0"
+      ],
+      "depends_on": [
+        "rbos-5529"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5531",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-vmalloc-percpu-embed",
+      "title": "vmalloc Hub with Embedded Per-CPU Area Allocation",
+      "goal": "vmalloc Hub with Embedded Per-CPU Area Allocation",
+      "accept": [
+        "ops-core/verify.sh x86-mm-vmalloc-percpu-embed exits 0"
+      ],
+      "depends_on": [
+        "rbos-5530"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5532",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-pci-msix-pba-mask",
+      "title": "PCI MSI-X Pending Bit Array Masking and Vector Teardown",
+      "goal": "PCI MSI-X Pending Bit Array Masking and Vector Teardown",
+      "accept": [
+        "ops-core/verify.sh driver-pci-msix-pba-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-5531"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5533",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-blk-zone-append",
+      "title": "Virtio-blk Zoned Device Zone Append and Write-Zeroes Support",
+      "goal": "Virtio-blk Zoned Device Zone Append and Write-Zeroes Support",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-zone-append exits 0"
+      ],
+      "depends_on": [
+        "rbos-5532"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5534",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-dentry-rename-exchange-seq",
+      "title": "Atomic Rename Exchange with Dentry Sequence Validation",
+      "goal": "Atomic Rename Exchange with Dentry Sequence Validation",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-rename-exchange-seq exits 0"
+      ],
+      "depends_on": [
+        "rbos-5533"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5535",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-inode-writeback-dirtytime-throttle",
+      "title": "Inode Dirtytime Writeback and Per-Bdi Throttle Accounting",
+      "goal": "Inode Dirtytime Writeback and Per-Bdi Throttle Accounting",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-writeback-dirtytime-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-5534"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5536",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-rbos-coreutils-sha256sum",
+      "title": "Userland coreutils sha256sum with Streaming Digest and Check Mode",
+      "goal": "Userland coreutils sha256sum with Streaming Digest and Check Mode",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-coreutils-sha256sum exits 0"
+      ],
+      "depends_on": [
+        "rbos-5535"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5537",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-multivcpu-smp-smoke",
+      "title": "QEMU x86-64 Multi-vCPU SMP Boot and Scheduler Smoke Test",
+      "goal": "QEMU x86-64 Multi-vCPU SMP Boot and Scheduler Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-multivcpu-smp-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5536"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5538",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-early-console-buffer",
+      "title": "Early Boot Console Ring and Panic Flush",
+      "goal": "Early Boot Console Ring and Panic Flush",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-early-console-buffer exits 0"
+      ],
+      "depends_on": [
+        "rbos-5537"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5539",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-folio-split-hugepage",
+      "title": "Huge Page Folio Split and Page Table Demotion",
+      "goal": "Huge Page Folio Split and Page Table Demotion",
+      "accept": [
+        "ops-core/verify.sh x86-mm-folio-split-hugepage exits 0"
+      ],
+      "depends_on": [
+        "rbos-5538"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5540",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-pci-msi-x-vector-program",
+      "title": "PCI MSI-X Table Vector Programming and Masking",
+      "goal": "PCI MSI-X Table Vector Programming and Masking",
+      "accept": [
+        "ops-core/verify.sh driver-pci-msi-x-vector-program exits 0"
+      ],
+      "depends_on": [
+        "rbos-5539"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5541",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-fanotify-event-merge",
+      "title": "Fanotify Event Coalescing and Overflow Handling",
+      "goal": "Fanotify Event Coalescing and Overflow Handling",
+      "accept": [
+        "ops-core/verify.sh vfs-fanotify-event-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-5540"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5542",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-rbos-coreutils-sha512sum",
+      "title": "rbos Coreutils Streaming SHA-512 Checksum Utility",
+      "goal": "rbos Coreutils Streaming SHA-512 Checksum Utility",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-coreutils-sha512sum exits 0"
+      ],
+      "depends_on": [
+        "rbos-5541"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5543",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-rbos-coreutils-install",
+      "title": "rbos Coreutils install with Atomic Replacement",
+      "goal": "rbos Coreutils install with Atomic Replacement",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-coreutils-install exits 0"
+      ],
+      "depends_on": [
+        "rbos-5542"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5544",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-rbos-coreutils-mktemp",
+      "title": "rbos Coreutils Secure Temporary File and Directory Creation",
+      "goal": "rbos Coreutils Secure Temporary File and Directory Creation",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-coreutils-mktemp exits 0"
+      ],
+      "depends_on": [
+        "rbos-5543"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5545",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-virtio-blk-rootfs-smoke",
+      "title": "QEMU Virtio-blk Root Filesystem Boot Smoke",
+      "goal": "QEMU Virtio-blk Root Filesystem Boot Smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-virtio-blk-rootfs-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5544"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5546",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-page-alloc-numa",
+      "title": "NUMA-Aware Buddy Page Allocator and Per-Node Zone Lists",
+      "goal": "NUMA-Aware Buddy Page Allocator and Per-Node Zone Lists",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-alloc-numa exits 0"
+      ],
+      "depends_on": [
+        "rbos-5545"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5547",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-timer-wheel",
+      "title": "Hierarchical Kernel Timer Wheel and Monotonic Deadline Scheduling",
+      "goal": "Hierarchical Kernel Timer Wheel and Monotonic Deadline Scheduling",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-timer-wheel exits 0"
+      ],
+      "depends_on": [
+        "rbos-5546"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5548",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-virtio-net-virtqueue",
+      "title": "Virtio-Net Split Virtqueue RX/TX Ring Pair and Descriptor Pool",
+      "goal": "Virtio-Net Split Virtqueue RX/TX Ring Pair and Descriptor Pool",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-virtqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-5547"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5549",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ext4-delayed-alloc",
+      "title": "Ext4 Delayed Block Allocation and Reservation Window",
+      "goal": "Ext4 Delayed Block Allocation and Reservation Window",
+      "accept": [
+        "ops-core/verify.sh vfs-ext4-delayed-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-5548"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5550",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-tlb-shootdown-batch",
+      "title": "Batched Cross-CPU TLB Shootdown with Generation Counter",
+      "goal": "Batched Cross-CPU TLB Shootdown with Generation Counter",
+      "accept": [
+        "ops-core/verify.sh x86-mm-tlb-shootdown-batch exits 0"
+      ],
+      "depends_on": [
+        "rbos-5549"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5551",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-coreutils-od",
+      "title": "Redblue Coreutils od with Typed Octal/Hex/Dump Modes",
+      "goal": "Redblue Coreutils od with Typed Octal/Hex/Dump Modes",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-coreutils-od exits 0"
+      ],
+      "depends_on": [
+        "rbos-5550"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5552",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-nvme-rootfs-smoke",
+      "title": "QEMU x86-64 NVMe Root Filesystem Boot Smoke Test",
+      "goal": "QEMU x86-64 NVMe Root Filesystem Boot Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-nvme-rootfs-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5551"
       ],
       "status": "pending",
       "timeout_min": 120
