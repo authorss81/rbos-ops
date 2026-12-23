@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4866,
+  "pending": 4884,
   "completed": 29,
   "phases": [
     {
@@ -78510,6 +78510,294 @@
       ],
       "depends_on": [
         "rbos-4899"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4901",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-vmm-kernel-page-table-isolation",
+      "title": "Isolate kernel mappings in per-process page tables",
+      "goal": "Isolate kernel mappings in per-process page tables",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-kernel-page-table-isolation exits 0"
+      ],
+      "depends_on": [
+        "rbos-4900"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4902",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vtd-dmar-deferred-flush-queue",
+      "title": "Batch and defer VT-d IOTLB and context-cache flushes",
+      "goal": "Batch and defer VT-d IOTLB and context-cache flushes",
+      "accept": [
+        "ops-core/verify.sh x86-vtd-dmar-deferred-flush-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-4901"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4903",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-iommu-svm-pasid-bind",
+      "title": "Bind process address spaces to PASIDs for shared virtual memory",
+      "goal": "Bind process address spaces to PASIDs for shared virtual memory",
+      "accept": [
+        "ops-core/verify.sh x86-iommu-svm-pasid-bind exits 0"
+      ],
+      "depends_on": [
+        "rbos-4902"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4904",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-apic-msix-remap-delivery",
+      "title": "Deliver MSI-X interrupts through interrupt remapping",
+      "goal": "Deliver MSI-X interrupts through interrupt remapping",
+      "accept": [
+        "ops-core/verify.sh x86-apic-msix-remap-delivery exits 0"
+      ],
+      "depends_on": [
+        "rbos-4903"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4905",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-dcache-invalidate-range",
+      "title": "Add range-based dentry cache invalidation",
+      "goal": "Add range-based dentry cache invalidation",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-invalidate-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-4904"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4906",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-fsnotify-event-queue",
+      "title": "Introduce filesystem notification event queue",
+      "goal": "Introduce filesystem notification event queue",
+      "accept": [
+        "ops-core/verify.sh vfs-fsnotify-event-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-4905"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4907",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-posix-mq-notify",
+      "title": "Support POSIX message queue notification and timed receive",
+      "goal": "Support POSIX message queue notification and timed receive",
+      "accept": [
+        "ops-core/verify.sh userland-posix-mq-notify exits 0"
+      ],
+      "depends_on": [
+        "rbos-4906"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4908",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-vtd-dmar-pasid-integration",
+      "title": "Add QEMU VT-d PASID integration test harness",
+      "goal": "Add QEMU VT-d PASID integration test harness",
+      "accept": [
+        "ops-core/verify.sh qemu-vtd-dmar-pasid-integration exits 0"
+      ],
+      "depends_on": [
+        "rbos-4907"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4909",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-eevdf-slice",
+      "title": "EEVDF Scheduler with Per-Task Deadline and Lag Tracking",
+      "goal": "EEVDF Scheduler with Per-Task Deadline and Lag Tracking",
+      "accept": [
+        "ops-core/verify.sh x86-sched-eevdf-slice exits 0"
+      ],
+      "depends_on": [
+        "rbos-4908"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4910",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-ipc-signalfd-timerfd",
+      "title": "Unified Event Notification: signalfd, timerfd, and eventfd",
+      "goal": "Unified Event Notification: signalfd, timerfd, and eventfd",
+      "accept": [
+        "ops-core/verify.sh x86-ipc-signalfd-timerfd exits 0"
+      ],
+      "depends_on": [
+        "rbos-4909"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4911",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-overlayfs-whiteout-rename",
+      "title": "OverlayFS Whiteouts, Opaque Dirs, and Atomic Rename",
+      "goal": "OverlayFS Whiteouts, Opaque Dirs, and Atomic Rename",
+      "accept": [
+        "ops-core/verify.sh vfs-overlayfs-whiteout-rename exits 0"
+      ],
+      "depends_on": [
+        "rbos-4910"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4912",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-io-uring-submit",
+      "title": "io_uring Submission and Completion Ring VFS Fast Path",
+      "goal": "io_uring Submission and Completion Ring VFS Fast Path",
+      "accept": [
+        "ops-core/verify.sh vfs-io-uring-submit exits 0"
+      ],
+      "depends_on": [
+        "rbos-4911"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4913",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-dynamic-linker-relro",
+      "title": "ELF Dynamic Loader with RELRO, BIND_NOW, and Symbol Versioning",
+      "goal": "ELF Dynamic Loader with RELRO, BIND_NOW, and Symbol Versioning",
+      "accept": [
+        "ops-core/verify.sh userland-dynamic-linker-relro exits 0"
+      ],
+      "depends_on": [
+        "rbos-4912"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4914",
+      "tier": 2,
+      "layer": 5,
+      "component": "qemu-x86-smp-numa-topology",
+      "title": "QEMU x86 SMP and NUMA Topology Boot Harness",
+      "goal": "QEMU x86 SMP and NUMA Topology Boot Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-smp-numa-topology exits 0"
+      ],
+      "depends_on": [
+        "rbos-4913"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4915",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-sched-uclamp",
+      "title": "Task utilization clamping",
+      "goal": "Task utilization clamping",
+      "accept": [
+        "ops-core/verify.sh x86-sched-uclamp exits 0"
+      ],
+      "depends_on": [
+        "rbos-4914"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4916",
+      "tier": 2,
+      "layer": 3,
+      "component": "vfs-sync-file-range",
+      "title": "sync_file_range writeback control",
+      "goal": "sync_file_range writeback control",
+      "accept": [
+        "ops-core/verify.sh vfs-sync-file-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-4915"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4917",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-posix-shm-open",
+      "title": "POSIX shared memory objects in /dev/shm",
+      "goal": "POSIX shared memory objects in /dev/shm",
+      "accept": [
+        "ops-core/verify.sh userland-posix-shm-open exits 0"
+      ],
+      "depends_on": [
+        "rbos-4916"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4918",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-virtio-blk-mq-smoke",
+      "title": "QEMU virtio-blk multiqueue smoke test",
+      "goal": "QEMU virtio-blk multiqueue smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-virtio-blk-mq-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4917"
       ],
       "status": "pending",
       "timeout_min": 120
