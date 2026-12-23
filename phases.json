@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4464,
+  "pending": 4491,
   "completed": 29,
   "phases": [
     {
@@ -72078,6 +72078,438 @@
       ],
       "depends_on": [
         "rbos-4497"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4499",
+      "tier": 1,
+      "layer": 1,
+      "component": "qemu-rbos-acpi-slit-numa-locality-smoke",
+      "title": "QEMU ACPI SLIT two-node NUMA locality smoke harness",
+      "goal": "QEMU ACPI SLIT two-node NUMA locality smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-acpi-slit-numa-locality-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4498"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4500",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-arch-clwb-clflushopt-pmem-writeback",
+      "title": "CLWB and CLFLUSHOPT writeback primitives for persistent memory",
+      "goal": "CLWB and CLFLUSHOPT writeback primitives for persistent memory",
+      "accept": [
+        "ops-core/verify.sh x86-arch-clwb-clflushopt-pmem-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-4499"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4501",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-arch-movdir64b-enqcmd-mmio-copy",
+      "title": "MOVDIR64B and ENQCMD 64-byte atomic MMIO submission",
+      "goal": "MOVDIR64B and ENQCMD 64-byte atomic MMIO submission",
+      "accept": [
+        "ops-core/verify.sh x86-arch-movdir64b-enqcmd-mmio-copy exits 0"
+      ],
+      "depends_on": [
+        "rbos-4500"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4502",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-mm-maple-tree-vma-index",
+      "title": "Maple tree indexed VMA store for mmap and page-fault lookup",
+      "goal": "Maple tree indexed VMA store for mmap and page-fault lookup",
+      "accept": [
+        "ops-core/verify.sh x86-mm-maple-tree-vma-index exits 0"
+      ],
+      "depends_on": [
+        "rbos-4501"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4503",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-ich9-smbus-spd-eeprom",
+      "title": "ICH9 SMBus host controller and SPD EEPROM discovery",
+      "goal": "ICH9 SMBus host controller and SPD EEPROM discovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ich9-smbus-spd-eeprom exits 0"
+      ],
+      "depends_on": [
+        "rbos-4502"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4504",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-jbd2-journal-replay",
+      "title": "JBD2 journal transaction replay and checkpointing",
+      "goal": "JBD2 journal transaction replay and checkpointing",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-jbd2-journal-replay exits 0"
+      ],
+      "depends_on": [
+        "rbos-4503"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4505",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fsfreeze-thaw-writeback",
+      "title": "VFS filesystem freeze and thaw writeback barriers",
+      "goal": "VFS filesystem freeze and thaw writeback barriers",
+      "accept": [
+        "ops-core/verify.sh vfs-fsfreeze-thaw-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-4504"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4506",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-net-qinq-8021ad-vlan-stacking",
+      "title": "802.1ad QinQ stacked VLAN tagging and untagging",
+      "goal": "802.1ad QinQ stacked VLAN tagging and untagging",
+      "accept": [
+        "ops-core/verify.sh x86-net-qinq-8021ad-vlan-stacking exits 0"
+      ],
+      "depends_on": [
+        "rbos-4505"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4507",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-libc-ed25519-verify",
+      "title": "Userland libc Ed25519 signature verification",
+      "goal": "Userland libc Ed25519 signature verification",
+      "accept": [
+        "ops-core/verify.sh userland-libc-ed25519-verify exits 0"
+      ],
+      "depends_on": [
+        "rbos-4506"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4508",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-jbd2-unclean-shutdown-harness",
+      "title": "QEMU JBD2 unclean shutdown and journal replay harness",
+      "goal": "QEMU JBD2 unclean shutdown and journal replay harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-jbd2-unclean-shutdown-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4507"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4509",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-arch-fsgsbase-kernel-gsbase-switch",
+      "title": "FSGSBASE-enabled kernel GS base switching on context switch",
+      "goal": "FSGSBASE-enabled kernel GS base switching on context switch",
+      "accept": [
+        "ops-core/verify.sh x86-arch-fsgsbase-kernel-gsbase-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-4508"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4510",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-mm-pks-supervisor-write-protect",
+      "title": "Supervisor protection keys for kernel write-protected mappings",
+      "goal": "Supervisor protection keys for kernel write-protected mappings",
+      "accept": [
+        "ops-core/verify.sh x86-mm-pks-supervisor-write-protect exits 0"
+      ],
+      "depends_on": [
+        "rbos-4509"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4511",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-dl-timer-replenish",
+      "title": "Deadline scheduler timer-driven runtime replenishment",
+      "goal": "Deadline scheduler timer-driven runtime replenishment",
+      "accept": [
+        "ops-core/verify.sh x86-sched-dl-timer-replenish exits 0"
+      ],
+      "depends_on": [
+        "rbos-4510"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4512",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-nvme-zns-zone-append-write",
+      "title": "NVMe ZNS zone append writes with boundary validation",
+      "goal": "NVMe ZNS zone append writes with boundary validation",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-zns-zone-append-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-4511"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4513",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-igb-rx-ring-refill",
+      "title": "Intel igb receive ring buffer refill and descriptor recycling",
+      "goal": "Intel igb receive ring buffer refill and descriptor recycling",
+      "accept": [
+        "ops-core/verify.sh x86-driver-igb-rx-ring-refill exits 0"
+      ],
+      "depends_on": [
+        "rbos-4512"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4514",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-posix-acl-inherit-mode",
+      "title": "POSIX ACL default inheritance and mode interaction",
+      "goal": "POSIX ACL default inheritance and mode interaction",
+      "accept": [
+        "ops-core/verify.sh vfs-posix-acl-inherit-mode exits 0"
+      ],
+      "depends_on": [
+        "rbos-4513"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4515",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-fallocate-keep-size-punch-hole",
+      "title": "fallocate KEEP_SIZE and PUNCH_HOLE range operations",
+      "goal": "fallocate KEEP_SIZE and PUNCH_HOLE range operations",
+      "accept": [
+        "ops-core/verify.sh vfs-fallocate-keep-size-punch-hole exits 0"
+      ],
+      "depends_on": [
+        "rbos-4514"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4516",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-libc-posix-spawn-file-actions",
+      "title": "POSIX spawn file-actions and attribute support",
+      "goal": "POSIX spawn file-actions and attribute support",
+      "accept": [
+        "ops-core/verify.sh userland-libc-posix-spawn-file-actions exits 0"
+      ],
+      "depends_on": [
+        "rbos-4515"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4517",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-ld-so-tls-dtv-resize",
+      "title": "Dynamic loader TLS DTV growth and module initialization",
+      "goal": "Dynamic loader TLS DTV growth and module initialization",
+      "accept": [
+        "ops-core/verify.sh userland-ld-so-tls-dtv-resize exits 0"
+      ],
+      "depends_on": [
+        "rbos-4516"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4518",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-nvme-zns-zone-append-harness",
+      "title": "QEMU NVMe ZNS zone append validation harness",
+      "goal": "QEMU NVMe ZNS zone append validation harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-nvme-zns-zone-append-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4517"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4519",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-driver-ahci-ncq-slot-scheduler",
+      "title": "AHCI NCQ slot scheduler and command issue",
+      "goal": "AHCI NCQ slot scheduler and command issue",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ahci-ncq-slot-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-4518"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4520",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-xhci-hid-keyboard-polling",
+      "title": "xHCI HID keyboard polling and report decoding",
+      "goal": "xHCI HID keyboard polling and report decoding",
+      "accept": [
+        "ops-core/verify.sh x86-driver-xhci-hid-keyboard-polling exits 0"
+      ],
+      "depends_on": [
+        "rbos-4519"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4521",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-driver-e1000e-tx-ring-reclaim",
+      "title": "e1000e TX descriptor ring reclaim",
+      "goal": "e1000e TX descriptor ring reclaim",
+      "accept": [
+        "ops-core/verify.sh x86-driver-e1000e-tx-ring-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-4520"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4522",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-net-ipv6-ndp-neighbor-discovery",
+      "title": "IPv6 NDP neighbor discovery and router solicitation",
+      "goal": "IPv6 NDP neighbor discovery and router solicitation",
+      "accept": [
+        "ops-core/verify.sh x86-net-ipv6-ndp-neighbor-discovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-4521"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4523",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-tmpfs-swap-in-reclaim",
+      "title": "tmpfs swap-out and swap-in reclaim",
+      "goal": "tmpfs swap-out and swap-in reclaim",
+      "accept": [
+        "ops-core/verify.sh vfs-tmpfs-swap-in-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-4522"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4524",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-pthread-rwlock-pi",
+      "title": "libc pthread read-write lock with priority inheritance",
+      "goal": "libc pthread read-write lock with priority inheritance",
+      "accept": [
+        "ops-core/verify.sh userland-libc-pthread-rwlock-pi exits 0"
+      ],
+      "depends_on": [
+        "rbos-4523"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4525",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-msix-affinity-harness",
+      "title": "QEMU MSI-X vector affinity smoke harness",
+      "goal": "QEMU MSI-X vector affinity smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-msix-affinity-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4524"
       ],
       "status": "pending",
       "timeout_min": 120
