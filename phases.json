@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4884,
+  "pending": 4914,
   "completed": 29,
   "phases": [
     {
@@ -78798,6 +78798,486 @@
       ],
       "depends_on": [
         "rbos-4917"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4919",
+      "tier": 1,
+      "layer": 2,
+      "component": "sim-vmm-tlb-shootdown-audit",
+      "title": "Tier 1 OS Simulator: TLB Shootdown Audit and Range Invalidation Model",
+      "goal": "Tier 1 OS Simulator: TLB Shootdown Audit and Range Invalidation Model",
+      "accept": [
+        "ops-core/verify.sh sim-vmm-tlb-shootdown-audit exits 0"
+      ],
+      "depends_on": [
+        "rbos-4918"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4920",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-early-ioremap-guard-range",
+      "title": "Early ioremap Guard Pages for MMIO Mapping Isolation",
+      "goal": "Early ioremap Guard Pages for MMIO Mapping Isolation",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-early-ioremap-guard-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-4919"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4921",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-tlb-range-invalidate-batch",
+      "title": "Batched Range TLB Invalidation with PCID Generation Tracking",
+      "goal": "Batched Range TLB Invalidation with PCID Generation Tracking",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-tlb-range-invalidate-batch exits 0"
+      ],
+      "depends_on": [
+        "rbos-4920"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4922",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-memfd-seal-write-deny",
+      "title": "memfd Seal Enforcement on Shared Mappings and Writes",
+      "goal": "memfd Seal Enforcement on Shared Mappings and Writes",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-memfd-seal-write-deny exits 0"
+      ],
+      "depends_on": [
+        "rbos-4921"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4923",
+      "tier": 1,
+      "layer": 4,
+      "component": "sim-virtio-balloon",
+      "title": "Tier 1 OS Simulator: VirtIO Balloon Inflate/Deflate and Page Hinting",
+      "goal": "Tier 1 OS Simulator: VirtIO Balloon Inflate/Deflate and Page Hinting",
+      "accept": [
+        "ops-core/verify.sh sim-virtio-balloon exits 0"
+      ],
+      "depends_on": [
+        "rbos-4922"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4924",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-balloon-page-hint",
+      "title": "VirtIO Balloon Driver with Free-Page Reporting and Deflate Queue",
+      "goal": "VirtIO Balloon Driver with Free-Page Reporting and Deflate Queue",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-balloon-page-hint exits 0"
+      ],
+      "depends_on": [
+        "rbos-4923"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4925",
+      "tier": 2,
+      "layer": 4,
+      "component": "kernel-io-uring-provided-buffer-ring",
+      "title": "io_uring Provided Buffer Ring Selection and Recycling",
+      "goal": "io_uring Provided Buffer Ring Selection and Recycling",
+      "accept": [
+        "ops-core/verify.sh kernel-io-uring-provided-buffer-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-4924"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4926",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fanotify-mount-mark-cache",
+      "title": "fanotify Mount Mark Caching and Event Fan-Out",
+      "goal": "fanotify Mount Mark Caching and Event Fan-Out",
+      "accept": [
+        "ops-core/verify.sh vfs-fanotify-mount-mark-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-4925"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4927",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-seccomp-notify-broker",
+      "title": "Userland seccomp User Notification Broker and FD Passing",
+      "goal": "Userland seccomp User Notification Broker and FD Passing",
+      "accept": [
+        "ops-core/verify.sh userland-seccomp-notify-broker exits 0"
+      ],
+      "depends_on": [
+        "rbos-4926"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4928",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtiofs-dax-smoke-harness",
+      "title": "QEMU virtiofs DAX Window Boot Smoke Harness",
+      "goal": "QEMU virtiofs DAX Window Boot Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-virtiofs-dax-smoke-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-4927"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4929",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-pconfig-msr-power-control",
+      "title": "x86 Pconfig MSR Power Limit Control",
+      "goal": "x86 Pconfig MSR Power Limit Control",
+      "accept": [
+        "ops-core/verify.sh x86-arch-pconfig-msr-power-control exits 0"
+      ],
+      "depends_on": [
+        "rbos-4928"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4930",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-gigantic-hugetlb-1gb-fault",
+      "title": "1 GiB Hugetlb PUD Mapping and Split Path",
+      "goal": "1 GiB Hugetlb PUD Mapping and Split Path",
+      "accept": [
+        "ops-core/verify.sh x86-mm-gigantic-hugetlb-1gb-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-4929"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4931",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-cpufreq-schedutil-governor",
+      "title": "schedutil CPU Frequency Governor",
+      "goal": "schedutil CPU Frequency Governor",
+      "accept": [
+        "ops-core/verify.sh kernel-cpufreq-schedutil-governor exits 0"
+      ],
+      "depends_on": [
+        "rbos-4930"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4932",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-i6300esb-watchdog",
+      "title": "Intel i6300ESB PCI Watchdog Driver",
+      "goal": "Intel i6300ESB PCI Watchdog Driver",
+      "accept": [
+        "ops-core/verify.sh driver-i6300esb-watchdog exits 0"
+      ],
+      "depends_on": [
+        "rbos-4931"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4933",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fs-exfat-read-write",
+      "title": "exFAT Read-Write Filesystem Driver",
+      "goal": "exFAT Read-Write Filesystem Driver",
+      "accept": [
+        "ops-core/verify.sh vfs-fs-exfat-read-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-4932"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4934",
+      "tier": 1,
+      "layer": 5,
+      "component": "sim-vfs-iso9660-joliet-read",
+      "title": "Simulator ISO9660/Joliet Read-Only Filesystem",
+      "goal": "Simulator ISO9660/Joliet Read-Only Filesystem",
+      "accept": [
+        "ops-core/verify.sh sim-vfs-iso9660-joliet-read exits 0"
+      ],
+      "depends_on": [
+        "rbos-4933"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4935",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-strftime-tzif",
+      "title": "libc strftime and TZif Timezone Support",
+      "goal": "libc strftime and TZif Timezone Support",
+      "accept": [
+        "ops-core/verify.sh userland-libc-strftime-tzif exits 0"
+      ],
+      "depends_on": [
+        "rbos-4934"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4936",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-iconv-codeset",
+      "title": "libc iconv Codeset Conversion",
+      "goal": "libc iconv Codeset Conversion",
+      "accept": [
+        "ops-core/verify.sh userland-libc-iconv-codeset exits 0"
+      ],
+      "depends_on": [
+        "rbos-4935"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4937",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-i6300esb-watchdog-smoke",
+      "title": "QEMU i6300ESB Watchdog Smoke Harness",
+      "goal": "QEMU i6300ESB Watchdog Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-i6300esb-watchdog-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4936"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4938",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-usb-msd-boot-smoke",
+      "title": "QEMU xHCI USB Mass-Storage Boot Smoke Harness",
+      "goal": "QEMU xHCI USB Mass-Storage Boot Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-usb-msd-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4937"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4939",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-la57-five-level-paging",
+      "title": "x86-64 5-level paging (LA57) page-table walk and user mappings",
+      "goal": "x86-64 5-level paging (LA57) page-table walk and user mappings",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-la57-five-level-paging exits 0"
+      ],
+      "depends_on": [
+        "rbos-4938"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4940",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-process-vm-readv-writev",
+      "title": "Cross-process process_vm_readv/writev with permission and iovec validation",
+      "goal": "Cross-process process_vm_readv/writev with permission and iovec validation",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-process-vm-readv-writev exits 0"
+      ],
+      "depends_on": [
+        "rbos-4939"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4941",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-vfork-parent-wake",
+      "title": "POSIX vfork with shared address space, parent suspend, and exec/exit wake",
+      "goal": "POSIX vfork with shared address space, parent suspend, and exec/exit wake",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-vfork-parent-wake exits 0"
+      ],
+      "depends_on": [
+        "rbos-4940"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4942",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-crypto-skcipher-api",
+      "title": "Kernel crypto API with skcipher/aead registration and AES-GCM/XTS selftests",
+      "goal": "Kernel crypto API with skcipher/aead registration and AES-GCM/XTS selftests",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-crypto-skcipher-api exits 0"
+      ],
+      "depends_on": [
+        "rbos-4941"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4943",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-pciehp-native-hotplug",
+      "title": "PCIe native hotplug slot events and BAR/IRQ resource rescan",
+      "goal": "PCIe native hotplug slot events and BAR/IRQ resource rescan",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pciehp-native-hotplug exits 0"
+      ],
+      "depends_on": [
+        "rbos-4942"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4944",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-usb-serial-ftdi",
+      "title": "USB serial FTDI/CDC-ACM tty driver with bulk RX/TX URB queues",
+      "goal": "USB serial FTDI/CDC-ACM tty driver with bulk RX/TX URB queues",
+      "accept": [
+        "ops-core/verify.sh x86-driver-usb-serial-ftdi exits 0"
+      ],
+      "depends_on": [
+        "rbos-4943"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4945",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-reiserfs3-readonly",
+      "title": "Read-only ReiserFS v3 filesystem driver with B+tree lookup and tail packing",
+      "goal": "Read-only ReiserFS v3 filesystem driver with B+tree lookup and tail packing",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-reiserfs3-readonly exits 0"
+      ],
+      "depends_on": [
+        "rbos-4944"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4946",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-ltrace-syscall-tracer",
+      "title": "ltrace-style PLT and syscall tracer using ptrace and ELF dynamic symbols",
+      "goal": "ltrace-style PLT and syscall tracer using ptrace and ELF dynamic symbols",
+      "accept": [
+        "ops-core/verify.sh x86-userland-ltrace-syscall-tracer exits 0"
+      ],
+      "depends_on": [
+        "rbos-4945"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4947",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-pciehp-hotplug-smoke",
+      "title": "QEMU PCIe native hotplug add/remove smoke harness",
+      "goal": "QEMU PCIe native hotplug add/remove smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-pciehp-hotplug-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4946"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4948",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-la57-paging-smoke",
+      "title": "QEMU LA57 five-level paging boot and high-VA mapping smoke harness",
+      "goal": "QEMU LA57 five-level paging boot and high-VA mapping smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-la57-paging-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4947"
       ],
       "status": "pending",
       "timeout_min": 120
