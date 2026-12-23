@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 5081,
+  "pending": 5111,
   "completed": 29,
   "phases": [
     {
@@ -81950,6 +81950,486 @@
       ],
       "depends_on": [
         "rbos-5114"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5116",
+      "tier": 1,
+      "layer": 1,
+      "component": "arch-x86-64-fred-event-dispatch",
+      "title": "x86-64 FRED Event Delivery and Return",
+      "goal": "x86-64 FRED Event Delivery and Return",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-fred-event-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-5115"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5117",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-stackdepot-handle-dedup",
+      "title": "Stack Depot with Content-Addressed Handle Deduplication",
+      "goal": "Stack Depot with Content-Addressed Handle Deduplication",
+      "accept": [
+        "ops-core/verify.sh mm-stackdepot-handle-dedup exits 0"
+      ],
+      "depends_on": [
+        "rbos-5116"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5118",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-swap-readahead-cluster-fault",
+      "title": "Swap-In Readahead Clusters and Batched Fault Resolution",
+      "goal": "Swap-In Readahead Clusters and Batched Fault Resolution",
+      "accept": [
+        "ops-core/verify.sh mm-swap-readahead-cluster-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-5117"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5119",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-uffd-minor-fault",
+      "title": "userfaultfd Minor Fault Handling for shmem and Hugetlbfs",
+      "goal": "userfaultfd Minor Fault Handling for shmem and Hugetlbfs",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-uffd-minor-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-5118"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5120",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-thermal-pressure-cap",
+      "title": "Thermal Pressure-Aware Scheduler Capacity Capping",
+      "goal": "Thermal Pressure-Aware Scheduler Capacity Capping",
+      "accept": [
+        "ops-core/verify.sh sched-thermal-pressure-cap exits 0"
+      ],
+      "depends_on": [
+        "rbos-5119"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5121",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-pmem-fsdax",
+      "title": "VirtIO-PMEM Device Driver with DAX and FSDAX Namespaces",
+      "goal": "VirtIO-PMEM Device Driver with DAX and FSDAX Namespaces",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-pmem-fsdax exits 0"
+      ],
+      "depends_on": [
+        "rbos-5120"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5122",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-squashfs-readonly-lz4",
+      "title": "Read-Only SquashFS with LZ4 and Metadata Block Caching",
+      "goal": "Read-Only SquashFS with LZ4 and Metadata Block Caching",
+      "accept": [
+        "ops-core/verify.sh fs-squashfs-readonly-lz4 exits 0"
+      ],
+      "depends_on": [
+        "rbos-5121"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5123",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-exportfs-file-handle",
+      "title": "VFS exportfs File Handle Encode/Decode and Open-by-Handle",
+      "goal": "VFS exportfs File Handle Encode/Decode and Open-by-Handle",
+      "accept": [
+        "ops-core/verify.sh vfs-exportfs-file-handle exits 0"
+      ],
+      "depends_on": [
+        "rbos-5122"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5124",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-coreutils-tar-ustar",
+      "title": "Userland tar with USTAR/PAX Extraction and Compression Support",
+      "goal": "Userland tar with USTAR/PAX Extraction and Compression Support",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-tar-ustar exits 0"
+      ],
+      "depends_on": [
+        "rbos-5123"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5125",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-squashfs-readonly-smoke",
+      "title": "QEMU Smoke Harness for Read-Only SquashFS Root and LZ4 Data",
+      "goal": "QEMU Smoke Harness for Read-Only SquashFS Root and LZ4 Data",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-squashfs-readonly-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5124"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5126",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-ioapic-msi-route-affinity",
+      "title": "x86 IOAPIC/MSI IRQ Routing and CPU Affinity",
+      "goal": "x86 IOAPIC/MSI IRQ Routing and CPU Affinity",
+      "accept": [
+        "ops-core/verify.sh x86-ioapic-msi-route-affinity exits 0"
+      ],
+      "depends_on": [
+        "rbos-5125"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5127",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-pat-memtype-tracking",
+      "title": "x86 PAT Memory-Type Tracking for Mappings",
+      "goal": "x86 PAT Memory-Type Tracking for Mappings",
+      "accept": [
+        "ops-core/verify.sh x86-mm-pat-memtype-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-5126"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5128",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-perf-event-sampling",
+      "title": "Kernel Perf Event Counting and Sampling",
+      "goal": "Kernel Perf Event Counting and Sampling",
+      "accept": [
+        "ops-core/verify.sh kernel-perf-event-sampling exits 0"
+      ],
+      "depends_on": [
+        "rbos-5127"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5129",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-cgroup-freezer",
+      "title": "Cgroup Freezer State Machine",
+      "goal": "Cgroup Freezer State Machine",
+      "accept": [
+        "ops-core/verify.sh kernel-cgroup-freezer exits 0"
+      ],
+      "depends_on": [
+        "rbos-5128"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5130",
+      "tier": 2,
+      "layer": 3,
+      "component": "syscall-futex-waitv",
+      "title": "futex_waitv Multi-Wait Syscall",
+      "goal": "futex_waitv Multi-Wait Syscall",
+      "accept": [
+        "ops-core/verify.sh syscall-futex-waitv exits 0"
+      ],
+      "depends_on": [
+        "rbos-5129"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5131",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-rx-checksum-offload",
+      "title": "VirtIO Net RX Checksum Offload Processing",
+      "goal": "VirtIO Net RX Checksum Offload Processing",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rx-checksum-offload exits 0"
+      ],
+      "depends_on": [
+        "rbos-5130"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5132",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-statmount-mount-info",
+      "title": "VFS statmount and listmount Interface",
+      "goal": "VFS statmount and listmount Interface",
+      "accept": [
+        "ops-core/verify.sh vfs-statmount-mount-info exits 0"
+      ],
+      "depends_on": [
+        "rbos-5131"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5133",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-erofs-readonly-xattr-lookup",
+      "title": "EROFS Read-Only Extended Attribute Lookup",
+      "goal": "EROFS Read-Only Extended Attribute Lookup",
+      "accept": [
+        "ops-core/verify.sh fs-erofs-readonly-xattr-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-5132"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5134",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-libc-getaddrinfo-nss",
+      "title": "Userland libc getaddrinfo with NSS Resolution",
+      "goal": "Userland libc getaddrinfo with NSS Resolution",
+      "accept": [
+        "ops-core/verify.sh userland-libc-getaddrinfo-nss exits 0"
+      ],
+      "depends_on": [
+        "rbos-5133"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5135",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-erofs-xattr-smoke",
+      "title": "QEMU EROFS Read-Only Xattr Smoke Harness",
+      "goal": "QEMU EROFS Read-Only Xattr Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-erofs-xattr-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5134"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5136",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-initmem-reclaim",
+      "title": "x86-64 __init Memory Reclaim and W^X Hardening",
+      "goal": "x86-64 __init Memory Reclaim and W^X Hardening",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-initmem-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-5135"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5137",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-multi-size-thp-fault",
+      "title": "Multi-Size THP Anonymous Fault Allocation",
+      "goal": "Multi-Size THP Anonymous Fault Allocation",
+      "accept": [
+        "ops-core/verify.sh mm-multi-size-thp-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-5136"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5138",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-table-accounting",
+      "title": "Per-mm Page Table Accounting and Reclaimable Pgtable Quotas",
+      "goal": "Per-mm Page Table Accounting and Reclaimable Pgtable Quotas",
+      "accept": [
+        "ops-core/verify.sh mm-page-table-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-5137"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5139",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-clone3-set-tid",
+      "title": "clone3 set_tid PID/TID Allocation and Rollback",
+      "goal": "clone3 set_tid PID/TID Allocation and Rollback",
+      "accept": [
+        "ops-core/verify.sh kernel-clone3-set-tid exits 0"
+      ],
+      "depends_on": [
+        "rbos-5138"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5140",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-vlan-filter-strip",
+      "title": "Virtio-Net VLAN Control Queue Filtering and RX Tag Stripping",
+      "goal": "Virtio-Net VLAN Control Queue Filtering and RX Tag Stripping",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-vlan-filter-strip exits 0"
+      ],
+      "depends_on": [
+        "rbos-5139"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5141",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-namespace-write-protect",
+      "title": "NVMe Namespace Write-Protect State Enforcement",
+      "goal": "NVMe Namespace Write-Protect State Enforcement",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-namespace-write-protect exits 0"
+      ],
+      "depends_on": [
+        "rbos-5140"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5142",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-squashfs-readonly-zstd-decompress",
+      "title": "SquashFS Read-Only Zstandard Compression Support",
+      "goal": "SquashFS Read-Only Zstandard Compression Support",
+      "accept": [
+        "ops-core/verify.sh fs-squashfs-readonly-zstd-decompress exits 0"
+      ],
+      "depends_on": [
+        "rbos-5141"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5143",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fcntl-fowner-signal",
+      "title": "VFS F_SETOWN/F_GETOWN Async Owner and Signal Delivery",
+      "goal": "VFS F_SETOWN/F_GETOWN Async Owner and Signal Delivery",
+      "accept": [
+        "ops-core/verify.sh vfs-fcntl-fowner-signal exits 0"
+      ],
+      "depends_on": [
+        "rbos-5142"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5144",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-bsearch-tsearch",
+      "title": "POSIX libc bsearch/lsearch and tsearch Balanced Tree APIs",
+      "goal": "POSIX libc bsearch/lsearch and tsearch Balanced Tree APIs",
+      "accept": [
+        "ops-core/verify.sh userland-libc-bsearch-tsearch exits 0"
+      ],
+      "depends_on": [
+        "rbos-5143"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5145",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-squashfs-zstd-smoke",
+      "title": "QEMU rbOS SquashFS Zstandard Boot Smoke Harness",
+      "goal": "QEMU rbOS SquashFS Zstandard Boot Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-squashfs-zstd-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5144"
       ],
       "status": "pending",
       "timeout_min": 120
