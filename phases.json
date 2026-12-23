@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6255,
+  "pending": 6279,
   "completed": 29,
   "phases": [
     {
@@ -100734,6 +100734,390 @@
       ],
       "depends_on": [
         "rbos-6288"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6290",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-fred-event-delivery",
+      "title": "x86-64 FRED Event Delivery and ERETU/ERETS Return",
+      "goal": "x86-64 FRED Event Delivery and ERETU/ERETS Return",
+      "accept": [
+        "ops-core/verify.sh x86-arch-fred-event-delivery exits 0"
+      ],
+      "depends_on": [
+        "rbos-6289"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6291",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-memcg-swap-accounting",
+      "title": "Per-Memcg Swap Accounting and swap.max Enforcement",
+      "goal": "Per-Memcg Swap Accounting and swap.max Enforcement",
+      "accept": [
+        "ops-core/verify.sh mm-memcg-swap-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-6290"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6292",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-futex-pi-state-chain",
+      "title": "Priority-Inheritance Futex Waiter Chains and Boosting",
+      "goal": "Priority-Inheritance Futex Waiter Chains and Boosting",
+      "accept": [
+        "ops-core/verify.sh kernel-futex-pi-state-chain exits 0"
+      ],
+      "depends_on": [
+        "rbos-6291"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6293",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-tcp-transport",
+      "title": "NVMe/TCP Fabrics Controller and PDU Transport",
+      "goal": "NVMe/TCP Fabrics Controller and PDU Transport",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-tcp-transport exits 0"
+      ],
+      "depends_on": [
+        "rbos-6292"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6294",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-ext4-fsverity-merkle-tree",
+      "title": "ext4 fs-verity Merkle Tree and Descriptor Verification",
+      "goal": "ext4 fs-verity Merkle Tree and Descriptor Verification",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-fsverity-merkle-tree exits 0"
+      ],
+      "depends_on": [
+        "rbos-6293"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6295",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-rcu-walk-rename-retry",
+      "title": "RCU Path Walk with Rename Seqlock Retry",
+      "goal": "RCU Path Walk with Rename Seqlock Retry",
+      "accept": [
+        "ops-core/verify.sh vfs-rcu-walk-rename-retry exits 0"
+      ],
+      "depends_on": [
+        "rbos-6294"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6296",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-smp-fred-nocb-smoke",
+      "title": "QEMU x86-64 SMP FRED and NOCB Boot Smoke",
+      "goal": "QEMU x86-64 SMP FRED and NOCB Boot Smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-smp-fred-nocb-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6295"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6297",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-x2apic-ipi-reschedule",
+      "title": "Deliver reschedule IPIs through x2APIC",
+      "goal": "Deliver reschedule IPIs through x2APIC",
+      "accept": [
+        "ops-core/verify.sh x86-x2apic-ipi-reschedule exits 0"
+      ],
+      "depends_on": [
+        "rbos-6296"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6298",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-thp-split-rmap",
+      "title": "Split transparent huge pages with reverse-map updates",
+      "goal": "Split transparent huge pages with reverse-map updates",
+      "accept": [
+        "ops-core/verify.sh mm-thp-split-rmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-6297"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6299",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-threaded-irq-context",
+      "title": "Run threaded interrupt handlers with nested hardirq context",
+      "goal": "Run threaded interrupt handlers with nested hardirq context",
+      "accept": [
+        "ops-core/verify.sh kernel-threaded-irq-context exits 0"
+      ],
+      "depends_on": [
+        "rbos-6298"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6300",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-pci-msix-vector-domain",
+      "title": "Allocate PCI MSI-X vectors through an IRQ domain",
+      "goal": "Allocate PCI MSI-X vectors through an IRQ domain",
+      "accept": [
+        "ops-core/verify.sh driver-pci-msix-vector-domain exits 0"
+      ],
+      "depends_on": [
+        "rbos-6299"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6301",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-virtio-blk-mq-affinity",
+      "title": "Add multiqueue virtio-blk with per-CPU queue affinity",
+      "goal": "Add multiqueue virtio-blk with per-CPU queue affinity",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-mq-affinity exits 0"
+      ],
+      "depends_on": [
+        "rbos-6300"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6302",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-libc-pthread-cond-clock",
+      "title": "Implement pthread condvars with selectable clocks",
+      "goal": "Implement pthread condvars with selectable clocks",
+      "accept": [
+        "ops-core/verify.sh userland-libc-pthread-cond-clock exits 0"
+      ],
+      "depends_on": [
+        "rbos-6301"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6303",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-x86-64-apic-msix-smp-smoke",
+      "title": "Boot QEMU x86-64 SMP smoke with APIC and MSI-X",
+      "goal": "Boot QEMU x86-64 SMP smoke with APIC and MSI-X",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-apic-msix-smp-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6302"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6304",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-userns-namespace-create",
+      "title": "User Namespace: UID/GID Mapping and Capability Scoping",
+      "goal": "User Namespace: UID/GID Mapping and Capability Scoping",
+      "accept": [
+        "ops-core/verify.sh kernel-userns-namespace-create exits 0"
+      ],
+      "depends_on": [
+        "rbos-6303"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6305",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-memory-tiering-demotion",
+      "title": "NUMA Memory Tiering: Promotion/Demotion and Hot-Page Tracking",
+      "goal": "NUMA Memory Tiering: Promotion/Demotion and Hot-Page Tracking",
+      "accept": [
+        "ops-core/verify.sh mm-memory-tiering-demotion exits 0"
+      ],
+      "depends_on": [
+        "rbos-6304"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6306",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-io-uring-cancel-async-op",
+      "title": "io_uring Async Cancel by User Data and File Descriptor",
+      "goal": "io_uring Async Cancel by User Data and File Descriptor",
+      "accept": [
+        "ops-core/verify.sh kernel-io-uring-cancel-async-op exits 0"
+      ],
+      "depends_on": [
+        "rbos-6305"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6307",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-bpf-local-storage-map",
+      "title": "BPF Local Storage Maps for Task, Inode, and Socket Objects",
+      "goal": "BPF Local Storage Maps for Task, Inode, and Socket Objects",
+      "accept": [
+        "ops-core/verify.sh kernel-bpf-local-storage-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-6306"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6308",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-f2fs-atomic-write-rename",
+      "title": "F2FS Atomic Write with Rollback Journal and Rename Commit",
+      "goal": "F2FS Atomic Write with Rollback Journal and Rename Commit",
+      "accept": [
+        "ops-core/verify.sh fs-f2fs-atomic-write-rename exits 0"
+      ],
+      "depends_on": [
+        "rbos-6307"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6309",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-vhost-vdpa-iommu-map",
+      "title": "vhost-vDPA IOTLB Mapping and Shared Virtual Queue Plumbing",
+      "goal": "vhost-vDPA IOTLB Mapping and Shared Virtual Queue Plumbing",
+      "accept": [
+        "ops-core/verify.sh driver-vhost-vdpa-iommu-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-6308"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6310",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-idmapped-mount-userns",
+      "title": "ID-Mapped Mounts Bound to User Namespace Mappings",
+      "goal": "ID-Mapped Mounts Bound to User Namespace Mappings",
+      "accept": [
+        "ops-core/verify.sh vfs-idmapped-mount-userns exits 0"
+      ],
+      "depends_on": [
+        "rbos-6309"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6311",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fanotify-fid-permission-events",
+      "title": "Fanotify FID Permission Events with Response Queue",
+      "goal": "Fanotify FID Permission Events with Response Queue",
+      "accept": [
+        "ops-core/verify.sh vfs-fanotify-fid-permission-events exits 0"
+      ],
+      "depends_on": [
+        "rbos-6310"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6312",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-systemd-socket-activation",
+      "title": "systemd-Style Socket Activation with Passed Listener FDs",
+      "goal": "systemd-Style Socket Activation with Passed Listener FDs",
+      "accept": [
+        "ops-core/verify.sh userland-systemd-socket-activation exits 0"
+      ],
+      "depends_on": [
+        "rbos-6311"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6313",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-smp-io-uring-smoke",
+      "title": "QEMU x86-64 SMP io_uring Submit/Cancel Boot Smoke",
+      "goal": "QEMU x86-64 SMP io_uring Submit/Cancel Boot Smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-smp-io-uring-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6312"
       ],
       "status": "pending",
       "timeout_min": 120
