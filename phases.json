@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 4547,
+  "pending": 4569,
   "completed": 29,
   "phases": [
     {
@@ -73406,6 +73406,358 @@
       ],
       "depends_on": [
         "rbos-4580"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4582",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-page-fault-fastpath",
+      "title": "Add lockless read-only page-fault fast path",
+      "goal": "Add lockless read-only page-fault fast path",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-fault-fastpath exits 0"
+      ],
+      "depends_on": [
+        "rbos-4581"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4583",
+      "tier": 1,
+      "layer": 3,
+      "component": "pci-msix-table-mapping",
+      "title": "Map PCI MSI-X tables and enable per-vector masking",
+      "goal": "Map PCI MSI-X tables and enable per-vector masking",
+      "accept": [
+        "ops-core/verify.sh pci-msix-table-mapping exits 0"
+      ],
+      "depends_on": [
+        "rbos-4582"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4584",
+      "tier": 2,
+      "layer": 3,
+      "component": "virtio-blk-multiqueue",
+      "title": "Add multiqueue virtio-blk request queues",
+      "goal": "Add multiqueue virtio-blk request queues",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-multiqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-4583"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4585",
+      "tier": 2,
+      "layer": 4,
+      "component": "ext2-journal-replay",
+      "title": "Add ext2 journal replay and metadata consistency recovery",
+      "goal": "Add ext2 journal replay and metadata consistency recovery",
+      "accept": [
+        "ops-core/verify.sh ext2-journal-replay exits 0"
+      ],
+      "depends_on": [
+        "rbos-4584"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4586",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-smm-smram-test",
+      "title": "Add QEMU SMM and SMRAM boot test harness",
+      "goal": "Add QEMU SMM and SMRAM boot test harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-smm-smram-test exits 0"
+      ],
+      "depends_on": [
+        "rbos-4585"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4587",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-lapic-ipi-shorthand-broadcast",
+      "title": "LAPIC ICR Shorthand and Self/Broadcast IPI Delivery",
+      "goal": "LAPIC ICR Shorthand and Self/Broadcast IPI Delivery",
+      "accept": [
+        "ops-core/verify.sh x86-lapic-ipi-shorthand-broadcast exits 0"
+      ],
+      "depends_on": [
+        "rbos-4586"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4588",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-acpi-srat-proximity-domain",
+      "title": "ACPI SRAT Proximity Domain Parsing and MADT Merge",
+      "goal": "ACPI SRAT Proximity Domain Parsing and MADT Merge",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-srat-proximity-domain exits 0"
+      ],
+      "depends_on": [
+        "rbos-4587"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4589",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-mm-tlb-ipi-batch-flush",
+      "title": "Batched Remote TLB Shootdown IPI Range Coalescing",
+      "goal": "Batched Remote TLB Shootdown IPI Range Coalescing",
+      "accept": [
+        "ops-core/verify.sh x86-mm-tlb-ipi-batch-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-4588"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4590",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-driver-virtio-blk-notify-suppress",
+      "title": "VirtIO Block Queue Notification Suppression and Polling",
+      "goal": "VirtIO Block Queue Notification Suppression and Polling",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-notify-suppress exits 0"
+      ],
+      "depends_on": [
+        "rbos-4589"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4591",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-ahci-port-freeze-resume",
+      "title": "AHCI Port Freeze, Command Drain, and Recovery Resume",
+      "goal": "AHCI Port Freeze, Command Drain, and Recovery Resume",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ahci-port-freeze-resume exits 0"
+      ],
+      "depends_on": [
+        "rbos-4590"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4592",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-nvme-cq-interrupt-coalesce",
+      "title": "NVMe Completion Queue Interrupt Coalescing and Poll Drain",
+      "goal": "NVMe Completion Queue Interrupt Coalescing and Poll Drain",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-cq-interrupt-coalesce exits 0"
+      ],
+      "depends_on": [
+        "rbos-4591"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4593",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-inode-immutable-append-flag",
+      "title": "VFS Immutable and Append-Only Inode Flag Enforcement",
+      "goal": "VFS Immutable and Append-Only Inode Flag Enforcement",
+      "accept": [
+        "ops-core/verify.sh vfs-inode-immutable-append-flag exits 0"
+      ],
+      "depends_on": [
+        "rbos-4592"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4594",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-statmount-mountinfo-propagation",
+      "title": "Statmount/Listmount Propagation Peer and Child Reporting",
+      "goal": "Statmount/Listmount Propagation Peer and Child Reporting",
+      "accept": [
+        "ops-core/verify.sh vfs-statmount-mountinfo-propagation exits 0"
+      ],
+      "depends_on": [
+        "rbos-4593"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4595",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-init-reaper-signal-forward",
+      "title": "PID 1 Init Orphan Reaping and Service Signal Forwarding",
+      "goal": "PID 1 Init Orphan Reaping and Service Signal Forwarding",
+      "accept": [
+        "ops-core/verify.sh userland-init-reaper-signal-forward exits 0"
+      ],
+      "depends_on": [
+        "rbos-4594"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4596",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-dmar-iommu-smoke",
+      "title": "QEMU Boot Smoke: DMAR Discovery and Identity-Domain DMA",
+      "goal": "QEMU Boot Smoke: DMAR Discovery and Identity-Domain DMA",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-dmar-iommu-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-4595"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4597",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-fpu-avx-xsave-context",
+      "title": "XSAVE/XRSTOR context switching for SSE and AVX state",
+      "goal": "XSAVE/XRSTOR context switching for SSE and AVX state",
+      "accept": [
+        "ops-core/verify.sh x86-fpu-avx-xsave-context exits 0"
+      ],
+      "depends_on": [
+        "rbos-4596"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4598",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-pcid-tlb-invalidate",
+      "title": "PCID-tagged address spaces with targeted TLB invalidation",
+      "goal": "PCID-tagged address spaces with targeted TLB invalidation",
+      "accept": [
+        "ops-core/verify.sh x86-mm-pcid-tlb-invalidate exits 0"
+      ],
+      "depends_on": [
+        "rbos-4597"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4599",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-dma-bounce-coherent-pool",
+      "title": "Coherent DMA bounce buffer pool for highmem and unaligned ranges",
+      "goal": "Coherent DMA bounce buffer pool for highmem and unaligned ranges",
+      "accept": [
+        "ops-core/verify.sh x86-mm-dma-bounce-coherent-pool exits 0"
+      ],
+      "depends_on": [
+        "rbos-4598"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4600",
+      "tier": 1,
+      "layer": 3,
+      "component": "pci-ecam-mcfg-enumeration",
+      "title": "ACPI MCFG parsing and PCIe ECAM configuration access",
+      "goal": "ACPI MCFG parsing and PCIe ECAM configuration access",
+      "accept": [
+        "ops-core/verify.sh pci-ecam-mcfg-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-4599"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4601",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-fanotify-event-queue",
+      "title": "VFS file event fanotify queue with per-mark filtering",
+      "goal": "VFS file event fanotify queue with per-mark filtering",
+      "accept": [
+        "ops-core/verify.sh vfs-fanotify-event-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-4600"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4602",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-quota-project-limits",
+      "title": "Per-project and per-user filesystem quota enforcement",
+      "goal": "Per-project and per-user filesystem quota enforcement",
+      "accept": [
+        "ops-core/verify.sh vfs-quota-project-limits exits 0"
+      ],
+      "depends_on": [
+        "rbos-4601"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-4603",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-s3-suspend-resume",
+      "title": "QEMU suspend-to-RAM and resume boot-path smoke test",
+      "goal": "QEMU suspend-to-RAM and resume boot-path smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-s3-suspend-resume exits 0"
+      ],
+      "depends_on": [
+        "rbos-4602"
       ],
       "status": "pending",
       "timeout_min": 120
