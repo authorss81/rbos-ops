@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6063,
+  "pending": 6089,
   "completed": 29,
   "phases": [
     {
@@ -97662,6 +97662,422 @@
       ],
       "depends_on": [
         "rbos-6096"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6098",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-mlock-unevictable-lru",
+      "title": "mlock Mlock2 and Unevictable LRU Accounting",
+      "goal": "mlock Mlock2 and Unevictable LRU Accounting",
+      "accept": [
+        "ops-core/verify.sh mm-mlock-unevictable-lru exits 0"
+      ],
+      "depends_on": [
+        "rbos-6097"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6099",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-io-uring-provided-buffers",
+      "title": "io_uring Provided Buffer Ring Registration and Selection",
+      "goal": "io_uring Provided Buffer Ring Registration and Selection",
+      "accept": [
+        "ops-core/verify.sh kernel-io-uring-provided-buffers exits 0"
+      ],
+      "depends_on": [
+        "rbos-6098"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6100",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-xfs-log-recovery-replay",
+      "title": "XFS Journal Log Recovery and Intent Replay",
+      "goal": "XFS Journal Log Recovery and Intent Replay",
+      "accept": [
+        "ops-core/verify.sh fs-xfs-log-recovery-replay exits 0"
+      ],
+      "depends_on": [
+        "rbos-6099"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6101",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-posix-timer-sigev-thread",
+      "title": "POSIX Per-Process Timers with SIGEV_THREAD Delivery",
+      "goal": "POSIX Per-Process Timers with SIGEV_THREAD Delivery",
+      "accept": [
+        "ops-core/verify.sh userland-posix-timer-sigev-thread exits 0"
+      ],
+      "depends_on": [
+        "rbos-6100"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6102",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-nvme-smoke",
+      "title": "QEMU x86-64 NVMe Controller Boot and I/O Smoke Harness",
+      "goal": "QEMU x86-64 NVMe Controller Boot and I/O Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-nvme-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6101"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6103",
+      "tier": 1,
+      "layer": 2,
+      "component": "sim-pci-bus-enumeration",
+      "title": "Tier 1 OS Simulator: PCI Configuration Space and BAR Allocation Model",
+      "goal": "Tier 1 OS Simulator: PCI Configuration Space and BAR Allocation Model",
+      "accept": [
+        "ops-core/verify.sh sim-pci-bus-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-6102"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6104",
+      "tier": 1,
+      "layer": 5,
+      "component": "sim-vfs-journal-replay",
+      "title": "Tier 1 OS Simulator: Crash-Consistent VFS Journal and Replay Harness",
+      "goal": "Tier 1 OS Simulator: Crash-Consistent VFS Journal and Replay Harness",
+      "accept": [
+        "ops-core/verify.sh sim-vfs-journal-replay exits 0"
+      ],
+      "depends_on": [
+        "rbos-6103"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6105",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-memcg-oom-kill",
+      "title": "Memory cgroup accounting and OOM kill selection",
+      "goal": "Memory cgroup accounting and OOM kill selection",
+      "accept": [
+        "ops-core/verify.sh mm-memcg-oom-kill exits 0"
+      ],
+      "depends_on": [
+        "rbos-6104"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6106",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-kfence-allocation-guard",
+      "title": "KFENCE sampling allocator with guard pages and quarantine",
+      "goal": "KFENCE sampling allocator with guard pages and quarantine",
+      "accept": [
+        "ops-core/verify.sh mm-kfence-allocation-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-6105"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6107",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-io-uring-sqpoll-ring",
+      "title": "io_uring SQPOLL submission queue polling thread",
+      "goal": "io_uring SQPOLL submission queue polling thread",
+      "accept": [
+        "ops-core/verify.sh kernel-io-uring-sqpoll-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-6106"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6108",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-fs-pci",
+      "title": "VirtIO-FS PCI transport driver",
+      "goal": "VirtIO-FS PCI transport driver",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-fs-pci exits 0"
+      ],
+      "depends_on": [
+        "rbos-6107"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6109",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-xhci-usb-storage",
+      "title": "xHCI USB mass storage bulk-only transport driver",
+      "goal": "xHCI USB mass storage bulk-only transport driver",
+      "accept": [
+        "ops-core/verify.sh driver-xhci-usb-storage exits 0"
+      ],
+      "depends_on": [
+        "rbos-6108"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6110",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-ext4-extents-journal",
+      "title": "ext4 extent tree and journaled metadata updates",
+      "goal": "ext4 extent tree and journaled metadata updates",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-extents-journal exits 0"
+      ],
+      "depends_on": [
+        "rbos-6109"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6111",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fuse-daemon",
+      "title": "FUSE kernel client with userspace daemon transport",
+      "goal": "FUSE kernel client with userspace daemon transport",
+      "accept": [
+        "ops-core/verify.sh vfs-fuse-daemon exits 0"
+      ],
+      "depends_on": [
+        "rbos-6110"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6112",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-systemd-service-manager",
+      "title": "Minimal service manager with socket and dependency activation",
+      "goal": "Minimal service manager with socket and dependency activation",
+      "accept": [
+        "ops-core/verify.sh userland-systemd-service-manager exits 0"
+      ],
+      "depends_on": [
+        "rbos-6111"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6113",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-tpm2-swtpm-harness",
+      "title": "QEMU swtpm TPM 2.0 boot and command harness",
+      "goal": "QEMU swtpm TPM 2.0 boot and command harness",
+      "accept": [
+        "ops-core/verify.sh qemu-tpm2-swtpm-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-6112"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6114",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-rdseed-entropy-seed",
+      "title": "x86-64 RDSEED Hardware Entropy Seeding and CPUID Gating",
+      "goal": "x86-64 RDSEED Hardware Entropy Seeding and CPUID Gating",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-rdseed-entropy-seed exits 0"
+      ],
+      "depends_on": [
+        "rbos-6113"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6115",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-alloc-pcp-drain-cpu-offline",
+      "title": "Per-CPU Page-List Drain and Buddy Reconciliation on CPU Offline",
+      "goal": "Per-CPU Page-List Drain and Buddy Reconciliation on CPU Offline",
+      "accept": [
+        "ops-core/verify.sh mm-page-alloc-pcp-drain-cpu-offline exits 0"
+      ],
+      "depends_on": [
+        "rbos-6114"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6116",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-dma-pool-coherent-reserve",
+      "title": "Coherent DMA Pool Reservation with Constraint-Aware Bounce Fallback",
+      "goal": "Coherent DMA Pool Reservation with Constraint-Aware Bounce Fallback",
+      "accept": [
+        "ops-core/verify.sh mm-dma-pool-coherent-reserve exits 0"
+      ],
+      "depends_on": [
+        "rbos-6115"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6117",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-ipc-namespace-isolation",
+      "title": "IPC Namespace Isolation for SysV and POSIX IPC Objects",
+      "goal": "IPC Namespace Isolation for SysV and POSIX IPC Objects",
+      "accept": [
+        "ops-core/verify.sh kernel-ipc-namespace-isolation exits 0"
+      ],
+      "depends_on": [
+        "rbos-6116"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6118",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-ahci-atapi-cdrom",
+      "title": "AHCI ATAPI Packet-Device Driver for SATA CD/DVD-ROM",
+      "goal": "AHCI ATAPI Packet-Device Driver for SATA CD/DVD-ROM",
+      "accept": [
+        "ops-core/verify.sh driver-ahci-atapi-cdrom exits 0"
+      ],
+      "depends_on": [
+        "rbos-6117"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6119",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-pci-pm-d3cold-resume",
+      "title": "PCI D3cold Entry and Resume with Resource Quiesce and BAR Restore",
+      "goal": "PCI D3cold Entry and Resume with Resource Quiesce and BAR Restore",
+      "accept": [
+        "ops-core/verify.sh driver-pci-pm-d3cold-resume exits 0"
+      ],
+      "depends_on": [
+        "rbos-6118"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6120",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-inotify-move-self",
+      "title": "VFS IN_MOVE_SELF and IN_UNMOUNT Self-Event Delivery",
+      "goal": "VFS IN_MOVE_SELF and IN_UNMOUNT Self-Event Delivery",
+      "accept": [
+        "ops-core/verify.sh vfs-inotify-move-self exits 0"
+      ],
+      "depends_on": [
+        "rbos-6119"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6121",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-udf-writable",
+      "title": "Writable UDF Filesystem with Space Allocation and Tag-Consistent Updates",
+      "goal": "Writable UDF Filesystem with Space Allocation and Tag-Consistent Updates",
+      "accept": [
+        "ops-core/verify.sh fs-udf-writable exits 0"
+      ],
+      "depends_on": [
+        "rbos-6120"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6122",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-wayland-compositor",
+      "title": "Userland Wayland Protocol Core and Software Framebuffer Compositor",
+      "goal": "Userland Wayland Protocol Core and Software Framebuffer Compositor",
+      "accept": [
+        "ops-core/verify.sh userland-wayland-compositor exits 0"
+      ],
+      "depends_on": [
+        "rbos-6121"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6123",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-wayland-compositor-smoke",
+      "title": "QEMU x86-64 Wayland Compositor with VirtIO-GPU and Input Smoke Harness",
+      "goal": "QEMU x86-64 Wayland Compositor with VirtIO-GPU and Input Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-wayland-compositor-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6122"
       ],
       "status": "pending",
       "timeout_min": 120
