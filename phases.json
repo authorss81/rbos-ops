@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 5164,
+  "pending": 5188,
   "completed": 29,
   "phases": [
     {
@@ -83278,6 +83278,390 @@
       ],
       "depends_on": [
         "rbos-5197"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5199",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-locking-rtmutex-pi",
+      "title": "Kernel: RT-Mutex Priority Inheritance and Deadlock Detection",
+      "goal": "Kernel: RT-Mutex Priority Inheritance and Deadlock Detection",
+      "accept": [
+        "ops-core/verify.sh kernel-locking-rtmutex-pi exits 0"
+      ],
+      "depends_on": [
+        "rbos-5198"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5200",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-percpu-page-list-drain",
+      "title": "MM: Per-CPU Page Lists with High-Watermark Drain and Batch Refill",
+      "goal": "MM: Per-CPU Page Lists with High-Watermark Drain and Batch Refill",
+      "accept": [
+        "ops-core/verify.sh mm-percpu-page-list-drain exits 0"
+      ],
+      "depends_on": [
+        "rbos-5199"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5201",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-folio-zero-highorder",
+      "title": "MM: High-Order Zeroed Folio Allocation and Clearing Policy",
+      "goal": "MM: High-Order Zeroed Folio Allocation and Clearing Policy",
+      "accept": [
+        "ops-core/verify.sh mm-folio-zero-highorder exits 0"
+      ],
+      "depends_on": [
+        "rbos-5200"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5202",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-sched-rt-bandwidth-throttle",
+      "title": "Scheduler: RT Runqueue Bandwidth Throttling and Replenishment Timer",
+      "goal": "Scheduler: RT Runqueue Bandwidth Throttling and Replenishment Timer",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-rt-bandwidth-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-5201"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5203",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-sriov-vf-management",
+      "title": "NVMe: SR-IOV Virtual Function Creation and Resource Assignment",
+      "goal": "NVMe: SR-IOV Virtual Function Creation and Resource Assignment",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-sriov-vf-management exits 0"
+      ],
+      "depends_on": [
+        "rbos-5202"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5204",
+      "tier": 1,
+      "layer": 4,
+      "component": "fs-ext4-orphan-inode-recovery",
+      "title": "Ext4: Orphan Inode List Recovery on Mount",
+      "goal": "Ext4: Orphan Inode List Recovery on Mount",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-orphan-inode-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-5203"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5205",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-idmapped-mount-uid-gid",
+      "title": "VFS: ID-Mapped Mount UID/GID Translation on Inode Operations",
+      "goal": "VFS: ID-Mapped Mount UID/GID Translation on Inode Operations",
+      "accept": [
+        "ops-core/verify.sh vfs-idmapped-mount-uid-gid exits 0"
+      ],
+      "depends_on": [
+        "rbos-5204"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5206",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-smap-smep-access",
+      "title": "Enable SMAP and SMEP supervisor access enforcement",
+      "goal": "Enable SMAP and SMEP supervisor access enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-smap-smep-access exits 0"
+      ],
+      "depends_on": [
+        "rbos-5205"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5207",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-tss-ist-stacks",
+      "title": "Provide per-CPU TSS and IST exception stacks",
+      "goal": "Provide per-CPU TSS and IST exception stacks",
+      "accept": [
+        "ops-core/verify.sh x86-tss-ist-stacks exits 0"
+      ],
+      "depends_on": [
+        "rbos-5206"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5208",
+      "tier": 1,
+      "layer": 2,
+      "component": "driver-pci-msix-vectors",
+      "title": "Add PCI MSI-X capability and vector allocation",
+      "goal": "Add PCI MSI-X capability and vector allocation",
+      "accept": [
+        "ops-core/verify.sh driver-pci-msix-vectors exits 0"
+      ],
+      "depends_on": [
+        "rbos-5207"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5209",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-sched-load-balance",
+      "title": "Implement SMP scheduler load balancing",
+      "goal": "Implement SMP scheduler load balancing",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-load-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-5208"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5210",
+      "tier": 2,
+      "layer": 3,
+      "component": "mm-page-cache-readahead",
+      "title": "Add file-backed page-cache readahead",
+      "goal": "Add file-backed page-cache readahead",
+      "accept": [
+        "ops-core/verify.sh mm-page-cache-readahead exits 0"
+      ],
+      "depends_on": [
+        "rbos-5209"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5211",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-range-fsync",
+      "title": "Support range fsync and fdatasync durability",
+      "goal": "Support range fsync and fdatasync durability",
+      "accept": [
+        "ops-core/verify.sh vfs-range-fsync exits 0"
+      ],
+      "depends_on": [
+        "rbos-5210"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5212",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-signal-delivery",
+      "title": "Implement POSIX signal delivery and job control",
+      "goal": "Implement POSIX signal delivery and job control",
+      "accept": [
+        "ops-core/verify.sh kernel-signal-delivery exits 0"
+      ],
+      "depends_on": [
+        "rbos-5211"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5213",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-libc-tls",
+      "title": "Add thread-local storage support to libc",
+      "goal": "Add thread-local storage support to libc",
+      "accept": [
+        "ops-core/verify.sh userland-libc-tls exits 0"
+      ],
+      "depends_on": [
+        "rbos-5212"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5214",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-smp-boot-matrix",
+      "title": "Add reproducible QEMU SMP boot test matrix",
+      "goal": "Add reproducible QEMU SMP boot test matrix",
+      "accept": [
+        "ops-core/verify.sh qemu-smp-boot-matrix exits 0"
+      ],
+      "depends_on": [
+        "rbos-5213"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5215",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-sched-core-pick-next-task",
+      "title": "Core Scheduler pick_next_task and Priority Ordering",
+      "goal": "Core Scheduler pick_next_task and Priority Ordering",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-core-pick-next-task exits 0"
+      ],
+      "depends_on": [
+        "rbos-5214"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5216",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-usb-xhci-isoc-transfer",
+      "title": "XHCI Isochronous Transfer Ring and Endpoint Scheduling",
+      "goal": "XHCI Isochronous Transfer Ring and Endpoint Scheduling",
+      "accept": [
+        "ops-core/verify.sh driver-usb-xhci-isoc-transfer exits 0"
+      ],
+      "depends_on": [
+        "rbos-5215"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5217",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-fsnotify-fid-event-filter",
+      "title": "VFS fsnotify FID Event Filtering and Rename Safety",
+      "goal": "VFS fsnotify FID Event Filtering and Rename Safety",
+      "accept": [
+        "ops-core/verify.sh vfs-fsnotify-fid-event-filter exits 0"
+      ],
+      "depends_on": [
+        "rbos-5216"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5218",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-xfs-log-intent-recovery",
+      "title": "XFS Log Intent Item Recovery and Replay Ordering",
+      "goal": "XFS Log Intent Item Recovery and Replay Ordering",
+      "accept": [
+        "ops-core/verify.sh fs-xfs-log-intent-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-5217"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5219",
+      "tier": 2,
+      "layer": 5,
+      "component": "net-ipv6-pmtu-discovery-dynamic",
+      "title": "IPv6 Path MTU Discovery with Dynamic ICMPv6 Updates",
+      "goal": "IPv6 Path MTU Discovery with Dynamic ICMPv6 Updates",
+      "accept": [
+        "ops-core/verify.sh net-ipv6-pmtu-discovery-dynamic exits 0"
+      ],
+      "depends_on": [
+        "rbos-5218"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5220",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-nss-group-resolution",
+      "title": "libc NSS Group Resolution and Supplementary Group Enumeration",
+      "goal": "libc NSS Group Resolution and Supplementary Group Enumeration",
+      "accept": [
+        "ops-core/verify.sh userland-libc-nss-group-resolution exits 0"
+      ],
+      "depends_on": [
+        "rbos-5219"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5221",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-nvme-zns-smoke",
+      "title": "QEMU rbOS NVMe ZNS Boot and Zone Append Smoke Harness",
+      "goal": "QEMU rbOS NVMe ZNS Boot and Zone Append Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-nvme-zns-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-5220"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-5222",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-cpu-hotplug-migrate",
+      "title": "Scheduler: CPU Hotplug Offline Migration and Runqueue Drain",
+      "goal": "Scheduler: CPU Hotplug Offline Migration and Runqueue Drain",
+      "accept": [
+        "ops-core/verify.sh sched-cpu-hotplug-migrate exits 0"
+      ],
+      "depends_on": [
+        "rbos-5221"
       ],
       "status": "pending",
       "timeout_min": 120
