@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6144,
+  "pending": 6174,
   "completed": 29,
   "phases": [
     {
@@ -98958,6 +98958,486 @@
       ],
       "depends_on": [
         "rbos-6177"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6179",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-amd-smap-supervisor-access",
+      "title": "x86-Arch AMD SMAP Supervisor Access Prevention and AC Bit Management",
+      "goal": "x86-Arch AMD SMAP Supervisor Access Prevention and AC Bit Management",
+      "accept": [
+        "ops-core/verify.sh x86-arch-amd-smap-supervisor-access exits 0"
+      ],
+      "depends_on": [
+        "rbos-6178"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6180",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-alloc-memremap-pfnmap",
+      "title": "MM: memremap and pfnmap PTE Mapping for Reserved Device Memory Ranges",
+      "goal": "MM: memremap and pfnmap PTE Mapping for Reserved Device Memory Ranges",
+      "accept": [
+        "ops-core/verify.sh mm-page-alloc-memremap-pfnmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-6179"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6181",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-sched-psi-io-pressure",
+      "title": "Kernel Scheduler: PSI IO Pressure Stall Accounting and Trigger Wakeup",
+      "goal": "Kernel Scheduler: PSI IO Pressure Stall Accounting and Trigger Wakeup",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-psi-io-pressure exits 0"
+      ],
+      "depends_on": [
+        "rbos-6180"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6182",
+      "tier": 2,
+      "layer": 4,
+      "component": "net-sctp-association-init",
+      "title": "Net: SCTP Association Initiation and Four-Way Cookie Handshake",
+      "goal": "Net: SCTP Association Initiation and Four-Way Cookie Handshake",
+      "accept": [
+        "ops-core/verify.sh net-sctp-association-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-6181"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6183",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-rx-steering-hash",
+      "title": "Driver: VirtIO-Net Receive Side Steering Hash and RSS Queue Selection",
+      "goal": "Driver: VirtIO-Net Receive Side Steering Hash and RSS Queue Selection",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rx-steering-hash exits 0"
+      ],
+      "depends_on": [
+        "rbos-6182"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6184",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-tpm2-crb-locality",
+      "title": "Driver: TPM 2.0 CRB Locality Selection and Command Cancellation",
+      "goal": "Driver: TPM 2.0 CRB Locality Selection and Command Cancellation",
+      "accept": [
+        "ops-core/verify.sh driver-tpm2-crb-locality exits 0"
+      ],
+      "depends_on": [
+        "rbos-6183"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6185",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-f2fs-atomic-write-begin",
+      "title": "FS: F2FS Atomic Write Start and Commit Rollback Semantics",
+      "goal": "FS: F2FS Atomic Write Start and Commit Rollback Semantics",
+      "accept": [
+        "ops-core/verify.sh fs-f2fs-atomic-write-begin exits 0"
+      ],
+      "depends_on": [
+        "rbos-6184"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6186",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-mount-api-open-tree-clone",
+      "title": "VFS: Mount API Open Tree Cloning for Namespace Snapshot Mounts",
+      "goal": "VFS: Mount API Open Tree Cloning for Namespace Snapshot Mounts",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-api-open-tree-clone exits 0"
+      ],
+      "depends_on": [
+        "rbos-6185"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6187",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-elf-note-core-dump",
+      "title": "Userland: ELF PT_NOTE Core Dump Generation with NT_PRSTATUS and NT_FILE",
+      "goal": "Userland: ELF PT_NOTE Core Dump Generation with NT_PRSTATUS and NT_FILE",
+      "accept": [
+        "ops-core/verify.sh userland-elf-note-core-dump exits 0"
+      ],
+      "depends_on": [
+        "rbos-6186"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6188",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-smp-net-tuntap-smoke",
+      "title": "QEMU x86-64 SMP: virtio-net over TAP/TUN Guest Networking Smoke Harness",
+      "goal": "QEMU x86-64 SMP: virtio-net over TAP/TUN Guest Networking Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-smp-net-tuntap-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6187"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6189",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-intel-pt-branch-trace",
+      "title": "x86-64 Intel PT Branch Trace Decoder and Perf AUX Ring",
+      "goal": "x86-64 Intel PT Branch Trace Decoder and Perf AUX Ring",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-intel-pt-branch-trace exits 0"
+      ],
+      "depends_on": [
+        "rbos-6188"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6190",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-kcompactd-proactive-compaction",
+      "title": "Proactive Compaction Daemon with Watermark Wakeup",
+      "goal": "Proactive Compaction Daemon with Watermark Wakeup",
+      "accept": [
+        "ops-core/verify.sh mm-kcompactd-proactive-compaction exits 0"
+      ],
+      "depends_on": [
+        "rbos-6189"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6191",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-cgroup-cpu-bw-throttle",
+      "title": "CFS Cgroup v2 CPU Bandwidth Throttling",
+      "goal": "CFS Cgroup v2 CPU Bandwidth Throttling",
+      "accept": [
+        "ops-core/verify.sh kernel-cgroup-cpu-bw-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-6190"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6192",
+      "tier": 2,
+      "layer": 4,
+      "component": "block-mq-deadline-io-scheduler",
+      "title": "blk-mq Deadline I/O Scheduler with Read/Write Expiry",
+      "goal": "blk-mq Deadline I/O Scheduler with Read/Write Expiry",
+      "accept": [
+        "ops-core/verify.sh block-mq-deadline-io-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-6191"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6193",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-ublk-user-block-device",
+      "title": "ublk Userspace Block Device Server",
+      "goal": "ublk Userspace Block Device Server",
+      "accept": [
+        "ops-core/verify.sh driver-ublk-user-block-device exits 0"
+      ],
+      "depends_on": [
+        "rbos-6192"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6194",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-bcachefs-cow-btree-journal",
+      "title": "bcachefs Copy-on-Write Btree Node Journaling",
+      "goal": "bcachefs Copy-on-Write Btree Node Journaling",
+      "accept": [
+        "ops-core/verify.sh fs-bcachefs-cow-btree-journal exits 0"
+      ],
+      "depends_on": [
+        "rbos-6193"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6195",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-fanotify-fs-error-reporting",
+      "title": "Fanotify Filesystem Error Event Reporting",
+      "goal": "Fanotify Filesystem Error Event Reporting",
+      "accept": [
+        "ops-core/verify.sh vfs-fanotify-fs-error-reporting exits 0"
+      ],
+      "depends_on": [
+        "rbos-6194"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6196",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-ldso-irelative-ifunc",
+      "title": "Dynamic Loader IRELATIVE IFUNC Resolution",
+      "goal": "Dynamic Loader IRELATIVE IFUNC Resolution",
+      "accept": [
+        "ops-core/verify.sh userland-ldso-irelative-ifunc exits 0"
+      ],
+      "depends_on": [
+        "rbos-6195"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6197",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-smp-ublk-smoke",
+      "title": "QEMU x86-64 SMP ublk Userspace Block Server Smoke",
+      "goal": "QEMU x86-64 SMP ublk Userspace Block Server Smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-smp-ublk-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6196"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6198",
+      "tier": 2,
+      "layer": 4,
+      "component": "net-devlink-port-split",
+      "title": "devlink Port Split and Unsplit Configuration",
+      "goal": "devlink Port Split and Unsplit Configuration",
+      "accept": [
+        "ops-core/verify.sh net-devlink-port-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-6197"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6199",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-cet-ibt-endbr",
+      "title": "CET Indirect Branch Tracking and ENDBR64 Enforcement",
+      "goal": "CET Indirect Branch Tracking and ENDBR64 Enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-arch-cet-ibt-endbr exits 0"
+      ],
+      "depends_on": [
+        "rbos-6198"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6200",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-kasan-quarantine-fifo",
+      "title": "KASAN Slide-to-Shadow, Quarantine FIFO and Use-After-Free Detection",
+      "goal": "KASAN Slide-to-Shadow, Quarantine FIFO and Use-After-Free Detection",
+      "accept": [
+        "ops-core/verify.sh mm-kasan-quarantine-fifo exits 0"
+      ],
+      "depends_on": [
+        "rbos-6199"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6201",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-sched-pelt-util-est",
+      "title": "PELT-Lite Utilization Tracking for Load Balancing",
+      "goal": "PELT-Lite Utilization Tracking for Load Balancing",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-pelt-util-est exits 0"
+      ],
+      "depends_on": [
+        "rbos-6200"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6202",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-bpf-verifier-bounded-loop",
+      "title": "eBPF Verifier Bounded-Loop State Widening",
+      "goal": "eBPF Verifier Bounded-Loop State Widening",
+      "accept": [
+        "ops-core/verify.sh kernel-bpf-verifier-bounded-loop exits 0"
+      ],
+      "depends_on": [
+        "rbos-6201"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6203",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-zns-zone-append-limit",
+      "title": "NVMe ZNS Zone Append Limit and Write Pointer Handling",
+      "goal": "NVMe ZNS Zone Append Limit and Write Pointer Handling",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-zns-zone-append-limit exits 0"
+      ],
+      "depends_on": [
+        "rbos-6202"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6204",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-ext4-journal-async-commit",
+      "title": "ext4 Journal Asynchronous Commit with Barrier Ordering",
+      "goal": "ext4 Journal Asynchronous Commit with Barrier Ordering",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-journal-async-commit exits 0"
+      ],
+      "depends_on": [
+        "rbos-6203"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6205",
+      "tier": 2,
+      "layer": 4,
+      "component": "ipc-pidfd-getfd-close",
+      "title": "pidfd_getfd, pidfd_open and Close-Driven Process Notifications",
+      "goal": "pidfd_getfd, pidfd_open and Close-Driven Process Notifications",
+      "accept": [
+        "ops-core/verify.sh ipc-pidfd-getfd-close exits 0"
+      ],
+      "depends_on": [
+        "rbos-6204"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6206",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-mount-idmapped-clone",
+      "title": "VFS idmapped Mount Tree Clone and Ownership Translation",
+      "goal": "VFS idmapped Mount Tree Clone and Ownership Translation",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-idmapped-clone exits 0"
+      ],
+      "depends_on": [
+        "rbos-6205"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6207",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-coreutils-statfs-fsid",
+      "title": "coreutils stat and df Filesystem ID and Mount Source Reporting",
+      "goal": "coreutils stat and df Filesystem ID and Mount Source Reporting",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-statfs-fsid exits 0"
+      ],
+      "depends_on": [
+        "rbos-6206"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6208",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-smp-cet-ibt-smoke",
+      "title": "QEMU SMP End-to-End CET IBT Kernel Smoke Test",
+      "goal": "QEMU SMP End-to-End CET IBT Kernel Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-smp-cet-ibt-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6207"
       ],
       "status": "pending",
       "timeout_min": 120
