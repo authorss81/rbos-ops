@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7051,
+  "pending": 7074,
   "completed": 29,
   "phases": [
     {
@@ -113470,6 +113470,374 @@
       ],
       "depends_on": [
         "rbos-7084"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7086",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-pvclock-steal-time",
+      "title": "x86 Kernel: KVM pvclock Clocksource and Steal-Time Accounting",
+      "goal": "x86 Kernel: KVM pvclock Clocksource and Steal-Time Accounting",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-pvclock-steal-time exits 0"
+      ],
+      "depends_on": [
+        "rbos-7085"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7087",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-uffd-wp-shmem",
+      "title": "x86 VMM: Userfaultfd Write-Protect on Shared Memory Mappings",
+      "goal": "x86 VMM: Userfaultfd Write-Protect on Shared Memory Mappings",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-uffd-wp-shmem exits 0"
+      ],
+      "depends_on": [
+        "rbos-7086"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7088",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-mremap-merge",
+      "title": "x86 VMM: mremap VMA Merge and Split Accounting",
+      "goal": "x86 VMM: mremap VMA Merge and Split Accounting",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mremap-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-7087"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7089",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-deadline-replenish-timer",
+      "title": "x86 Scheduler: Deadline Replenishment Timers for RT/Deadline Bands",
+      "goal": "x86 Scheduler: Deadline Replenishment Timers for RT/Deadline Bands",
+      "accept": [
+        "ops-core/verify.sh x86-sched-deadline-replenish-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-7088"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7090",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-ipc-io-uring-provided-buffers",
+      "title": "x86 IPC: io_uring Provided Buffer Rings and Buffer Selection",
+      "goal": "x86 IPC: io_uring Provided Buffer Rings and Buffer Selection",
+      "accept": [
+        "ops-core/verify.sh x86-ipc-io-uring-provided-buffers exits 0"
+      ],
+      "depends_on": [
+        "rbos-7089"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7091",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-gso-tso-offload",
+      "title": "VirtIO-Net: GSO/TSO and RX Checksum Offload Negotiation",
+      "goal": "VirtIO-Net: GSO/TSO and RX Checksum Offload Negotiation",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-gso-tso-offload exits 0"
+      ],
+      "depends_on": [
+        "rbos-7090"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7092",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-virtio-blk-write-zeroes-discard",
+      "title": "VirtIO-Block: WRITE_ZEROES and DISCARD Request Support",
+      "goal": "VirtIO-Block: WRITE_ZEROES and DISCARD Request Support",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-write-zeroes-discard exits 0"
+      ],
+      "depends_on": [
+        "rbos-7091"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7093",
+      "tier": 1,
+      "layer": 5,
+      "component": "fs-vfs-fadvise-willneed-dontneed",
+      "title": "VFS: fadvise WILLNEED, DONTNEED, and SEQUENTIAL Hints",
+      "goal": "VFS: fadvise WILLNEED, DONTNEED, and SEQUENTIAL Hints",
+      "accept": [
+        "ops-core/verify.sh fs-vfs-fadvise-willneed-dontneed exits 0"
+      ],
+      "depends_on": [
+        "rbos-7092"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7094",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-libc-io-uring-provided-buffer",
+      "title": "Userland libc: io_uring Provided Buffer Ring Helpers",
+      "goal": "Userland libc: io_uring Provided Buffer Ring Helpers",
+      "accept": [
+        "ops-core/verify.sh userland-libc-io-uring-provided-buffer exits 0"
+      ],
+      "depends_on": [
+        "rbos-7093"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7095",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-pvclock-steal-time-smoke",
+      "title": "QEMU Smoke: pvclock Clocksource and Steal-Time Accounting",
+      "goal": "QEMU Smoke: pvclock Clocksource and Steal-Time Accounting",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-pvclock-steal-time-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7094"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7096",
+      "tier": 1,
+      "layer": 4,
+      "component": "fs-vfs-fcntl-lease-break",
+      "title": "VFS: fcntl File Lease Break and Reclaim",
+      "goal": "VFS: fcntl File Lease Break and Reclaim",
+      "accept": [
+        "ops-core/verify.sh fs-vfs-fcntl-lease-break exits 0"
+      ],
+      "depends_on": [
+        "rbos-7095"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7097",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-futex-waitv-wrapper",
+      "title": "Userland libc: futex_waitv Wrapper and Header ABI",
+      "goal": "Userland libc: futex_waitv Wrapper and Header ABI",
+      "accept": [
+        "ops-core/verify.sh userland-libc-futex-waitv-wrapper exits 0"
+      ],
+      "depends_on": [
+        "rbos-7096"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7098",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-futex-waitv-smoke",
+      "title": "QEMU Smoke: futex_waitv Wake Index and Timeout",
+      "goal": "QEMU Smoke: futex_waitv Wake Index and Timeout",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-futex-waitv-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7097"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7099",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-seccomp-user-notif",
+      "title": "Kernel: seccomp User Notification Listener",
+      "goal": "Kernel: seccomp User Notification Listener",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-seccomp-user-notif exits 0"
+      ],
+      "depends_on": [
+        "rbos-7098"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7100",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-seccomp-notif-ioctl",
+      "title": "Userland libc: seccomp Notification ioctl Wrappers",
+      "goal": "Userland libc: seccomp Notification ioctl Wrappers",
+      "accept": [
+        "ops-core/verify.sh userland-libc-seccomp-notif-ioctl exits 0"
+      ],
+      "depends_on": [
+        "rbos-7099"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7101",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-seccomp-user-notif-smoke",
+      "title": "QEMU Smoke: seccomp User Notification AddFD Simulation",
+      "goal": "QEMU Smoke: seccomp User Notification AddFD Simulation",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-seccomp-user-notif-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7100"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7102",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-fs-dax-window-smoke",
+      "title": "QEMU Smoke: VirtIO-FS DAX Window Read and Teardown",
+      "goal": "QEMU Smoke: VirtIO-FS DAX Window Read and Teardown",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-fs-dax-window-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7101"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7103",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-io-uring-send-zc",
+      "title": "io_uring zero-copy send with notification completion",
+      "goal": "io_uring zero-copy send with notification completion",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-io-uring-send-zc exits 0"
+      ],
+      "depends_on": [
+        "rbos-7102"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7104",
+      "tier": 1,
+      "layer": 4,
+      "component": "fs-vfs-fallocate-punch-hole",
+      "title": "VFS fallocate punch-hole and collapse-range support",
+      "goal": "VFS fallocate punch-hole and collapse-range support",
+      "accept": [
+        "ops-core/verify.sh fs-vfs-fallocate-punch-hole exits 0"
+      ],
+      "depends_on": [
+        "rbos-7103"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7105",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-xhci-hub-suspend-resume",
+      "title": "xHCI hub port suspend and resume power management",
+      "goal": "xHCI hub port suspend and resume power management",
+      "accept": [
+        "ops-core/verify.sh driver-xhci-hub-suspend-resume exits 0"
+      ],
+      "depends_on": [
+        "rbos-7104"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7106",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-libc-statx-getdents64",
+      "title": "libc statx and getdents64 wrappers with struct layout validation",
+      "goal": "libc statx and getdents64 wrappers with struct layout validation",
+      "accept": [
+        "ops-core/verify.sh userland-libc-statx-getdents64 exits 0"
+      ],
+      "depends_on": [
+        "rbos-7105"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7107",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-io-uring-send-zc-smoke",
+      "title": "QEMU smoke test for io_uring zero-copy send notifications",
+      "goal": "QEMU smoke test for io_uring zero-copy send notifications",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-io-uring-send-zc-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7106"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7108",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-vfs-openat2-resolve-flags",
+      "title": "VFS openat2 resolve flags and path confinement",
+      "goal": "VFS openat2 resolve flags and path confinement",
+      "accept": [
+        "ops-core/verify.sh fs-vfs-openat2-resolve-flags exits 0"
+      ],
+      "depends_on": [
+        "rbos-7107"
       ],
       "status": "pending",
       "timeout_min": 120
