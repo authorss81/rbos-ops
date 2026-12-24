@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6938,
+  "pending": 6965,
   "completed": 29,
   "phases": [
     {
@@ -111662,6 +111662,438 @@
       ],
       "depends_on": [
         "rbos-6971"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6973",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-page-fault-cow",
+      "title": "Copy-on-write fault handling for anonymous pages",
+      "goal": "Copy-on-write fault handling for anonymous pages",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-page-fault-cow exits 0"
+      ],
+      "depends_on": [
+        "rbos-6972"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6974",
+      "tier": 2,
+      "layer": 4,
+      "component": "xhci-endpoint-stream-context",
+      "title": "xHCI endpoint stream context allocation",
+      "goal": "xHCI endpoint stream context allocation",
+      "accept": [
+        "ops-core/verify.sh xhci-endpoint-stream-context exits 0"
+      ],
+      "depends_on": [
+        "rbos-6973"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6975",
+      "tier": 2,
+      "layer": 4,
+      "component": "xhci-isochronous-ring-budget",
+      "title": "xHCI isochronous transfer ring scheduling",
+      "goal": "xHCI isochronous transfer ring scheduling",
+      "accept": [
+        "ops-core/verify.sh xhci-isochronous-ring-budget exits 0"
+      ],
+      "depends_on": [
+        "rbos-6974"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6976",
+      "tier": 2,
+      "layer": 5,
+      "component": "usb-hid-multitouch-report-parser",
+      "title": "HID multitouch digitizer report parser",
+      "goal": "HID multitouch digitizer report parser",
+      "accept": [
+        "ops-core/verify.sh usb-hid-multitouch-report-parser exits 0"
+      ],
+      "depends_on": [
+        "rbos-6975"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6977",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-init-service-dependency",
+      "title": "PID 1 service dependency ordering and restart",
+      "goal": "PID 1 service dependency ordering and restart",
+      "accept": [
+        "ops-core/verify.sh userland-init-service-dependency exits 0"
+      ],
+      "depends_on": [
+        "rbos-6976"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6978",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-device-power-button-acpi",
+      "title": "ACPI power-button event injection in QEMU harness",
+      "goal": "ACPI power-button event injection in QEMU harness",
+      "accept": [
+        "ops-core/verify.sh qemu-device-power-button-acpi exits 0"
+      ],
+      "depends_on": [
+        "rbos-6977"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6979",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-block-throttle-instrumentation",
+      "title": "Virtio-blk I/O throttling and latency telemetry",
+      "goal": "Virtio-blk I/O throttling and latency telemetry",
+      "accept": [
+        "ops-core/verify.sh qemu-block-throttle-instrumentation exits 0"
+      ],
+      "depends_on": [
+        "rbos-6978"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6980",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-timerfd-monotonic",
+      "title": "x86 Kernel: Monotonic/Realtime Timerfd Hrtimer Backend",
+      "goal": "x86 Kernel: Monotonic/Realtime Timerfd Hrtimer Backend",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-timerfd-monotonic exits 0"
+      ],
+      "depends_on": [
+        "rbos-6979"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6981",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-soft-dirty-pagemap",
+      "title": "x86 VMM: Per-PTE Soft-Dirty Tracking",
+      "goal": "x86 VMM: Per-PTE Soft-Dirty Tracking",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-soft-dirty-pagemap exits 0"
+      ],
+      "depends_on": [
+        "rbos-6980"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6982",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-pagemap-clear-refs",
+      "title": "x86 VMM: clear_refs Soft-Dirty Reset with TLB Shootdown",
+      "goal": "x86 VMM: clear_refs Soft-Dirty Reset with TLB Shootdown",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-pagemap-clear-refs exits 0"
+      ],
+      "depends_on": [
+        "rbos-6981"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6983",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-timerfd-expiry-migration",
+      "title": "x86 Scheduler: Timerfd Expiry Migration and CPU Hotplug Safety",
+      "goal": "x86 Scheduler: Timerfd Expiry Migration and CPU Hotplug Safety",
+      "accept": [
+        "ops-core/verify.sh x86-sched-timerfd-expiry-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-6982"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6984",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-balloon-free-page-hint",
+      "title": "VirtIO Balloon: Free Page Hinting Transport",
+      "goal": "VirtIO Balloon: Free Page Hinting Transport",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-balloon-free-page-hint exits 0"
+      ],
+      "depends_on": [
+        "rbos-6983"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6985",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-timerfd-anon-inode",
+      "title": "VFS: timerfd Anonymous Inode File Operations",
+      "goal": "VFS: timerfd Anonymous Inode File Operations",
+      "accept": [
+        "ops-core/verify.sh vfs-timerfd-anon-inode exits 0"
+      ],
+      "depends_on": [
+        "rbos-6984"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6986",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-procfs-pagemap-soft-dirty",
+      "title": "procfs: Expose Soft-Dirty in /proc/pid/pagemap",
+      "goal": "procfs: Expose Soft-Dirty in /proc/pid/pagemap",
+      "accept": [
+        "ops-core/verify.sh fs-procfs-pagemap-soft-dirty exits 0"
+      ],
+      "depends_on": [
+        "rbos-6985"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6987",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-libc-timerfd-wrapper",
+      "title": "Userland libc: timerfd POSIX Wrappers and ABI Tests",
+      "goal": "Userland libc: timerfd POSIX Wrappers and ABI Tests",
+      "accept": [
+        "ops-core/verify.sh userland-libc-timerfd-wrapper exits 0"
+      ],
+      "depends_on": [
+        "rbos-6986"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6988",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-soft-dirty-migration-smoke",
+      "title": "QEMU Smoke: Soft-Dirty Tracking Across Live Snapshot",
+      "goal": "QEMU Smoke: Soft-Dirty Tracking Across Live Snapshot",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-soft-dirty-migration-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6987"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6989",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-timerfd-smoke",
+      "title": "QEMU Smoke: timerfd Expiry and Process-Exit Cleanup",
+      "goal": "QEMU Smoke: timerfd Expiry and Process-Exit Cleanup",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-timerfd-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6988"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6990",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-rcu-callback-batching",
+      "title": "RCU callback batching and grace-period drain",
+      "goal": "RCU callback batching and grace-period drain",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-rcu-callback-batching exits 0"
+      ],
+      "depends_on": [
+        "rbos-6989"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6991",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-mlock-unevictable",
+      "title": "mlock and mlock2 unevictable VMA reclaim exclusion",
+      "goal": "mlock and mlock2 unevictable VMA reclaim exclusion",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mlock-unevictable exits 0"
+      ],
+      "depends_on": [
+        "rbos-6990"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6992",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-sched-cpu-affinity-mask-migration",
+      "title": "CPU affinity mask validation and running-task migration",
+      "goal": "CPU affinity mask validation and running-task migration",
+      "accept": [
+        "ops-core/verify.sh x86-sched-cpu-affinity-mask-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-6991"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6993",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-pci-resizable-bar",
+      "title": "PCIe Resizable BAR capability negotiation",
+      "goal": "PCIe Resizable BAR capability negotiation",
+      "accept": [
+        "ops-core/verify.sh driver-pci-resizable-bar exits 0"
+      ],
+      "depends_on": [
+        "rbos-6992"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6994",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-nvme-sgl-descriptor",
+      "title": "NVMe SGL descriptor construction for unaligned buffers",
+      "goal": "NVMe SGL descriptor construction for unaligned buffers",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-sgl-descriptor exits 0"
+      ],
+      "depends_on": [
+        "rbos-6993"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6995",
+      "tier": 1,
+      "layer": 4,
+      "component": "fs-vfs-rename-exchange",
+      "title": "VFS RENAME_EXCHANGE atomic swap semantics",
+      "goal": "VFS RENAME_EXCHANGE atomic swap semantics",
+      "accept": [
+        "ops-core/verify.sh fs-vfs-rename-exchange exits 0"
+      ],
+      "depends_on": [
+        "rbos-6994"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6996",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-tmpfs-fallocate-collapse-range",
+      "title": "tmpfs FALLOC_FL_COLLAPSE_RANGE page-cache shifting",
+      "goal": "tmpfs FALLOC_FL_COLLAPSE_RANGE page-cache shifting",
+      "accept": [
+        "ops-core/verify.sh fs-tmpfs-fallocate-collapse-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-6995"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6997",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-coreutils-sort-version-sort",
+      "title": "coreutils sort -V version sort ordering",
+      "goal": "coreutils sort -V version sort ordering",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-sort-version-sort exits 0"
+      ],
+      "depends_on": [
+        "rbos-6996"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6998",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-init-cgroup-populated-watch",
+      "title": "init cgroup v2 populated-event watcher",
+      "goal": "init cgroup v2 populated-event watcher",
+      "accept": [
+        "ops-core/verify.sh userland-init-cgroup-populated-watch exits 0"
+      ],
+      "depends_on": [
+        "rbos-6997"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6999",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-mlock-unevictable-smoke",
+      "title": "QEMU smoke test for mlock unevictable reclaim exclusion",
+      "goal": "QEMU smoke test for mlock unevictable reclaim exclusion",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-mlock-unevictable-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6998"
       ],
       "status": "pending",
       "timeout_min": 120
