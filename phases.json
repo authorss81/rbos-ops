@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7230,
+  "pending": 7255,
   "completed": 29,
   "phases": [
     {
@@ -116334,6 +116334,406 @@
       ],
       "depends_on": [
         "rbos-7263"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7265",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-ksmbd-smb2-negotiate",
+      "title": "KSMBD: SMB2/3 Dialect Negotiation and Preauth Integrity",
+      "goal": "KSMBD: SMB2/3 Dialect Negotiation and Preauth Integrity",
+      "accept": [
+        "ops-core/verify.sh kernel-ksmbd-smb2-negotiate exits 0"
+      ],
+      "depends_on": [
+        "rbos-7264"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7266",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-ksmbd-session-auth",
+      "title": "KSMBD: NTLMSSP Session Setup and Signing Keys",
+      "goal": "KSMBD: NTLMSSP Session Setup and Signing Keys",
+      "accept": [
+        "ops-core/verify.sh kernel-ksmbd-session-auth exits 0"
+      ],
+      "depends_on": [
+        "rbos-7265"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7267",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-ksmbd-tree-connect",
+      "title": "KSMBD: Tree Connect and VFS Export Resolution",
+      "goal": "KSMBD: Tree Connect and VFS Export Resolution",
+      "accept": [
+        "ops-core/verify.sh vfs-ksmbd-tree-connect exits 0"
+      ],
+      "depends_on": [
+        "rbos-7266"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7268",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-ksmbd-create-disposition",
+      "title": "KSMBD: CREATE Disposition, File IDs, and Oplocks",
+      "goal": "KSMBD: CREATE Disposition, File IDs, and Oplocks",
+      "accept": [
+        "ops-core/verify.sh vfs-ksmbd-create-disposition exits 0"
+      ],
+      "depends_on": [
+        "rbos-7267"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7269",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-ksmbd-read-write-compound",
+      "title": "KSMBD: Compound READ/WRITE with Credit Accounting",
+      "goal": "KSMBD: Compound READ/WRITE with Credit Accounting",
+      "accept": [
+        "ops-core/verify.sh vfs-ksmbd-read-write-compound exits 0"
+      ],
+      "depends_on": [
+        "rbos-7268"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7270",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-ksmbd-directory-enumeration",
+      "title": "KSMBD: Directory Enumeration and Resume Cursors",
+      "goal": "KSMBD: Directory Enumeration and Resume Cursors",
+      "accept": [
+        "ops-core/verify.sh vfs-ksmbd-directory-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-7269"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7271",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-ksmbd-lease-oplock",
+      "title": "KSMBD: Leases, Oplocks, and Break Notifications",
+      "goal": "KSMBD: Leases, Oplocks, and Break Notifications",
+      "accept": [
+        "ops-core/verify.sh vfs-ksmbd-lease-oplock exits 0"
+      ],
+      "depends_on": [
+        "rbos-7270"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7272",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-ksmbd-set-info-rename-unlink",
+      "title": "KSMBD: SET_INFO, Rename, and Delete-on-Close",
+      "goal": "KSMBD: SET_INFO, Rename, and Delete-on-Close",
+      "accept": [
+        "ops-core/verify.sh vfs-ksmbd-set-info-rename-unlink exits 0"
+      ],
+      "depends_on": [
+        "rbos-7271"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7273",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-rbos-ksmbd-control",
+      "title": "rbos Userland: KSMBD Share Configuration and Control",
+      "goal": "rbos Userland: KSMBD Share Configuration and Control",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-ksmbd-control exits 0"
+      ],
+      "depends_on": [
+        "rbos-7272"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7274",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-ksmbd-smb2-smoke",
+      "title": "QEMU Smoke: KSMBD SMB2 Session and File I/O",
+      "goal": "QEMU Smoke: KSMBD SMB2 Session and File I/O",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-ksmbd-smb2-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7273"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7275",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-v4l2-videobuf2-queue",
+      "title": "V4L2 videobuf2 queue and buffer-state core",
+      "goal": "V4L2 videobuf2 queue and buffer-state core",
+      "accept": [
+        "ops-core/verify.sh kernel-v4l2-videobuf2-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-7274"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7276",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-v4l2-controls-ext-ctrls",
+      "title": "V4L2 control framework with extended controls",
+      "goal": "V4L2 control framework with extended controls",
+      "accept": [
+        "ops-core/verify.sh kernel-v4l2-controls-ext-ctrls exits 0"
+      ],
+      "depends_on": [
+        "rbos-7275"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7277",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-video-command-queue",
+      "title": "Virtio video device command queue and event queue",
+      "goal": "Virtio video device command queue and event queue",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-video-command-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-7276"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7278",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-video-format-negotiation",
+      "title": "Virtio video format, plane, and stream parameter negotiation",
+      "goal": "Virtio video format, plane, and stream parameter negotiation",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-video-format-negotiation exits 0"
+      ],
+      "depends_on": [
+        "rbos-7277"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7279",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-v4l2-video-device-node",
+      "title": "V4L2 character device nodes and ioctl dispatch",
+      "goal": "V4L2 character device nodes and ioctl dispatch",
+      "accept": [
+        "ops-core/verify.sh vfs-v4l2-video-device-node exits 0"
+      ],
+      "depends_on": [
+        "rbos-7278"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7280",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-v4l2-dmabuf-mmap-export",
+      "title": "V4L2 buffer mmap and dma-buf export",
+      "goal": "V4L2 buffer mmap and dma-buf export",
+      "accept": [
+        "ops-core/verify.sh vfs-v4l2-dmabuf-mmap-export exits 0"
+      ],
+      "depends_on": [
+        "rbos-7279"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7281",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libv4l2-capture-stream",
+      "title": "Userland libv4l2 capture and streaming helpers",
+      "goal": "Userland libv4l2 capture and streaming helpers",
+      "accept": [
+        "ops-core/verify.sh userland-libv4l2-capture-stream exits 0"
+      ],
+      "depends_on": [
+        "rbos-7280"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7282",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-rbos-v4l2-camera-selfcheck",
+      "title": "Redblue OS userland V4L2 camera self-check",
+      "goal": "Redblue OS userland V4L2 camera self-check",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-v4l2-camera-selfcheck exits 0"
+      ],
+      "depends_on": [
+        "rbos-7281"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7283",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-video-capture-smoke",
+      "title": "QEMU smoke: virtio-video capture pipeline",
+      "goal": "QEMU smoke: virtio-video capture pipeline",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-video-capture-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7282"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7284",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-v4l2-mplane-export-smoke",
+      "title": "QEMU smoke: V4L2 multiplanar and dma-buf export",
+      "goal": "QEMU smoke: V4L2 multiplanar and dma-buf export",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-v4l2-mplane-export-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7283"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7285",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-slab-reclaim-shrinker",
+      "title": "Slab cache shrinkers with reclaim registration",
+      "goal": "Slab cache shrinkers with reclaim registration",
+      "accept": [
+        "ops-core/verify.sh kernel-slab-reclaim-shrinker exits 0"
+      ],
+      "depends_on": [
+        "rbos-7284"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7286",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-delayed-workqueue-timers",
+      "title": "Delayed workqueue with timer wheel integration",
+      "goal": "Delayed workqueue with timer wheel integration",
+      "accept": [
+        "ops-core/verify.sh kernel-delayed-workqueue-timers exits 0"
+      ],
+      "depends_on": [
+        "rbos-7285"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7287",
+      "tier": 2,
+      "layer": 3,
+      "component": "vfs-overlayfs-copy-up-metacopy",
+      "title": "Overlayfs copy-up with metadata and xattr copy",
+      "goal": "Overlayfs copy-up with metadata and xattr copy",
+      "accept": [
+        "ops-core/verify.sh vfs-overlayfs-copy-up-metacopy exits 0"
+      ],
+      "depends_on": [
+        "rbos-7286"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7288",
+      "tier": 2,
+      "layer": 4,
+      "component": "userland-rbos-mount-helper",
+      "title": "rbos-mount helper for filesystem and overlay setup",
+      "goal": "rbos-mount helper for filesystem and overlay setup",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-mount-helper exits 0"
+      ],
+      "depends_on": [
+        "rbos-7287"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7289",
+      "tier": 2,
+      "layer": 5,
+      "component": "qemu-rbos-usb-hid-input-smoke",
+      "title": "QEMU USB HID input end-to-end smoke test",
+      "goal": "QEMU USB HID input end-to-end smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-usb-hid-input-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7288"
       ],
       "status": "pending",
       "timeout_min": 120
