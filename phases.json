@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6635,
+  "pending": 6664,
   "completed": 29,
   "phases": [
     {
@@ -106814,6 +106814,470 @@
       ],
       "depends_on": [
         "rbos-6668"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6670",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-xsave-avx512-state",
+      "title": "x86 Arch: XSAVE/XRSTOR AVX-512 Extended State Context Switching",
+      "goal": "x86 Arch: XSAVE/XRSTOR AVX-512 Extended State Context Switching",
+      "accept": [
+        "ops-core/verify.sh x86-arch-xsave-avx512-state exits 0"
+      ],
+      "depends_on": [
+        "rbos-6669"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6671",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-rmap-anon-reverse-map",
+      "title": "x86 MM: Anonymous Reverse Mapping and COW Page Migration",
+      "goal": "x86 MM: Anonymous Reverse Mapping and COW Page Migration",
+      "accept": [
+        "ops-core/verify.sh x86-mm-rmap-anon-reverse-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-6670"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6672",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-khugep-madvise-collapse",
+      "title": "x86 MM: Synchronous MADV_COLLAPSE Huge Page Collapse",
+      "goal": "x86 MM: Synchronous MADV_COLLAPSE Huge Page Collapse",
+      "accept": [
+        "ops-core/verify.sh x86-mm-khugep-madvise-collapse exits 0"
+      ],
+      "depends_on": [
+        "rbos-6671"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6673",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-sched-cfs-batch-wakeup",
+      "title": "x86 Scheduler: CFS Batch Wakeup and Wakee Migration",
+      "goal": "x86 Scheduler: CFS Batch Wakeup and Wakee Migration",
+      "accept": [
+        "ops-core/verify.sh x86-sched-cfs-batch-wakeup exits 0"
+      ],
+      "depends_on": [
+        "rbos-6672"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6674",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-iommu-map-unmap",
+      "title": "x86 Driver: VirtIO-IOMMU Map, Unmap, and IOTLB Invalidation",
+      "goal": "x86 Driver: VirtIO-IOMMU Map, Unmap, and IOTLB Invalidation",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-iommu-map-unmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-6673"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6675",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-syncfs-superblock",
+      "title": "x86 VFS: syncfs Superblock Writeback and Error Propagation",
+      "goal": "x86 VFS: syncfs Superblock Writeback and Error Propagation",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-syncfs-superblock exits 0"
+      ],
+      "depends_on": [
+        "rbos-6674"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6676",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-fs-ext4-fscrypt-keyring-policy",
+      "title": "x86 FS: ext4 fscrypt Keyring Policy and Key Rotation",
+      "goal": "x86 FS: ext4 fscrypt Keyring Policy and Key Rotation",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext4-fscrypt-keyring-policy exits 0"
+      ],
+      "depends_on": [
+        "rbos-6675"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6677",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-libc-posix-timer-sigevent",
+      "title": "x86 Userland libc: POSIX Timer sigevent Delivery",
+      "goal": "x86 Userland libc: POSIX Timer sigevent Delivery",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-posix-timer-sigevent exits 0"
+      ],
+      "depends_on": [
+        "rbos-6676"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6678",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-init-cgroup-freezer",
+      "title": "x86 Userland init: Service Freezer and Graceful Stop Protocol",
+      "goal": "x86 Userland init: Service Freezer and Graceful Stop Protocol",
+      "accept": [
+        "ops-core/verify.sh x86-userland-init-cgroup-freezer exits 0"
+      ],
+      "depends_on": [
+        "rbos-6677"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6679",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-virtio-iommu-ext4-smoke",
+      "title": "QEMU x86-64: VirtIO-IOMMU and Ext4 fscrypt Boot Smoke",
+      "goal": "QEMU x86-64: VirtIO-IOMMU and Ext4 fscrypt Boot Smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-virtio-iommu-ext4-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6678"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6680",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-ibt-endbr-tracking",
+      "title": "x86 Arch: CET Indirect Branch Tracking and ENDBR Enforcement",
+      "goal": "x86 Arch: CET Indirect Branch Tracking and ENDBR Enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-arch-ibt-endbr-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-6679"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6681",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-xstate-amx-tile-context",
+      "title": "x86 Arch: XSAVE AMX Tile Context and Permission State",
+      "goal": "x86 Arch: XSAVE AMX Tile Context and Permission State",
+      "accept": [
+        "ops-core/verify.sh x86-arch-xstate-amx-tile-context exits 0"
+      ],
+      "depends_on": [
+        "rbos-6680"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6682",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-page-table-poison-recovery",
+      "title": "x86 MM: Page Table Poison-Fault Containment and Recovery",
+      "goal": "x86 MM: Page Table Poison-Fault Containment and Recovery",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-poison-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-6681"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6683",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-pagemap-idle-bit-scan",
+      "title": "x86 MM: Pagemap Idle-Bit Scan and Reclaim Hint Export",
+      "goal": "x86 MM: Pagemap Idle-Bit Scan and Reclaim Hint Export",
+      "accept": [
+        "ops-core/verify.sh x86-mm-pagemap-idle-bit-scan exits 0"
+      ],
+      "depends_on": [
+        "rbos-6682"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6684",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-wakeup-preempt-slice",
+      "title": "x86 Sched: Wakeup Preemption Slice Accounting",
+      "goal": "x86 Sched: Wakeup Preemption Slice Accounting",
+      "accept": [
+        "ops-core/verify.sh x86-sched-wakeup-preempt-slice exits 0"
+      ],
+      "depends_on": [
+        "rbos-6683"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6685",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-net-rx-hash-report",
+      "title": "x86 Driver: VirtIO-Net RX Hash Report and Steering Metadata",
+      "goal": "x86 Driver: VirtIO-Net RX Hash Report and Steering Metadata",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-net-rx-hash-report exits 0"
+      ],
+      "depends_on": [
+        "rbos-6684"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6686",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-fallocate-keep-size-punch",
+      "title": "x86 VFS: Fallocate Keep-Size Hole Punch Semantics",
+      "goal": "x86 VFS: Fallocate Keep-Size Hole Punch Semantics",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fallocate-keep-size-punch exits 0"
+      ],
+      "depends_on": [
+        "rbos-6685"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6687",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-fs-ext4-fscrypt-key-rotation",
+      "title": "x86 ext4: fscrypt Key Rotation with Re-encryption Progress",
+      "goal": "x86 ext4: fscrypt Key Rotation with Re-encryption Progress",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext4-fscrypt-key-rotation exits 0"
+      ],
+      "depends_on": [
+        "rbos-6686"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6688",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-libc-resolver-edns0-buffer",
+      "title": "x86 Userland libc: Resolver EDNS0 Buffer Size Negotiation",
+      "goal": "x86 Userland libc: Resolver EDNS0 Buffer Size Negotiation",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-resolver-edns0-buffer exits 0"
+      ],
+      "depends_on": [
+        "rbos-6687"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6689",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-fsgsbase-user-access",
+      "title": "Enable CR4.FSGSBASE and User-Space RD/WR FSGSBASE with SWAPGS Crossover",
+      "goal": "Enable CR4.FSGSBASE and User-Space RD/WR FSGSBASE with SWAPGS Crossover",
+      "accept": [
+        "ops-core/verify.sh x86-arch-fsgsbase-user-access exits 0"
+      ],
+      "depends_on": [
+        "rbos-6688"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6690",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-mlock-onfault-populate",
+      "title": "Implement Mlock/Mlock2 ONFAULT Population and RLIMIT_MEMLOCK Accounting",
+      "goal": "Implement Mlock/Mlock2 ONFAULT Population and RLIMIT_MEMLOCK Accounting",
+      "accept": [
+        "ops-core/verify.sh x86-mm-mlock-onfault-populate exits 0"
+      ],
+      "depends_on": [
+        "rbos-6689"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6691",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-thp-split-zero",
+      "title": "Transparent Huge Page Split Handling, Zero-Page Reuse and PTE Cache Flush",
+      "goal": "Transparent Huge Page Split Handling, Zero-Page Reuse and PTE Cache Flush",
+      "accept": [
+        "ops-core/verify.sh x86-mm-thp-split-zero exits 0"
+      ],
+      "depends_on": [
+        "rbos-6690"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6692",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-deadline-throttle-bandwidth",
+      "title": "Deadline Scheduler Runtime-Bandwidth Throttling and Replenishment Timer",
+      "goal": "Deadline Scheduler Runtime-Bandwidth Throttling and Replenishment Timer",
+      "accept": [
+        "ops-core/verify.sh x86-sched-deadline-throttle-bandwidth exits 0"
+      ],
+      "depends_on": [
+        "rbos-6691"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6693",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-net-gro-coalesce",
+      "title": "Add VirtIO-Net GRO Coalescing and Per-Queue Coalesce Limits",
+      "goal": "Add VirtIO-Net GRO Coalescing and Per-Queue Coalesce Limits",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-net-gro-coalesce exits 0"
+      ],
+      "depends_on": [
+        "rbos-6692"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6694",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-nvme-io-poll-adaptive",
+      "title": "Adaptive NVMe I/O Polling with Completion Queue Batching",
+      "goal": "Adaptive NVMe I/O Polling with Completion Queue Batching",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-io-poll-adaptive exits 0"
+      ],
+      "depends_on": [
+        "rbos-6693"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6695",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-openat2-in-root",
+      "title": "Support openat2 RESOLVE_IN_ROOT and RESOLVE_NO_SYMLINKS Traversal",
+      "goal": "Support openat2 RESOLVE_IN_ROOT and RESOLVE_NO_SYMLINKS Traversal",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-openat2-in-root exits 0"
+      ],
+      "depends_on": [
+        "rbos-6694"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6696",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-fs-ext4-verity-merkle",
+      "title": "Ext4 fs-verity Merkle Tree Build, Enable and Read Verification",
+      "goal": "Ext4 fs-verity Merkle Tree Build, Enable and Read Verification",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext4-verity-merkle exits 0"
+      ],
+      "depends_on": [
+        "rbos-6695"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6697",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-libc-getaddrinfo-canonname",
+      "title": "Implement getaddrinfo AI_CANONNAME and Service Name Resolution",
+      "goal": "Implement getaddrinfo AI_CANONNAME and Service Name Resolution",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-getaddrinfo-canonname exits 0"
+      ],
+      "depends_on": [
+        "rbos-6696"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6698",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-fsgsbase-verity-smoke",
+      "title": "QEMU x86-64 Boot Smoke: FSGSBASE TLS and ext4 fs-verity Read Path",
+      "goal": "QEMU x86-64 Boot Smoke: FSGSBASE TLS and ext4 fs-verity Read Path",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-fsgsbase-verity-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6697"
       ],
       "status": "pending",
       "timeout_min": 120
