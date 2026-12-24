@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7439,
+  "pending": 7468,
   "completed": 30,
   "phases": [
     {
@@ -119658,6 +119658,470 @@
       ],
       "depends_on": [
         "rbos-7471"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7473",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-uintr-event-delivery",
+      "title": "x86 User Interrupts (UINTR) Delivery to User Space",
+      "goal": "x86 User Interrupts (UINTR) Delivery to User Space",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-uintr-event-delivery exits 0"
+      ],
+      "depends_on": [
+        "rbos-7472"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7474",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-kernel-frontswap-backend",
+      "title": "Frontswap Backend API and Shrinker Invalidation",
+      "goal": "Frontswap Backend API and Shrinker Invalidation",
+      "accept": [
+        "ops-core/verify.sh mm-kernel-frontswap-backend exits 0"
+      ],
+      "depends_on": [
+        "rbos-7473"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7475",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-io-wq-worker-pool",
+      "title": "io_uring Async Worker Pool (io-wq) with Bounded Workers",
+      "goal": "io_uring Async Worker Pool (io-wq) with Bounded Workers",
+      "accept": [
+        "ops-core/verify.sh kernel-io-wq-worker-pool exits 0"
+      ],
+      "depends_on": [
+        "rbos-7474"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7476",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-usb-cdc-ncm-host",
+      "title": "USB CDC NCM Host Ethernet Driver",
+      "goal": "USB CDC NCM Host Ethernet Driver",
+      "accept": [
+        "ops-core/verify.sh driver-usb-cdc-ncm-host exits 0"
+      ],
+      "depends_on": [
+        "rbos-7475"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7477",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-rpmb-replay-protected",
+      "title": "Virtio RPMB Replay-Protected Storage Driver",
+      "goal": "Virtio RPMB Replay-Protected Storage Driver",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-rpmb-replay-protected exits 0"
+      ],
+      "depends_on": [
+        "rbos-7476"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7478",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-fuse-bpf-passthrough",
+      "title": "FUSE BPF Passthrough Attachment and Backing-File Fast Path",
+      "goal": "FUSE BPF Passthrough Attachment and Backing-File Fast Path",
+      "accept": [
+        "ops-core/verify.sh fs-fuse-bpf-passthrough exits 0"
+      ],
+      "depends_on": [
+        "rbos-7477"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7479",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-nl-langinfo-locale",
+      "title": "libc nl_langinfo and Locale Category Metadata",
+      "goal": "libc nl_langinfo and Locale Category Metadata",
+      "accept": [
+        "ops-core/verify.sh userland-libc-nl-langinfo-locale exits 0"
+      ],
+      "depends_on": [
+        "rbos-7478"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7480",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-init-service-watchdog",
+      "title": "rbos-init Service Watchdog Supervision and Restart Backoff",
+      "goal": "rbos-init Service Watchdog Supervision and Restart Backoff",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-init-service-watchdog exits 0"
+      ],
+      "depends_on": [
+        "rbos-7479"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7481",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-io-wq-smoke",
+      "title": "QEMU Smoke: io_uring io-wq Async Queue and Cancellation",
+      "goal": "QEMU Smoke: io_uring io-wq Async Queue and Cancellation",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-io-wq-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7480"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7482",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-fuse-bpf-smoke",
+      "title": "QEMU Smoke: FUSE BPF Passthrough Read and Write",
+      "goal": "QEMU Smoke: FUSE BPF Passthrough Read and Write",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-fuse-bpf-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7481"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7483",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-fred-event-delivery",
+      "title": "x86 FRED Event Delivery and ERETS Return Path",
+      "goal": "x86 FRED Event Delivery and ERETS Return Path",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-fred-event-delivery exits 0"
+      ],
+      "depends_on": [
+        "rbos-7482"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7484",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-io-wq-flush-coalescing",
+      "title": "io-wq Flush and Fdatasync Work Coalescing",
+      "goal": "io-wq Flush and Fdatasync Work Coalescing",
+      "accept": [
+        "ops-core/verify.sh kernel-io-wq-flush-coalescing exits 0"
+      ],
+      "depends_on": [
+        "rbos-7483"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7485",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-keyring-dh-key-type",
+      "title": "Kernel Keyring Diffie-Hellman Key Type",
+      "goal": "Kernel Keyring Diffie-Hellman Key Type",
+      "accept": [
+        "ops-core/verify.sh kernel-keyring-dh-key-type exits 0"
+      ],
+      "depends_on": [
+        "rbos-7484"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7486",
+      "tier": 2,
+      "layer": 3,
+      "component": "net-tcp-congestion-bbr",
+      "title": "TCP BBR Congestion Control State Machine",
+      "goal": "TCP BBR Congestion Control State Machine",
+      "accept": [
+        "ops-core/verify.sh net-tcp-congestion-bbr exits 0"
+      ],
+      "depends_on": [
+        "rbos-7485"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7487",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-virtio-net-rx-hash-report",
+      "title": "Virtio-Net RSS Hash Reporting and Flow Steering",
+      "goal": "Virtio-Net RSS Hash Reporting and Flow Steering",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rx-hash-report exits 0"
+      ],
+      "depends_on": [
+        "rbos-7486"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7488",
+      "tier": 1,
+      "layer": 4,
+      "component": "fs-ext4-metadata-checksum",
+      "title": "Ext4 Metadata Checksum Verification",
+      "goal": "Ext4 Metadata Checksum Verification",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-metadata-checksum exits 0"
+      ],
+      "depends_on": [
+        "rbos-7487"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7489",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-erofs-zstd-compressed",
+      "title": "EROFS Zstandard Compressed Cluster Reader",
+      "goal": "EROFS Zstandard Compressed Cluster Reader",
+      "accept": [
+        "ops-core/verify.sh fs-erofs-zstd-compressed exits 0"
+      ],
+      "depends_on": [
+        "rbos-7488"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7490",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-posix-regex",
+      "title": "POSIX Regular Expression Library",
+      "goal": "POSIX Regular Expression Library",
+      "accept": [
+        "ops-core/verify.sh userland-libc-posix-regex exits 0"
+      ],
+      "depends_on": [
+        "rbos-7489"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7491",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-rbos-nftables",
+      "title": "rbos nftables Netlink Firewall Manager",
+      "goal": "rbos nftables Netlink Firewall Manager",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-nftables exits 0"
+      ],
+      "depends_on": [
+        "rbos-7490"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7492",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-ext4-checksum-smoke",
+      "title": "QEMU Ext4 Metadata Checksum and io-wq Flush Smoke Harness",
+      "goal": "QEMU Ext4 Metadata Checksum and io-wq Flush Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-ext4-checksum-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7491"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7493",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-kernel-init-on-alloc-free",
+      "title": "Add init_on_alloc and init_on_free zeroing policies",
+      "goal": "Add init_on_alloc and init_on_free zeroing policies",
+      "accept": [
+        "ops-core/verify.sh mm-kernel-init-on-alloc-free exits 0"
+      ],
+      "depends_on": [
+        "rbos-7492"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7494",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-kernel-page-poison-quarantine",
+      "title": "Add page poisoning and a quarantine for use-after-free detection",
+      "goal": "Add page poisoning and a quarantine for use-after-free detection",
+      "accept": [
+        "ops-core/verify.sh mm-kernel-page-poison-quarantine exits 0"
+      ],
+      "depends_on": [
+        "rbos-7493"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7495",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-iommufd-ioas-hwpt",
+      "title": "Implement IOMMUFD with IOAS, HWPT, and device attachment objects",
+      "goal": "Implement IOMMUFD with IOAS, HWPT, and device attachment objects",
+      "accept": [
+        "ops-core/verify.sh driver-iommufd-ioas-hwpt exits 0"
+      ],
+      "depends_on": [
+        "rbos-7494"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7496",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-iommu-iommufd-backend",
+      "title": "Register virtio-iommu as an IOMMUFD provider",
+      "goal": "Register virtio-iommu as an IOMMUFD provider",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-iommu-iommufd-backend exits 0"
+      ],
+      "depends_on": [
+        "rbos-7495"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7497",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-shiftfs-userns-mount",
+      "title": "Add shiftfs stacking with user-namespace ID translation",
+      "goal": "Add shiftfs stacking with user-namespace ID translation",
+      "accept": [
+        "ops-core/verify.sh vfs-shiftfs-userns-mount exits 0"
+      ],
+      "depends_on": [
+        "rbos-7496"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7498",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-tmpfs-project-quota",
+      "title": "Enforce project quotas on tmpfs inodes and blocks",
+      "goal": "Enforce project quotas on tmpfs inodes and blocks",
+      "accept": [
+        "ops-core/verify.sh vfs-tmpfs-project-quota exits 0"
+      ],
+      "depends_on": [
+        "rbos-7497"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7499",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-iommufd-ioas",
+      "title": "Add libc IOMMUFD wrappers for IOAS, mapping, and attach ioctls",
+      "goal": "Add libc IOMMUFD wrappers for IOAS, mapping, and attach ioctls",
+      "accept": [
+        "ops-core/verify.sh userland-libc-iommufd-ioas exits 0"
+      ],
+      "depends_on": [
+        "rbos-7498"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7500",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-rbos-iommufd-ctl",
+      "title": "Add rbos-iommufd-ctl for IOAS and device management",
+      "goal": "Add rbos-iommufd-ctl for IOAS and device management",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-iommufd-ctl exits 0"
+      ],
+      "depends_on": [
+        "rbos-7499"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7501",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-iommufd-virtio-iommu-smoke",
+      "title": "Run QEMU virtio-iommu and IOMMUFD end-to-end smoke test",
+      "goal": "Run QEMU virtio-iommu and IOMMUFD end-to-end smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-iommufd-virtio-iommu-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7500"
       ],
       "status": "pending",
       "timeout_min": 120
