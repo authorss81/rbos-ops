@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6581,
+  "pending": 6607,
   "completed": 29,
   "phases": [
     {
@@ -105950,6 +105950,422 @@
       ],
       "depends_on": [
         "rbos-6614"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6616",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-pmm-buddy-coalesce-order",
+      "title": "Buddy Allocator Coalescing Across Order Boundaries",
+      "goal": "Buddy Allocator Coalescing Across Order Boundaries",
+      "accept": [
+        "ops-core/verify.sh x86-mm-pmm-buddy-coalesce-order exits 0"
+      ],
+      "depends_on": [
+        "rbos-6615"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6617",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-tss-ist-double-fault-stack",
+      "title": "TSS IST Double-Fault Stack Setup",
+      "goal": "TSS IST Double-Fault Stack Setup",
+      "accept": [
+        "ops-core/verify.sh x86-arch-tss-ist-double-fault-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-6616"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6618",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-rt-period-runtime-throttle",
+      "title": "RT Runtime Throttling Per Period",
+      "goal": "RT Runtime Throttling Per Period",
+      "accept": [
+        "ops-core/verify.sh x86-sched-rt-period-runtime-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-6617"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6619",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-nvme-sgl-descriptor-chunk",
+      "title": "NVMe SGL Descriptor Chunking for Large I/O",
+      "goal": "NVMe SGL Descriptor Chunking for Large I/O",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-sgl-descriptor-chunk exits 0"
+      ],
+      "depends_on": [
+        "rbos-6618"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6620",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-fanotify-rename-cookie-report",
+      "title": "Fanotify Rename Cookie Correlation",
+      "goal": "Fanotify Rename Cookie Correlation",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fanotify-rename-cookie-report exits 0"
+      ],
+      "depends_on": [
+        "rbos-6619"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6621",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-fs-ext4-orphan-cleanup-recovery",
+      "title": "Ext4 Orphan Inode Cleanup on Recovery",
+      "goal": "Ext4 Orphan Inode Cleanup on Recovery",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext4-orphan-cleanup-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-6620"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6622",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-libc-posix-mq-notify",
+      "title": "POSIX Message Queue Notification",
+      "goal": "POSIX Message Queue Notification",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-posix-mq-notify exits 0"
+      ],
+      "depends_on": [
+        "rbos-6621"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6623",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-libc-clock-nanosleep-abs",
+      "title": "Absolute Clock Nanosleep Support",
+      "goal": "Absolute Clock Nanosleep Support",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-clock-nanosleep-abs exits 0"
+      ],
+      "depends_on": [
+        "rbos-6622"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6624",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-rtc-cmos-boot-smoke",
+      "title": "QEMU RTC CMOS Time Boot Smoke",
+      "goal": "QEMU RTC CMOS Time Boot Smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-rtc-cmos-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6623"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6625",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-idt-gate-dpl-privilege-check",
+      "title": "IDT Gate DPL and IOPL Privilege Validation on Vector Dispatch",
+      "goal": "IDT Gate DPL and IOPL Privilege Validation on Vector Dispatch",
+      "accept": [
+        "ops-core/verify.sh x86-arch-idt-gate-dpl-privilege-check exits 0"
+      ],
+      "depends_on": [
+        "rbos-6624"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6626",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-gdt-ldt-selector-load",
+      "title": "Local Descriptor Table Selector Loading and LLDT Switching",
+      "goal": "Local Descriptor Table Selector Loading and LLDT Switching",
+      "accept": [
+        "ops-core/verify.sh x86-arch-gdt-ldt-selector-load exits 0"
+      ],
+      "depends_on": [
+        "rbos-6625"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6627",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-slab-bulk-free-percpu",
+      "title": "Per-CPU Slab Bulk Free Magazine Drain",
+      "goal": "Per-CPU Slab Bulk Free Magazine Drain",
+      "accept": [
+        "ops-core/verify.sh x86-mm-slab-bulk-free-percpu exits 0"
+      ],
+      "depends_on": [
+        "rbos-6626"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6628",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-vm-fault-write-protect-cow",
+      "title": "Write-Protect Copy-on-Write Page Fault Handling",
+      "goal": "Write-Protect Copy-on-Write Page Fault Handling",
+      "accept": [
+        "ops-core/verify.sh x86-mm-vm-fault-write-protect-cow exits 0"
+      ],
+      "depends_on": [
+        "rbos-6627"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6629",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-core-smt-sibling-packing",
+      "title": "SMT Sibling-Aware Core Packing and Sibling Eviction",
+      "goal": "SMT Sibling-Aware Core Packing and Sibling Eviction",
+      "accept": [
+        "ops-core/verify.sh x86-sched-core-smt-sibling-packing exits 0"
+      ],
+      "depends_on": [
+        "rbos-6628"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6630",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-nvme-aen-error-log",
+      "title": "NVMe Asynchronous Event Request and Error Log Page Retrieval",
+      "goal": "NVMe Asynchronous Event Request and Error Log Page Retrieval",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-aen-error-log exits 0"
+      ],
+      "depends_on": [
+        "rbos-6629"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6631",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-xhci-port-reset-resume",
+      "title": "xHCI Port Reset, Link Resume and Slot Re-Enumeration",
+      "goal": "xHCI Port Reset, Link Resume and Slot Re-Enumeration",
+      "accept": [
+        "ops-core/verify.sh x86-driver-xhci-port-reset-resume exits 0"
+      ],
+      "depends_on": [
+        "rbos-6630"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6632",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-inode-i-version-generation",
+      "title": "Inode i_version Change Attribute and Revalidation",
+      "goal": "Inode i_version Change Attribute and Revalidation",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-inode-i-version-generation exits 0"
+      ],
+      "depends_on": [
+        "rbos-6631"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6633",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-libc-clock-nanosleep-raw",
+      "title": "libc CLOCK_MONOTONIC_RAW Relative and Absolute Nanosleep",
+      "goal": "libc CLOCK_MONOTONIC_RAW Relative and Absolute Nanosleep",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-clock-nanosleep-raw exits 0"
+      ],
+      "depends_on": [
+        "rbos-6632"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6634",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-nvme-aen-xhci-smoke",
+      "title": "QEMU x86-64 NVMe AEN and xHCI Port Reset Boot Smoke",
+      "goal": "QEMU x86-64 NVMe AEN and xHCI Port Reset Boot Smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-nvme-aen-xhci-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6633"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6635",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-syscall-x32-dispatch",
+      "title": "x86-64 syscall x32 ABI dispatch and compat table routing",
+      "goal": "x86-64 syscall x32 ABI dispatch and compat table routing",
+      "accept": [
+        "ops-core/verify.sh x86-arch-syscall-x32-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-6634"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6636",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-page-table-reclaim-walk",
+      "title": "Page-table reclaim walk for empty lower-level tables",
+      "goal": "Page-table reclaim walk for empty lower-level tables",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-reclaim-walk exits 0"
+      ],
+      "depends_on": [
+        "rbos-6635"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6637",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-blk-multiqueue-reset",
+      "title": "Virtio-blk multiqueue per-queue reset and recovery",
+      "goal": "Virtio-blk multiqueue per-queue reset and recovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-multiqueue-reset exits 0"
+      ],
+      "depends_on": [
+        "rbos-6636"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6638",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-dcache-shrink-scan",
+      "title": "VFS dentry cache shrinker with LRU scan and busy-dentry retention",
+      "goal": "VFS dentry cache shrinker with LRU scan and busy-dentry retention",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-dcache-shrink-scan exits 0"
+      ],
+      "depends_on": [
+        "rbos-6637"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6639",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-fs-ext4-delalloc-truncate",
+      "title": "ext4 delayed-allocation truncate and partial-block zeroing",
+      "goal": "ext4 delayed-allocation truncate and partial-block zeroing",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext4-delalloc-truncate exits 0"
+      ],
+      "depends_on": [
+        "rbos-6638"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6640",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-libc-getrandom-batched",
+      "title": "libc getrandom batched entropy pulling with fork-safe state",
+      "goal": "libc getrandom batched entropy pulling with fork-safe state",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-getrandom-batched exits 0"
+      ],
+      "depends_on": [
+        "rbos-6639"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6641",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-init-reaper-subreaper",
+      "title": "Userland init subreaper adoption and zombie reaping protocol",
+      "goal": "Userland init subreaper adoption and zombie reaping protocol",
+      "accept": [
+        "ops-core/verify.sh x86-userland-init-reaper-subreaper exits 0"
+      ],
+      "depends_on": [
+        "rbos-6640"
       ],
       "status": "pending",
       "timeout_min": 120
