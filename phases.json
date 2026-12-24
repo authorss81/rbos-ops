@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7529,
+  "pending": 7554,
   "completed": 30,
   "phases": [
     {
@@ -121044,6 +121044,406 @@
       ],
       "depends_on": [
         "rbos-7558"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7560",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-paging-cow-fork",
+      "title": "Copy-on-write page table fork support",
+      "goal": "Copy-on-write page table fork support",
+      "accept": [
+        "ops-core/verify.sh x86-paging-cow-fork exits 0"
+      ],
+      "depends_on": [
+        "rbos-7559"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7561",
+      "tier": 1,
+      "layer": 2,
+      "component": "acpi-madt-cpu-enumeration",
+      "title": "ACPI MADT CPU and interrupt source enumeration",
+      "goal": "ACPI MADT CPU and interrupt source enumeration",
+      "accept": [
+        "ops-core/verify.sh acpi-madt-cpu-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-7560"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7562",
+      "tier": 1,
+      "layer": 3,
+      "component": "pci-msix-table-config",
+      "title": "PCI MSI-X capability table programming",
+      "goal": "PCI MSI-X capability table programming",
+      "accept": [
+        "ops-core/verify.sh pci-msix-table-config exits 0"
+      ],
+      "depends_on": [
+        "rbos-7561"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7563",
+      "tier": 2,
+      "layer": 4,
+      "component": "ext2-directory-htree-read",
+      "title": "Ext2 htree directory lookup support",
+      "goal": "Ext2 htree directory lookup support",
+      "accept": [
+        "ops-core/verify.sh ext2-directory-htree-read exits 0"
+      ],
+      "depends_on": [
+        "rbos-7562"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7564",
+      "tier": 2,
+      "layer": 5,
+      "component": "tmpfs-mmap-shared-writeback",
+      "title": "Shared file-backed mmap for tmpfs",
+      "goal": "Shared file-backed mmap for tmpfs",
+      "accept": [
+        "ops-core/verify.sh tmpfs-mmap-shared-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-7563"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7565",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-virt-boot-smoke-harness",
+      "title": "QEMU virt boot smoke test harness",
+      "goal": "QEMU virt boot smoke test harness",
+      "accept": [
+        "ops-core/verify.sh qemu-virt-boot-smoke-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-7564"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7566",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-paging-pks-supervisor-write",
+      "title": "Enable supervisor protection keys for kernel write faults",
+      "goal": "Enable supervisor protection keys for kernel write faults",
+      "accept": [
+        "ops-core/verify.sh x86-paging-pks-supervisor-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-7565"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7567",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-kernel-memfd-seal-punch-hole",
+      "title": "Enforce memfd seals with fallocate hole punching",
+      "goal": "Enforce memfd seals with fallocate hole punching",
+      "accept": [
+        "ops-core/verify.sh mm-kernel-memfd-seal-punch-hole exits 0"
+      ],
+      "depends_on": [
+        "rbos-7566"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7568",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-sched-uclamp-boost-migration",
+      "title": "Apply uclamp constraints during cross-CPU task migration",
+      "goal": "Apply uclamp constraints during cross-CPU task migration",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-uclamp-boost-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-7567"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7569",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-net-control-mq",
+      "title": "Add VirtIO-Net MQ control virtqueue negotiation",
+      "goal": "Add VirtIO-Net MQ control virtqueue negotiation",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-control-mq exits 0"
+      ],
+      "depends_on": [
+        "rbos-7568"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7570",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-nvme-mi-admin-send",
+      "title": "Issue NVMe-MI Send and Receive admin commands",
+      "goal": "Issue NVMe-MI Send and Receive admin commands",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-mi-admin-send exits 0"
+      ],
+      "depends_on": [
+        "rbos-7569"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7571",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-mount-propagation-peer-group",
+      "title": "Propagate shared and slave mounts across peer groups",
+      "goal": "Propagate shared and slave mounts across peer groups",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-propagation-peer-group exits 0"
+      ],
+      "depends_on": [
+        "rbos-7570"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7572",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-rbos-udev-hotplug-engine",
+      "title": "Build hotplug uevent rule engine and device node manager",
+      "goal": "Build hotplug uevent rule engine and device node manager",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-udev-hotplug-engine exits 0"
+      ],
+      "depends_on": [
+        "rbos-7571"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7573",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-rbos-mountns-propagation-ctl",
+      "title": "Expose mount namespace propagation control utility",
+      "goal": "Expose mount namespace propagation control utility",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-mountns-propagation-ctl exits 0"
+      ],
+      "depends_on": [
+        "rbos-7572"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7574",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-pks-hotplug-fanotify-smoke",
+      "title": "Boot smoke test for PKS, hotplug rules, and fanotify permissions",
+      "goal": "Boot smoke test for PKS, hotplug rules, and fanotify permissions",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-pks-hotplug-fanotify-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7573"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7575",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-fpu-xsave-context-switch",
+      "title": "XSAVE/XRSTOR FPU and extended state context switching",
+      "goal": "XSAVE/XRSTOR FPU and extended state context switching",
+      "accept": [
+        "ops-core/verify.sh x86-fpu-xsave-context-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-7574"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7576",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-page-poison-retire",
+      "title": "Page allocator poison-on-free and error-page retirement",
+      "goal": "Page allocator poison-on-free and error-page retirement",
+      "accept": [
+        "ops-core/verify.sh mm-page-poison-retire exits 0"
+      ],
+      "depends_on": [
+        "rbos-7575"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7577",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-sched-stop-machine-sync",
+      "title": "Stop-machine scheduler synchronization primitive",
+      "goal": "Stop-machine scheduler synchronization primitive",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-stop-machine-sync exits 0"
+      ],
+      "depends_on": [
+        "rbos-7576"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7578",
+      "tier": 2,
+      "layer": 3,
+      "component": "acpi-hpet-clockevent-timer",
+      "title": "ACPI HPET clocksource and clockevent driver",
+      "goal": "ACPI HPET clocksource and clockevent driver",
+      "accept": [
+        "ops-core/verify.sh acpi-hpet-clockevent-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-7577"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7579",
+      "tier": 2,
+      "layer": 3,
+      "component": "pci-aer-correctable-recovery",
+      "title": "PCIe AER correctable error reporting and recovery",
+      "goal": "PCIe AER correctable error reporting and recovery",
+      "accept": [
+        "ops-core/verify.sh pci-aer-correctable-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-7578"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7580",
+      "tier": 2,
+      "layer": 3,
+      "component": "virtio-rng-entropy-chardev",
+      "title": "Virtio RNG device driver and entropy pool feed",
+      "goal": "Virtio RNG device driver and entropy pool feed",
+      "accept": [
+        "ops-core/verify.sh virtio-rng-entropy-chardev exits 0"
+      ],
+      "depends_on": [
+        "rbos-7579"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7581",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-fhandle-export-open-by-handle",
+      "title": "VFS file-handle export and open-by-handle path",
+      "goal": "VFS file-handle export and open-by-handle path",
+      "accept": [
+        "ops-core/verify.sh vfs-fhandle-export-open-by-handle exits 0"
+      ],
+      "depends_on": [
+        "rbos-7580"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7582",
+      "tier": 1,
+      "layer": 4,
+      "component": "ext2-journal-replay-checkpoint",
+      "title": "Ext2 journal replay and checkpoint recovery",
+      "goal": "Ext2 journal replay and checkpoint recovery",
+      "accept": [
+        "ops-core/verify.sh ext2-journal-replay-checkpoint exits 0"
+      ],
+      "depends_on": [
+        "rbos-7581"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7583",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-rbos-cgroupfs-mount",
+      "title": "Userland rbos cgroupfs mount and hierarchy bootstrap",
+      "goal": "Userland rbos cgroupfs mount and hierarchy bootstrap",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-cgroupfs-mount exits 0"
+      ],
+      "depends_on": [
+        "rbos-7582"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7584",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-q35-pci-express-hotplug",
+      "title": "QEMU q35 PCIe hotplug and slot power-controller integration",
+      "goal": "QEMU q35 PCIe hotplug and slot power-controller integration",
+      "accept": [
+        "ops-core/verify.sh qemu-q35-pci-express-hotplug exits 0"
+      ],
+      "depends_on": [
+        "rbos-7583"
       ],
       "status": "pending",
       "timeout_min": 120
