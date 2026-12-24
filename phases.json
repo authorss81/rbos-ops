@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6965,
+  "pending": 6995,
   "completed": 29,
   "phases": [
     {
@@ -112094,6 +112094,486 @@
       ],
       "depends_on": [
         "rbos-6998"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7000",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-jitter-entropy-crng",
+      "title": "x86-64 Kernel: Timer Jitter Entropy Seeding for Early CRNG",
+      "goal": "x86-64 Kernel: Timer Jitter Entropy Seeding for Early CRNG",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-jitter-entropy-crng exits 0"
+      ],
+      "depends_on": [
+        "rbos-6999"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7001",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-madvise-populate-read-write",
+      "title": "x86 VMM: MADV_POPULATE_READ and MADV_POPULATE_WRITE Page Population",
+      "goal": "x86 VMM: MADV_POPULATE_READ and MADV_POPULATE_WRITE Page Population",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-madvise-populate-read-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-7000"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7002",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-cgroup-io-max-throttle",
+      "title": "Cgroup v2 IO Controller: Per-Device bps and IOPS Throttling",
+      "goal": "Cgroup v2 IO Controller: Per-Device bps and IOPS Throttling",
+      "accept": [
+        "ops-core/verify.sh x86-cgroup-io-max-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-7001"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7003",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-tpm-tis-fifo",
+      "title": "x86 Driver: TPM 2.0 TIS FIFO Interface with Locality and Timeout Recovery",
+      "goal": "x86 Driver: TPM 2.0 TIS FIFO Interface with Locality and Timeout Recovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-tpm-tis-fifo exits 0"
+      ],
+      "depends_on": [
+        "rbos-7002"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7004",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-usb-cdc-ether",
+      "title": "x86 Driver: USB CDC ECM Ethernet over xHCI",
+      "goal": "x86 Driver: USB CDC ECM Ethernet over xHCI",
+      "accept": [
+        "ops-core/verify.sh x86-driver-usb-cdc-ether exits 0"
+      ],
+      "depends_on": [
+        "rbos-7003"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7005",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-pidfs-pidfd-inode",
+      "title": "x86 VFS: pidfs and Generation-Safe pidfd Inodes",
+      "goal": "x86 VFS: pidfs and Generation-Safe pidfd Inodes",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-pidfs-pidfd-inode exits 0"
+      ],
+      "depends_on": [
+        "rbos-7004"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7006",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-libc-libm-ieee754",
+      "title": "Userland libc: IEEE-754 Scalar libm with fenv and errno Semantics",
+      "goal": "Userland libc: IEEE-754 Scalar libm with fenv and errno Semantics",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-libm-ieee754 exits 0"
+      ],
+      "depends_on": [
+        "rbos-7005"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7007",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-libc-terminfo-capability-db",
+      "title": "Userland libc: Compiled Terminfo Capability Database and Cursor Primitives",
+      "goal": "Userland libc: Compiled Terminfo Capability Database and Cursor Primitives",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-terminfo-capability-db exits 0"
+      ],
+      "depends_on": [
+        "rbos-7006"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7008",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-libc-gettext-mo-catalog",
+      "title": "Userland libc: GNU gettext MO Catalog Lookup and Plural Forms",
+      "goal": "Userland libc: GNU gettext MO Catalog Lookup and Plural Forms",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-gettext-mo-catalog exits 0"
+      ],
+      "depends_on": [
+        "rbos-7007"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7009",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-tpm-tis-swtpm-smoke",
+      "title": "QEMU Smoke Harness: TPM TIS Command Transport and PCR Extend with swtpm",
+      "goal": "QEMU Smoke Harness: TPM TIS Command Transport and PCR Extend with swtpm",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-tpm-tis-swtpm-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7008"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7010",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-resctrl-cat-cbm",
+      "title": "Intel RDT CAT cache allocation bitmap management",
+      "goal": "Intel RDT CAT cache allocation bitmap management",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-resctrl-cat-cbm exits 0"
+      ],
+      "depends_on": [
+        "rbos-7009"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7011",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-rmid-mbm-bandwidth",
+      "title": "Intel RDT RMID/MBM memory bandwidth monitoring and throttling",
+      "goal": "Intel RDT RMID/MBM memory bandwidth monitoring and throttling",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-rmid-mbm-bandwidth exits 0"
+      ],
+      "depends_on": [
+        "rbos-7010"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7012",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-acpi-pptt-cache-topology",
+      "title": "ACPI PPTT cache hierarchy parsing and CPU topology exposure",
+      "goal": "ACPI PPTT cache hierarchy parsing and CPU topology exposure",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-acpi-pptt-cache-topology exits 0"
+      ],
+      "depends_on": [
+        "rbos-7011"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7013",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-madvise-guard-install",
+      "title": "MADV_GUARD_INSTALL and MADV_GUARD_REMOVE inaccessible guard ranges",
+      "goal": "MADV_GUARD_INSTALL and MADV_GUARD_REMOVE inaccessible guard ranges",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-madvise-guard-install exits 0"
+      ],
+      "depends_on": [
+        "rbos-7012"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7014",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-sched-eevdf-slice-protection",
+      "title": "EEVDF slice protection and eligibility lag clamping",
+      "goal": "EEVDF slice protection and eligibility lag clamping",
+      "accept": [
+        "ops-core/verify.sh x86-sched-eevdf-slice-protection exits 0"
+      ],
+      "depends_on": [
+        "rbos-7013"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7015",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-pcie-dpc-downstream-recovery",
+      "title": "PCIe Downstream Port Containment and recovery",
+      "goal": "PCIe Downstream Port Containment and recovery",
+      "accept": [
+        "ops-core/verify.sh driver-pcie-dpc-downstream-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-7014"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7016",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-nvme-fdp-flexible-data-placement",
+      "title": "NVMe Flexible Data Placement directive and reclaim-unit I/O",
+      "goal": "NVMe Flexible Data Placement directive and reclaim-unit I/O",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-fdp-flexible-data-placement exits 0"
+      ],
+      "depends_on": [
+        "rbos-7015"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7017",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-overlayfs-redirect-xattr",
+      "title": "OverlayFS redirect directory xattr resolution",
+      "goal": "OverlayFS redirect directory xattr resolution",
+      "accept": [
+        "ops-core/verify.sh fs-overlayfs-redirect-xattr exits 0"
+      ],
+      "depends_on": [
+        "rbos-7016"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7018",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-libc-dlopen-dlmopen-namespace",
+      "title": "dlmopen namespace isolation and unload",
+      "goal": "dlmopen namespace isolation and unload",
+      "accept": [
+        "ops-core/verify.sh userland-libc-dlopen-dlmopen-namespace exits 0"
+      ],
+      "depends_on": [
+        "rbos-7017"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7019",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-acpi-pptt-cache-smoke",
+      "title": "QEMU smoke test for ACPI PPTT cache topology",
+      "goal": "QEMU smoke test for ACPI PPTT cache topology",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-acpi-pptt-cache-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7018"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7020",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-ioapic-level-trigger-eoi",
+      "title": "x86 Kernel: IOAPIC Level-Triggered Interrupt EOI Handling",
+      "goal": "x86 Kernel: IOAPIC Level-Triggered Interrupt EOI Handling",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-ioapic-level-trigger-eoi exits 0"
+      ],
+      "depends_on": [
+        "rbos-7019"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7021",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-msi-msix-vector-allocation",
+      "title": "x86 Kernel: MSI and MSI-X Vector Allocation and Routing",
+      "goal": "x86 Kernel: MSI and MSI-X Vector Allocation and Routing",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-msi-msix-vector-allocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-7020"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7022",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-mseal-sealed-memfd",
+      "title": "x86 VMM: memfd Seals and mseal Protection Enforcement",
+      "goal": "x86 VMM: memfd Seals and mseal Protection Enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mseal-sealed-memfd exits 0"
+      ],
+      "depends_on": [
+        "rbos-7021"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7023",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-nvme-sanitize-operation",
+      "title": "NVMe Driver: Sanitize Command State Machine",
+      "goal": "NVMe Driver: Sanitize Command State Machine",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-sanitize-operation exits 0"
+      ],
+      "depends_on": [
+        "rbos-7022"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7024",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtiofs-file-handle",
+      "title": "Virtio-FS: File Handle Export and Reopen Support",
+      "goal": "Virtio-FS: File Handle Export and Reopen Support",
+      "accept": [
+        "ops-core/verify.sh driver-virtiofs-file-handle exits 0"
+      ],
+      "depends_on": [
+        "rbos-7023"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7025",
+      "tier": 1,
+      "layer": 4,
+      "component": "fs-vfs-exportfs-file-handle",
+      "title": "VFS: name_to_handle_at and open_by_handle_at Resolution",
+      "goal": "VFS: name_to_handle_at and open_by_handle_at Resolution",
+      "accept": [
+        "ops-core/verify.sh fs-vfs-exportfs-file-handle exits 0"
+      ],
+      "depends_on": [
+        "rbos-7024"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7026",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-procfs-fdinfo-mnt-id",
+      "title": "procfs: Expose Mount ID in fdinfo",
+      "goal": "procfs: Expose Mount ID in fdinfo",
+      "accept": [
+        "ops-core/verify.sh fs-procfs-fdinfo-mnt-id exits 0"
+      ],
+      "depends_on": [
+        "rbos-7025"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7027",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-file-handle-wrappers",
+      "title": "Userland libc: name_to_handle_at and open_by_handle_at Wrappers",
+      "goal": "Userland libc: name_to_handle_at and open_by_handle_at Wrappers",
+      "accept": [
+        "ops-core/verify.sh userland-libc-file-handle-wrappers exits 0"
+      ],
+      "depends_on": [
+        "rbos-7026"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7028",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-nvme-sanitize-smoke",
+      "title": "QEMU Smoke: NVMe Sanitize Command Lifecycle",
+      "goal": "QEMU Smoke: NVMe Sanitize Command Lifecycle",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-nvme-sanitize-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7027"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7029",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-file-handle-smoke",
+      "title": "QEMU Smoke: Virtio-FS File Handle Reopen Across Rename",
+      "goal": "QEMU Smoke: Virtio-FS File Handle Reopen Across Rename",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-file-handle-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7028"
       ],
       "status": "pending",
       "timeout_min": 120
