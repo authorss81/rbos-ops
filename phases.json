@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7255,
+  "pending": 7285,
   "completed": 29,
   "phases": [
     {
@@ -116734,6 +116734,486 @@
       ],
       "depends_on": [
         "rbos-7288"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7290",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-iscsi-session-login",
+      "title": "iSCSI Initiator Session Login, CHAP & PDU Framing",
+      "goal": "iSCSI Initiator Session Login, CHAP & PDU Framing",
+      "accept": [
+        "ops-core/verify.sh kernel-iscsi-session-login exits 0"
+      ],
+      "depends_on": [
+        "rbos-7289"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7291",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-iscsi-scsi-task-management",
+      "title": "iSCSI SCSI Command Mapping, Task Management & Error Recovery",
+      "goal": "iSCSI SCSI Command Mapping, Task Management & Error Recovery",
+      "accept": [
+        "ops-core/verify.sh kernel-iscsi-scsi-task-management exits 0"
+      ],
+      "depends_on": [
+        "rbos-7290"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7292",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-iscsi-tcp-offload",
+      "title": "x86 iSCSI TCP Transport, Digest Offload & Portal Failover",
+      "goal": "x86 iSCSI TCP Transport, Digest Offload & Portal Failover",
+      "accept": [
+        "ops-core/verify.sh x86-driver-iscsi-tcp-offload exits 0"
+      ],
+      "depends_on": [
+        "rbos-7291"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7293",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-iscsi-configfs-objects",
+      "title": "VFS configfs iSCSI Portal, Session & Target Configuration Objects",
+      "goal": "VFS configfs iSCSI Portal, Session & Target Configuration Objects",
+      "accept": [
+        "ops-core/verify.sh vfs-iscsi-configfs-objects exits 0"
+      ],
+      "depends_on": [
+        "rbos-7292"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7294",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-iscsi-block-device-registration",
+      "title": "iSCSI LUN Block Device Nodes, Partition Scan & Rescan",
+      "goal": "iSCSI LUN Block Device Nodes, Partition Scan & Rescan",
+      "accept": [
+        "ops-core/verify.sh vfs-iscsi-block-device-registration exits 0"
+      ],
+      "depends_on": [
+        "rbos-7293"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7295",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-rbos-iscsiadm-discovery",
+      "title": "rbos-iscsiadm SendTargets Discovery & Node Cache",
+      "goal": "rbos-iscsiadm SendTargets Discovery & Node Cache",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-iscsiadm-discovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-7294"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7296",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-rbos-iscsiadm-session-ops",
+      "title": "rbos-iscsiadm Session Lifecycle & CHAP Management",
+      "goal": "rbos-iscsiadm Session Lifecycle & CHAP Management",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-iscsiadm-session-ops exits 0"
+      ],
+      "depends_on": [
+        "rbos-7295"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7297",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-rbos-iscsi-multipath-monitor",
+      "title": "rbos iSCSI Multipath Path Monitor & Failover Policy",
+      "goal": "rbos iSCSI Multipath Path Monitor & Failover Policy",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-iscsi-multipath-monitor exits 0"
+      ],
+      "depends_on": [
+        "rbos-7296"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7298",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-iscsi-login-io-smoke",
+      "title": "QEMU Smoke: iSCSI Login, CHAP & Block I/O",
+      "goal": "QEMU Smoke: iSCSI Login, CHAP & Block I/O",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-iscsi-login-io-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7297"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7299",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-iscsi-failover-smoke",
+      "title": "QEMU Smoke: iSCSI Reconnect, Digest Reject & Path Failover",
+      "goal": "QEMU Smoke: iSCSI Reconnect, Digest Reject & Path Failover",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-iscsi-failover-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7298"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7300",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-ipmi-message-core",
+      "title": "Kernel IPMI Message Core: Framing, Sequencing, and Completion",
+      "goal": "Kernel IPMI Message Core: Framing, Sequencing, and Completion",
+      "accept": [
+        "ops-core/verify.sh kernel-ipmi-message-core exits 0"
+      ],
+      "depends_on": [
+        "rbos-7299"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7301",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-ipmi-sdr-sensor-cache",
+      "title": "IPMI SDR Repository Cache and Sensor Conversion",
+      "goal": "IPMI SDR Repository Cache and Sensor Conversion",
+      "accept": [
+        "ops-core/verify.sh kernel-ipmi-sdr-sensor-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-7300"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7302",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-ipmi-sel-event-log",
+      "title": "IPMI System Event Log Reader and Event Decoder",
+      "goal": "IPMI System Event Log Reader and Event Decoder",
+      "accept": [
+        "ops-core/verify.sh kernel-ipmi-sel-event-log exits 0"
+      ],
+      "depends_on": [
+        "rbos-7301"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7303",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-ipmi-kcs-transport",
+      "title": "IPMI KCS BMC Interface Transport Driver",
+      "goal": "IPMI KCS BMC Interface Transport Driver",
+      "accept": [
+        "ops-core/verify.sh driver-ipmi-kcs-transport exits 0"
+      ],
+      "depends_on": [
+        "rbos-7302"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7304",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-ipmi-chardev",
+      "title": "VFS IPMI Character Device and Message ioctl Interface",
+      "goal": "VFS IPMI Character Device and Message ioctl Interface",
+      "accept": [
+        "ops-core/verify.sh vfs-ipmi-chardev exits 0"
+      ],
+      "depends_on": [
+        "rbos-7303"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7305",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-ipmi-sysfs-sel",
+      "title": "IPMI Sysfs Sensors and Procfs SEL Exposure",
+      "goal": "IPMI Sysfs Sensors and Procfs SEL Exposure",
+      "accept": [
+        "ops-core/verify.sh vfs-ipmi-sysfs-sel exits 0"
+      ],
+      "depends_on": [
+        "rbos-7304"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7306",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libipmi-msg",
+      "title": "Userland libipmi Message Builder and Decoder",
+      "goal": "Userland libipmi Message Builder and Decoder",
+      "accept": [
+        "ops-core/verify.sh userland-libipmi-msg exits 0"
+      ],
+      "depends_on": [
+        "rbos-7305"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7307",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-rbos-ipmitool",
+      "title": "rbos-ipmi BMC Control Utility",
+      "goal": "rbos-ipmi BMC Control Utility",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-ipmitool exits 0"
+      ],
+      "depends_on": [
+        "rbos-7306"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7308",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-ipmi-kcs-smoke",
+      "title": "QEMU IPMI KCS End-to-End Smoke Test",
+      "goal": "QEMU IPMI KCS End-to-End Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-ipmi-kcs-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7307"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7309",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-ipmi-watchdog-sel-smoke",
+      "title": "QEMU IPMI Watchdog and SEL Event Smoke Test",
+      "goal": "QEMU IPMI Watchdog and SEL Event Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-ipmi-watchdog-sel-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7308"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7310",
+      "tier": 2,
+      "layer": 1,
+      "component": "arm64-boot-dtb-console",
+      "title": "Tier 2 AArch64 Layer 1: QEMU virt DTB Parse, PL011 Console & PSCI Boot",
+      "goal": "Tier 2 AArch64 Layer 1: QEMU virt DTB Parse, PL011 Console & PSCI Boot",
+      "accept": [
+        "ops-core/verify.sh arm64-boot-dtb-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-7309"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7311",
+      "tier": 2,
+      "layer": 1,
+      "component": "arm64-exception-gicv3-irq",
+      "title": "Tier 2 AArch64 Layer 1: Exception Vectors, ESR Decode & GICv3 Distributor/Redistributor",
+      "goal": "Tier 2 AArch64 Layer 1: Exception Vectors, ESR Decode & GICv3 Distributor/Redistributor",
+      "accept": [
+        "ops-core/verify.sh arm64-exception-gicv3-irq exits 0"
+      ],
+      "depends_on": [
+        "rbos-7310"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7312",
+      "tier": 2,
+      "layer": 2,
+      "component": "arm64-mmu-four-level-paging",
+      "title": "Tier 2 AArch64 Layer 2: 4KB Granule Four-Level MMU, High-Half Kernel & User Address Spaces",
+      "goal": "Tier 2 AArch64 Layer 2: 4KB Granule Four-Level MMU, High-Half Kernel & User Address Spaces",
+      "accept": [
+        "ops-core/verify.sh arm64-mmu-four-level-paging exits 0"
+      ],
+      "depends_on": [
+        "rbos-7311"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7313",
+      "tier": 2,
+      "layer": 3,
+      "component": "arm64-syscall-abi-uaccess",
+      "title": "Tier 2 AArch64 Layer 3: SVC Syscall ABI, Safe User Access & Signal Return",
+      "goal": "Tier 2 AArch64 Layer 3: SVC Syscall ABI, Safe User Access & Signal Return",
+      "accept": [
+        "ops-core/verify.sh arm64-syscall-abi-uaccess exits 0"
+      ],
+      "depends_on": [
+        "rbos-7312"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7314",
+      "tier": 2,
+      "layer": 3,
+      "component": "arm64-generic-timer-psci-smp",
+      "title": "Tier 2 AArch64 Layer 3: Generic Timer, PSCI CPU_ON & GICv3 IPI Scheduling",
+      "goal": "Tier 2 AArch64 Layer 3: Generic Timer, PSCI CPU_ON & GICv3 IPI Scheduling",
+      "accept": [
+        "ops-core/verify.sh arm64-generic-timer-psci-smp exits 0"
+      ],
+      "depends_on": [
+        "rbos-7313"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7315",
+      "tier": 2,
+      "layer": 4,
+      "component": "arm64-virtio-mmio-transport",
+      "title": "Tier 2 AArch64 Layer 4: VirtIO-MMIO Modern Transport, Feature Negotiation & Queue Setup",
+      "goal": "Tier 2 AArch64 Layer 4: VirtIO-MMIO Modern Transport, Feature Negotiation & Queue Setup",
+      "accept": [
+        "ops-core/verify.sh arm64-virtio-mmio-transport exits 0"
+      ],
+      "depends_on": [
+        "rbos-7314"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7316",
+      "tier": 2,
+      "layer": 4,
+      "component": "arm64-virtio-blk-net-driver",
+      "title": "Tier 2 AArch64 Layer 4: VirtIO Block I/O Queue & VirtIO Net RX/TX Drivers",
+      "goal": "Tier 2 AArch64 Layer 4: VirtIO Block I/O Queue & VirtIO Net RX/TX Drivers",
+      "accept": [
+        "ops-core/verify.sh arm64-virtio-blk-net-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-7315"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7317",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-arm64-dma-page-cache-coherency",
+      "title": "Tier 2 AArch64 Layer 5: VFS Page-Cache DMA Coherency & Cache Maintenance",
+      "goal": "Tier 2 AArch64 Layer 5: VFS Page-Cache DMA Coherency & Cache Maintenance",
+      "accept": [
+        "ops-core/verify.sh vfs-arm64-dma-page-cache-coherency exits 0"
+      ],
+      "depends_on": [
+        "rbos-7316"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7318",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-aarch64-elf-init",
+      "title": "Tier 2 AArch64 Layer 6: ELF64 User Loader, PID 1 Init & Minimal Shell",
+      "goal": "Tier 2 AArch64 Layer 6: ELF64 User Loader, PID 1 Init & Minimal Shell",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-aarch64-elf-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-7317"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7319",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-aarch64-virt-rootfs-smoke",
+      "title": "Tier 2 AArch64 Layer 6: QEMU virt Multi-CPU RootFS Boot & Init Smoke Harness",
+      "goal": "Tier 2 AArch64 Layer 6: QEMU virt Multi-CPU RootFS Boot & Init Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-aarch64-virt-rootfs-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7318"
       ],
       "status": "pending",
       "timeout_min": 120
