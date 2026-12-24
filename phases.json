@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6717,
+  "pending": 6736,
   "completed": 29,
   "phases": [
     {
@@ -108126,6 +108126,310 @@
       ],
       "depends_on": [
         "rbos-6750"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6752",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-acpi-rsdp-table-registry",
+      "title": "Enumerate and validate ACPI RSDP/XSDT tables",
+      "goal": "Enumerate and validate ACPI RSDP/XSDT tables",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-rsdp-table-registry exits 0"
+      ],
+      "depends_on": [
+        "rbos-6751"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6753",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-pmm-page-owner-accounting",
+      "title": "Track physical page ownership and leak state",
+      "goal": "Track physical page ownership and leak state",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-page-owner-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-6752"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6754",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-virtio-blk-split-queue",
+      "title": "Add virtio-blk split virtqueue request path",
+      "goal": "Add virtio-blk split virtqueue request path",
+      "accept": [
+        "ops-core/verify.sh x86-virtio-blk-split-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-6753"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6755",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-negative-dentry-cache",
+      "title": "Cache negative dentry lookups with invalidation",
+      "goal": "Cache negative dentry lookups with invalidation",
+      "accept": [
+        "ops-core/verify.sh vfs-negative-dentry-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-6754"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6756",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-boot-smoke-matrix",
+      "title": "Run QEMU boot smoke matrix across firmware and devices",
+      "goal": "Run QEMU boot smoke matrix across firmware and devices",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-boot-smoke-matrix exits 0"
+      ],
+      "depends_on": [
+        "rbos-6755"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6757",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-cow-fork-regression",
+      "title": "Exercise COW fork and writeback in QEMU regression",
+      "goal": "Exercise COW fork and writeback in QEMU regression",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-cow-fork-regression exits 0"
+      ],
+      "depends_on": [
+        "rbos-6756"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6758",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-pci-msi-vector-mask",
+      "title": "PCI MSI per-vector masking control",
+      "goal": "PCI MSI per-vector masking control",
+      "accept": [
+        "ops-core/verify.sh x86-pci-msi-vector-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-6757"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6759",
+      "tier": 2,
+      "layer": 2,
+      "component": "virtio-net-rx-refill",
+      "title": "virtio-net receive buffer refill loop",
+      "goal": "virtio-net receive buffer refill loop",
+      "accept": [
+        "ops-core/verify.sh virtio-net-rx-refill exits 0"
+      ],
+      "depends_on": [
+        "rbos-6758"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6760",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-dentry-shrink-lru",
+      "title": "dentry LRU shrink and reclaim",
+      "goal": "dentry LRU shrink and reclaim",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-shrink-lru exits 0"
+      ],
+      "depends_on": [
+        "rbos-6759"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6761",
+      "tier": 2,
+      "layer": 3,
+      "component": "vfs-ext2-journal-replay",
+      "title": "ext2 journal replay on mount",
+      "goal": "ext2 journal replay on mount",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-journal-replay exits 0"
+      ],
+      "depends_on": [
+        "rbos-6760"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6762",
+      "tier": 2,
+      "layer": 5,
+      "component": "qemu-x86-smp-boot-smoke",
+      "title": "QEMU x86 SMP boot smoke matrix",
+      "goal": "QEMU x86 SMP boot smoke matrix",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-smp-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6761"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6763",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-virtio-blk-io-regression",
+      "title": "QEMU virtio-blk read-write regression",
+      "goal": "QEMU virtio-blk read-write regression",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-virtio-blk-io-regression exits 0"
+      ],
+      "depends_on": [
+        "rbos-6762"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6764",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-pmm-page-table-reclaim",
+      "title": "Reclaim Lower-Level Page Table Pages on Unmap",
+      "goal": "Reclaim Lower-Level Page Table Pages on Unmap",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-page-table-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-6763"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6765",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-stack-guard-expansion",
+      "title": "User Stack Guard-Page Fault Expansion with RLIMIT_STACK",
+      "goal": "User Stack Guard-Page Fault Expansion with RLIMIT_STACK",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-stack-guard-expansion exits 0"
+      ],
+      "depends_on": [
+        "rbos-6764"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6766",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-tlb-remote-shootdown-ipi",
+      "title": "Remote TLB Shootdown via IPI and Shootdown Ack Barriers",
+      "goal": "Remote TLB Shootdown via IPI and Shootdown Ack Barriers",
+      "accept": [
+        "ops-core/verify.sh x86-tlb-remote-shootdown-ipi exits 0"
+      ],
+      "depends_on": [
+        "rbos-6765"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6767",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-net-tx-completion",
+      "title": "VirtIO Net TX Queue Submission and Completion Reaping",
+      "goal": "VirtIO Net TX Queue Submission and Completion Reaping",
+      "accept": [
+        "ops-core/verify.sh virtio-net-tx-completion exits 0"
+      ],
+      "depends_on": [
+        "rbos-6766"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6768",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ext2-symlink-resolution",
+      "title": "Ext2 Fast and Slow Symlink Resolution with Loop Detection",
+      "goal": "Ext2 Fast and Slow Symlink Resolution with Loop Detection",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-symlink-resolution exits 0"
+      ],
+      "depends_on": [
+        "rbos-6767"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6769",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-posix-pthread-join",
+      "title": "POSIX Thread Join, Detach, and Return-Value Handoff",
+      "goal": "POSIX Thread Join, Detach, and Return-Value Handoff",
+      "accept": [
+        "ops-core/verify.sh userland-posix-pthread-join exits 0"
+      ],
+      "depends_on": [
+        "rbos-6768"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6770",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-ioapic-msi-regression",
+      "title": "QEMU x86 IOAPIC, MSI, and TLB Shootdown Boot Regression",
+      "goal": "QEMU x86 IOAPIC, MSI, and TLB Shootdown Boot Regression",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-ioapic-msi-regression exits 0"
+      ],
+      "depends_on": [
+        "rbos-6769"
       ],
       "status": "pending",
       "timeout_min": 120
