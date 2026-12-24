@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6554,
+  "pending": 6581,
   "completed": 29,
   "phases": [
     {
@@ -105518,6 +105518,438 @@
       ],
       "depends_on": [
         "rbos-6587"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6589",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-fsgs-kernel-gsbase",
+      "title": "Per-CPU Kernel GS Base Switching on Syscall Entry",
+      "goal": "Per-CPU Kernel GS Base Switching on Syscall Entry",
+      "accept": [
+        "ops-core/verify.sh x86-arch-fsgs-kernel-gsbase exits 0"
+      ],
+      "depends_on": [
+        "rbos-6588"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6590",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-page-table-reclaim",
+      "title": "Page Table Page Reclamation for Unmapped Address Spaces",
+      "goal": "Page Table Page Reclamation for Unmapped Address Spaces",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-table-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-6589"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6591",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-thp-split-collapse",
+      "title": "Transparent Huge Page Split and Collapse Transitions",
+      "goal": "Transparent Huge Page Split and Collapse Transitions",
+      "accept": [
+        "ops-core/verify.sh x86-mm-thp-split-collapse exits 0"
+      ],
+      "depends_on": [
+        "rbos-6590"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6592",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-wait-channel-wakeup",
+      "title": "Wait Channels with Exclusive Wakeup Handoff",
+      "goal": "Wait Channels with Exclusive Wakeup Handoff",
+      "accept": [
+        "ops-core/verify.sh x86-sched-wait-channel-wakeup exits 0"
+      ],
+      "depends_on": [
+        "rbos-6591"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6593",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-fs-dax-queue",
+      "title": "Virtio-FS Request Queue and DAX Window Mapping",
+      "goal": "Virtio-FS Request Queue and DAX Window Mapping",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-fs-dax-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-6592"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6594",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-nvme-sq-cq-doorbell",
+      "title": "NVMe Submission and Completion Queue Doorbell Handling",
+      "goal": "NVMe Submission and Completion Queue Doorbell Handling",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-sq-cq-doorbell exits 0"
+      ],
+      "depends_on": [
+        "rbos-6593"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6595",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-fs-fuse-daemon-protocol",
+      "title": "FUSE Userspace Daemon Request Protocol",
+      "goal": "FUSE Userspace Daemon Request Protocol",
+      "accept": [
+        "ops-core/verify.sh x86-fs-fuse-daemon-protocol exits 0"
+      ],
+      "depends_on": [
+        "rbos-6594"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6596",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-fs-tmpfs-xattr-security",
+      "title": "Tmpfs Extended Attributes and Security Namespaces",
+      "goal": "Tmpfs Extended Attributes and Security Namespaces",
+      "accept": [
+        "ops-core/verify.sh x86-fs-tmpfs-xattr-security exits 0"
+      ],
+      "depends_on": [
+        "rbos-6595"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6597",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-fanotify-mount-marks",
+      "title": "Fanotify Mount Marks and Permission Events",
+      "goal": "Fanotify Mount Marks and Permission Events",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fanotify-mount-marks exits 0"
+      ],
+      "depends_on": [
+        "rbos-6596"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6598",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-nvme-smp-smoke",
+      "title": "QEMU x86-64 SMP NVMe Boot Smoke Test",
+      "goal": "QEMU x86-64 SMP NVMe Boot Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-nvme-smp-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6597"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6599",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-cr3-pcid-asid-tagging",
+      "title": "PCID/ASID tagging for CR3 switches",
+      "goal": "PCID/ASID tagging for CR3 switches",
+      "accept": [
+        "ops-core/verify.sh x86-arch-cr3-pcid-asid-tagging exits 0"
+      ],
+      "depends_on": [
+        "rbos-6598"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6600",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-userfaultfd-wp-missing",
+      "title": "Userfaultfd write-protect missing-fault delivery",
+      "goal": "Userfaultfd write-protect missing-fault delivery",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-userfaultfd-wp-missing exits 0"
+      ],
+      "depends_on": [
+        "rbos-6599"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6601",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-pi-futex-wakeup-chain",
+      "title": "Priority-inheritance futex wakeup chain",
+      "goal": "Priority-inheritance futex wakeup chain",
+      "accept": [
+        "ops-core/verify.sh x86-sched-pi-futex-wakeup-chain exits 0"
+      ],
+      "depends_on": [
+        "rbos-6600"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6602",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-gpu-virgl-submit",
+      "title": "Virtio-GPU virgl command submission path",
+      "goal": "Virtio-GPU virgl command submission path",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-gpu-virgl-submit exits 0"
+      ],
+      "depends_on": [
+        "rbos-6601"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6603",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-nvme-sriov-vf-assign",
+      "title": "NVMe SR-IOV virtual function assignment",
+      "goal": "NVMe SR-IOV virtual function assignment",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-sriov-vf-assign exits 0"
+      ],
+      "depends_on": [
+        "rbos-6602"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6604",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-fs-xfs-log-recovery",
+      "title": "XFS journal log recovery",
+      "goal": "XFS journal log recovery",
+      "accept": [
+        "ops-core/verify.sh x86-fs-xfs-log-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-6603"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6605",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-swtpm-measured-boot-smoke",
+      "title": "QEMU swtpm measured-boot event-log smoke",
+      "goal": "QEMU swtpm measured-boot event-log smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-swtpm-measured-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6604"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6606",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-cet-ibt-endbr-enforce",
+      "title": "Enable CPU CET IBT and ENDBR enforcement for kernel entry paths",
+      "goal": "Enable CPU CET IBT and ENDBR enforcement for kernel entry paths",
+      "accept": [
+        "ops-core/verify.sh x86-arch-cet-ibt-endbr-enforce exits 0"
+      ],
+      "depends_on": [
+        "rbos-6605"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6607",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-sched-dl-overrun-migration",
+      "title": "Migrate overrunning deadline tasks to a less-loaded runqueue",
+      "goal": "Migrate overrunning deadline tasks to a less-loaded runqueue",
+      "accept": [
+        "ops-core/verify.sh x86-sched-dl-overrun-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-6606"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6608",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-reclaim-dirty-ratio-pause",
+      "title": "Pause proportional reclaim when dirty writeback exceeds ratio threshold",
+      "goal": "Pause proportional reclaim when dirty writeback exceeds ratio threshold",
+      "accept": [
+        "ops-core/verify.sh x86-mm-reclaim-dirty-ratio-pause exits 0"
+      ],
+      "depends_on": [
+        "rbos-6607"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6609",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-pcie-aer-firmware-first",
+      "title": "Firmware-first PCIe AER recovery with OS notification handoff",
+      "goal": "Firmware-first PCIe AER recovery with OS notification handoff",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pcie-aer-firmware-first exits 0"
+      ],
+      "depends_on": [
+        "rbos-6608"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6610",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-nvme-multipath-path-select",
+      "title": "NVMe multipath selector with queue-depth and latency failover",
+      "goal": "NVMe multipath selector with queue-depth and latency failover",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-multipath-path-select exits 0"
+      ],
+      "depends_on": [
+        "rbos-6609"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6611",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-overlayfs-impure-dir-xattr",
+      "title": "OverlayFS impure directory and origin xattr tracking",
+      "goal": "OverlayFS impure directory and origin xattr tracking",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-overlayfs-impure-dir-xattr exits 0"
+      ],
+      "depends_on": [
+        "rbos-6610"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6612",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-fs-ext4-fscrypt-dir-nokey",
+      "title": "Ext4 fscrypt directory handling when encryption keys are absent",
+      "goal": "Ext4 fscrypt directory handling when encryption keys are absent",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext4-fscrypt-dir-nokey exits 0"
+      ],
+      "depends_on": [
+        "rbos-6611"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6613",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-libc-getent-hosts-order",
+      "title": "libc getent hosts and nsswitch hosts database ordering",
+      "goal": "libc getent hosts and nsswitch hosts database ordering",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-getent-hosts-order exits 0"
+      ],
+      "depends_on": [
+        "rbos-6612"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6614",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-dbus-activation-queue",
+      "title": "D-Bus service activation queue with rate limiting and crash restart",
+      "goal": "D-Bus service activation queue with rate limiting and crash restart",
+      "accept": [
+        "ops-core/verify.sh x86-userland-dbus-activation-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-6613"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6615",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-pcie-aer-firmware-first-smoke",
+      "title": "QEMU x86-64 PCIe AER firmware-first boot and recovery smoke",
+      "goal": "QEMU x86-64 PCIe AER firmware-first boot and recovery smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-pcie-aer-firmware-first-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6614"
       ],
       "status": "pending",
       "timeout_min": 120
