@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7125,
+  "pending": 7151,
   "completed": 29,
   "phases": [
     {
@@ -114654,6 +114654,422 @@
       ],
       "depends_on": [
         "rbos-7158"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7160",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-pat-memory-types",
+      "title": "x86 PAT memory type control for kernel mappings",
+      "goal": "x86 PAT memory type control for kernel mappings",
+      "accept": [
+        "ops-core/verify.sh x86-pat-memory-types exits 0"
+      ],
+      "depends_on": [
+        "rbos-7159"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7161",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-smap-smep-enforcement",
+      "title": "Enable SMEP and SMAP with safe user-memory accessors",
+      "goal": "Enable SMEP and SMAP with safe user-memory accessors",
+      "accept": [
+        "ops-core/verify.sh x86-smap-smep-enforcement exits 0"
+      ],
+      "depends_on": [
+        "rbos-7160"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7162",
+      "tier": 1,
+      "layer": 3,
+      "component": "xhci-transfer-event-ring",
+      "title": "XHCI transfer event ring processing and completion",
+      "goal": "XHCI transfer event ring processing and completion",
+      "accept": [
+        "ops-core/verify.sh xhci-transfer-event-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-7161"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7163",
+      "tier": 1,
+      "layer": 3,
+      "component": "virtio-net-rx-queue",
+      "title": "Virtio-net receive virtqueue packet path",
+      "goal": "Virtio-net receive virtqueue packet path",
+      "accept": [
+        "ops-core/verify.sh virtio-net-rx-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-7162"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7164",
+      "tier": 1,
+      "layer": 2,
+      "component": "sched-per-cpu-runqueue-locks",
+      "title": "Per-CPU runqueue locking and migration safety",
+      "goal": "Per-CPU runqueue locking and migration safety",
+      "accept": [
+        "ops-core/verify.sh sched-per-cpu-runqueue-locks exits 0"
+      ],
+      "depends_on": [
+        "rbos-7163"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7165",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-fs-shared-dir",
+      "title": "Virtio-fs shared directory transport and FUSE bridge",
+      "goal": "Virtio-fs shared directory transport and FUSE bridge",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-fs-shared-dir exits 0"
+      ],
+      "depends_on": [
+        "rbos-7164"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7166",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kaslr-relocate",
+      "title": "x86-64 Kernel KASLR: Physical/Virtual Relocation & Early Paging",
+      "goal": "x86-64 Kernel KASLR: Physical/Virtual Relocation & Early Paging",
+      "accept": [
+        "ops-core/verify.sh x86-kaslr-relocate exits 0"
+      ],
+      "depends_on": [
+        "rbos-7165"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7167",
+      "tier": 1,
+      "layer": 2,
+      "component": "pmm-compaction",
+      "title": "Physical Memory Compaction & Movable/Unmovable Pageblocks",
+      "goal": "Physical Memory Compaction & Movable/Unmovable Pageblocks",
+      "accept": [
+        "ops-core/verify.sh pmm-compaction exits 0"
+      ],
+      "depends_on": [
+        "rbos-7166"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7168",
+      "tier": 2,
+      "layer": 2,
+      "component": "vmm-page-table-split",
+      "title": "VMM Huge-Page Splitting, CoW & Page Table Reclaim",
+      "goal": "VMM Huge-Page Splitting, CoW & Page Table Reclaim",
+      "accept": [
+        "ops-core/verify.sh vmm-page-table-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-7167"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7169",
+      "tier": 2,
+      "layer": 3,
+      "component": "iommu-dma-api",
+      "title": "Kernel DMA Mapping API with IOMMU Domain Abstraction",
+      "goal": "Kernel DMA Mapping API with IOMMU Domain Abstraction",
+      "accept": [
+        "ops-core/verify.sh iommu-dma-api exits 0"
+      ],
+      "depends_on": [
+        "rbos-7168"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7170",
+      "tier": 2,
+      "layer": 4,
+      "component": "xhci-usb-mass-storage",
+      "title": "xHCI USB Mass Storage Bulk-Only Transport & SCSI Block Device",
+      "goal": "xHCI USB Mass Storage Bulk-Only Transport & SCSI Block Device",
+      "accept": [
+        "ops-core/verify.sh xhci-usb-mass-storage exits 0"
+      ],
+      "depends_on": [
+        "rbos-7169"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7171",
+      "tier": 1,
+      "layer": 4,
+      "component": "virtio-net-tx-queue",
+      "title": "VirtIO-Net Transmit Queue, Checksum Offload & TX Completion",
+      "goal": "VirtIO-Net Transmit Queue, Checksum Offload & TX Completion",
+      "accept": [
+        "ops-core/verify.sh virtio-net-tx-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-7170"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7172",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-fsync-durability",
+      "title": "VFS fsync, fdatasync & Cross-Layer Writeback Ordering",
+      "goal": "VFS fsync, fdatasync & Cross-Layer Writeback Ordering",
+      "accept": [
+        "ops-core/verify.sh vfs-fsync-durability exits 0"
+      ],
+      "depends_on": [
+        "rbos-7171"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7173",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-fallocate-extents",
+      "title": "VFS fallocate, Sparse Extent Allocation & Hole Punching",
+      "goal": "VFS fallocate, Sparse Extent Allocation & Hole Punching",
+      "accept": [
+        "ops-core/verify.sh vfs-fallocate-extents exits 0"
+      ],
+      "depends_on": [
+        "rbos-7172"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7174",
+      "tier": 1,
+      "layer": 6,
+      "component": "proc-self-maps",
+      "title": "/proc/<pid>/maps and smaps Virtual Memory Reporting",
+      "goal": "/proc/<pid>/maps and smaps Virtual Memory Reporting",
+      "accept": [
+        "ops-core/verify.sh proc-self-maps exits 0"
+      ],
+      "depends_on": [
+        "rbos-7173"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7175",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-dynamic-pie-elf",
+      "title": "Userland PIE ELF Main Executable Loader with ASLR & Relocations",
+      "goal": "Userland PIE ELF Main Executable Loader with ASLR & Relocations",
+      "accept": [
+        "ops-core/verify.sh userland-dynamic-pie-elf exits 0"
+      ],
+      "depends_on": [
+        "rbos-7174"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7176",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-resctrl-mba-throttle",
+      "title": "x86 Kernel: Resctrl MBA Memory Bandwidth Throttling",
+      "goal": "x86 Kernel: Resctrl MBA Memory Bandwidth Throttling",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-resctrl-mba-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-7175"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7177",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-devmts-mapping",
+      "title": "x86 VMM: DEVMAP Device-MTS Mapping and Permission Tracking",
+      "goal": "x86 VMM: DEVMAP Device-MTS Mapping and Permission Tracking",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-devmts-mapping exits 0"
+      ],
+      "depends_on": [
+        "rbos-7176"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7178",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-cxl-memdev-mailbox",
+      "title": "CXL Driver: Memory Device Mailbox Command Transport",
+      "goal": "CXL Driver: Memory Device Mailbox Command Transport",
+      "accept": [
+        "ops-core/verify.sh driver-cxl-memdev-mailbox exits 0"
+      ],
+      "depends_on": [
+        "rbos-7177"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7179",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-gpio-irq-forwarding",
+      "title": "VirtIO-GPIO Driver: Interrupt Forwarding and Line Events",
+      "goal": "VirtIO-GPIO Driver: Interrupt Forwarding and Line Events",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpio-irq-forwarding exits 0"
+      ],
+      "depends_on": [
+        "rbos-7178"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7180",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-statx-dio-mem-align",
+      "title": "VFS: statx Direct-I/O Memory Alignment Reporting",
+      "goal": "VFS: statx Direct-I/O Memory Alignment Reporting",
+      "accept": [
+        "ops-core/verify.sh vfs-statx-dio-mem-align exits 0"
+      ],
+      "depends_on": [
+        "rbos-7179"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7181",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-fscrypt-hw-wrapped-key",
+      "title": "VFS: fscrypt Hardware-Wrapped Key Support",
+      "goal": "VFS: fscrypt Hardware-Wrapped Key Support",
+      "accept": [
+        "ops-core/verify.sh vfs-fscrypt-hw-wrapped-key exits 0"
+      ],
+      "depends_on": [
+        "rbos-7180"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7182",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-statx-dioalign",
+      "title": "Userland libc: statx Direct-I/O Alignment Wrappers",
+      "goal": "Userland libc: statx Direct-I/O Alignment Wrappers",
+      "accept": [
+        "ops-core/verify.sh userland-libc-statx-dioalign exits 0"
+      ],
+      "depends_on": [
+        "rbos-7181"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7183",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-rbos-resctrl-mba-schemata",
+      "title": "Userland: resctrl MBA Schemata Validation Utility",
+      "goal": "Userland: resctrl MBA Schemata Validation Utility",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-resctrl-mba-schemata exits 0"
+      ],
+      "depends_on": [
+        "rbos-7182"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7184",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-statx-dioalign-smoke",
+      "title": "QEMU Smoke: statx Direct-I/O Alignment Reporting",
+      "goal": "QEMU Smoke: statx Direct-I/O Alignment Reporting",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-statx-dioalign-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7183"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7185",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-gpio-irq-smoke",
+      "title": "QEMU Smoke: VirtIO-GPIO Interrupt Delivery",
+      "goal": "QEMU Smoke: VirtIO-GPIO Interrupt Delivery",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-gpio-irq-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7184"
       ],
       "status": "pending",
       "timeout_min": 120
