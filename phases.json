@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7605,
+  "pending": 7634,
   "completed": 30,
   "phases": [
     {
@@ -122260,6 +122260,470 @@
       ],
       "depends_on": [
         "rbos-7634"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7636",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-smap-stac-user-copy-guard",
+      "title": "Enable SMAP and Guard Kernel User-Pointer Accesses with STAC/CLAC",
+      "goal": "Enable SMAP and Guard Kernel User-Pointer Accesses with STAC/CLAC",
+      "accept": [
+        "ops-core/verify.sh x86-smap-stac-user-copy-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-7635"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7637",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-cache-readahead-window",
+      "title": "Adaptive Page-Cache Read-Ahead for Sequential File Access",
+      "goal": "Adaptive Page-Cache Read-Ahead for Sequential File Access",
+      "accept": [
+        "ops-core/verify.sh mm-page-cache-readahead-window exits 0"
+      ],
+      "depends_on": [
+        "rbos-7636"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7638",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-mlock-unevictable-pages",
+      "title": "Implement mlock/munlock and the Unevictable LRU List",
+      "goal": "Implement mlock/munlock and the Unevictable LRU List",
+      "accept": [
+        "ops-core/verify.sh mm-mlock-unevictable-pages exits 0"
+      ],
+      "depends_on": [
+        "rbos-7637"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7639",
+      "tier": 2,
+      "layer": 3,
+      "component": "pci-aer-downstream-recovery",
+      "title": "PCIe AER Capture and Downstream Secondary-Bus Reset Recovery",
+      "goal": "PCIe AER Capture and Downstream Secondary-Bus Reset Recovery",
+      "accept": [
+        "ops-core/verify.sh pci-aer-downstream-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-7638"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7640",
+      "tier": 2,
+      "layer": 3,
+      "component": "nvme-sgl-scatter-gather-list",
+      "title": "NVMe Scatter-Gather List Command Encoding and DMA Mapping",
+      "goal": "NVMe Scatter-Gather List Command Encoding and DMA Mapping",
+      "accept": [
+        "ops-core/verify.sh nvme-sgl-scatter-gather-list exits 0"
+      ],
+      "depends_on": [
+        "rbos-7639"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7641",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-mount-propagation-shared",
+      "title": "VFS Mount Propagation Groups for Shared, Slave, Private, and Unbindable Mounts",
+      "goal": "VFS Mount Propagation Groups for Shared, Slave, Private, and Unbindable Mounts",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-propagation-shared exits 0"
+      ],
+      "depends_on": [
+        "rbos-7640"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7642",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-fanotify-event-delivery",
+      "title": "Fanotify Marks, Permission Events, and Response-FD Enforcement",
+      "goal": "Fanotify Marks, Permission Events, and Response-FD Enforcement",
+      "accept": [
+        "ops-core/verify.sh vfs-fanotify-event-delivery exits 0"
+      ],
+      "depends_on": [
+        "rbos-7641"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7643",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-rbos-login-session",
+      "title": "Login Session Manager with TTY Authentication and Session Cleanup",
+      "goal": "Login Session Manager with TTY Authentication and Session Cleanup",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-login-session exits 0"
+      ],
+      "depends_on": [
+        "rbos-7642"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7644",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-rbos-systemd-notify",
+      "title": "Service Readiness and Watchdog sd_notify Protocol",
+      "goal": "Service Readiness and Watchdog sd_notify Protocol",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-systemd-notify exits 0"
+      ],
+      "depends_on": [
+        "rbos-7643"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7645",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-user-copy-guard-smoke",
+      "title": "QEMU Boot Smoke Test for SMAP-Enabled User Copy Guards",
+      "goal": "QEMU Boot Smoke Test for SMAP-Enabled User Copy Guards",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-user-copy-guard-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7644"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7646",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vtd-dmar-ats-invalidation-range",
+      "title": "Intel VT-d ATS Device-TLB Range Invalidation and Completion Tracking",
+      "goal": "Intel VT-d ATS Device-TLB Range Invalidation and Completion Tracking",
+      "accept": [
+        "ops-core/verify.sh x86-vtd-dmar-ats-invalidation-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-7645"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7647",
+      "tier": 2,
+      "layer": 3,
+      "component": "xhci-usb-hid-boot-protocol",
+      "title": "xHCI USB HID Boot Protocol Keyboard and Mouse Driver",
+      "goal": "xHCI USB HID Boot Protocol Keyboard and Mouse Driver",
+      "accept": [
+        "ops-core/verify.sh xhci-usb-hid-boot-protocol exits 0"
+      ],
+      "depends_on": [
+        "rbos-7646"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7648",
+      "tier": 2,
+      "layer": 3,
+      "component": "nvme-sgl-prp-list-bridge",
+      "title": "NVMe Mixed PRP and SGL Descriptor Bridge for Scattered Transfers",
+      "goal": "NVMe Mixed PRP and SGL Descriptor Bridge for Scattered Transfers",
+      "accept": [
+        "ops-core/verify.sh nvme-sgl-prp-list-bridge exits 0"
+      ],
+      "depends_on": [
+        "rbos-7647"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7649",
+      "tier": 2,
+      "layer": 2,
+      "component": "pci-aer-fatal-reset",
+      "title": "PCIe AER Fatal Error Containment and Secondary Bus Reset Recovery",
+      "goal": "PCIe AER Fatal Error Containment and Secondary Bus Reset Recovery",
+      "accept": [
+        "ops-core/verify.sh pci-aer-fatal-reset exits 0"
+      ],
+      "depends_on": [
+        "rbos-7648"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7650",
+      "tier": 2,
+      "layer": 3,
+      "component": "mm-page-cache-dirty-ratio-throttle",
+      "title": "Page-Cache Dirty Ratio Throttling and Background Writeback Backpressure",
+      "goal": "Page-Cache Dirty Ratio Throttling and Background Writeback Backpressure",
+      "accept": [
+        "ops-core/verify.sh mm-page-cache-dirty-ratio-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-7649"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7651",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-mount-propagation-peer",
+      "title": "VFS Peer-Group Mount Propagation and Shared Subtree Plumbing",
+      "goal": "VFS Peer-Group Mount Propagation and Shared Subtree Plumbing",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-propagation-peer exits 0"
+      ],
+      "depends_on": [
+        "rbos-7650"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7652",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-rbos-getty-autologin",
+      "title": "Redblue Userland getty and TTY Autologin Session Service",
+      "goal": "Redblue Userland getty and TTY Autologin Session Service",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-getty-autologin exits 0"
+      ],
+      "depends_on": [
+        "rbos-7651"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7653",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-rbos-journald-stream",
+      "title": "Redblue Userland Journald Structured Log Stream and Socket Activation",
+      "goal": "Redblue Userland Journald Structured Log Stream and Socket Activation",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-journald-stream exits 0"
+      ],
+      "depends_on": [
+        "rbos-7652"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7654",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-blk-boot-smoke",
+      "title": "QEMU Boot Smoke Test for Redblue Virtio-block Root Filesystem",
+      "goal": "QEMU Boot Smoke Test for Redblue Virtio-block Root Filesystem",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-blk-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7653"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7655",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-pku-protection-key-rights",
+      "title": "x86 PKU protection-key rights and per-thread key registers",
+      "goal": "x86 PKU protection-key rights and per-thread key registers",
+      "accept": [
+        "ops-core/verify.sh x86-pku-protection-key-rights exits 0"
+      ],
+      "depends_on": [
+        "rbos-7654"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7656",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-zswap-encoded-pointer-table",
+      "title": "zswap encoded-pointer table and per-cpu decompression buffers",
+      "goal": "zswap encoded-pointer table and per-cpu decompression buffers",
+      "accept": [
+        "ops-core/verify.sh mm-zswap-encoded-pointer-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-7655"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7657",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-bpf-ringbuf-output",
+      "title": "BPF ring buffer map with reserve, commit and discard",
+      "goal": "BPF ring buffer map with reserve, commit and discard",
+      "accept": [
+        "ops-core/verify.sh kernel-bpf-ringbuf-output exits 0"
+      ],
+      "depends_on": [
+        "rbos-7656"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7658",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-vsock-stream-socket",
+      "title": "VirtIO-vsock transport and stream socket endpoint",
+      "goal": "VirtIO-vsock transport and stream socket endpoint",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-vsock-stream-socket exits 0"
+      ],
+      "depends_on": [
+        "rbos-7657"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7659",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-xhci-usb-audio-iso-stream",
+      "title": "xHCI USB audio isochronous stream endpoint driver",
+      "goal": "xHCI USB audio isochronous stream endpoint driver",
+      "accept": [
+        "ops-core/verify.sh driver-xhci-usb-audio-iso-stream exits 0"
+      ],
+      "depends_on": [
+        "rbos-7658"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7660",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-posix-acl-extended-inherit",
+      "title": "POSIX ACL storage, evaluation and directory inheritance",
+      "goal": "POSIX ACL storage, evaluation and directory inheritance",
+      "accept": [
+        "ops-core/verify.sh vfs-posix-acl-extended-inherit exits 0"
+      ],
+      "depends_on": [
+        "rbos-7659"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7661",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-quota-project-id-accounting",
+      "title": "VFS project-ID quota accounting and enforcement",
+      "goal": "VFS project-ID quota accounting and enforcement",
+      "accept": [
+        "ops-core/verify.sh vfs-quota-project-id-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-7660"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7662",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-rbos-accountsservice-daemon",
+      "title": "rbos accountsservice user/group query and mutation daemon",
+      "goal": "rbos accountsservice user/group query and mutation daemon",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-accountsservice-daemon exits 0"
+      ],
+      "depends_on": [
+        "rbos-7661"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7663",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-rbos-polkit-authority-broker",
+      "title": "rbos polkit authority policy evaluation and authorization broker",
+      "goal": "rbos polkit authority policy evaluation and authorization broker",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-polkit-authority-broker exits 0"
+      ],
+      "depends_on": [
+        "rbos-7662"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7664",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-pku-protection-key-smoke",
+      "title": "QEMU boot smoke for x86 PKU protection-key isolation",
+      "goal": "QEMU boot smoke for x86 PKU protection-key isolation",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-pku-protection-key-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7663"
       ],
       "status": "pending",
       "timeout_min": 120
