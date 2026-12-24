@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7175,
+  "pending": 7200,
   "completed": 29,
   "phases": [
     {
@@ -115454,6 +115454,406 @@
       ],
       "depends_on": [
         "rbos-7208"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7210",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-fsync-barrier",
+      "title": "VFS: File Sync Barriers and Durable Writeback Ordering",
+      "goal": "VFS: File Sync Barriers and Durable Writeback Ordering",
+      "accept": [
+        "ops-core/verify.sh vfs-fsync-barrier exits 0"
+      ],
+      "depends_on": [
+        "rbos-7209"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7211",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-io-uring-rings",
+      "title": "Kernel: Shared-Memory io_uring Submission and Completion Rings",
+      "goal": "Kernel: Shared-Memory io_uring Submission and Completion Rings",
+      "accept": [
+        "ops-core/verify.sh kernel-io-uring-rings exits 0"
+      ],
+      "depends_on": [
+        "rbos-7210"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7212",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-signalfd-timerfd",
+      "title": "Kernel: signalfd and timerfd Descriptor Delivery",
+      "goal": "Kernel: signalfd and timerfd Descriptor Delivery",
+      "accept": [
+        "ops-core/verify.sh kernel-signalfd-timerfd exits 0"
+      ],
+      "depends_on": [
+        "rbos-7211"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7213",
+      "tier": 2,
+      "layer": 2,
+      "component": "sched-cfs-bandwidth-throttle",
+      "title": "Scheduler: Per-Cgroup CPU Bandwidth Throttling",
+      "goal": "Scheduler: Per-Cgroup CPU Bandwidth Throttling",
+      "accept": [
+        "ops-core/verify.sh sched-cfs-bandwidth-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-7212"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7214",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-tsc-deadline-apic-timer",
+      "title": "x86: TSC-Deadline Local APIC One-Shot Timer",
+      "goal": "x86: TSC-Deadline Local APIC One-Shot Timer",
+      "accept": [
+        "ops-core/verify.sh x86-tsc-deadline-apic-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-7213"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7215",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-numa-srat-slit",
+      "title": "x86: ACPI SRAT/SLIT NUMA Topology Discovery",
+      "goal": "x86: ACPI SRAT/SLIT NUMA Topology Discovery",
+      "accept": [
+        "ops-core/verify.sh x86-numa-srat-slit exits 0"
+      ],
+      "depends_on": [
+        "rbos-7214"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7216",
+      "tier": 2,
+      "layer": 5,
+      "component": "virtio-fs-dax-window",
+      "title": "VirtIO-FS: DAX Shared-Memory Window Mapping",
+      "goal": "VirtIO-FS: DAX Shared-Memory Window Mapping",
+      "accept": [
+        "ops-core/verify.sh virtio-fs-dax-window exits 0"
+      ],
+      "depends_on": [
+        "rbos-7215"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7217",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virt-smoke-harness",
+      "title": "QEMU: Automated Boot and Syscall Smoke Harness",
+      "goal": "QEMU: Automated Boot and Syscall Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-virt-smoke-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-7216"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7218",
+      "tier": 1,
+      "layer": 1,
+      "component": "mm-page-allocator-percpu-pcp-lists",
+      "title": "Per-CPU page-list fast path with watermark draining",
+      "goal": "Per-CPU page-list fast path with watermark draining",
+      "accept": [
+        "ops-core/verify.sh mm-page-allocator-percpu-pcp-lists exits 0"
+      ],
+      "depends_on": [
+        "rbos-7217"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7219",
+      "tier": 1,
+      "layer": 1,
+      "component": "sched-idle-pull-load-balance",
+      "title": "Periodic idle-CPU load balancing with migration safety",
+      "goal": "Periodic idle-CPU load balancing with migration safety",
+      "accept": [
+        "ops-core/verify.sh sched-idle-pull-load-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-7218"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7220",
+      "tier": 1,
+      "layer": 2,
+      "component": "arch-x86-kvmclock-clocksource",
+      "title": "KVM pvclock vCPU clocksource with TSC fallback",
+      "goal": "KVM pvclock vCPU clocksource with TSC fallback",
+      "accept": [
+        "ops-core/verify.sh arch-x86-kvmclock-clocksource exits 0"
+      ],
+      "depends_on": [
+        "rbos-7219"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7221",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-nvme-admin-queue-init",
+      "title": "NVMe controller reset and admin queue bring-up",
+      "goal": "NVMe controller reset and admin queue bring-up",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-admin-queue-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-7220"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7222",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-tmpfs-hole-punch",
+      "title": "tmpfs sparse hole punching via fallocate",
+      "goal": "tmpfs sparse hole punching via fallocate",
+      "accept": [
+        "ops-core/verify.sh vfs-tmpfs-hole-punch exits 0"
+      ],
+      "depends_on": [
+        "rbos-7221"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7223",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-posix-signal-mask",
+      "title": "POSIX signal mask and pending delivery semantics",
+      "goal": "POSIX signal mask and pending delivery semantics",
+      "accept": [
+        "ops-core/verify.sh userland-posix-signal-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-7222"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7224",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virt-aarch64-ci-matrix",
+      "title": "QEMU aarch64 virt boot smoke job in CI matrix",
+      "goal": "QEMU aarch64 virt boot smoke job in CI matrix",
+      "accept": [
+        "ops-core/verify.sh qemu-virt-aarch64-ci-matrix exits 0"
+      ],
+      "depends_on": [
+        "rbos-7223"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7225",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-statmount-listmount",
+      "title": "Implement statmount and listmount syscalls for mount introspection",
+      "goal": "Implement statmount and listmount syscalls for mount introspection",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-statmount-listmount exits 0"
+      ],
+      "depends_on": [
+        "rbos-7224"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7226",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-userfaultfd-write-protect",
+      "title": "Add userfaultfd write-protect and missing-fault handling",
+      "goal": "Add userfaultfd write-protect and missing-fault handling",
+      "accept": [
+        "ops-core/verify.sh kernel-userfaultfd-write-protect exits 0"
+      ],
+      "depends_on": [
+        "rbos-7225"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7227",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-gpio-simulator-gpiochip",
+      "title": "Implement a software GPIO simulator gpiochip driver",
+      "goal": "Implement a software GPIO simulator gpiochip driver",
+      "accept": [
+        "ops-core/verify.sh driver-gpio-simulator-gpiochip exits 0"
+      ],
+      "depends_on": [
+        "rbos-7226"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7228",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-pinctrl-consumer-gpiod",
+      "title": "Wire pinctrl state selection to GPIO consumer requests",
+      "goal": "Wire pinctrl state selection to GPIO consumer requests",
+      "accept": [
+        "ops-core/verify.sh driver-pinctrl-consumer-gpiod exits 0"
+      ],
+      "depends_on": [
+        "rbos-7227"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7229",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-statmount-listmount-api",
+      "title": "Expose VFS mount namespace iteration for statmount and listmount",
+      "goal": "Expose VFS mount namespace iteration for statmount and listmount",
+      "accept": [
+        "ops-core/verify.sh vfs-statmount-listmount-api exits 0"
+      ],
+      "depends_on": [
+        "rbos-7228"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7230",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-mount-api-fsconfig",
+      "title": "Implement the new mount API fsopen, fsconfig, fsmount, and move_mount",
+      "goal": "Implement the new mount API fsopen, fsconfig, fsmount, and move_mount",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-api-fsconfig exits 0"
+      ],
+      "depends_on": [
+        "rbos-7229"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7231",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-statmount-listmount",
+      "title": "Add statmount and listmount wrappers to userland libc",
+      "goal": "Add statmount and listmount wrappers to userland libc",
+      "accept": [
+        "ops-core/verify.sh userland-libc-statmount-listmount exits 0"
+      ],
+      "depends_on": [
+        "rbos-7230"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7232",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-gpio-v2-chardev",
+      "title": "Implement libc GPIO v2 chardev request and event helpers",
+      "goal": "Implement libc GPIO v2 chardev request and event helpers",
+      "accept": [
+        "ops-core/verify.sh userland-libc-gpio-v2-chardev exits 0"
+      ],
+      "depends_on": [
+        "rbos-7231"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7233",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-mount-api-smoke",
+      "title": "QEMU smoke test for new mount API and mount introspection",
+      "goal": "QEMU smoke test for new mount API and mount introspection",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-mount-api-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7232"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7234",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-gpio-sim-smoke",
+      "title": "QEMU smoke test for gpio-sim, pinctrl consumer, and GPIO chardev",
+      "goal": "QEMU smoke test for gpio-sim, pinctrl consumer, and GPIO chardev",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-gpio-sim-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7233"
       ],
       "status": "pending",
       "timeout_min": 120
