@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7023,
+  "pending": 7052,
   "completed": 29,
   "phases": [
     {
@@ -113004,6 +113004,470 @@
       ],
       "depends_on": [
         "rbos-7055"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7057",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-ibt-kernel-indirect-branch",
+      "title": "CET IBT Enablement for Kernel Indirect Branches",
+      "goal": "CET IBT Enablement for Kernel Indirect Branches",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-ibt-kernel-indirect-branch exits 0"
+      ],
+      "depends_on": [
+        "rbos-7056"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7058",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-pcid-range-tlb-invalidate",
+      "title": "PCID-Aware Range TLB Invalidation with Generation Tracking",
+      "goal": "PCID-Aware Range TLB Invalidation with Generation Tracking",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-pcid-range-tlb-invalidate exits 0"
+      ],
+      "depends_on": [
+        "rbos-7057"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7059",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-gpu-virgl-fence-sync",
+      "title": "Virtio-GPU Virgl Fence Submission and Resource Synchronization",
+      "goal": "Virtio-GPU Virgl Fence Submission and Resource Synchronization",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-virgl-fence-sync exits 0"
+      ],
+      "depends_on": [
+        "rbos-7058"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7060",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-vfs-bind-mount-propagation-cycle-check",
+      "title": "VFS Bind Mount Propagation and Cycle Detection",
+      "goal": "VFS Bind Mount Propagation and Cycle Detection",
+      "accept": [
+        "ops-core/verify.sh fs-vfs-bind-mount-propagation-cycle-check exits 0"
+      ],
+      "depends_on": [
+        "rbos-7059"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7061",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-vfs-renameat2-exchange-atomic",
+      "title": "VFS RENAME_EXCHANGE Atomic Swap Semantics",
+      "goal": "VFS RENAME_EXCHANGE Atomic Swap Semantics",
+      "accept": [
+        "ops-core/verify.sh fs-vfs-renameat2-exchange-atomic exits 0"
+      ],
+      "depends_on": [
+        "rbos-7060"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7062",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-libc-fsopen-fsconfigfd",
+      "title": "libc fsopen, fsconfig, and fsmount Wrappers",
+      "goal": "libc fsopen, fsconfig, and fsmount Wrappers",
+      "accept": [
+        "ops-core/verify.sh userland-libc-fsopen-fsconfigfd exits 0"
+      ],
+      "depends_on": [
+        "rbos-7061"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7063",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-libc-mount-notify-poll",
+      "title": "libc Mount Notification Polling and Parsing Helpers",
+      "goal": "libc Mount Notification Polling and Parsing Helpers",
+      "accept": [
+        "ops-core/verify.sh userland-libc-mount-notify-poll exits 0"
+      ],
+      "depends_on": [
+        "rbos-7062"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7064",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-gpu-virgl-fence-smoke",
+      "title": "QEMU Smoke Test for Virgl Fence Completion and Reset",
+      "goal": "QEMU Smoke Test for Virgl Fence Completion and Reset",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-gpu-virgl-fence-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7063"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7065",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-bind-mount-propagation-smoke",
+      "title": "QEMU Smoke Test for Bind Mount Propagation and Cycle Rejection",
+      "goal": "QEMU Smoke Test for Bind Mount Propagation and Cycle Rejection",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-bind-mount-propagation-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7064"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7066",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-renameat2-exchange-smoke",
+      "title": "QEMU Smoke Test for Atomic RENAME_EXCHANGE Behavior",
+      "goal": "QEMU Smoke Test for Atomic RENAME_EXCHANGE Behavior",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-renameat2-exchange-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7065"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7067",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-tdx-guest-init",
+      "title": "Intel TDX Guest Initialization and #VE Handling",
+      "goal": "Intel TDX Guest Initialization and #VE Handling",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-tdx-guest-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-7066"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7068",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-tdx-shared-private-memory",
+      "title": "TDX Private and Shared Memory Accounting",
+      "goal": "TDX Private and Shared Memory Accounting",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-tdx-shared-private-memory exits 0"
+      ],
+      "depends_on": [
+        "rbos-7067"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7069",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-tdx-shared-dma",
+      "title": "Virtio Shared-Memory DMA Rings for TDX Guests",
+      "goal": "Virtio Shared-Memory DMA Rings for TDX Guests",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-tdx-shared-dma exits 0"
+      ],
+      "depends_on": [
+        "rbos-7068"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7070",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-nvme-tls-key-exchange",
+      "title": "NVMe/TCP TLS 1.3 Key Exchange and PSK Binding",
+      "goal": "NVMe/TCP TLS 1.3 Key Exchange and PSK Binding",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-tls-key-exchange exits 0"
+      ],
+      "depends_on": [
+        "rbos-7069"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7071",
+      "tier": 1,
+      "layer": 4,
+      "component": "fs-fuse-io-uring-cmd",
+      "title": "FUSE Passthrough Submissions via IORING_OP_URING_CMD",
+      "goal": "FUSE Passthrough Submissions via IORING_OP_URING_CMD",
+      "accept": [
+        "ops-core/verify.sh fs-fuse-io-uring-cmd exits 0"
+      ],
+      "depends_on": [
+        "rbos-7070"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7072",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-vfs-listmount-pagination",
+      "title": "VFS listmount Pagination and Stable Mount-ID Continuation",
+      "goal": "VFS listmount Pagination and Stable Mount-ID Continuation",
+      "accept": [
+        "ops-core/verify.sh fs-vfs-listmount-pagination exits 0"
+      ],
+      "depends_on": [
+        "rbos-7071"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7073",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-libc-tdx-get-report",
+      "title": "libc TDX Guest Report and Config Wrappers",
+      "goal": "libc TDX Guest Report and Config Wrappers",
+      "accept": [
+        "ops-core/verify.sh userland-libc-tdx-get-report exits 0"
+      ],
+      "depends_on": [
+        "rbos-7072"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7074",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-listmount-statmount-wrapper",
+      "title": "libc listmount/statmount Pagination Wrappers",
+      "goal": "libc listmount/statmount Pagination Wrappers",
+      "accept": [
+        "ops-core/verify.sh userland-libc-listmount-statmount-wrapper exits 0"
+      ],
+      "depends_on": [
+        "rbos-7073"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7075",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-tdx-guest-smoke",
+      "title": "QEMU Smoke for TDX Guest Boot and Shared DMA",
+      "goal": "QEMU Smoke for TDX Guest Boot and Shared DMA",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-tdx-guest-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7074"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7076",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-fuse-io-uring-cmd-smoke",
+      "title": "QEMU Smoke for FUSE io_uring_cmd Passthrough",
+      "goal": "QEMU Smoke for FUSE io_uring_cmd Passthrough",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-fuse-io-uring-cmd-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7075"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7077",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-fsgsbase-enablement",
+      "title": "x86-64 Kernel: FSGSBASE Enablement and Per-CPU GS Base Switching",
+      "goal": "x86-64 Kernel: FSGSBASE Enablement and Per-CPU GS Base Switching",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-fsgsbase-enablement exits 0"
+      ],
+      "depends_on": [
+        "rbos-7076"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7078",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-userfaultfd-minor-fault",
+      "title": "x86 VMM: Userfaultfd Minor Fault Handling for Shmem and File Mappings",
+      "goal": "x86 VMM: Userfaultfd Minor Fault Handling for Shmem and File Mappings",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-userfaultfd-minor-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-7077"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7079",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-sched-sched-core-cgroup",
+      "title": "x86 Scheduler: Core Scheduling Cookies and cgroup v2 CPU Isolation",
+      "goal": "x86 Scheduler: Core Scheduling Cookies and cgroup v2 CPU Isolation",
+      "accept": [
+        "ops-core/verify.sh x86-sched-sched-core-cgroup exits 0"
+      ],
+      "depends_on": [
+        "rbos-7078"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7080",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-nvme-zns-zone-random",
+      "title": "NVMe ZNS Driver: Zone Random Write Area Negotiation and Flush Handling",
+      "goal": "NVMe ZNS Driver: Zone Random Write Area Negotiation and Flush Handling",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-zns-zone-random exits 0"
+      ],
+      "depends_on": [
+        "rbos-7079"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7081",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-gpu-virgl-resource-blob",
+      "title": "Virtio-GPU Virgl Driver: Resource Blob Creation, Mapping, and Cleanup",
+      "goal": "Virtio-GPU Virgl Driver: Resource Blob Creation, Mapping, and Cleanup",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-virgl-resource-blob exits 0"
+      ],
+      "depends_on": [
+        "rbos-7080"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7082",
+      "tier": 1,
+      "layer": 4,
+      "component": "fs-vfs-idmapped-mount",
+      "title": "VFS: Idmapped Mount Creation and Ownership Translation",
+      "goal": "VFS: Idmapped Mount Creation and Ownership Translation",
+      "accept": [
+        "ops-core/verify.sh fs-vfs-idmapped-mount exits 0"
+      ],
+      "depends_on": [
+        "rbos-7081"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7083",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-fsgsbase-wrappers",
+      "title": "Userland libc: FSGSBASE Detection and Base Register Wrappers",
+      "goal": "Userland libc: FSGSBASE Detection and Base Register Wrappers",
+      "accept": [
+        "ops-core/verify.sh userland-libc-fsgsbase-wrappers exits 0"
+      ],
+      "depends_on": [
+        "rbos-7082"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7084",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-fsgsbase-smoke",
+      "title": "QEMU Smoke: FSGSBASE Userland Round-Trip and Context-Switch Isolation",
+      "goal": "QEMU Smoke: FSGSBASE Userland Round-Trip and Context-Switch Isolation",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-fsgsbase-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7083"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7085",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-idmapped-mount-smoke",
+      "title": "QEMU Smoke: Idmapped Mount Clone, Ownership Translation, and Cleanup",
+      "goal": "QEMU Smoke: Idmapped Mount Clone, Ownership Translation, and Cleanup",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-idmapped-mount-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7084"
       ],
       "status": "pending",
       "timeout_min": 120
