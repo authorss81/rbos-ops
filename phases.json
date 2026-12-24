@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7470,
+  "pending": 7499,
   "completed": 30,
   "phases": [
     {
@@ -120118,6 +120118,470 @@
       ],
       "depends_on": [
         "rbos-7500"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7502",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-tdx-ve-rtmr-extend",
+      "title": "Add TDX #VE handling and RTMR measurement extension",
+      "goal": "Add TDX #VE handling and RTMR measurement extension",
+      "accept": [
+        "ops-core/verify.sh x86-tdx-ve-rtmr-extend exits 0"
+      ],
+      "depends_on": [
+        "rbos-7501"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7503",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-rmap-large-folio-split",
+      "title": "Implement rmap-aware splitting of large folios",
+      "goal": "Implement rmap-aware splitting of large folios",
+      "accept": [
+        "ops-core/verify.sh mm-rmap-large-folio-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-7502"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7504",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-nvme-fdp-reclaim-unit",
+      "title": "Add NVMe FDP reclaim-unit configuration and placement",
+      "goal": "Add NVMe FDP reclaim-unit configuration and placement",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-fdp-reclaim-unit exits 0"
+      ],
+      "depends_on": [
+        "rbos-7503"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7505",
+      "tier": 2,
+      "layer": 4,
+      "component": "pci-sriov-vf-mailbox-negotiate",
+      "title": "Negotiate SR-IOV VF resources through PF mailbox",
+      "goal": "Negotiate SR-IOV VF resources through PF mailbox",
+      "accept": [
+        "ops-core/verify.sh pci-sriov-vf-mailbox-negotiate exits 0"
+      ],
+      "depends_on": [
+        "rbos-7504"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7506",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-fscrypt-data-unit-iv",
+      "title": "Derive fscrypt IVs per data unit",
+      "goal": "Derive fscrypt IVs per data unit",
+      "accept": [
+        "ops-core/verify.sh vfs-fscrypt-data-unit-iv exits 0"
+      ],
+      "depends_on": [
+        "rbos-7505"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7507",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-idmapped-overlay-copyup",
+      "title": "Support idmapped overlayfs copy-up",
+      "goal": "Support idmapped overlayfs copy-up",
+      "accept": [
+        "ops-core/verify.sh vfs-idmapped-overlay-copyup exits 0"
+      ],
+      "depends_on": [
+        "rbos-7506"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7508",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-keyctl-fscrypt-provision",
+      "title": "Add keyctl helpers for fscrypt key provisioning",
+      "goal": "Add keyctl helpers for fscrypt key provisioning",
+      "accept": [
+        "ops-core/verify.sh userland-keyctl-fscrypt-provision exits 0"
+      ],
+      "depends_on": [
+        "rbos-7507"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7509",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-overlay-idmap-ctl",
+      "title": "Add rbos-overlay-idmap-ctl for idmapped overlay mounts",
+      "goal": "Add rbos-overlay-idmap-ctl for idmapped overlay mounts",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-overlay-idmap-ctl exits 0"
+      ],
+      "depends_on": [
+        "rbos-7508"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7510",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-fscrypt-ext4-data-unit-smoke",
+      "title": "Run QEMU smoke for ext4 fscrypt data units",
+      "goal": "Run QEMU smoke for ext4 fscrypt data units",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-fscrypt-ext4-data-unit-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7509"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7511",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-nvme-fdp-reclaim-smoke",
+      "title": "Run QEMU smoke for NVMe FDP reclaim units",
+      "goal": "Run QEMU smoke for NVMe FDP reclaim units",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-nvme-fdp-reclaim-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7510"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7512",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-cet-shadow-stack",
+      "title": "x86 CET Shadow Stack Setup and Control-Flow Violation Handling",
+      "goal": "x86 CET Shadow Stack Setup and Control-Flow Violation Handling",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-cet-shadow-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-7511"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7513",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-kernel-mglru-folio-reclaim",
+      "title": "Multi-Gen LRU Folio Reclaim with Generation Tracking",
+      "goal": "Multi-Gen LRU Folio Reclaim with Generation Tracking",
+      "accept": [
+        "ops-core/verify.sh mm-kernel-mglru-folio-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-7512"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7514",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-cgroup-v2-cpu-controller",
+      "title": "cgroup v2 CPU Bandwidth and Weight Controller",
+      "goal": "cgroup v2 CPU Bandwidth and Weight Controller",
+      "accept": [
+        "ops-core/verify.sh kernel-cgroup-v2-cpu-controller exits 0"
+      ],
+      "depends_on": [
+        "rbos-7513"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7515",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-psi-pressure-tracking",
+      "title": "Pressure Stall Information (PSI) Accounting and Trigger Notifications",
+      "goal": "Pressure Stall Information (PSI) Accounting and Trigger Notifications",
+      "accept": [
+        "ops-core/verify.sh kernel-psi-pressure-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-7514"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7516",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-nvme-tcp-fabrics-transport",
+      "title": "NVMe/TCP Fabrics Transport with PDU Framing and Reconnect",
+      "goal": "NVMe/TCP Fabrics Transport with PDU Framing and Reconnect",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-tcp-fabrics-transport exits 0"
+      ],
+      "depends_on": [
+        "rbos-7515"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7517",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-fs-verity-merkle-verify",
+      "title": "dm-verity Merkle Tree Verification for Read-Only Root Images",
+      "goal": "dm-verity Merkle Tree Verification for Read-Only Root Images",
+      "accept": [
+        "ops-core/verify.sh vfs-fs-verity-merkle-verify exits 0"
+      ],
+      "depends_on": [
+        "rbos-7516"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7518",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-btrfs-zoned-block-group-alloc",
+      "title": "Btrfs Zoned Block Group Allocation and Write-Pointer Tracking",
+      "goal": "Btrfs Zoned Block Group Allocation and Write-Pointer Tracking",
+      "accept": [
+        "ops-core/verify.sh fs-btrfs-zoned-block-group-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-7517"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7519",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-rbos-cgroup-v2-ctl",
+      "title": "rbos-cgroup-v2-ctl Hierarchy and Resource Control Utility",
+      "goal": "rbos-cgroup-v2-ctl Hierarchy and Resource Control Utility",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-cgroup-v2-ctl exits 0"
+      ],
+      "depends_on": [
+        "rbos-7518"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7520",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-cet-fsverity-smoke",
+      "title": "QEMU Smoke: CET Shadow Stack, Verity Root Image, and cgroup Limits",
+      "goal": "QEMU Smoke: CET Shadow Stack, Verity Root Image, and cgroup Limits",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-cet-fsverity-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7519"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7521",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-vmm-pkru-signal-frame-restore",
+      "title": "PKRU preservation across signal delivery and sigreturn",
+      "goal": "PKRU preservation across signal delivery and sigreturn",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-pkru-signal-frame-restore exits 0"
+      ],
+      "depends_on": [
+        "rbos-7520"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7522",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-kernel-zswap-cgroup-limit",
+      "title": "Per-cgroup zswap accounting and reclaim limits",
+      "goal": "Per-cgroup zswap accounting and reclaim limits",
+      "accept": [
+        "ops-core/verify.sh mm-kernel-zswap-cgroup-limit exits 0"
+      ],
+      "depends_on": [
+        "rbos-7521"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7523",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-sched-rt-push-pull-migration",
+      "title": "RT scheduler push and pull runqueue balancing",
+      "goal": "RT scheduler push and pull runqueue balancing",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-rt-push-pull-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-7522"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7524",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-nvme-zns-zone-append-batch",
+      "title": "NVMe ZNS batched zone append submission",
+      "goal": "NVMe ZNS batched zone append submission",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-zns-zone-append-batch exits 0"
+      ],
+      "depends_on": [
+        "rbos-7523"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7525",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-vsock-reset-close",
+      "title": "Virtio-vsock reset, close, and reconnect recovery",
+      "goal": "Virtio-vsock reset, close, and reconnect recovery",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-vsock-reset-close exits 0"
+      ],
+      "depends_on": [
+        "rbos-7524"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7526",
+      "tier": 1,
+      "layer": 4,
+      "component": "fs-erofs-compressed-inline-data",
+      "title": "EROFS compressed inline data reader",
+      "goal": "EROFS compressed inline data reader",
+      "accept": [
+        "ops-core/verify.sh fs-erofs-compressed-inline-data exits 0"
+      ],
+      "depends_on": [
+        "rbos-7525"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7527",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-open-tree-cloexec-pinning",
+      "title": "open_tree CLOEXEC and detached mount pinning",
+      "goal": "open_tree CLOEXEC and detached mount pinning",
+      "accept": [
+        "ops-core/verify.sh vfs-open-tree-cloexec-pinning exits 0"
+      ],
+      "depends_on": [
+        "rbos-7526"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7528",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-pkru-ucontext",
+      "title": "libc PKRU context and pkey wrappers",
+      "goal": "libc PKRU context and pkey wrappers",
+      "accept": [
+        "ops-core/verify.sh userland-libc-pkru-ucontext exits 0"
+      ],
+      "depends_on": [
+        "rbos-7527"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7529",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-rbos-zns-zone-ctl",
+      "title": "rbos-zns-zone-ctl zone management utility",
+      "goal": "rbos-zns-zone-ctl zone management utility",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-zns-zone-ctl exits 0"
+      ],
+      "depends_on": [
+        "rbos-7528"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7530",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-zns-batch-smoke",
+      "title": "QEMU smoke for batched NVMe ZNS zone append",
+      "goal": "QEMU smoke for batched NVMe ZNS zone append",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-zns-batch-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7529"
       ],
       "status": "pending",
       "timeout_min": 120
