@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7074,
+  "pending": 7101,
   "completed": 29,
   "phases": [
     {
@@ -113838,6 +113838,438 @@
       ],
       "depends_on": [
         "rbos-7107"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7109",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-pks-protection-keys",
+      "title": "x86 Kernel: Supervisor Protection Keys (PKS) Enablement",
+      "goal": "x86 Kernel: Supervisor Protection Keys (PKS) Enablement",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-pks-protection-keys exits 0"
+      ],
+      "depends_on": [
+        "rbos-7108"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7110",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-pks-pkey-fault-enforce",
+      "title": "x86 VMM: Protection-Key Page Table Enforcement and Fault Reporting",
+      "goal": "x86 VMM: Protection-Key Page Table Enforcement and Fault Reporting",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-pks-pkey-fault-enforce exits 0"
+      ],
+      "depends_on": [
+        "rbos-7109"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7111",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-nvme-sr-iov-vf",
+      "title": "NVMe Driver: SR-IOV Virtual Function Discovery and Queue Setup",
+      "goal": "NVMe Driver: SR-IOV Virtual Function Discovery and Queue Setup",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-sr-iov-vf exits 0"
+      ],
+      "depends_on": [
+        "rbos-7110"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7112",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-vfs-fsverity-merkle-tree",
+      "title": "VFS: fs-verity Merkle Tree Enablement and Measurement",
+      "goal": "VFS: fs-verity Merkle Tree Enablement and Measurement",
+      "accept": [
+        "ops-core/verify.sh fs-vfs-fsverity-merkle-tree exits 0"
+      ],
+      "depends_on": [
+        "rbos-7111"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7113",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-vfs-fanotify-fid-info",
+      "title": "VFS: fanotify FID Information and Mount Mark Delivery",
+      "goal": "VFS: fanotify FID Information and Mount Mark Delivery",
+      "accept": [
+        "ops-core/verify.sh fs-vfs-fanotify-fid-info exits 0"
+      ],
+      "depends_on": [
+        "rbos-7112"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7114",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-fsverity-ioctl",
+      "title": "Userland libc: fs-verity Enable and Measure Wrappers",
+      "goal": "Userland libc: fs-verity Enable and Measure Wrappers",
+      "accept": [
+        "ops-core/verify.sh userland-libc-fsverity-ioctl exits 0"
+      ],
+      "depends_on": [
+        "rbos-7113"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7115",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-libc-fanotify-mark-fid",
+      "title": "Userland libc: fanotify FID Event Parsing Helpers",
+      "goal": "Userland libc: fanotify FID Event Parsing Helpers",
+      "accept": [
+        "ops-core/verify.sh userland-libc-fanotify-mark-fid exits 0"
+      ],
+      "depends_on": [
+        "rbos-7114"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7116",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-pks-smoke",
+      "title": "QEMU Smoke: Supervisor Protection Key Fault Isolation",
+      "goal": "QEMU Smoke: Supervisor Protection Key Fault Isolation",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-pks-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7115"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7117",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-fsverity-smoke",
+      "title": "QEMU Smoke: fs-verity Enable, Measure, and Read Verification",
+      "goal": "QEMU Smoke: fs-verity Enable, Measure, and Read Verification",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-fsverity-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7116"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7118",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-fanotify-fid-smoke",
+      "title": "QEMU Smoke: fanotify FID and Mount Mark Delivery",
+      "goal": "QEMU Smoke: fanotify FID and Mount Mark Delivery",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-fanotify-fid-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7117"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7119",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-hpet-clockevents-fallback",
+      "title": "Use HPET as a clockevents fallback when LAPIC timers are unavailable",
+      "goal": "Use HPET as a clockevents fallback when LAPIC timers are unavailable",
+      "accept": [
+        "ops-core/verify.sh x86-hpet-clockevents-fallback exits 0"
+      ],
+      "depends_on": [
+        "rbos-7118"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7120",
+      "tier": 1,
+      "layer": 3,
+      "component": "pci-msi-x-vector-mask-unmask",
+      "title": "Implement PCI MSI-X vector masking and per-entry table updates",
+      "goal": "Implement PCI MSI-X vector masking and per-entry table updates",
+      "accept": [
+        "ops-core/verify.sh pci-msi-x-vector-mask-unmask exits 0"
+      ],
+      "depends_on": [
+        "rbos-7119"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7121",
+      "tier": 1,
+      "layer": 5,
+      "component": "fs-vfs-negative-dentry-reclaim",
+      "title": "Add bounded negative dentry caching with shrinker reclamation",
+      "goal": "Add bounded negative dentry caching with shrinker reclamation",
+      "accept": [
+        "ops-core/verify.sh fs-vfs-negative-dentry-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-7120"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7122",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-vfs-fiemap-extent-query",
+      "title": "Implement VFS FIEMAP extent query ioctl routing",
+      "goal": "Implement VFS FIEMAP extent query ioctl routing",
+      "accept": [
+        "ops-core/verify.sh fs-vfs-fiemap-extent-query exits 0"
+      ],
+      "depends_on": [
+        "rbos-7121"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7123",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-vfs-mount-idmap-propagation",
+      "title": "Propagate mount ID mappings through bind and slave mount trees",
+      "goal": "Propagate mount ID mappings through bind and slave mount trees",
+      "accept": [
+        "ops-core/verify.sh fs-vfs-mount-idmap-propagation exits 0"
+      ],
+      "depends_on": [
+        "rbos-7122"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7124",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-fiemap-ioctl",
+      "title": "Add libc FIEMAP ioctl wrapper and extent iterator helper",
+      "goal": "Add libc FIEMAP ioctl wrapper and extent iterator helper",
+      "accept": [
+        "ops-core/verify.sh userland-libc-fiemap-ioctl exits 0"
+      ],
+      "depends_on": [
+        "rbos-7123"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7125",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-numa-srat-smoke",
+      "title": "Add QEMU smoke test for SRAT NUMA topology discovery",
+      "goal": "Add QEMU smoke test for SRAT NUMA topology discovery",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-numa-srat-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7124"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7126",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-io-uring-pbuf-ring",
+      "title": "io_uring provided buffer ring registration and selection",
+      "goal": "io_uring provided buffer ring registration and selection",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-io-uring-pbuf-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-7125"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7127",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-io-uring-pbuf-cqe-flags",
+      "title": "io_uring provided buffer CQE flags and fallback semantics",
+      "goal": "io_uring provided buffer CQE flags and fallback semantics",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-io-uring-pbuf-cqe-flags exits 0"
+      ],
+      "depends_on": [
+        "rbos-7126"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7128",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-blk-uring-polled-io",
+      "title": "VirtIO block polled I/O completion for io_uring",
+      "goal": "VirtIO block polled I/O completion for io_uring",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-uring-polled-io exits 0"
+      ],
+      "depends_on": [
+        "rbos-7127"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7129",
+      "tier": 1,
+      "layer": 4,
+      "component": "fs-vfs-statmount-mountinfo",
+      "title": "VFS statmount and listmount mount-info reporting",
+      "goal": "VFS statmount and listmount mount-info reporting",
+      "accept": [
+        "ops-core/verify.sh fs-vfs-statmount-mountinfo exits 0"
+      ],
+      "depends_on": [
+        "rbos-7128"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7130",
+      "tier": 1,
+      "layer": 4,
+      "component": "fs-vfs-statmount-namespace-filter",
+      "title": "statmount namespace visibility and mount-id access checks",
+      "goal": "statmount namespace visibility and mount-id access checks",
+      "accept": [
+        "ops-core/verify.sh fs-vfs-statmount-namespace-filter exits 0"
+      ],
+      "depends_on": [
+        "rbos-7129"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7131",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-io-uring-pbuf-ring",
+      "title": "libc io_uring provided buffer ring setup and submission helpers",
+      "goal": "libc io_uring provided buffer ring setup and submission helpers",
+      "accept": [
+        "ops-core/verify.sh userland-libc-io-uring-pbuf-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-7130"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7132",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-libc-statmount-wrapper",
+      "title": "libc statmount and listmount wrappers with struct validation",
+      "goal": "libc statmount and listmount wrappers with struct validation",
+      "accept": [
+        "ops-core/verify.sh userland-libc-statmount-wrapper exits 0"
+      ],
+      "depends_on": [
+        "rbos-7131"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7133",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-rbos-uring-pbuf-selftest",
+      "title": "Userland io_uring provided-buffer self-test",
+      "goal": "Userland io_uring provided-buffer self-test",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-uring-pbuf-selftest exits 0"
+      ],
+      "depends_on": [
+        "rbos-7132"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7134",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-io-uring-pbuf-smoke",
+      "title": "QEMU smoke test for io_uring provided buffer rings",
+      "goal": "QEMU smoke test for io_uring provided buffer rings",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-io-uring-pbuf-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7133"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7135",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-statmount-smoke",
+      "title": "QEMU smoke test for statmount and listmount",
+      "goal": "QEMU smoke test for statmount and listmount",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-statmount-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7134"
       ],
       "status": "pending",
       "timeout_min": 120
