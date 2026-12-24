@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6855,
+  "pending": 6882,
   "completed": 29,
   "phases": [
     {
@@ -110334,6 +110334,438 @@
       ],
       "depends_on": [
         "rbos-6888"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6890",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-cet-shadow-stack",
+      "title": "x86-64 CET Shadow Stack and Control-Protection Fault Handling",
+      "goal": "x86-64 CET Shadow Stack and Control-Protection Fault Handling",
+      "accept": [
+        "ops-core/verify.sh x86-cet-shadow-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-6889"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6891",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-pti-kernel-isolation",
+      "title": "Kernel Page Table Isolation with PCID and Lazy TLB Switching",
+      "goal": "Kernel Page Table Isolation with PCID and Lazy TLB Switching",
+      "accept": [
+        "ops-core/verify.sh x86-pti-kernel-isolation exits 0"
+      ],
+      "depends_on": [
+        "rbos-6890"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6892",
+      "tier": 2,
+      "layer": 2,
+      "component": "acpi-pptt-cache-topology",
+      "title": "ACPI PPTT Parsing and Cache Topology Export",
+      "goal": "ACPI PPTT Parsing and Cache Topology Export",
+      "accept": [
+        "ops-core/verify.sh acpi-pptt-cache-topology exits 0"
+      ],
+      "depends_on": [
+        "rbos-6891"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6893",
+      "tier": 2,
+      "layer": 4,
+      "component": "pci-sriov-vf-enable",
+      "title": "PCI SR-IOV Virtual Function Enumeration and FLR Recovery",
+      "goal": "PCI SR-IOV Virtual Function Enumeration and FLR Recovery",
+      "accept": [
+        "ops-core/verify.sh pci-sriov-vf-enable exits 0"
+      ],
+      "depends_on": [
+        "rbos-6892"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6894",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext4-extent-tree-write",
+      "title": "ext4 Extent Tree Allocation and Unwritten Extent Conversion",
+      "goal": "ext4 Extent Tree Allocation and Unwritten Extent Conversion",
+      "accept": [
+        "ops-core/verify.sh ext4-extent-tree-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-6893"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6895",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-seccomp-bpf-filter",
+      "title": "Seccomp BPF Syscall Filtering with User Notification",
+      "goal": "Seccomp BPF Syscall Filtering with User Notification",
+      "accept": [
+        "ops-core/verify.sh userland-seccomp-bpf-filter exits 0"
+      ],
+      "depends_on": [
+        "rbos-6894"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6896",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-uefi-ovmf-boot",
+      "title": "QEMU x86-64 UEFI OVMF Boot and Exit-Boot-Services Handoff",
+      "goal": "QEMU x86-64 UEFI OVMF Boot and Exit-Boot-Services Handoff",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-uefi-ovmf-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-6895"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6897",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-amd-sev-snp-encrypted-guest",
+      "title": "AMD SEV-SNP Encrypted Guest Boot & Attestation",
+      "goal": "AMD SEV-SNP Encrypted Guest Boot & Attestation",
+      "accept": [
+        "ops-core/verify.sh x86-arch-amd-sev-snp-encrypted-guest exits 0"
+      ],
+      "depends_on": [
+        "rbos-6896"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6898",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-pmm-memory-hotremove-offline",
+      "title": "Physical Memory Hot-Remove Offline & Page Isolation",
+      "goal": "Physical Memory Hot-Remove Offline & Page Isolation",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-memory-hotremove-offline exits 0"
+      ],
+      "depends_on": [
+        "rbos-6897"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6899",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-thp-migration-entry",
+      "title": "Transparent Huge Page Migration Entry",
+      "goal": "Transparent Huge Page Migration Entry",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-thp-migration-entry exits 0"
+      ],
+      "depends_on": [
+        "rbos-6898"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6900",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-priority-inheritance-rtmutex",
+      "title": "RT-Mutex Priority Inheritance Chain Enforcement",
+      "goal": "RT-Mutex Priority Inheritance Chain Enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-sched-priority-inheritance-rtmutex exits 0"
+      ],
+      "depends_on": [
+        "rbos-6899"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6901",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-xhci-isoch-frame-scheduler",
+      "title": "xHCI Isochronous Transfer Ring Frame Scheduler",
+      "goal": "xHCI Isochronous Transfer Ring Frame Scheduler",
+      "accept": [
+        "ops-core/verify.sh x86-driver-xhci-isoch-frame-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-6900"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6902",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-fanotify-permission-event",
+      "title": "Fanotify Permission Event Request & Response Queue",
+      "goal": "Fanotify Permission Event Request & Response Queue",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fanotify-permission-event exits 0"
+      ],
+      "depends_on": [
+        "rbos-6901"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6903",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-io-uring-probe-register",
+      "title": "io_uring Probe and Restriction Registration Lifecycle",
+      "goal": "io_uring Probe and Restriction Registration Lifecycle",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-io-uring-probe-register exits 0"
+      ],
+      "depends_on": [
+        "rbos-6902"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6904",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-fs-f2fs-gc-checkpoint",
+      "title": "F2FS Garbage Collection Checkpoint Consistency",
+      "goal": "F2FS Garbage Collection Checkpoint Consistency",
+      "accept": [
+        "ops-core/verify.sh x86-fs-f2fs-gc-checkpoint exits 0"
+      ],
+      "depends_on": [
+        "rbos-6903"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6905",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-libc-arc4random-chacha20",
+      "title": "libc arc4random ChaCha20 CSPRNG with Fork Safety",
+      "goal": "libc arc4random ChaCha20 CSPRNG with Fork Safety",
+      "accept": [
+        "ops-core/verify.sh userland-libc-arc4random-chacha20 exits 0"
+      ],
+      "depends_on": [
+        "rbos-6904"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6906",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-malloc-hugepage-align",
+      "title": "libc Malloc Hugepage Alignment & Threshold Policy",
+      "goal": "libc Malloc Hugepage Alignment & Threshold Policy",
+      "accept": [
+        "ops-core/verify.sh userland-libc-malloc-hugepage-align exits 0"
+      ],
+      "depends_on": [
+        "rbos-6905"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6907",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-pci-bridge-aer-inject",
+      "title": "QEMU x86-64 PCIe Bridge AER Injection Harness",
+      "goal": "QEMU x86-64 PCIe Bridge AER Injection Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-pci-bridge-aer-inject exits 0"
+      ],
+      "depends_on": [
+        "rbos-6906"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6908",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-sysenter-fast-syscall",
+      "title": "SYSENTER/SYSEXIT fast syscall entry and return",
+      "goal": "SYSENTER/SYSEXIT fast syscall entry and return",
+      "accept": [
+        "ops-core/verify.sh x86-sysenter-fast-syscall exits 0"
+      ],
+      "depends_on": [
+        "rbos-6907"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6909",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-vmemmap-section-populate",
+      "title": "Sparse vmemmap section population and page metadata indexing",
+      "goal": "Sparse vmemmap section population and page metadata indexing",
+      "accept": [
+        "ops-core/verify.sh mm-vmemmap-section-populate exits 0"
+      ],
+      "depends_on": [
+        "rbos-6908"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6910",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-tsc-deadline-timer-calibrate",
+      "title": "TSC calibration and local APIC TSC-deadline one-shot timer",
+      "goal": "TSC calibration and local APIC TSC-deadline one-shot timer",
+      "accept": [
+        "ops-core/verify.sh x86-tsc-deadline-timer-calibrate exits 0"
+      ],
+      "depends_on": [
+        "rbos-6909"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6911",
+      "tier": 1,
+      "layer": 3,
+      "component": "sched-mlfq-runqueue-aging",
+      "title": "Multi-level feedback queue scheduler with priority aging",
+      "goal": "Multi-level feedback queue scheduler with priority aging",
+      "accept": [
+        "ops-core/verify.sh sched-mlfq-runqueue-aging exits 0"
+      ],
+      "depends_on": [
+        "rbos-6910"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6912",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-ipc-membarrier-synchronize",
+      "title": "membarrier syscall and cross-CPU synchronization path",
+      "goal": "membarrier syscall and cross-CPU synchronization path",
+      "accept": [
+        "ops-core/verify.sh x86-ipc-membarrier-synchronize exits 0"
+      ],
+      "depends_on": [
+        "rbos-6911"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6913",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-blk-packed-virtqueue",
+      "title": "Virtio-blk packed virtqueue descriptor ring",
+      "goal": "Virtio-blk packed virtqueue descriptor ring",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-packed-virtqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-6912"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6914",
+      "tier": 1,
+      "layer": 5,
+      "component": "fs-squashfs-metadata-decompress",
+      "title": "SquashFS compressed metadata block reader",
+      "goal": "SquashFS compressed metadata block reader",
+      "accept": [
+        "ops-core/verify.sh fs-squashfs-metadata-decompress exits 0"
+      ],
+      "depends_on": [
+        "rbos-6913"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6915",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-posix-termios-line-discipline",
+      "title": "TTY line discipline with POSIX termios",
+      "goal": "TTY line discipline with POSIX termios",
+      "accept": [
+        "ops-core/verify.sh userland-posix-termios-line-discipline exits 0"
+      ],
+      "depends_on": [
+        "rbos-6914"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6916",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-ide-cdrom-iso-boot",
+      "title": "QEMU IDE CD-ROM ISO boot harness",
+      "goal": "QEMU IDE CD-ROM ISO boot harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-ide-cdrom-iso-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-6915"
       ],
       "status": "pending",
       "timeout_min": 120
