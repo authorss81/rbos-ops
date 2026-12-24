@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6450,
+  "pending": 6474,
   "completed": 29,
   "phases": [
     {
@@ -103854,6 +103854,390 @@
       ],
       "depends_on": [
         "rbos-6483"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6485",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kvm-pvclock-steal-time",
+      "title": "KVM pvclock clocksource and steal-time accounting",
+      "goal": "KVM pvclock clocksource and steal-time accounting",
+      "accept": [
+        "ops-core/verify.sh x86-kvm-pvclock-steal-time exits 0"
+      ],
+      "depends_on": [
+        "rbos-6484"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6486",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-kfence-sampling",
+      "title": "KFENCE sampled guard-page memory error detector",
+      "goal": "KFENCE sampled guard-page memory error detector",
+      "accept": [
+        "ops-core/verify.sh x86-mm-kfence-sampling exits 0"
+      ],
+      "depends_on": [
+        "rbos-6485"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6487",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-damon-quota-governor",
+      "title": "DAMON access-aware reclaim quota governor",
+      "goal": "DAMON access-aware reclaim quota governor",
+      "accept": [
+        "ops-core/verify.sh x86-mm-damon-quota-governor exits 0"
+      ],
+      "depends_on": [
+        "rbos-6486"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6488",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-sched-cgroup-cpu-burst",
+      "title": "Cgroup CPU bandwidth burst and throttling",
+      "goal": "Cgroup CPU bandwidth burst and throttling",
+      "accept": [
+        "ops-core/verify.sh x86-sched-cgroup-cpu-burst exits 0"
+      ],
+      "depends_on": [
+        "rbos-6487"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6489",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-nvme-sgl-metadata",
+      "title": "NVMe scatter-gather metadata and integrity descriptors",
+      "goal": "NVMe scatter-gather metadata and integrity descriptors",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-sgl-metadata exits 0"
+      ],
+      "depends_on": [
+        "rbos-6488"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6490",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-fs-udf-readonly",
+      "title": "UDF read-only filesystem with VAT and sparing support",
+      "goal": "UDF read-only filesystem with VAT and sparing support",
+      "accept": [
+        "ops-core/verify.sh x86-fs-udf-readonly exits 0"
+      ],
+      "depends_on": [
+        "rbos-6489"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6491",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-inotify-watch-limits",
+      "title": "VFS inotify watch limits and eviction policy",
+      "goal": "VFS inotify watch limits and eviction policy",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-inotify-watch-limits exits 0"
+      ],
+      "depends_on": [
+        "rbos-6490"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6492",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-libc-pthread-cancel-cleanup",
+      "title": "POSIX thread cancellation with cleanup handlers",
+      "goal": "POSIX thread cancellation with cleanup handlers",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-pthread-cancel-cleanup exits 0"
+      ],
+      "depends_on": [
+        "rbos-6491"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6493",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-libc-resolver-dnssec",
+      "title": "libc stub resolver DNSSEC validation",
+      "goal": "libc stub resolver DNSSEC validation",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-resolver-dnssec exits 0"
+      ],
+      "depends_on": [
+        "rbos-6492"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6494",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-smp-virtio-mem-hotplug-smoke",
+      "title": "QEMU SMP virtio-mem hotplug and unplug smoke",
+      "goal": "QEMU SMP virtio-mem hotplug and unplug smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-smp-virtio-mem-hotplug-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6493"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6495",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-kernel-page-table-isolation",
+      "title": "Kernel/user page-table isolation with per-process address spaces",
+      "goal": "Kernel/user page-table isolation with per-process address spaces",
+      "accept": [
+        "ops-core/verify.sh x86-mm-kernel-page-table-isolation exits 0"
+      ],
+      "depends_on": [
+        "rbos-6494"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6496",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-driver-xhci-hid-keyboard",
+      "title": "XHCI controller enumeration with interrupt-driven USB HID keyboard input",
+      "goal": "XHCI controller enumeration with interrupt-driven USB HID keyboard input",
+      "accept": [
+        "ops-core/verify.sh x86-driver-xhci-hid-keyboard exits 0"
+      ],
+      "depends_on": [
+        "rbos-6495"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6497",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-dcache-revalidate-rename",
+      "title": "Dentry cache invalidation across rename and unlink",
+      "goal": "Dentry cache invalidation across rename and unlink",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-dcache-revalidate-rename exits 0"
+      ],
+      "depends_on": [
+        "rbos-6496"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6498",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-x86-64-smp-boot-smoke",
+      "title": "QEMU x86-64 SMP boot and userspace smoke test",
+      "goal": "QEMU x86-64 SMP boot and userspace smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-smp-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6497"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6499",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-split-lock-detection",
+      "title": "x86-64 Split-Lock Detection and #AC Policy",
+      "goal": "x86-64 Split-Lock Detection and #AC Policy",
+      "accept": [
+        "ops-core/verify.sh x86-arch-split-lock-detection exits 0"
+      ],
+      "depends_on": [
+        "rbos-6498"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6500",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-gen-pool-carveout",
+      "title": "Genalloc Carveout Pool for DMA and MMIO Arenas",
+      "goal": "Genalloc Carveout Pool for DMA and MMIO Arenas",
+      "accept": [
+        "ops-core/verify.sh x86-mm-gen-pool-carveout exits 0"
+      ],
+      "depends_on": [
+        "rbos-6499"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6501",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-zpool-compressed-backend",
+      "title": "Zpool Unified Compressed Page Pool Backends",
+      "goal": "Zpool Unified Compressed Page Pool Backends",
+      "accept": [
+        "ops-core/verify.sh x86-mm-zpool-compressed-backend exits 0"
+      ],
+      "depends_on": [
+        "rbos-6500"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6502",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-proxy-execution-donor",
+      "title": "Proxy Execution Donor Inheritance for Sleeping Mutex Owners",
+      "goal": "Proxy Execution Donor Inheritance for Sleeping Mutex Owners",
+      "accept": [
+        "ops-core/verify.sh x86-sched-proxy-execution-donor exits 0"
+      ],
+      "depends_on": [
+        "rbos-6501"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6503",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-ipc-binder-transaction",
+      "title": "Binder Transaction IPC with Object References and Thread Pool",
+      "goal": "Binder Transaction IPC with Object References and Thread Pool",
+      "accept": [
+        "ops-core/verify.sh x86-ipc-binder-transaction exits 0"
+      ],
+      "depends_on": [
+        "rbos-6502"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6504",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-nvme-cmb-queue-placement",
+      "title": "NVMe Controller Memory Buffer Queue Placement",
+      "goal": "NVMe Controller Memory Buffer Queue Placement",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-cmb-queue-placement exits 0"
+      ],
+      "depends_on": [
+        "rbos-6503"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6505",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-fs-ext4-casefold-dir-lookup",
+      "title": "Ext4 Casefold Directories with Unicode Fold and Hash",
+      "goal": "Ext4 Casefold Directories with Unicode Fold and Hash",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext4-casefold-dir-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-6504"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6506",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-fchownat-empty-path",
+      "title": "fchownat AT_EMPTY_PATH Ownership Updates",
+      "goal": "fchownat AT_EMPTY_PATH Ownership Updates",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fchownat-empty-path exits 0"
+      ],
+      "depends_on": [
+        "rbos-6505"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6507",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-libc-ucontext-make-swap",
+      "title": "Userland libc ucontext Context Switching and Coroutines",
+      "goal": "Userland libc ucontext Context Switching and Coroutines",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-ucontext-make-swap exits 0"
+      ],
+      "depends_on": [
+        "rbos-6506"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6508",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-smp-nvme-cmb-smoke",
+      "title": "QEMU x86-64 SMP NVMe CMB Queue Smoke Harness",
+      "goal": "QEMU x86-64 SMP NVMe CMB Queue Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-smp-nvme-cmb-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6507"
       ],
       "status": "pending",
       "timeout_min": 120
