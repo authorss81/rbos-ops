@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7285,
+  "pending": 7314,
   "completed": 30,
   "phases": [
     {
@@ -117212,6 +117212,470 @@
       ],
       "depends_on": [
         "rbos-7318"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7320",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-cpu-crypto-feature-detect",
+      "title": "x86-64 CPU crypto feature detection and XCR0 state gating",
+      "goal": "x86-64 CPU crypto feature detection and XCR0 state gating",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-cpu-crypto-feature-detect exits 0"
+      ],
+      "depends_on": [
+        "rbos-7319"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7321",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-aes-ni-skcipher-accel",
+      "title": "AES-NI skcipher acceleration with fallback selection",
+      "goal": "AES-NI skcipher acceleration with fallback selection",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-aes-ni-skcipher-accel exits 0"
+      ],
+      "depends_on": [
+        "rbos-7320"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7322",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-ghash-pclmul-aead",
+      "title": "PCLMULQDQ GHASH and AES-GCM AEAD primitive",
+      "goal": "PCLMULQDQ GHASH and AES-GCM AEAD primitive",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-ghash-pclmul-aead exits 0"
+      ],
+      "depends_on": [
+        "rbos-7321"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7323",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-crypto-aead-api",
+      "title": "Kernel crypto AEAD/skcipher transform API and scatterwalk",
+      "goal": "Kernel crypto AEAD/skcipher transform API and scatterwalk",
+      "accept": [
+        "ops-core/verify.sh kernel-crypto-aead-api exits 0"
+      ],
+      "depends_on": [
+        "rbos-7322"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7324",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-crypto-probe",
+      "title": "VirtIO crypto PCI probe and control virtqueue",
+      "goal": "VirtIO crypto PCI probe and control virtqueue",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-crypto-probe exits 0"
+      ],
+      "depends_on": [
+        "rbos-7323"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7325",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-crypto-aead-session",
+      "title": "VirtIO crypto AEAD session lifecycle and data virtqueue",
+      "goal": "VirtIO crypto AEAD session lifecycle and data virtqueue",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-crypto-aead-session exits 0"
+      ],
+      "depends_on": [
+        "rbos-7324"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7326",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-crypto-chardev",
+      "title": "VFS /dev/crypto character device and ioctl interface",
+      "goal": "VFS /dev/crypto character device and ioctl interface",
+      "accept": [
+        "ops-core/verify.sh vfs-crypto-chardev exits 0"
+      ],
+      "depends_on": [
+        "rbos-7325"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7327",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-libc-crypto-session-ioctl",
+      "title": "Userland libc crypto session and ioctl wrappers",
+      "goal": "Userland libc crypto session and ioctl wrappers",
+      "accept": [
+        "ops-core/verify.sh userland-libc-crypto-session-ioctl exits 0"
+      ],
+      "depends_on": [
+        "rbos-7326"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7328",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-rbos-cryptops-selfcheck",
+      "title": "Userland cryptops selfcheck utility",
+      "goal": "Userland cryptops selfcheck utility",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-cryptops-selfcheck exits 0"
+      ],
+      "depends_on": [
+        "rbos-7327"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7329",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-crypto-smoke",
+      "title": "QEMU VirtIO crypto smoke harness",
+      "goal": "QEMU VirtIO crypto smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-crypto-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7328"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7330",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-hpet-acpi-table",
+      "title": "HPET ACPI table discovery and MMIO mapping",
+      "goal": "HPET ACPI table discovery and MMIO mapping",
+      "accept": [
+        "ops-core/verify.sh x86-hpet-acpi-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-7329"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7331",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-clockevent-wheel",
+      "title": "Hierarchical clockevent timer wheel",
+      "goal": "Hierarchical clockevent timer wheel",
+      "accept": [
+        "ops-core/verify.sh kernel-clockevent-wheel exits 0"
+      ],
+      "depends_on": [
+        "rbos-7330"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7332",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-posix-timerfd",
+      "title": "POSIX timerfd one-shot and periodic timers",
+      "goal": "POSIX timerfd one-shot and periodic timers",
+      "accept": [
+        "ops-core/verify.sh kernel-posix-timerfd exits 0"
+      ],
+      "depends_on": [
+        "rbos-7331"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7333",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-virtio-rng-probe",
+      "title": "Virtio RNG PCI device probe",
+      "goal": "Virtio RNG PCI device probe",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-rng-probe exits 0"
+      ],
+      "depends_on": [
+        "rbos-7332"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7334",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-hwrng-chardev",
+      "title": "Hardware RNG character device interface",
+      "goal": "Hardware RNG character device interface",
+      "accept": [
+        "ops-core/verify.sh vfs-hwrng-chardev exits 0"
+      ],
+      "depends_on": [
+        "rbos-7333"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7335",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libgetrandom-chardev",
+      "title": "libc getrandom integration with /dev/hwrng fallback",
+      "goal": "libc getrandom integration with /dev/hwrng fallback",
+      "accept": [
+        "ops-core/verify.sh userland-libgetrandom-chardev exits 0"
+      ],
+      "depends_on": [
+        "rbos-7334"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7336",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-e1000-pci-msix",
+      "title": "E1000 PCI probe with MSI-X receive interrupts",
+      "goal": "E1000 PCI probe with MSI-X receive interrupts",
+      "accept": [
+        "ops-core/verify.sh driver-e1000-pci-msix exits 0"
+      ],
+      "depends_on": [
+        "rbos-7335"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7337",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-net-ipv6-ndp",
+      "title": "IPv6 neighbor discovery and address configuration",
+      "goal": "IPv6 neighbor discovery and address configuration",
+      "accept": [
+        "ops-core/verify.sh kernel-net-ipv6-ndp exits 0"
+      ],
+      "depends_on": [
+        "rbos-7336"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7338",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-proc-net-ipv6",
+      "title": "Procfs IPv6 address and neighbor views",
+      "goal": "Procfs IPv6 address and neighbor views",
+      "accept": [
+        "ops-core/verify.sh vfs-proc-net-ipv6 exits 0"
+      ],
+      "depends_on": [
+        "rbos-7337"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7339",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-ipv6-net-smoke",
+      "title": "QEMU IPv6 network smoke test",
+      "goal": "QEMU IPv6 network smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-ipv6-net-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7338"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7340",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-smap-smep-enable",
+      "title": "Enable SMAP/SMEP with explicit user-access helpers",
+      "goal": "Enable SMAP/SMEP with explicit user-access helpers",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-smap-smep-enable exits 0"
+      ],
+      "depends_on": [
+        "rbos-7339"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7341",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-fpu-context-switch",
+      "title": "Save and restore FPU/SSE state across context switches",
+      "goal": "Save and restore FPU/SSE state across context switches",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-fpu-context-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-7340"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7342",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-slab-allocator-hardening",
+      "title": "Harden kernel slab with redzones, poison-on-free, and double-free detection",
+      "goal": "Harden kernel slab with redzones, poison-on-free, and double-free detection",
+      "accept": [
+        "ops-core/verify.sh kernel-slab-allocator-hardening exits 0"
+      ],
+      "depends_on": [
+        "rbos-7341"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7343",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-epoll-ready-queue",
+      "title": "Kernel event-poll ready queue for epoll-style multiplexing",
+      "goal": "Kernel event-poll ready queue for epoll-style multiplexing",
+      "accept": [
+        "ops-core/verify.sh kernel-epoll-ready-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-7342"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7344",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-ps2-keyboard-input",
+      "title": "PS/2 keyboard driver with scancode translation and input event queue",
+      "goal": "PS/2 keyboard driver with scancode translation and input event queue",
+      "accept": [
+        "ops-core/verify.sh driver-ps2-keyboard-input exits 0"
+      ],
+      "depends_on": [
+        "rbos-7343"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7345",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-dentry-lookup-cache",
+      "title": "VFS dentry lookup cache with negative entries and LRU reclaim",
+      "goal": "VFS dentry lookup cache with negative entries and LRU reclaim",
+      "accept": [
+        "ops-core/verify.sh vfs-dentry-lookup-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-7344"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7346",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-devfs-uevent-hotplug",
+      "title": "devfs device nodes and uevent hotplug notifications",
+      "goal": "devfs device nodes and uevent hotplug notifications",
+      "accept": [
+        "ops-core/verify.sh vfs-devfs-uevent-hotplug exits 0"
+      ],
+      "depends_on": [
+        "rbos-7345"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7347",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-libc-pthread-tls",
+      "title": "pthreads with per-thread TLS and futex-backed synchronization",
+      "goal": "pthreads with per-thread TLS and futex-backed synchronization",
+      "accept": [
+        "ops-core/verify.sh userland-libc-pthread-tls exits 0"
+      ],
+      "depends_on": [
+        "rbos-7346"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7348",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-gpu-smoke",
+      "title": "QEMU smoke test for virtio-gpu scanout and input",
+      "goal": "QEMU smoke test for virtio-gpu scanout and input",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-gpu-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7347"
       ],
       "status": "pending",
       "timeout_min": 120
