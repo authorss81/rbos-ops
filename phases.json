@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7101,
+  "pending": 7125,
   "completed": 29,
   "phases": [
     {
@@ -114270,6 +114270,390 @@
       ],
       "depends_on": [
         "rbos-7134"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7136",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-pcid-asid",
+      "title": "Per-address-space PCID/ASID allocator with CR3 no-flush switching",
+      "goal": "Per-address-space PCID/ASID allocator with CR3 no-flush switching",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-pcid-asid exits 0"
+      ],
+      "depends_on": [
+        "rbos-7135"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7137",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-asid-tlb-flush",
+      "title": "Targeted ASID/PCID TLB invalidation for user address-space teardown",
+      "goal": "Targeted ASID/PCID TLB invalidation for user address-space teardown",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-asid-tlb-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-7136"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7138",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-iommu-domain-map",
+      "title": "Virtio-IOMMU domain attachment and DMA mapping lifecycle",
+      "goal": "Virtio-IOMMU domain attachment and DMA mapping lifecycle",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-iommu-domain-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-7137"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7139",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-nvme-zns-zone-append-reset",
+      "title": "NVMe Zoned Namespace zone append and zone reset operations",
+      "goal": "NVMe Zoned Namespace zone append and zone reset operations",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-zns-zone-append-reset exits 0"
+      ],
+      "depends_on": [
+        "rbos-7138"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7140",
+      "tier": 1,
+      "layer": 4,
+      "component": "fs-vfs-renameat2-exchange",
+      "title": "VFS atomic renameat2 RENAME_EXCHANGE and RENAME_NOREPLACE semantics",
+      "goal": "VFS atomic renameat2 RENAME_EXCHANGE and RENAME_NOREPLACE semantics",
+      "accept": [
+        "ops-core/verify.sh fs-vfs-renameat2-exchange exits 0"
+      ],
+      "depends_on": [
+        "rbos-7139"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7141",
+      "tier": 1,
+      "layer": 4,
+      "component": "fs-vfs-memfd-seal",
+      "title": "VFS memfd sealing with write, shrink, grow, and seal restrictions",
+      "goal": "VFS memfd sealing with write, shrink, grow, and seal restrictions",
+      "accept": [
+        "ops-core/verify.sh fs-vfs-memfd-seal exits 0"
+      ],
+      "depends_on": [
+        "rbos-7140"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7142",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-renameat2-exchange",
+      "title": "libc renameat2 wrapper with flag validation and errno mapping",
+      "goal": "libc renameat2 wrapper with flag validation and errno mapping",
+      "accept": [
+        "ops-core/verify.sh userland-libc-renameat2-exchange exits 0"
+      ],
+      "depends_on": [
+        "rbos-7141"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7143",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-memfd-seal",
+      "title": "libc memfd_create and fcntl sealing wrappers",
+      "goal": "libc memfd_create and fcntl sealing wrappers",
+      "accept": [
+        "ops-core/verify.sh userland-libc-memfd-seal exits 0"
+      ],
+      "depends_on": [
+        "rbos-7142"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7144",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-renameat2-smoke",
+      "title": "QEMU boot smoke for VFS renameat2 exchange and noreplace",
+      "goal": "QEMU boot smoke for VFS renameat2 exchange and noreplace",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-renameat2-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7143"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7145",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-memfd-seal-smoke",
+      "title": "QEMU boot smoke for memfd sealing enforcement",
+      "goal": "QEMU boot smoke for memfd sealing enforcement",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-memfd-seal-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7144"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7146",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-pat-wc-mtrr-sync",
+      "title": "Program PAT write-combining attributes with MTRR overlay synchronization",
+      "goal": "Program PAT write-combining attributes with MTRR overlay synchronization",
+      "accept": [
+        "ops-core/verify.sh x86-pat-wc-mtrr-sync exits 0"
+      ],
+      "depends_on": [
+        "rbos-7145"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7147",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-hpet-monotonic-clocksource",
+      "title": "Register HPET as a monotonic clocksource with safe fallback",
+      "goal": "Register HPET as a monotonic clocksource with safe fallback",
+      "accept": [
+        "ops-core/verify.sh x86-hpet-monotonic-clocksource exits 0"
+      ],
+      "depends_on": [
+        "rbos-7146"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7148",
+      "tier": 1,
+      "layer": 2,
+      "component": "acpi-srat-numa-locality",
+      "title": "Parse ACPI SRAT to expose CPU and memory NUMA locality",
+      "goal": "Parse ACPI SRAT to expose CPU and memory NUMA locality",
+      "accept": [
+        "ops-core/verify.sh acpi-srat-numa-locality exits 0"
+      ],
+      "depends_on": [
+        "rbos-7147"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7149",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-nvme-zns-zone-mgmt-report",
+      "title": "Implement NVMe ZNS zone management receive reporting",
+      "goal": "Implement NVMe ZNS zone management receive reporting",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-zns-zone-mgmt-report exits 0"
+      ],
+      "depends_on": [
+        "rbos-7148"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7150",
+      "tier": 1,
+      "layer": 5,
+      "component": "fs-vfs-openat2-resolve",
+      "title": "Implement openat2 resolve semantics in the VFS",
+      "goal": "Implement openat2 resolve semantics in the VFS",
+      "accept": [
+        "ops-core/verify.sh fs-vfs-openat2-resolve exits 0"
+      ],
+      "depends_on": [
+        "rbos-7149"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7151",
+      "tier": 1,
+      "layer": 5,
+      "component": "fs-vfs-statx-mount-id",
+      "title": "Expose statx metadata including mount ID and basic attributes",
+      "goal": "Expose statx metadata including mount ID and basic attributes",
+      "accept": [
+        "ops-core/verify.sh fs-vfs-statx-mount-id exits 0"
+      ],
+      "depends_on": [
+        "rbos-7150"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7152",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-libc-statx-mount-id",
+      "title": "Add libc statx wrapper with mount ID support",
+      "goal": "Add libc statx wrapper with mount ID support",
+      "accept": [
+        "ops-core/verify.sh userland-libc-statx-mount-id exits 0"
+      ],
+      "depends_on": [
+        "rbos-7151"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7153",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-statx-smoke",
+      "title": "Run a QEMU smoke test for statx and mount ID reporting",
+      "goal": "Run a QEMU smoke test for statx and mount ID reporting",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-statx-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7152"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7154",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-msr-safe-access",
+      "title": "MSR safe-access validation",
+      "goal": "MSR safe-access validation",
+      "accept": [
+        "ops-core/verify.sh x86-msr-safe-access exits 0"
+      ],
+      "depends_on": [
+        "rbos-7153"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7155",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-nvme-namespace-rescan",
+      "title": "NVMe namespace rescan",
+      "goal": "NVMe namespace rescan",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-namespace-rescan exits 0"
+      ],
+      "depends_on": [
+        "rbos-7154"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7156",
+      "tier": 1,
+      "layer": 5,
+      "component": "fs-vfs-flock-ofd-locks",
+      "title": "VFS flock and OFD locks",
+      "goal": "VFS flock and OFD locks",
+      "accept": [
+        "ops-core/verify.sh fs-vfs-flock-ofd-locks exits 0"
+      ],
+      "depends_on": [
+        "rbos-7155"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7157",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-libc-fallocate-punch-hole",
+      "title": "Libc fallocate wrapper",
+      "goal": "Libc fallocate wrapper",
+      "accept": [
+        "ops-core/verify.sh userland-libc-fallocate-punch-hole exits 0"
+      ],
+      "depends_on": [
+        "rbos-7156"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7158",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-libc-getrandom-chacha",
+      "title": "Libc getrandom wrapper",
+      "goal": "Libc getrandom wrapper",
+      "accept": [
+        "ops-core/verify.sh userland-libc-getrandom-chacha exits 0"
+      ],
+      "depends_on": [
+        "rbos-7157"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7159",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-fallocate-punch-hole-smoke",
+      "title": "QEMU fallocate punch-hole smoke test",
+      "goal": "QEMU fallocate punch-hole smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-fallocate-punch-hole-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7158"
       ],
       "status": "pending",
       "timeout_min": 120
