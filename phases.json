@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7575,
+  "pending": 7605,
   "completed": 30,
   "phases": [
     {
@@ -121780,6 +121780,486 @@
       ],
       "depends_on": [
         "rbos-7604"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7606",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-kernel-fault-injection-fail-nth",
+      "title": "Kernel Fault-Injection Fail-Nth and Times Framework",
+      "goal": "Kernel Fault-Injection Fail-Nth and Times Framework",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-fault-injection-fail-nth exits 0"
+      ],
+      "depends_on": [
+        "rbos-7605"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7607",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-pstore-ramoops-console",
+      "title": "Pstore Backend and Ramoops Crash Log Persistence",
+      "goal": "Pstore Backend and Ramoops Crash Log Persistence",
+      "accept": [
+        "ops-core/verify.sh kernel-pstore-ramoops-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-7606"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7608",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-acpi-erst-error-log",
+      "title": "ACPI ERST Persistent Error Record Serialization",
+      "goal": "ACPI ERST Persistent Error Record Serialization",
+      "accept": [
+        "ops-core/verify.sh driver-acpi-erst-error-log exits 0"
+      ],
+      "depends_on": [
+        "rbos-7607"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7609",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-i2c-at24-eeprom-nvmem",
+      "title": "I2C AT24 EEPROM Driver and NVMEM Exposure",
+      "goal": "I2C AT24 EEPROM Driver and NVMEM Exposure",
+      "accept": [
+        "ops-core/verify.sh driver-i2c-at24-eeprom-nvmem exits 0"
+      ],
+      "depends_on": [
+        "rbos-7608"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7610",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-usb-cdc-acm-tty",
+      "title": "USB CDC-ACM Virtual Serial Driver",
+      "goal": "USB CDC-ACM Virtual Serial Driver",
+      "accept": [
+        "ops-core/verify.sh driver-usb-cdc-acm-tty exits 0"
+      ],
+      "depends_on": [
+        "rbos-7609"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7611",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-configfs-subsystem-core",
+      "title": "Configfs Subsystem Core and Attribute Groups",
+      "goal": "Configfs Subsystem Core and Attribute Groups",
+      "accept": [
+        "ops-core/verify.sh vfs-configfs-subsystem-core exits 0"
+      ],
+      "depends_on": [
+        "rbos-7610"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7612",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-seq-file-iterator-api",
+      "title": "VFS Seq_file Iterator API",
+      "goal": "VFS Seq_file Iterator API",
+      "accept": [
+        "ops-core/verify.sh vfs-seq-file-iterator-api exits 0"
+      ],
+      "depends_on": [
+        "rbos-7611"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7613",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-rbos-pstore-crash-archive",
+      "title": "Userland Pstore Crash Log Collector",
+      "goal": "Userland Pstore Crash Log Collector",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-pstore-crash-archive exits 0"
+      ],
+      "depends_on": [
+        "rbos-7612"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7614",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-pstore-ramoops-smoke",
+      "title": "QEMU Ramoops Panic Persistence Smoke Test",
+      "goal": "QEMU Ramoops Panic Persistence Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-pstore-ramoops-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7613"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7615",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-configfs-smoke",
+      "title": "QEMU Configfs Subsystem Smoke Test",
+      "goal": "QEMU Configfs Subsystem Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-configfs-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7614"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7616",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-hibernation-task-freezer",
+      "title": "Kernel task freezer for atomic hibernation snapshots",
+      "goal": "Kernel task freezer for atomic hibernation snapshots",
+      "accept": [
+        "ops-core/verify.sh kernel-hibernation-task-freezer exits 0"
+      ],
+      "depends_on": [
+        "rbos-7615"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7617",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-hibernation-snapshot-pagebitmap",
+      "title": "Saveable-page bitmap and nosave page classification",
+      "goal": "Saveable-page bitmap and nosave page classification",
+      "accept": [
+        "ops-core/verify.sh mm-hibernation-snapshot-pagebitmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-7616"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7618",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-hibernation-image-writer",
+      "title": "Hibernation image serializer to swap or resume block storage",
+      "goal": "Hibernation image serializer to swap or resume block storage",
+      "accept": [
+        "ops-core/verify.sh mm-hibernation-image-writer exits 0"
+      ],
+      "depends_on": [
+        "rbos-7617"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7619",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-hibernation-image-integrity",
+      "title": "Hibernation image digest and authentication envelope",
+      "goal": "Hibernation image digest and authentication envelope",
+      "accept": [
+        "ops-core/verify.sh kernel-hibernation-image-integrity exits 0"
+      ],
+      "depends_on": [
+        "rbos-7618"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7620",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-hibernation-resume-store",
+      "title": "Resume-device lookup and raw image block store",
+      "goal": "Resume-device lookup and raw image block store",
+      "accept": [
+        "ops-core/verify.sh vfs-hibernation-resume-store exits 0"
+      ],
+      "depends_on": [
+        "rbos-7619"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7621",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-acpi-s4-sleep-entry",
+      "title": "x86 ACPI S4 sleep entry and wake-vector handoff",
+      "goal": "x86 ACPI S4 sleep entry and wake-vector handoff",
+      "accept": [
+        "ops-core/verify.sh x86-acpi-s4-sleep-entry exits 0"
+      ],
+      "depends_on": [
+        "rbos-7620"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7622",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-hibernation-image-restore",
+      "title": "Memory and CPU-state restore from hibernation image",
+      "goal": "Memory and CPU-state restore from hibernation image",
+      "accept": [
+        "ops-core/verify.sh mm-hibernation-image-restore exits 0"
+      ],
+      "depends_on": [
+        "rbos-7621"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7623",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-rbos-hibernate-ctl",
+      "title": "rbos hibernation control utility",
+      "goal": "rbos hibernation control utility",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-hibernate-ctl exits 0"
+      ],
+      "depends_on": [
+        "rbos-7622"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7624",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-rbos-init-hibernate-resume",
+      "title": "Init-side resume detection and service thaw orchestration",
+      "goal": "Init-side resume detection and service thaw orchestration",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-init-hibernate-resume exits 0"
+      ],
+      "depends_on": [
+        "rbos-7623"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7625",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-hibernate-resume-smoke",
+      "title": "QEMU hibernation image and resume smoke harness",
+      "goal": "QEMU hibernation image and resume smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-hibernate-resume-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7624"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7626",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kpti-user-kernel-page-isolation",
+      "title": "x86 KPTI user and kernel page-table isolation",
+      "goal": "x86 KPTI user and kernel page-table isolation",
+      "accept": [
+        "ops-core/verify.sh x86-kpti-user-kernel-page-isolation exits 0"
+      ],
+      "depends_on": [
+        "rbos-7625"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7627",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-syscall-msr-entry-exit",
+      "title": "x86 SYSCALL/SYSRET MSR entry and exit path",
+      "goal": "x86 SYSCALL/SYSRET MSR entry and exit path",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-msr-entry-exit exits 0"
+      ],
+      "depends_on": [
+        "rbos-7626"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7628",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-slab-allocator-reclaim",
+      "title": "Kernel slab allocator with reclaimable caches",
+      "goal": "Kernel slab allocator with reclaimable caches",
+      "accept": [
+        "ops-core/verify.sh mm-slab-allocator-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-7627"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7629",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-e1000-rx-tx-ring",
+      "title": "Intel e1000 descriptor ring driver",
+      "goal": "Intel e1000 descriptor ring driver",
+      "accept": [
+        "ops-core/verify.sh driver-e1000-rx-tx-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-7628"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7630",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-nvme-io-queue-command",
+      "title": "NVMe I/O queue pair command submission",
+      "goal": "NVMe I/O queue pair command submission",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-io-queue-command exits 0"
+      ],
+      "depends_on": [
+        "rbos-7629"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7631",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-path-walk-symlink-loop",
+      "title": "VFS path walk with symlink and mount handling",
+      "goal": "VFS path walk with symlink and mount handling",
+      "accept": [
+        "ops-core/verify.sh vfs-path-walk-symlink-loop exits 0"
+      ],
+      "depends_on": [
+        "rbos-7630"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7632",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-ext2-file-read-write",
+      "title": "ext2 regular file read, write, and truncate",
+      "goal": "ext2 regular file read, write, and truncate",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-file-read-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-7631"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7633",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-rbos-shell-pipeline-exec",
+      "title": "rbos shell parser, pipelines, and redirection",
+      "goal": "rbos shell parser, pipelines, and redirection",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-shell-pipeline-exec exits 0"
+      ],
+      "depends_on": [
+        "rbos-7632"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7634",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-rbos-dynamic-linker-loader",
+      "title": "ELF64 dynamic linker and shared-library loading",
+      "goal": "ELF64 dynamic linker and shared-library loading",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-dynamic-linker-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-7633"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7635",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-e1000-net-smoke",
+      "title": "QEMU q35 e1000 networking boot smoke test",
+      "goal": "QEMU q35 e1000 networking boot smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-e1000-net-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7634"
       ],
       "status": "pending",
       "timeout_min": 120
