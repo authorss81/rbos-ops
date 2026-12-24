@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6910,
+  "pending": 6938,
   "completed": 29,
   "phases": [
     {
@@ -111214,6 +111214,454 @@
       ],
       "depends_on": [
         "rbos-6943"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6945",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-ist-nmi-nested-handoff",
+      "title": "Nested NMI Handoff Across IST Shadow Stacks",
+      "goal": "Nested NMI Handoff Across IST Shadow Stacks",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-ist-nmi-nested-handoff exits 0"
+      ],
+      "depends_on": [
+        "rbos-6944"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6946",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-folio-batch-rmap-unmap",
+      "title": "Batched Folio Reverse-Map Unmapping",
+      "goal": "Batched Folio Reverse-Map Unmapping",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-folio-batch-rmap-unmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-6945"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6947",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-deadline-pi-inherit",
+      "title": "Deadline Scheduling Priority Inheritance Chain",
+      "goal": "Deadline Scheduling Priority Inheritance Chain",
+      "accept": [
+        "ops-core/verify.sh x86-sched-deadline-pi-inherit exits 0"
+      ],
+      "depends_on": [
+        "rbos-6946"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6948",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-ipc-signalfd-sigprocmask-inherit",
+      "title": "signalfd Mask Inheritance on Exec and Clone",
+      "goal": "signalfd Mask Inheritance on Exec and Clone",
+      "accept": [
+        "ops-core/verify.sh x86-ipc-signalfd-sigprocmask-inherit exits 0"
+      ],
+      "depends_on": [
+        "rbos-6947"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6949",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-io-passthrough-sr-iov",
+      "title": "NVMe SR-IOV Virtual Function I/O Passthrough",
+      "goal": "NVMe SR-IOV Virtual Function I/O Passthrough",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-io-passthrough-sr-iov exits 0"
+      ],
+      "depends_on": [
+        "rbos-6948"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6950",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-net-rss-toeplitz-key-update",
+      "title": "Virtio-Net RSS Toeplitz Key and Indirection Table Update",
+      "goal": "Virtio-Net RSS Toeplitz Key and Indirection Table Update",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-rss-toeplitz-key-update exits 0"
+      ],
+      "depends_on": [
+        "rbos-6949"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6951",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-xfs-cow-extent-merge",
+      "title": "XFS Copy-on-Write Extent Merge on Write",
+      "goal": "XFS Copy-on-Write Extent Merge on Write",
+      "accept": [
+        "ops-core/verify.sh fs-xfs-cow-extent-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-6950"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6952",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-efivarfs-authenticated-append",
+      "title": "EFIVARFS Authenticated Variable Append",
+      "goal": "EFIVARFS Authenticated Variable Append",
+      "accept": [
+        "ops-core/verify.sh fs-efivarfs-authenticated-append exits 0"
+      ],
+      "depends_on": [
+        "rbos-6951"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6953",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-libc-wordexp-pattern-expand",
+      "title": "libc wordexp Pattern Expansion and Field Splitting",
+      "goal": "libc wordexp Pattern Expansion and Field Splitting",
+      "accept": [
+        "ops-core/verify.sh userland-libc-wordexp-pattern-expand exits 0"
+      ],
+      "depends_on": [
+        "rbos-6952"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6954",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-stack-guard-page-fault",
+      "title": "Kernel stack guard-page fault detection and diagnostic panic",
+      "goal": "Kernel stack guard-page fault detection and diagnostic panic",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-stack-guard-page-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-6953"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6955",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-thp-khugep-collapse",
+      "title": "Transparent huge page collapse for anonymous memory",
+      "goal": "Transparent huge page collapse for anonymous memory",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-thp-khugep-collapse exits 0"
+      ],
+      "depends_on": [
+        "rbos-6954"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6956",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-cfs-min-granularity",
+      "title": "CFS minimum granularity and wakeup preemption control",
+      "goal": "CFS minimum granularity and wakeup preemption control",
+      "accept": [
+        "ops-core/verify.sh x86-sched-cfs-min-granularity exits 0"
+      ],
+      "depends_on": [
+        "rbos-6955"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6957",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-zns-zone-reset-recovery",
+      "title": "NVMe ZNS zone reset and write-pointer recovery",
+      "goal": "NVMe ZNS zone reset and write-pointer recovery",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-zns-zone-reset-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-6956"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6958",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-xhci-usb-hid-report-protocol",
+      "title": "xHCI USB HID boot-protocol and report-descriptor handling",
+      "goal": "xHCI USB HID boot-protocol and report-descriptor handling",
+      "accept": [
+        "ops-core/verify.sh driver-xhci-usb-hid-report-protocol exits 0"
+      ],
+      "depends_on": [
+        "rbos-6957"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6959",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-ext4-fscrypt-dio",
+      "title": "ext4 fscrypt direct I/O with aligned encrypted extent handling",
+      "goal": "ext4 fscrypt direct I/O with aligned encrypted extent handling",
+      "accept": [
+        "ops-core/verify.sh fs-ext4-fscrypt-dio exits 0"
+      ],
+      "depends_on": [
+        "rbos-6958"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6960",
+      "tier": 1,
+      "layer": 5,
+      "component": "fs-procfs-pid-namespace",
+      "title": "PID-namespace-aware procfs process views",
+      "goal": "PID-namespace-aware procfs process views",
+      "accept": [
+        "ops-core/verify.sh fs-procfs-pid-namespace exits 0"
+      ],
+      "depends_on": [
+        "rbos-6959"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6961",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-resolv-search-domains",
+      "title": "libc resolver search-domain and ndots handling",
+      "goal": "libc resolver search-domain and ndots handling",
+      "accept": [
+        "ops-core/verify.sh userland-libc-resolv-search-domains exits 0"
+      ],
+      "depends_on": [
+        "rbos-6960"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6962",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-coreutils-tar-hardlink",
+      "title": "tar hard-link extraction and creation semantics",
+      "goal": "tar hard-link extraction and creation semantics",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-tar-hardlink exits 0"
+      ],
+      "depends_on": [
+        "rbos-6961"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6963",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-khugep-collapse-smoke",
+      "title": "QEMU smoke harness for transparent huge page collapse and split",
+      "goal": "QEMU smoke harness for transparent huge page collapse and split",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-khugep-collapse-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6962"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6964",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-msi-vector-allocator",
+      "title": "Per-device MSI/MSI-X vector allocation and IRQ affinity",
+      "goal": "Per-device MSI/MSI-X vector allocation and IRQ affinity",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-msi-vector-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-6963"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6965",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-page-table-page-reclaim",
+      "title": "Reclaim empty lower-level page-table pages",
+      "goal": "Reclaim empty lower-level page-table pages",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-table-page-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-6964"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6966",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-sched-idle-balance-pull",
+      "title": "Idle CPU load-balancing pull",
+      "goal": "Idle CPU load-balancing pull",
+      "accept": [
+        "ops-core/verify.sh x86-sched-idle-balance-pull exits 0"
+      ],
+      "depends_on": [
+        "rbos-6965"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6967",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-nvme-prp-chain-builder",
+      "title": "NVMe PRP chain construction for unaligned multi-page I/O",
+      "goal": "NVMe PRP chain construction for unaligned multi-page I/O",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-prp-chain-builder exits 0"
+      ],
+      "depends_on": [
+        "rbos-6966"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6968",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-xhci-endpoint-ring-reclaim",
+      "title": "Reclaim XHCI endpoint transfer rings after halt",
+      "goal": "Reclaim XHCI endpoint transfer rings after halt",
+      "accept": [
+        "ops-core/verify.sh driver-xhci-endpoint-ring-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-6967"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6969",
+      "tier": 1,
+      "layer": 4,
+      "component": "fs-vfs-dcache-shrinker",
+      "title": "VFS dentry shrinker with reference-safe LRU reclaim",
+      "goal": "VFS dentry shrinker with reference-safe LRU reclaim",
+      "accept": [
+        "ops-core/verify.sh fs-vfs-dcache-shrinker exits 0"
+      ],
+      "depends_on": [
+        "rbos-6968"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6970",
+      "tier": 1,
+      "layer": 4,
+      "component": "fs-tmpfs-punch-hole",
+      "title": "tmpfs fallocate punch-hole and page reclaim",
+      "goal": "tmpfs fallocate punch-hole and page reclaim",
+      "accept": [
+        "ops-core/verify.sh fs-tmpfs-punch-hole exits 0"
+      ],
+      "depends_on": [
+        "rbos-6969"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6971",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-pthread-cancel-deferred",
+      "title": "Deferred pthread cancellation with cleanup handlers",
+      "goal": "Deferred pthread cancellation with cleanup handlers",
+      "accept": [
+        "ops-core/verify.sh userland-libc-pthread-cancel-deferred exits 0"
+      ],
+      "depends_on": [
+        "rbos-6970"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6972",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-dcache-reclaim-smoke",
+      "title": "QEMU smoke test for VFS dentry reclaim",
+      "goal": "QEMU smoke test for VFS dentry reclaim",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-dcache-reclaim-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6971"
       ],
       "status": "pending",
       "timeout_min": 120
