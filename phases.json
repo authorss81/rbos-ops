@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6428,
+  "pending": 6450,
   "completed": 29,
   "phases": [
     {
@@ -103502,6 +103502,358 @@
       ],
       "depends_on": [
         "rbos-6461"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6463",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-amx-tile-state",
+      "title": "x86-64 AMX Tile State XSAVE/XRSTOR Context Switching",
+      "goal": "x86-64 AMX Tile State XSAVE/XRSTOR Context Switching",
+      "accept": [
+        "ops-core/verify.sh x86-arch-amx-tile-state exits 0"
+      ],
+      "depends_on": [
+        "rbos-6462"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6464",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-pmd-hugepage-cow-split",
+      "title": "x86-64 PMD Hugepage Copy-on-Write Fault Split and Refcount",
+      "goal": "x86-64 PMD Hugepage Copy-on-Write Fault Split and Refcount",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-pmd-hugepage-cow-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-6463"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6465",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-cpu-hotplug-migration",
+      "title": "CPU Hotplug Task Drain and Scheduler Migration",
+      "goal": "CPU Hotplug Task Drain and Scheduler Migration",
+      "accept": [
+        "ops-core/verify.sh x86-sched-cpu-hotplug-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-6464"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6466",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-direct-io-alignment",
+      "title": "VFS Direct I/O Alignment and Unaligned Fallback",
+      "goal": "VFS Direct I/O Alignment and Unaligned Fallback",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-direct-io-alignment exits 0"
+      ],
+      "depends_on": [
+        "rbos-6465"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6467",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-libc-posix-timers",
+      "title": "Userland libc POSIX Timer and clock_nanosleep Support",
+      "goal": "Userland libc POSIX Timer and clock_nanosleep Support",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-posix-timers exits 0"
+      ],
+      "depends_on": [
+        "rbos-6466"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6468",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-ldso-audit-interface",
+      "title": "Dynamic Loader LD_AUDIT and Preload Ordering",
+      "goal": "Dynamic Loader LD_AUDIT and Preload Ordering",
+      "accept": [
+        "ops-core/verify.sh x86-userland-ldso-audit-interface exits 0"
+      ],
+      "depends_on": [
+        "rbos-6467"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6469",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-smp-ahci-ncq-smoke",
+      "title": "QEMU x86-64 SMP AHCI NCQ Boot Smoke Harness",
+      "goal": "QEMU x86-64 SMP AHCI NCQ Boot Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-smp-ahci-ncq-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6468"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6470",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-accessed-dirty-bits",
+      "title": "x86 PTE accessed and dirty bit tracking",
+      "goal": "x86 PTE accessed and dirty bit tracking",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-accessed-dirty-bits exits 0"
+      ],
+      "depends_on": [
+        "rbos-6469"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6471",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-sched-idle-pull-balance",
+      "title": "x86 scheduler idle load balancing",
+      "goal": "x86 scheduler idle load balancing",
+      "accept": [
+        "ops-core/verify.sh x86-sched-idle-pull-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-6470"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6472",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-driver-xhci-command-ring",
+      "title": "xHCI command ring and event segment",
+      "goal": "xHCI command ring and event segment",
+      "accept": [
+        "ops-core/verify.sh x86-driver-xhci-command-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-6471"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6473",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-libc-resolver-search",
+      "title": "libc DNS resolver search and retry policy",
+      "goal": "libc DNS resolver search and retry policy",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-resolver-search exits 0"
+      ],
+      "depends_on": [
+        "rbos-6472"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6474",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-smp-nvme-boot-smoke",
+      "title": "QEMU x86-64 SMP NVMe boot smoke",
+      "goal": "QEMU x86-64 SMP NVMe boot smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-smp-nvme-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6473"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6475",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-mm-percpu-page-freelist",
+      "title": "Per-CPU order-0 page free lists",
+      "goal": "Per-CPU order-0 page free lists",
+      "accept": [
+        "ops-core/verify.sh x86-mm-percpu-page-freelist exits 0"
+      ],
+      "depends_on": [
+        "rbos-6474"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6476",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-irq-threaded-affinity",
+      "title": "Threaded IRQ handlers with CPU affinity",
+      "goal": "Threaded IRQ handlers with CPU affinity",
+      "accept": [
+        "ops-core/verify.sh x86-irq-threaded-affinity exits 0"
+      ],
+      "depends_on": [
+        "rbos-6475"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6477",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-hugetlb-reservation",
+      "title": "Hugetlb pool reservation and mmap accounting",
+      "goal": "Hugetlb pool reservation and mmap accounting",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-hugetlb-reservation exits 0"
+      ],
+      "depends_on": [
+        "rbos-6476"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6478",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-sched-util-clamp",
+      "title": "Per-task utilization clamping",
+      "goal": "Per-task utilization clamping",
+      "accept": [
+        "ops-core/verify.sh x86-sched-util-clamp exits 0"
+      ],
+      "depends_on": [
+        "rbos-6477"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6479",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-nvme-io-queue-pair",
+      "title": "NVMe I/O queue pair creation and submission",
+      "goal": "NVMe I/O queue pair creation and submission",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-io-queue-pair exits 0"
+      ],
+      "depends_on": [
+        "rbos-6478"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6480",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-blk-mq-multiqueue",
+      "title": "Virtio-blk multiqueue request steering",
+      "goal": "Virtio-blk multiqueue request steering",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-mq-multiqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-6479"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6481",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-iov-iter-splice",
+      "title": "Unified iov_iter for read, write, and splice",
+      "goal": "Unified iov_iter for read, write, and splice",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-iov-iter-splice exits 0"
+      ],
+      "depends_on": [
+        "rbos-6480"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6482",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-fs-tmpfs-xattr-acl",
+      "title": "Tmpfs extended attributes and POSIX ACLs",
+      "goal": "Tmpfs extended attributes and POSIX ACLs",
+      "accept": [
+        "ops-core/verify.sh x86-fs-tmpfs-xattr-acl exits 0"
+      ],
+      "depends_on": [
+        "rbos-6481"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6483",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-coreutils-statx",
+      "title": "statx syscall wrapper and coreutils query tool",
+      "goal": "statx syscall wrapper and coreutils query tool",
+      "accept": [
+        "ops-core/verify.sh x86-userland-coreutils-statx exits 0"
+      ],
+      "depends_on": [
+        "rbos-6482"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6484",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-smp-virtio-scsi-boot-smoke",
+      "title": "QEMU SMP virtio-scsi boot smoke test",
+      "goal": "QEMU SMP virtio-scsi boot smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-smp-virtio-scsi-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6483"
       ],
       "status": "pending",
       "timeout_min": 120
