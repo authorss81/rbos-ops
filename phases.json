@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6882,
+  "pending": 6910,
   "completed": 29,
   "phases": [
     {
@@ -110766,6 +110766,454 @@
       ],
       "depends_on": [
         "rbos-6915"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6917",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-acpi-wdat-watchdog",
+      "title": "ACPI WDAT hardware watchdog discovery and pretimeout action programming",
+      "goal": "ACPI WDAT hardware watchdog discovery and pretimeout action programming",
+      "accept": [
+        "ops-core/verify.sh driver-acpi-wdat-watchdog exits 0"
+      ],
+      "depends_on": [
+        "rbos-6916"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6918",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-madvise-guard-page",
+      "title": "MADV_GUARD_INSTALL and MADV_GUARD_REMOVE lightweight VMA guards",
+      "goal": "MADV_GUARD_INSTALL and MADV_GUARD_REMOVE lightweight VMA guards",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-madvise-guard-page exits 0"
+      ],
+      "depends_on": [
+        "rbos-6917"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6919",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-can-tx-timestamp",
+      "title": "VirtIO CAN TX timestamping and hardware timestamp descriptor handling",
+      "goal": "VirtIO CAN TX timestamping and hardware timestamp descriptor handling",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-can-tx-timestamp exits 0"
+      ],
+      "depends_on": [
+        "rbos-6918"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6920",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-erofs-multi-device-interleave",
+      "title": "EROFS multi-device interleaved chunk mapping and mount",
+      "goal": "EROFS multi-device interleaved chunk mapping and mount",
+      "accept": [
+        "ops-core/verify.sh fs-erofs-multi-device-interleave exits 0"
+      ],
+      "depends_on": [
+        "rbos-6919"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6921",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-fuse-ioctl-passthrough",
+      "title": "FUSE ioctl forwarding with retry, compat, and restricted mode",
+      "goal": "FUSE ioctl forwarding with retry, compat, and restricted mode",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fuse-ioctl-passthrough exits 0"
+      ],
+      "depends_on": [
+        "rbos-6920"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6922",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-watch-queue-mount-notify",
+      "title": "watch_queue mount and key notification filtering in notification pipes",
+      "goal": "watch_queue mount and key notification filtering in notification pipes",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-watch-queue-mount-notify exits 0"
+      ],
+      "depends_on": [
+        "rbos-6921"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6923",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-domain-isolation",
+      "title": "Scheduler domain asymmetric capacity and isolation masks",
+      "goal": "Scheduler domain asymmetric capacity and isolation masks",
+      "accept": [
+        "ops-core/verify.sh x86-sched-domain-isolation exits 0"
+      ],
+      "depends_on": [
+        "rbos-6922"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6924",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-wdat-watchdog-reset-smoke",
+      "title": "QEMU smoke harness for WDAT watchdog arm, pretimeout, and reset",
+      "goal": "QEMU smoke harness for WDAT watchdog arm, pretimeout, and reset",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-wdat-watchdog-reset-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6923"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6925",
+      "tier": 2,
+      "layer": 4,
+      "component": "qemu-rbos-virtio-can-timestamp-smoke",
+      "title": "QEMU VirtIO CAN hardware timestamping smoke harness",
+      "goal": "QEMU VirtIO CAN hardware timestamping smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-can-timestamp-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6924"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6926",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-mallinfo-arena-stats",
+      "title": "libc mallinfo2 and malloc_stats arena accounting interface",
+      "goal": "libc mallinfo2 and malloc_stats arena accounting interface",
+      "accept": [
+        "ops-core/verify.sh userland-libc-mallinfo-arena-stats exits 0"
+      ],
+      "depends_on": [
+        "rbos-6925"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6927",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-shadow-stack-ist",
+      "title": "Per-CPU IST Shadow Stacks for #DF, NMI, and #MC",
+      "goal": "Per-CPU IST Shadow Stacks for #DF, NMI, and #MC",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-shadow-stack-ist exits 0"
+      ],
+      "depends_on": [
+        "rbos-6926"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6928",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-page-table-accounting",
+      "title": "Per-mm Page-Table and Anonymous RSS Accounting",
+      "goal": "Per-mm Page-Table and Anonymous RSS Accounting",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-table-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-6927"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6929",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-deadline-band",
+      "title": "Admission-Controlled Deadline Scheduling Band",
+      "goal": "Admission-Controlled Deadline Scheduling Band",
+      "accept": [
+        "ops-core/verify.sh x86-sched-deadline-band exits 0"
+      ],
+      "depends_on": [
+        "rbos-6928"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6930",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-nohz-tickless-idle",
+      "title": "Tickless Idle with One-Shot APIC Programming",
+      "goal": "Tickless Idle with One-Shot APIC Programming",
+      "accept": [
+        "ops-core/verify.sh x86-sched-nohz-tickless-idle exits 0"
+      ],
+      "depends_on": [
+        "rbos-6929"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6931",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-lost-interrupt-recovery",
+      "title": "NVMe Timeout, Polled Completion, and Controller Reset Recovery",
+      "goal": "NVMe Timeout, Polled Completion, and Controller Reset Recovery",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-lost-interrupt-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-6930"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6932",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-xhci-isoch-bw-reclaim",
+      "title": "xHCI Isochronous Bandwidth Reservation and Reclamation",
+      "goal": "xHCI Isochronous Bandwidth Reservation and Reclamation",
+      "accept": [
+        "ops-core/verify.sh driver-xhci-isoch-bw-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-6931"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6933",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-overlayfs-lowerdir",
+      "title": "Read-Write OverlayFS with Copy-Up and Whiteouts",
+      "goal": "Read-Write OverlayFS with Copy-Up and Whiteouts",
+      "accept": [
+        "ops-core/verify.sh fs-overlayfs-lowerdir exits 0"
+      ],
+      "depends_on": [
+        "rbos-6932"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6934",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-tmpfs-shrinker-reclaim",
+      "title": "Tmpfs Shrinker with Swap-Backed Page Reclaim",
+      "goal": "Tmpfs Shrinker with Swap-Backed Page Reclaim",
+      "accept": [
+        "ops-core/verify.sh fs-tmpfs-shrinker-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-6933"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6935",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-pthread-barrier",
+      "title": "POSIX Barrier and Clock-Aware Condition Variables in libc",
+      "goal": "POSIX Barrier and Clock-Aware Condition Variables in libc",
+      "accept": [
+        "ops-core/verify.sh userland-libc-pthread-barrier exits 0"
+      ],
+      "depends_on": [
+        "rbos-6934"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6936",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-nvme-reset-smoke",
+      "title": "QEMU NVMe Reset and Lost-Interrupt Smoke Test",
+      "goal": "QEMU NVMe Reset and Lost-Interrupt Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-nvme-reset-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6935"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6937",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-vmm-memory-failure-isolation",
+      "title": "Isolate hardware-poisoned physical pages",
+      "goal": "Isolate hardware-poisoned physical pages",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-memory-failure-isolation exits 0"
+      ],
+      "depends_on": [
+        "rbos-6936"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6938",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-sched-cpu-affinity-mask",
+      "title": "Enforce per-task CPU affinity masks",
+      "goal": "Enforce per-task CPU affinity masks",
+      "accept": [
+        "ops-core/verify.sh x86-sched-cpu-affinity-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-6937"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6939",
+      "tier": 1,
+      "layer": 4,
+      "component": "driver-nvme-self-test-log",
+      "title": "NVMe device self-test execution and log parsing",
+      "goal": "NVMe device self-test execution and log parsing",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-self-test-log exits 0"
+      ],
+      "depends_on": [
+        "rbos-6938"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6940",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-xhci-usb3-link-pm",
+      "title": "xHCI USB3 link power management",
+      "goal": "xHCI USB3 link power management",
+      "accept": [
+        "ops-core/verify.sh driver-xhci-usb3-link-pm exits 0"
+      ],
+      "depends_on": [
+        "rbos-6939"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6941",
+      "tier": 1,
+      "layer": 5,
+      "component": "fs-overlayfs-metacopy-up",
+      "title": "Overlayfs metadata-only copy-up with data promotion",
+      "goal": "Overlayfs metadata-only copy-up with data promotion",
+      "accept": [
+        "ops-core/verify.sh fs-overlayfs-metacopy-up exits 0"
+      ],
+      "depends_on": [
+        "rbos-6940"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6942",
+      "tier": 1,
+      "layer": 5,
+      "component": "fs-fuse-readahead-window",
+      "title": "Adaptive FUSE sequential readahead",
+      "goal": "Adaptive FUSE sequential readahead",
+      "accept": [
+        "ops-core/verify.sh fs-fuse-readahead-window exits 0"
+      ],
+      "depends_on": [
+        "rbos-6941"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6943",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-pthread-rwlock",
+      "title": "POSIX pthread read-write locks with futex waits",
+      "goal": "POSIX pthread read-write locks with futex waits",
+      "accept": [
+        "ops-core/verify.sh userland-libc-pthread-rwlock exits 0"
+      ],
+      "depends_on": [
+        "rbos-6942"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6944",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-pci-aer-smoke",
+      "title": "QEMU PCIe AER recovery smoke test",
+      "goal": "QEMU PCIe AER recovery smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-pci-aer-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6943"
       ],
       "status": "pending",
       "timeout_min": 120
