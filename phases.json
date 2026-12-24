@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7335,
+  "pending": 7361,
   "completed": 30,
   "phases": [
     {
@@ -118012,6 +118012,422 @@
       ],
       "depends_on": [
         "rbos-7368"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7370",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-avx512-fpu-state",
+      "title": "x86 AVX-512 FPU State Save/Restore & XSAVE Component Masking",
+      "goal": "x86 AVX-512 FPU State Save/Restore & XSAVE Component Masking",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-avx512-fpu-state exits 0"
+      ],
+      "depends_on": [
+        "rbos-7369"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7371",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-dma-bounce-buffer",
+      "title": "DMA Bounce Buffer Pool for Unmapped or Highmem Pages",
+      "goal": "DMA Bounce Buffer Pool for Unmapped or Highmem Pages",
+      "accept": [
+        "ops-core/verify.sh kernel-dma-bounce-buffer exits 0"
+      ],
+      "depends_on": [
+        "rbos-7370"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7372",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-dma-iommu-api",
+      "title": "Generic DMA-IOMMU Mapping, Unmapping & Scatterlist API",
+      "goal": "Generic DMA-IOMMU Mapping, Unmapping & Scatterlist API",
+      "accept": [
+        "ops-core/verify.sh kernel-dma-iommu-api exits 0"
+      ],
+      "depends_on": [
+        "rbos-7371"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7373",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-iommu-probe",
+      "title": "Virtio-IOMMU PCI Probe, Command Queue & Mapping Requests",
+      "goal": "Virtio-IOMMU PCI Probe, Command Queue & Mapping Requests",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-iommu-probe exits 0"
+      ],
+      "depends_on": [
+        "rbos-7372"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7374",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-msi-x-vector-alloc",
+      "title": "x86 MSI-X Table Programming & Per-CPU Vector Allocation",
+      "goal": "x86 MSI-X Table Programming & Per-CPU Vector Allocation",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-msi-x-vector-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-7373"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7375",
+      "tier": 2,
+      "layer": 4,
+      "component": "kernel-net-mptcp-subflow",
+      "title": "Multipath TCP Subflow Management & Scheduler Hooks",
+      "goal": "Multipath TCP Subflow Management & Scheduler Hooks",
+      "accept": [
+        "ops-core/verify.sh kernel-net-mptcp-subflow exits 0"
+      ],
+      "depends_on": [
+        "rbos-7374"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7376",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ext4-fscrypt-keyring",
+      "title": "ext4 Per-File Encryption Keyring & Policy Enforcement",
+      "goal": "ext4 Per-File Encryption Keyring & Policy Enforcement",
+      "accept": [
+        "ops-core/verify.sh vfs-ext4-fscrypt-keyring exits 0"
+      ],
+      "depends_on": [
+        "rbos-7375"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7377",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-io-uring-fixed-files",
+      "title": "io_uring Fixed File Table Registration & Direct Descriptor Access",
+      "goal": "io_uring Fixed File Table Registration & Direct Descriptor Access",
+      "accept": [
+        "ops-core/verify.sh vfs-io-uring-fixed-files exits 0"
+      ],
+      "depends_on": [
+        "rbos-7376"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7378",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-stress-ng",
+      "title": "Redblue Userland stress-ng Memory, CPU & I/O Workers",
+      "goal": "Redblue Userland stress-ng Memory, CPU & I/O Workers",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-stress-ng exits 0"
+      ],
+      "depends_on": [
+        "rbos-7377"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7379",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-iommu-dma-smoke",
+      "title": "QEMU Virtio-IOMMU DMA Mapping End-to-End Smoke Test",
+      "goal": "QEMU Virtio-IOMMU DMA Mapping End-to-End Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-iommu-dma-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7378"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7380",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-smap-copy-guard",
+      "title": "Add SMAP-guarded user memory access helpers",
+      "goal": "Add SMAP-guarded user memory access helpers",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-smap-copy-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-7379"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7381",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-physical-page-zone-allocator",
+      "title": "Add NUMA-aware physical page zone allocator",
+      "goal": "Add NUMA-aware physical page zone allocator",
+      "accept": [
+        "ops-core/verify.sh kernel-physical-page-zone-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-7380"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7382",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-dma-coherent-pool",
+      "title": "Add coherent DMA pool with address translation",
+      "goal": "Add coherent DMA pool with address translation",
+      "accept": [
+        "ops-core/verify.sh kernel-dma-coherent-pool exits 0"
+      ],
+      "depends_on": [
+        "rbos-7381"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7383",
+      "tier": 1,
+      "layer": 3,
+      "component": "pci-msix-interrupt-router",
+      "title": "Add PCI MSI-X table and vector router",
+      "goal": "Add PCI MSI-X table and vector router",
+      "accept": [
+        "ops-core/verify.sh pci-msix-interrupt-router exits 0"
+      ],
+      "depends_on": [
+        "rbos-7382"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7384",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-posix-file-locks",
+      "title": "Add POSIX advisory byte-range locks",
+      "goal": "Add POSIX advisory byte-range locks",
+      "accept": [
+        "ops-core/verify.sh vfs-posix-file-locks exits 0"
+      ],
+      "depends_on": [
+        "rbos-7383"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7385",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-boot-snapshot-replay",
+      "title": "Add QEMU boot snapshot and deterministic replay harness",
+      "goal": "Add QEMU boot snapshot and deterministic replay harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-boot-snapshot-replay exits 0"
+      ],
+      "depends_on": [
+        "rbos-7384"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7386",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-page-compaction",
+      "title": "x86-64 Kernel Page Compaction for High-Order Allocations",
+      "goal": "x86-64 Kernel Page Compaction for High-Order Allocations",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-page-compaction exits 0"
+      ],
+      "depends_on": [
+        "rbos-7385"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7387",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-ksm-page-dedup",
+      "title": "Kernel Samepage Merging and Copy-on-Write Deduplication",
+      "goal": "Kernel Samepage Merging and Copy-on-Write Deduplication",
+      "accept": [
+        "ops-core/verify.sh kernel-ksm-page-dedup exits 0"
+      ],
+      "depends_on": [
+        "rbos-7386"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7388",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-cet-ibt-control-protection",
+      "title": "x86-64 CET IBT and Shadow Stack Enablement",
+      "goal": "x86-64 CET IBT and Shadow Stack Enablement",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-cet-ibt-control-protection exits 0"
+      ],
+      "depends_on": [
+        "rbos-7387"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7389",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-e1000-napi-poll",
+      "title": "E1000 NAPI-Style Polling and RX/TX Ring Refill",
+      "goal": "E1000 NAPI-Style Polling and RX/TX Ring Refill",
+      "accept": [
+        "ops-core/verify.sh driver-e1000-napi-poll exits 0"
+      ],
+      "depends_on": [
+        "rbos-7388"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7390",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-net-tcp-cubic-congestion",
+      "title": "TCP CUBIC Congestion Control and Loss Recovery",
+      "goal": "TCP CUBIC Congestion Control and Loss Recovery",
+      "accept": [
+        "ops-core/verify.sh kernel-net-tcp-cubic-congestion exits 0"
+      ],
+      "depends_on": [
+        "rbos-7389"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7391",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ext4-delayed-allocation",
+      "title": "Ext4 Delayed Block Allocation for Sequential Writes",
+      "goal": "Ext4 Delayed Block Allocation for Sequential Writes",
+      "accept": [
+        "ops-core/verify.sh vfs-ext4-delayed-allocation exits 0"
+      ],
+      "depends_on": [
+        "rbos-7390"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7392",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-inotify-fanotify-watch-queue",
+      "title": "VFS Inotify and Fanotify Watch Event Queue",
+      "goal": "VFS Inotify and Fanotify Watch Event Queue",
+      "accept": [
+        "ops-core/verify.sh vfs-inotify-fanotify-watch-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-7391"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7393",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-systemd-service-manager",
+      "title": "rbos Service Manager with Dependency Ordering and Restart Policy",
+      "goal": "rbos Service Manager with Dependency Ordering and Restart Policy",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-systemd-service-manager exits 0"
+      ],
+      "depends_on": [
+        "rbos-7392"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7394",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-curl-tls-client",
+      "title": "rbos TLS HTTP Client Utility with Certificate Verification",
+      "goal": "rbos TLS HTTP Client Utility with Certificate Verification",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-curl-tls-client exits 0"
+      ],
+      "depends_on": [
+        "rbos-7393"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7395",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-suspend-resume-smoke",
+      "title": "QEMU Suspend-to-RAM and Resume Smoke Harness",
+      "goal": "QEMU Suspend-to-RAM and Resume Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-suspend-resume-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7394"
       ],
       "status": "pending",
       "timeout_min": 120
