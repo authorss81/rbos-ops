@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6786,
+  "pending": 6808,
   "completed": 29,
   "phases": [
     {
@@ -109212,6 +109212,358 @@
       ],
       "depends_on": [
         "rbos-6818"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6820",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-pmm-numa-node-alloc",
+      "title": "x86 PMM: NUMA Node-Local Frame Allocator with Fallback Watermarks",
+      "goal": "x86 PMM: NUMA Node-Local Frame Allocator with Fallback Watermarks",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-numa-node-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-6819"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6821",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-page-poison",
+      "title": "x86 VMM: Free-Page Poisoning and Use-After-Free Detection",
+      "goal": "x86 VMM: Free-Page Poisoning and Use-After-Free Detection",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-poison exits 0"
+      ],
+      "depends_on": [
+        "rbos-6820"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6822",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-tlb-shootdown-batch",
+      "title": "x86 TLB: Batched Cross-CPU Shootdown with Generation Counter",
+      "goal": "x86 TLB: Batched Cross-CPU Shootdown with Generation Counter",
+      "accept": [
+        "ops-core/verify.sh x86-tlb-shootdown-batch exits 0"
+      ],
+      "depends_on": [
+        "rbos-6821"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6823",
+      "tier": 1,
+      "layer": 4,
+      "component": "virtio-blk-scsi-cdb-passthrough",
+      "title": "VirtIO Block: SCSI Command Descriptor Block Passthrough",
+      "goal": "VirtIO Block: SCSI Command Descriptor Block Passthrough",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-scsi-cdb-passthrough exits 0"
+      ],
+      "depends_on": [
+        "rbos-6822"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6824",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ext2-dir-index-htree",
+      "title": "VFS ext2: Hashed Directory Index (HTree) Lookup and Insert",
+      "goal": "VFS ext2: Hashed Directory Index (HTree) Lookup and Insert",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-dir-index-htree exits 0"
+      ],
+      "depends_on": [
+        "rbos-6823"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6825",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-elf-relro-bind-now",
+      "title": "Userland: ELF Full RELRO and BIND_NOW Loader Enforcement",
+      "goal": "Userland: ELF Full RELRO and BIND_NOW Loader Enforcement",
+      "accept": [
+        "ops-core/verify.sh userland-elf-relro-bind-now exits 0"
+      ],
+      "depends_on": [
+        "rbos-6824"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6826",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-smp-tcg-lockstep-test",
+      "title": "QEMU Smoke: x86-64 SMP TCG Lockstep Boot and IPI Regression",
+      "goal": "QEMU Smoke: x86-64 SMP TCG Lockstep Boot and IPI Regression",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-smp-tcg-lockstep-test exits 0"
+      ],
+      "depends_on": [
+        "rbos-6825"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6827",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-pmm-page-migration-compaction",
+      "title": "Physical Page Migration and Compaction",
+      "goal": "Physical Page Migration and Compaction",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-page-migration-compaction exits 0"
+      ],
+      "depends_on": [
+        "rbos-6826"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6828",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-hugepage-split-mprotect",
+      "title": "Huge-Page Split on mprotect and Range Unmap",
+      "goal": "Huge-Page Split on mprotect and Range Unmap",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-hugepage-split-mprotect exits 0"
+      ],
+      "depends_on": [
+        "rbos-6827"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6829",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-e1000-rx-refill",
+      "title": "E1000 Receive Descriptor Ring Refill",
+      "goal": "E1000 Receive Descriptor Ring Refill",
+      "accept": [
+        "ops-core/verify.sh x86-driver-e1000-rx-refill exits 0"
+      ],
+      "depends_on": [
+        "rbos-6828"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6830",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-overlayfs-copyup-whiteout",
+      "title": "OverlayFS Copy-Up and Whiteout Handling",
+      "goal": "OverlayFS Copy-Up and Whiteout Handling",
+      "accept": [
+        "ops-core/verify.sh vfs-overlayfs-copyup-whiteout exits 0"
+      ],
+      "depends_on": [
+        "rbos-6829"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6831",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fuse-init-mount-handshake",
+      "title": "FUSE Mount Initialization Handshake",
+      "goal": "FUSE Mount Initialization Handshake",
+      "accept": [
+        "ops-core/verify.sh vfs-fuse-init-mount-handshake exits 0"
+      ],
+      "depends_on": [
+        "rbos-6830"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6832",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-posix-futex-requeue-pi",
+      "title": "POSIX Futex Requeue and Priority-Inheritance Wait",
+      "goal": "POSIX Futex Requeue and Priority-Inheritance Wait",
+      "accept": [
+        "ops-core/verify.sh userland-posix-futex-requeue-pi exits 0"
+      ],
+      "depends_on": [
+        "rbos-6831"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6833",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-nvme-overlay-boot",
+      "title": "QEMU x86-64 NVMe and OverlayFS Boot Regression",
+      "goal": "QEMU x86-64 NVMe and OverlayFS Boot Regression",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-nvme-overlay-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-6832"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6834",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-pmm-buddy-order-merge",
+      "title": "Implement buddy allocator order coalescing and fragmentation stats",
+      "goal": "Implement buddy allocator order coalescing and fragmentation stats",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-buddy-order-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-6833"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6835",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-cow-fork-fault",
+      "title": "Add copy-on-write page mapping and fork fault handling",
+      "goal": "Add copy-on-write page mapping and fork fault handling",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-cow-fork-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-6834"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6836",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-sched-cfs-vruntime",
+      "title": "Implement virtual-runtime fair scheduling with min-granularity preemption",
+      "goal": "Implement virtual-runtime fair scheduling with min-granularity preemption",
+      "accept": [
+        "ops-core/verify.sh x86-sched-cfs-vruntime exits 0"
+      ],
+      "depends_on": [
+        "rbos-6835"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6837",
+      "tier": 2,
+      "layer": 4,
+      "component": "pci-msi-vector-mask",
+      "title": "Support PCI MSI capability discovery and per-vector masking",
+      "goal": "Support PCI MSI capability discovery and per-vector masking",
+      "accept": [
+        "ops-core/verify.sh pci-msi-vector-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-6836"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6838",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-net-rx-mergeable-buf",
+      "title": "Add mergeable receive buffers to the virtio-net driver",
+      "goal": "Add mergeable receive buffers to the virtio-net driver",
+      "accept": [
+        "ops-core/verify.sh virtio-net-rx-mergeable-buf exits 0"
+      ],
+      "depends_on": [
+        "rbos-6837"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6839",
+      "tier": 2,
+      "layer": 4,
+      "component": "xhci-hub-port-power",
+      "title": "Control xHCI hub port power and connect status transitions",
+      "goal": "Control xHCI hub port power and connect status transitions",
+      "accept": [
+        "ops-core/verify.sh xhci-hub-port-power exits 0"
+      ],
+      "depends_on": [
+        "rbos-6838"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6840",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-tmpfs-shmem-fallocate",
+      "title": "Support sparse tmpfs files and fallocate punch-hole operations",
+      "goal": "Support sparse tmpfs files and fallocate punch-hole operations",
+      "accept": [
+        "ops-core/verify.sh vfs-tmpfs-shmem-fallocate exits 0"
+      ],
+      "depends_on": [
+        "rbos-6839"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6841",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-elf-dynamic-linker-reloc",
+      "title": "Implement dynamic linker relocation processing for ELF shared objects",
+      "goal": "Implement dynamic linker relocation processing for ELF shared objects",
+      "accept": [
+        "ops-core/verify.sh userland-elf-dynamic-linker-reloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-6840"
       ],
       "status": "pending",
       "timeout_min": 120
