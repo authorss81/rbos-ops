@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6664,
+  "pending": 6691,
   "completed": 29,
   "phases": [
     {
@@ -107278,6 +107278,438 @@
       ],
       "depends_on": [
         "rbos-6697"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6699",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-shadow-stack-switch-guard",
+      "title": "Kernel Shadow Stack Switching and Guard-Page Enforcement",
+      "goal": "Kernel Shadow Stack Switching and Guard-Page Enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-arch-shadow-stack-switch-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-6698"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6700",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-ibt-waitpkg-context",
+      "title": "CET IBT Landing-Pad and WAITPKG Context Handling",
+      "goal": "CET IBT Landing-Pad and WAITPKG Context Handling",
+      "accept": [
+        "ops-core/verify.sh x86-arch-ibt-waitpkg-context exits 0"
+      ],
+      "depends_on": [
+        "rbos-6699"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6701",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-kfence-guard-page-pool",
+      "title": "KFENCE-Style Guarded Allocation Sampling Pool",
+      "goal": "KFENCE-Style Guarded Allocation Sampling Pool",
+      "accept": [
+        "ops-core/verify.sh x86-mm-kfence-guard-page-pool exits 0"
+      ],
+      "depends_on": [
+        "rbos-6700"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6702",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-memfd-seal-write-fault",
+      "title": "memfd Sealing Enforcement on Write Faults and Truncate",
+      "goal": "memfd Sealing Enforcement on Write Faults and Truncate",
+      "accept": [
+        "ops-core/verify.sh x86-mm-memfd-seal-write-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-6701"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6703",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-gpu-blob-map",
+      "title": "VirtIO GPU Blob Resource Mapping and Host-Visible Fences",
+      "goal": "VirtIO GPU Blob Resource Mapping and Host-Visible Fences",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-gpu-blob-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-6702"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6704",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-net-xdp-redirect",
+      "title": "VirtIO Net XDP Redirect and Page-Pool Recycling",
+      "goal": "VirtIO Net XDP Redirect and Page-Pool Recycling",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-net-xdp-redirect exits 0"
+      ],
+      "depends_on": [
+        "rbos-6703"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6705",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-mount-idmapped-detach",
+      "title": "Idmapped Mount Detach and Propagation Teardown",
+      "goal": "Idmapped Mount Detach and Propagation Teardown",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-mount-idmapped-detach exits 0"
+      ],
+      "depends_on": [
+        "rbos-6704"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6706",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-fs-ext4-metadata-checksum-verify",
+      "title": "ext4 Metadata Checksum Verification and Repair Reporting",
+      "goal": "ext4 Metadata Checksum Verification and Repair Reporting",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext4-metadata-checksum-verify exits 0"
+      ],
+      "depends_on": [
+        "rbos-6705"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6707",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-libc-io-uring-register-ring",
+      "title": "libc io_uring Ring Registration and Shared-Memory Setup",
+      "goal": "libc io_uring Ring Registration and Shared-Memory Setup",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-io-uring-register-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-6706"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6708",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-shadow-stack-virtio-gpu-smoke",
+      "title": "QEMU Smoke Test for Shadow Stacks and VirtIO GPU Blobs",
+      "goal": "QEMU Smoke Test for Shadow Stacks and VirtIO GPU Blobs",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-shadow-stack-virtio-gpu-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6707"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6709",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-x2apic-timer-calibration",
+      "title": "Tier 2 x86: x2APIC Timer Calibration, LAPIC Deadline Programming & Per-CPU Tick Drift Compensation",
+      "goal": "Tier 2 x86: x2APIC Timer Calibration, LAPIC Deadline Programming & Per-CPU Tick Drift Compensation",
+      "accept": [
+        "ops-core/verify.sh x86-arch-x2apic-timer-calibration exits 0"
+      ],
+      "depends_on": [
+        "rbos-6708"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6710",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-page-cache-dirty-writeback",
+      "title": "Tier 2 Memory: Unified Page Cache Dirty Tracking, Writeback Queues & msync Flush",
+      "goal": "Tier 2 Memory: Unified Page Cache Dirty Tracking, Writeback Queues & msync Flush",
+      "accept": [
+        "ops-core/verify.sh x86-mm-page-cache-dirty-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-6709"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6711",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-snd-playback-queue",
+      "title": "Tier 2 Driver: VirtIO Sound PCM Playback Queue, Period Interrupts & Stream State Machine",
+      "goal": "Tier 2 Driver: VirtIO Sound PCM Playback Queue, Period Interrupts & Stream State Machine",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-snd-playback-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-6710"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6712",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-input-evdev-events",
+      "title": "Tier 2 Driver: VirtIO Input Event Queue to evdev Ring & Keyboard Repeat",
+      "goal": "Tier 2 Driver: VirtIO Input Event Queue to evdev Ring & Keyboard Repeat",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-input-evdev-events exits 0"
+      ],
+      "depends_on": [
+        "rbos-6711"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6713",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-fs-ramfs-shared-mmap-coherence",
+      "title": "Tier 2 VFS: ramfs Shared Mapping Coherence, Truncate Invalidation & Page Fault Population",
+      "goal": "Tier 2 VFS: ramfs Shared Mapping Coherence, Truncate Invalidation & Page Fault Population",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ramfs-shared-mmap-coherence exits 0"
+      ],
+      "depends_on": [
+        "rbos-6712"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6714",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-elf-tls-dynamic-reloc",
+      "title": "Tier 2 Userland: ELF TLS Initialization, Symbol Versioning & JUMP_SLOT Lazy Binding",
+      "goal": "Tier 2 Userland: ELF TLS Initialization, Symbol Versioning & JUMP_SLOT Lazy Binding",
+      "accept": [
+        "ops-core/verify.sh x86-userland-elf-tls-dynamic-reloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-6713"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6715",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-nvme-snd-shell-smoke",
+      "title": "Tier 2 QEMU: End-to-End NVMe Root, VirtIO Sound & Job-Control Shell Smoke",
+      "goal": "Tier 2 QEMU: End-to-End NVMe Root, VirtIO Sound & Job-Control Shell Smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-nvme-snd-shell-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6714"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6716",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-vmfunc-msr-dispatch",
+      "title": "x86-64 VMX VM-Function MSR Dispatch",
+      "goal": "x86-64 VMX VM-Function MSR Dispatch",
+      "accept": [
+        "ops-core/verify.sh x86-arch-vmfunc-msr-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-6715"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6717",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-pin-user-pages-accounting",
+      "title": "x86-64 Long-Term User Page Pinning and Accounting",
+      "goal": "x86-64 Long-Term User Page Pinning and Accounting",
+      "accept": [
+        "ops-core/verify.sh x86-mm-pin-user-pages-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-6716"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6718",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-rt-group-bandwidth",
+      "title": "RT Group Bandwidth Throttling and Replenishment",
+      "goal": "RT Group Bandwidth Throttling and Replenishment",
+      "accept": [
+        "ops-core/verify.sh x86-sched-rt-group-bandwidth exits 0"
+      ],
+      "depends_on": [
+        "rbos-6717"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6719",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-acpi-button-lid",
+      "title": "ACPI Fixed-Event Power and Lid Button Driver",
+      "goal": "ACPI Fixed-Event Power and Lid Button Driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-acpi-button-lid exits 0"
+      ],
+      "depends_on": [
+        "rbos-6718"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6720",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-usb-ccid-smartcard",
+      "title": "USB CCID Smartcard Reader Class Driver",
+      "goal": "USB CCID Smartcard Reader Class Driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-usb-ccid-smartcard exits 0"
+      ],
+      "depends_on": [
+        "rbos-6719"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6721",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-fs-romfs-readonly",
+      "title": "Read-Only ROMFS Filesystem Driver",
+      "goal": "Read-Only ROMFS Filesystem Driver",
+      "accept": [
+        "ops-core/verify.sh x86-fs-romfs-readonly exits 0"
+      ],
+      "depends_on": [
+        "rbos-6720"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6722",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-fcntl-fowner-async",
+      "title": "VFS F_SETOWN Async I/O Signal Delivery",
+      "goal": "VFS F_SETOWN Async I/O Signal Delivery",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fcntl-fowner-async exits 0"
+      ],
+      "depends_on": [
+        "rbos-6721"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6723",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-libc-getifaddrs",
+      "title": "libc getifaddrs Network Interface Enumeration",
+      "goal": "libc getifaddrs Network Interface Enumeration",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-getifaddrs exits 0"
+      ],
+      "depends_on": [
+        "rbos-6722"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6724",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-libc-inet-pton-ntop",
+      "title": "libc inet_pton/inet_ntop Address Conversion",
+      "goal": "libc inet_pton/inet_ntop Address Conversion",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-inet-pton-ntop exits 0"
+      ],
+      "depends_on": [
+        "rbos-6723"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6725",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-smp-vmfunc-romfs-smoke",
+      "title": "QEMU x86-64 SMP VM-Function and ROMFS Boot Smoke",
+      "goal": "QEMU x86-64 SMP VM-Function and ROMFS Boot Smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-smp-vmfunc-romfs-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6724"
       ],
       "status": "pending",
       "timeout_min": 120
