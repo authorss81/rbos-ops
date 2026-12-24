@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6529,
+  "pending": 6555,
   "completed": 29,
   "phases": [
     {
@@ -105100,6 +105100,422 @@
       ],
       "depends_on": [
         "rbos-6561"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6563",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-lru-page-reclaim",
+      "title": "Tier 2 Layer 2: Two-list LRU page reclaim with dirty writeback and watermark wakeups",
+      "goal": "Tier 2 Layer 2: Two-list LRU page reclaim with dirty writeback and watermark wakeups",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-lru-page-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-6562"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6564",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kpt-kernel-page-isolation",
+      "title": "Tier 2 Layer 2: Kernel page-table isolation with trampoline and PCID CR3 switching",
+      "goal": "Tier 2 Layer 2: Kernel page-table isolation with trampoline and PCID CR3 switching",
+      "accept": [
+        "ops-core/verify.sh x86-kpt-kernel-page-isolation exits 0"
+      ],
+      "depends_on": [
+        "rbos-6563"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6565",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-page-poisoning",
+      "title": "Tier 2 Layer 2: Freed-page poisoning and use-after-free diagnostics",
+      "goal": "Tier 2 Layer 2: Freed-page poisoning and use-after-free diagnostics",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-poisoning exits 0"
+      ],
+      "depends_on": [
+        "rbos-6564"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6566",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-9p-shared-fs",
+      "title": "Tier 2 Layer 4: VirtIO-9P2000.L shared-filesystem transport driver",
+      "goal": "Tier 2 Layer 4: VirtIO-9P2000.L shared-filesystem transport driver",
+      "accept": [
+        "ops-core/verify.sh virtio-9p-shared-fs exits 0"
+      ],
+      "depends_on": [
+        "rbos-6565"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6567",
+      "tier": 2,
+      "layer": 4,
+      "component": "usb-xhci-hub-enumeration",
+      "title": "Tier 2 Layer 4: xHCI hub port enumeration and hotplug routing",
+      "goal": "Tier 2 Layer 4: xHCI hub port enumeration and hotplug routing",
+      "accept": [
+        "ops-core/verify.sh usb-xhci-hub-enumeration exits 0"
+      ],
+      "depends_on": [
+        "rbos-6566"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6568",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext4-journal-replay",
+      "title": "Tier 2 Layer 5: Ext4 JBD2 journal scan and replay for dirty volumes",
+      "goal": "Tier 2 Layer 5: Ext4 JBD2 journal scan and replay for dirty volumes",
+      "accept": [
+        "ops-core/verify.sh ext4-journal-replay exits 0"
+      ],
+      "depends_on": [
+        "rbos-6567"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6569",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-inotify-watches",
+      "title": "Tier 2 Layer 5: VFS inotify watch marks and event delivery queues",
+      "goal": "Tier 2 Layer 5: VFS inotify watch marks and event delivery queues",
+      "accept": [
+        "ops-core/verify.sh vfs-inotify-watches exits 0"
+      ],
+      "depends_on": [
+        "rbos-6568"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6570",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vmm-memfd-sealing",
+      "title": "Tier 2 Layer 5: memfd_create anonymous files with sealing semantics",
+      "goal": "Tier 2 Layer 5: memfd_create anonymous files with sealing semantics",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-memfd-sealing exits 0"
+      ],
+      "depends_on": [
+        "rbos-6569"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6571",
+      "tier": 2,
+      "layer": 6,
+      "component": "sys-epoll-ready-queues",
+      "title": "Tier 2 Layer 6: epoll ready-list multiplexing with edge and level triggering",
+      "goal": "Tier 2 Layer 6: epoll ready-list multiplexing with edge and level triggering",
+      "accept": [
+        "ops-core/verify.sh sys-epoll-ready-queues exits 0"
+      ],
+      "depends_on": [
+        "rbos-6570"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6572",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-boot-snapshot-harness",
+      "title": "Tier 2 Layer 6: Deterministic QEMU boot snapshot and restore verification harness",
+      "goal": "Tier 2 Layer 6: Deterministic QEMU boot snapshot and restore verification harness",
+      "accept": [
+        "ops-core/verify.sh qemu-boot-snapshot-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-6571"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6573",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-vmx-vmcs-exit-dispatch",
+      "title": "x86-64 VMX VMCS Lifecycle and VM-Exit Dispatch",
+      "goal": "x86-64 VMX VMCS Lifecycle and VM-Exit Dispatch",
+      "accept": [
+        "ops-core/verify.sh x86-arch-vmx-vmcs-exit-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-6572"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6574",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-swap-cluster-readahead",
+      "title": "Swap Cluster Allocation and Read-Ahead Fault Reclaim",
+      "goal": "Swap Cluster Allocation and Read-Ahead Fault Reclaim",
+      "accept": [
+        "ops-core/verify.sh x86-mm-swap-cluster-readahead exits 0"
+      ],
+      "depends_on": [
+        "rbos-6573"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6575",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-mlock-unevictable-lru",
+      "title": "mlock/mlockall and Unevictable LRU Isolation",
+      "goal": "mlock/mlockall and Unevictable LRU Isolation",
+      "accept": [
+        "ops-core/verify.sh x86-mm-mlock-unevictable-lru exits 0"
+      ],
+      "depends_on": [
+        "rbos-6574"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6576",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-pelt-cpu-capacity",
+      "title": "PELT Load Tracking and CPU Capacity Scaling",
+      "goal": "PELT Load Tracking and CPU Capacity Scaling",
+      "accept": [
+        "ops-core/verify.sh x86-sched-pelt-cpu-capacity exits 0"
+      ],
+      "depends_on": [
+        "rbos-6575"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6577",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-pvpanic-notifier",
+      "title": "QEMU pvpanic Panic Notification Driver",
+      "goal": "QEMU pvpanic Panic Notification Driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pvpanic-notifier exits 0"
+      ],
+      "depends_on": [
+        "rbos-6576"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6578",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-mem-unplug",
+      "title": "VirtIO-Mem Dynamic Memory Plug and Unplug",
+      "goal": "VirtIO-Mem Dynamic Memory Plug and Unplug",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-mem-unplug exits 0"
+      ],
+      "depends_on": [
+        "rbos-6577"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6579",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-project-quota-charge",
+      "title": "VFS Project Quota Accounting and Enforcement",
+      "goal": "VFS Project Quota Accounting and Enforcement",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-project-quota-charge exits 0"
+      ],
+      "depends_on": [
+        "rbos-6578"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6580",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-fs-squashfs-lz4-readonly",
+      "title": "SquashFS Read-Only Filesystem with LZ4 Decompression",
+      "goal": "SquashFS Read-Only Filesystem with LZ4 Decompression",
+      "accept": [
+        "ops-core/verify.sh x86-fs-squashfs-lz4-readonly exits 0"
+      ],
+      "depends_on": [
+        "rbos-6579"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6581",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-libc-dlmopen-namespaces",
+      "title": "Dynamic Linker Namespace Isolation with dlmopen",
+      "goal": "Dynamic Linker Namespace Isolation with dlmopen",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-dlmopen-namespaces exits 0"
+      ],
+      "depends_on": [
+        "rbos-6580"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6582",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-smp-iommu-squashfs-smoke",
+      "title": "QEMU x86-64 SMP SquashFS and Quota Boot Smoke Harness",
+      "goal": "QEMU x86-64 SMP SquashFS and Quota Boot Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-smp-iommu-squashfs-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6581"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6583",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-zram-writeback",
+      "title": "ZRAM writeback to a backing block device",
+      "goal": "ZRAM writeback to a backing block device",
+      "accept": [
+        "ops-core/verify.sh x86-mm-zram-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-6582"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6584",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-sched-sched-deadline-edf",
+      "title": "SCHED_DEADLINE EDF scheduling class for rbos",
+      "goal": "SCHED_DEADLINE EDF scheduling class for rbos",
+      "accept": [
+        "ops-core/verify.sh x86-sched-sched-deadline-edf exits 0"
+      ],
+      "depends_on": [
+        "rbos-6583"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6585",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-fs-ext4-verity",
+      "title": "fs-verity read-only Merkle tree verification for ext4",
+      "goal": "fs-verity read-only Merkle tree verification for ext4",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext4-verity exits 0"
+      ],
+      "depends_on": [
+        "rbos-6584"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6586",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-nvme-multipath",
+      "title": "NVMe multipath namespace failover",
+      "goal": "NVMe multipath namespace failover",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-multipath exits 0"
+      ],
+      "depends_on": [
+        "rbos-6585"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6587",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-libc-pthread-pi-rwlock",
+      "title": "Priority-inheritance pthread rwlock in rbos libc",
+      "goal": "Priority-inheritance pthread rwlock in rbos libc",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-pthread-pi-rwlock exits 0"
+      ],
+      "depends_on": [
+        "rbos-6586"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6588",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-x86-64-swtpm-boot-verity",
+      "title": "QEMU swtpm measured boot with ext4 verity smoke",
+      "goal": "QEMU swtpm measured boot with ext4 verity smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-swtpm-boot-verity exits 0"
+      ],
+      "depends_on": [
+        "rbos-6587"
       ],
       "status": "pending",
       "timeout_min": 120
