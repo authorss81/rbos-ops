@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7314,
+  "pending": 7335,
   "completed": 30,
   "phases": [
     {
@@ -117676,6 +117676,342 @@
       ],
       "depends_on": [
         "rbos-7347"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7349",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-avx-state-restore",
+      "title": "Preserve AVX/XSAVE state across kernel context switches",
+      "goal": "Preserve AVX/XSAVE state across kernel context switches",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-avx-state-restore exits 0"
+      ],
+      "depends_on": [
+        "rbos-7348"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7350",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-percpu-allocator",
+      "title": "Per-CPU slab magazines for low-contention kernel allocation",
+      "goal": "Per-CPU slab magazines for low-contention kernel allocation",
+      "accept": [
+        "ops-core/verify.sh kernel-percpu-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-7349"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7351",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-getaddrinfo",
+      "title": "libc getaddrinfo resolver with hosts and DNS fallback",
+      "goal": "libc getaddrinfo resolver with hosts and DNS fallback",
+      "accept": [
+        "ops-core/verify.sh userland-libc-getaddrinfo exits 0"
+      ],
+      "depends_on": [
+        "rbos-7350"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7352",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-nvme-smoke",
+      "title": "QEMU NVMe controller smoke test",
+      "goal": "QEMU NVMe controller smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-nvme-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7351"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7353",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-rcu-callbacks",
+      "title": "Kernel RCU callback batching and grace-period offload",
+      "goal": "Kernel RCU callback batching and grace-period offload",
+      "accept": [
+        "ops-core/verify.sh kernel-rcu-callbacks exits 0"
+      ],
+      "depends_on": [
+        "rbos-7352"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7354",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-percpu-counter-batch",
+      "title": "Kernel per-CPU counter batching and global synchronization",
+      "goal": "Kernel per-CPU counter batching and global synchronization",
+      "accept": [
+        "ops-core/verify.sh kernel-percpu-counter-batch exits 0"
+      ],
+      "depends_on": [
+        "rbos-7353"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7355",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-futex-pi-robust-list",
+      "title": "Kernel PI futex and robust user-space lock lists",
+      "goal": "Kernel PI futex and robust user-space lock lists",
+      "accept": [
+        "ops-core/verify.sh kernel-futex-pi-robust-list exits 0"
+      ],
+      "depends_on": [
+        "rbos-7354"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7356",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-io-uring-submit-poll",
+      "title": "Kernel io_uring submission and poll request support",
+      "goal": "Kernel io_uring submission and poll request support",
+      "accept": [
+        "ops-core/verify.sh kernel-io-uring-submit-poll exits 0"
+      ],
+      "depends_on": [
+        "rbos-7355"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7357",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-fs-queue",
+      "title": "VirtIO-FS virtqueue transport driver",
+      "goal": "VirtIO-FS virtqueue transport driver",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-fs-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-7356"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7358",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-fuse-request-protocol",
+      "title": "VFS FUSE request protocol and inode bridge",
+      "goal": "VFS FUSE request protocol and inode bridge",
+      "accept": [
+        "ops-core/verify.sh vfs-fuse-request-protocol exits 0"
+      ],
+      "depends_on": [
+        "rbos-7357"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7359",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-ext4-orphan-recovery",
+      "title": "Ext4 orphan list recovery and unlink cleanup",
+      "goal": "Ext4 orphan list recovery and unlink cleanup",
+      "accept": [
+        "ops-core/verify.sh vfs-ext4-orphan-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-7358"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7360",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-libc-dlopen-symbol-resolution",
+      "title": "Libc dlopen dependency loading and symbol resolution",
+      "goal": "Libc dlopen dependency loading and symbol resolution",
+      "accept": [
+        "ops-core/verify.sh userland-libc-dlopen-symbol-resolution exits 0"
+      ],
+      "depends_on": [
+        "rbos-7359"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7361",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-libc-getaddrinfo-aaaa",
+      "title": "Libc getaddrinfo IPv6 AAAA and service resolution",
+      "goal": "Libc getaddrinfo IPv6 AAAA and service resolution",
+      "accept": [
+        "ops-core/verify.sh userland-libc-getaddrinfo-aaaa exits 0"
+      ],
+      "depends_on": [
+        "rbos-7360"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7362",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtiofs-shared-dir-smoke",
+      "title": "QEMU VirtIO-FS shared-directory smoke test",
+      "goal": "QEMU VirtIO-FS shared-directory smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtiofs-shared-dir-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7361"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7363",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-buddy-page-allocator",
+      "title": "Buddy Physical Page Allocator",
+      "goal": "Buddy Physical Page Allocator",
+      "accept": [
+        "ops-core/verify.sh kernel-buddy-page-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-7362"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7364",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-pci-mmio-bar-mapping",
+      "title": "PCI MMIO BAR Enumeration and Mapping",
+      "goal": "PCI MMIO BAR Enumeration and Mapping",
+      "accept": [
+        "ops-core/verify.sh driver-pci-mmio-bar-mapping exits 0"
+      ],
+      "depends_on": [
+        "rbos-7363"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7365",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-demand-paging-fault-handler",
+      "title": "Kernel Demand Paging Fault Handler",
+      "goal": "Kernel Demand Paging Fault Handler",
+      "accept": [
+        "ops-core/verify.sh kernel-demand-paging-fault-handler exits 0"
+      ],
+      "depends_on": [
+        "rbos-7364"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7366",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-atomic-rename-replace",
+      "title": "VFS Atomic Rename and Replace",
+      "goal": "VFS Atomic Rename and Replace",
+      "accept": [
+        "ops-core/verify.sh vfs-atomic-rename-replace exits 0"
+      ],
+      "depends_on": [
+        "rbos-7365"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7367",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-malloc-arena",
+      "title": "Userland libc Malloc Arena Allocator",
+      "goal": "Userland libc Malloc Arena Allocator",
+      "accept": [
+        "ops-core/verify.sh userland-libc-malloc-arena exits 0"
+      ],
+      "depends_on": [
+        "rbos-7366"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7368",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-shell-pipeline-exec",
+      "title": "Userland Shell Pipelines and Redirection",
+      "goal": "Userland Shell Pipelines and Redirection",
+      "accept": [
+        "ops-core/verify.sh userland-shell-pipeline-exec exits 0"
+      ],
+      "depends_on": [
+        "rbos-7367"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7369",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-block-smoke",
+      "title": "QEMU rbos Block Boot Smoke Test",
+      "goal": "QEMU rbos Block Boot Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-block-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7368"
       ],
       "status": "pending",
       "timeout_min": 120
