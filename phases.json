@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6691,
+  "pending": 6717,
   "completed": 29,
   "phases": [
     {
@@ -107710,6 +107710,422 @@
       ],
       "depends_on": [
         "rbos-6724"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6726",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-fpu-lazy-context",
+      "title": "Lazy FPU/SSE/AVX context switching per task",
+      "goal": "Lazy FPU/SSE/AVX context switching per task",
+      "accept": [
+        "ops-core/verify.sh x86-arch-fpu-lazy-context exits 0"
+      ],
+      "depends_on": [
+        "rbos-6725"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6727",
+      "tier": 1,
+      "layer": 2,
+      "component": "sim-kheap-slab-coalesce",
+      "title": "Simulator slab allocator with coalescing and accounting",
+      "goal": "Simulator slab allocator with coalescing and accounting",
+      "accept": [
+        "ops-core/verify.sh sim-kheap-slab-coalesce exits 0"
+      ],
+      "depends_on": [
+        "rbos-6726"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6728",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-fork-cow-clone",
+      "title": "Copy-on-write address-space cloning for fork",
+      "goal": "Copy-on-write address-space cloning for fork",
+      "accept": [
+        "ops-core/verify.sh x86-mm-fork-cow-clone exits 0"
+      ],
+      "depends_on": [
+        "rbos-6727"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6729",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-fork-exit-wait",
+      "title": "Process fork, exit, zombie, and wait4 lifecycle",
+      "goal": "Process fork, exit, zombie, and wait4 lifecycle",
+      "accept": [
+        "ops-core/verify.sh x86-sched-fork-exit-wait exits 0"
+      ],
+      "depends_on": [
+        "rbos-6728"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6730",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-syscall-uaccess-validate",
+      "title": "Syscall user-pointer validation and fault-safe copy",
+      "goal": "Syscall user-pointer validation and fault-safe copy",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-uaccess-validate exits 0"
+      ],
+      "depends_on": [
+        "rbos-6729"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6731",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-blk-mq-recovery",
+      "title": "Multi-queue virtio-blk with timeout and queue recovery",
+      "goal": "Multi-queue virtio-blk with timeout and queue recovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-blk-mq-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-6730"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6732",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-atomic-rename-unlink",
+      "title": "Atomic VFS rename, unlink, and directory locking",
+      "goal": "Atomic VFS rename, unlink, and directory locking",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-atomic-rename-unlink exits 0"
+      ],
+      "depends_on": [
+        "rbos-6731"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6733",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-fs-ext2-writeback-alloc",
+      "title": "Writable ext2 with block allocation and writeback",
+      "goal": "Writable ext2 with block allocation and writeback",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext2-writeback-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-6732"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6734",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-libc-fork-exec-wait",
+      "title": "Userland libc process wrappers and shell job control",
+      "goal": "Userland libc process wrappers and shell job control",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-fork-exec-wait exits 0"
+      ],
+      "depends_on": [
+        "rbos-6733"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6735",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-fork-ext2-smoke",
+      "title": "QEMU smoke test for fork, COW, ext2 writeback, and shell",
+      "goal": "QEMU smoke test for fork, COW, ext2 writeback, and shell",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-fork-ext2-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6734"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6736",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-tlb-shootdown-ack",
+      "title": "x86 VMM: Generation-Tagged Remote TLB Shootdown with Ack Barrier",
+      "goal": "x86 VMM: Generation-Tagged Remote TLB Shootdown with Ack Barrier",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-tlb-shootdown-ack exits 0"
+      ],
+      "depends_on": [
+        "rbos-6735"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6737",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-hugetlb-surplus-demote",
+      "title": "x86 VMM: Demote Surplus Hugetlb Pages to Buddy Free Lists",
+      "goal": "x86 VMM: Demote Surplus Hugetlb Pages to Buddy Free Lists",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-hugetlb-surplus-demote exits 0"
+      ],
+      "depends_on": [
+        "rbos-6736"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6738",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-kernel-cpu-hotplug-offline-quiesce",
+      "title": "x86 Kernel: CPU Offline Quiesce and RCU/IRQ Drain",
+      "goal": "x86 Kernel: CPU Offline Quiesce and RCU/IRQ Drain",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-cpu-hotplug-offline-quiesce exits 0"
+      ],
+      "depends_on": [
+        "rbos-6737"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6739",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-irq-msix-vector-affinity-hotplug",
+      "title": "x86 IRQ: MSI-X Vector Affinity Migration Across CPU Hotplug",
+      "goal": "x86 IRQ: MSI-X Vector Affinity Migration Across CPU Hotplug",
+      "accept": [
+        "ops-core/verify.sh x86-irq-msix-vector-affinity-hotplug exits 0"
+      ],
+      "depends_on": [
+        "rbos-6738"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6740",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-scsi-mq-timeout-abort",
+      "title": "x86 Driver: VirtIO-SCSI Multiqueue Request Timeout and Abort Recovery",
+      "goal": "x86 Driver: VirtIO-SCSI Multiqueue Request Timeout and Abort Recovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-scsi-mq-timeout-abort exits 0"
+      ],
+      "depends_on": [
+        "rbos-6739"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6741",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-pathwalk-rcu-rename-barrier",
+      "title": "x86 VFS: RCU Path Walk Rename/Unlink Coherency Barrier",
+      "goal": "x86 VFS: RCU Path Walk Rename/Unlink Coherency Barrier",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-pathwalk-rcu-rename-barrier exits 0"
+      ],
+      "depends_on": [
+        "rbos-6740"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6742",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-fs-ext2-orphan-bitmap-rollback",
+      "title": "x86 ext2: Orphan Inode and Bitmap Allocation Rollback",
+      "goal": "x86 ext2: Orphan Inode and Bitmap Allocation Rollback",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext2-orphan-bitmap-rollback exits 0"
+      ],
+      "depends_on": [
+        "rbos-6741"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6743",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-libc-posix-spawn-vfork",
+      "title": "x86 Userland: libc posix_spawn and vfork Handshake",
+      "goal": "x86 Userland: libc posix_spawn and vfork Handshake",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-posix-spawn-vfork exits 0"
+      ],
+      "depends_on": [
+        "rbos-6742"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6744",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-crash-rename-fsync",
+      "title": "QEMU x86-64: Atomic Rename Fsync Crash-Consistency Smoke",
+      "goal": "QEMU x86-64: Atomic Rename Fsync Crash-Consistency Smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-crash-rename-fsync exits 0"
+      ],
+      "depends_on": [
+        "rbos-6743"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6745",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-pcid-tlb-flush",
+      "title": "Enable PCID-aware address-space tagging and targeted TLB flushes",
+      "goal": "Enable PCID-aware address-space tagging and targeted TLB flushes",
+      "accept": [
+        "ops-core/verify.sh x86-mm-pcid-tlb-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-6744"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6746",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-sched-tick-preempt-accounting",
+      "title": "Add tick-driven preemption and precise CPU-time accounting",
+      "goal": "Add tick-driven preemption and precise CPU-time accounting",
+      "accept": [
+        "ops-core/verify.sh x86-sched-tick-preempt-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-6745"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6747",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-pci-msix-table",
+      "title": "Program PCI MSI-X tables and vector controls safely",
+      "goal": "Program PCI MSI-X tables and vector controls safely",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pci-msix-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-6746"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6748",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-fs-ext2-htree-lookup",
+      "title": "Implement ext2 htree directory lookup and validation",
+      "goal": "Implement ext2 htree directory lookup and validation",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext2-htree-lookup exits 0"
+      ],
+      "depends_on": [
+        "rbos-6747"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6749",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-libc-dlfcn-scope",
+      "title": "Implement dlopen symbol scope and dependency ordering",
+      "goal": "Implement dlopen symbol scope and dependency ordering",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-dlfcn-scope exits 0"
+      ],
+      "depends_on": [
+        "rbos-6748"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6750",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-smp-preempt-smoke",
+      "title": "Run SMP preemption and time-accounting smoke test in QEMU",
+      "goal": "Run SMP preemption and time-accounting smoke test in QEMU",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-smp-preempt-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6749"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6751",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-virtio-net-ping-smoke",
+      "title": "Run QEMU virtio-net RX path smoke test",
+      "goal": "Run QEMU virtio-net RX path smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-virtio-net-ping-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6750"
       ],
       "status": "pending",
       "timeout_min": 120
