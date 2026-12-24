@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7151,
+  "pending": 7175,
   "completed": 29,
   "phases": [
     {
@@ -115070,6 +115070,390 @@
       ],
       "depends_on": [
         "rbos-7184"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7186",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-acpi-cedt-cxl-topology",
+      "title": "x86 Kernel: ACPI CEDT CXL Host Bridge and Window Discovery",
+      "goal": "x86 Kernel: ACPI CEDT CXL Host Bridge and Window Discovery",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-acpi-cedt-cxl-topology exits 0"
+      ],
+      "depends_on": [
+        "rbos-7185"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7187",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-cxl-hdm-decoder-map",
+      "title": "x86 VMM: CXL HDM Decoder Window Mapping and Isolation",
+      "goal": "x86 VMM: CXL HDM Decoder Window Mapping and Isolation",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-cxl-hdm-decoder-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-7186"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7188",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-cxl-memdev-health-poison",
+      "title": "CXL Driver: Memdev Health, Poison List, and Poison Injection",
+      "goal": "CXL Driver: Memdev Health, Poison List, and Poison Injection",
+      "accept": [
+        "ops-core/verify.sh driver-cxl-memdev-health-poison exits 0"
+      ],
+      "depends_on": [
+        "rbos-7187"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7189",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-pinctrl-pinmux-core",
+      "title": "Pinctrl Driver: Pin Multiplexing, Configuration, and State Core",
+      "goal": "Pinctrl Driver: Pin Multiplexing, Configuration, and State Core",
+      "accept": [
+        "ops-core/verify.sh driver-pinctrl-pinmux-core exits 0"
+      ],
+      "depends_on": [
+        "rbos-7188"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7190",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-dmaengine-memcpy-channel",
+      "title": "DMA Engine: Descriptor-Based Memory-to-Memory Copy Channel",
+      "goal": "DMA Engine: Descriptor-Based Memory-to-Memory Copy Channel",
+      "accept": [
+        "ops-core/verify.sh driver-dmaengine-memcpy-channel exits 0"
+      ],
+      "depends_on": [
+        "rbos-7189"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7191",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-vfs-cxl-dax-fsdax",
+      "title": "VFS: CXL PMEM FSDAX Mapping, Faults, and Invalidation",
+      "goal": "VFS: CXL PMEM FSDAX Mapping, Faults, and Invalidation",
+      "accept": [
+        "ops-core/verify.sh fs-vfs-cxl-dax-fsdax exits 0"
+      ],
+      "depends_on": [
+        "rbos-7190"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7192",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-libc-cxl-memdev-ioctl",
+      "title": "Userland libc: CXL Memdev ioctl Wrappers and Feature Probing",
+      "goal": "Userland libc: CXL Memdev ioctl Wrappers and Feature Probing",
+      "accept": [
+        "ops-core/verify.sh userland-libc-cxl-memdev-ioctl exits 0"
+      ],
+      "depends_on": [
+        "rbos-7191"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7193",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-rbos-pinctrl-dma-selfcheck",
+      "title": "Userland: Pinctrl State and DMA Engine Self-Check Utility",
+      "goal": "Userland: Pinctrl State and DMA Engine Self-Check Utility",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-pinctrl-dma-selfcheck exits 0"
+      ],
+      "depends_on": [
+        "rbos-7192"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7194",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-cxl-type3-smoke",
+      "title": "QEMU Smoke: CXL Type-3 Topology, DAX, and Poison Handling",
+      "goal": "QEMU Smoke: CXL Type-3 Topology, DAX, and Poison Handling",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-cxl-type3-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7193"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7195",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-pinctrl-dma-smoke",
+      "title": "QEMU Smoke: Pinctrl Pinmux and DMA Memory Copy Paths",
+      "goal": "QEMU Smoke: Pinctrl Pinmux and DMA Memory Copy Paths",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-pinctrl-dma-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7194"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7196",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-nmi-watchdog",
+      "title": "x86 NMI Hard-Lockup Watchdog and Per-CPU Stall Diagnostics",
+      "goal": "x86 NMI Hard-Lockup Watchdog and Per-CPU Stall Diagnostics",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-nmi-watchdog exits 0"
+      ],
+      "depends_on": [
+        "rbos-7195"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7197",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-deadline-edf-server",
+      "title": "EDF Deadline Scheduler with Constant-Bandwidth Server Replenishment",
+      "goal": "EDF Deadline Scheduler with Constant-Bandwidth Server Replenishment",
+      "accept": [
+        "ops-core/verify.sh sched-deadline-edf-server exits 0"
+      ],
+      "depends_on": [
+        "rbos-7196"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7198",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-multipath-select",
+      "title": "NVMe Multipath Namespace Discovery and ANA-Aware Path Selection",
+      "goal": "NVMe Multipath Namespace Discovery and ANA-Aware Path Selection",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-multipath-select exits 0"
+      ],
+      "depends_on": [
+        "rbos-7197"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7199",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-idmapped-mount-policy",
+      "title": "ID-Mapped Mounts with User Namespace UID/GID Translation",
+      "goal": "ID-Mapped Mounts with User Namespace UID/GID Translation",
+      "accept": [
+        "ops-core/verify.sh vfs-idmapped-mount-policy exits 0"
+      ],
+      "depends_on": [
+        "rbos-7198"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7200",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fanotify-permission",
+      "title": "Fanotify Permission Events with Synchronous Allow/Deny Responses",
+      "goal": "Fanotify Permission Events with Synchronous Allow/Deny Responses",
+      "accept": [
+        "ops-core/verify.sh vfs-fanotify-permission exits 0"
+      ],
+      "depends_on": [
+        "rbos-7199"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7201",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-libc-io-uring-wrapper",
+      "title": "Libc io_uring Ring Setup and Submission/Completion Wrapper",
+      "goal": "Libc io_uring Ring Setup and Submission/Completion Wrapper",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-io-uring-wrapper exits 0"
+      ],
+      "depends_on": [
+        "rbos-7200"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7202",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-rbos-fanotify-watch",
+      "title": "rbos Fanotify Permission Watcher and Policy Client",
+      "goal": "rbos Fanotify Permission Watcher and Policy Client",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-fanotify-watch exits 0"
+      ],
+      "depends_on": [
+        "rbos-7201"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7203",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-pcie-aer-smoke",
+      "title": "QEMU PCIe AER Fault Injection and Recovery Smoke Harness",
+      "goal": "QEMU PCIe AER Fault Injection and Recovery Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-pcie-aer-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7202"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7204",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-acpi-srat-numa-map",
+      "title": "Parse ACPI SRAT/HMAT into NUMA node and memory affinity map",
+      "goal": "Parse ACPI SRAT/HMAT into NUMA node and memory affinity map",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-acpi-srat-numa-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-7203"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7205",
+      "tier": 1,
+      "layer": 2,
+      "component": "driver-pci-msi-msix-vector",
+      "title": "Add PCI MSI/MSI-X capability parsing and interrupt vector allocation",
+      "goal": "Add PCI MSI/MSI-X capability parsing and interrupt vector allocation",
+      "accept": [
+        "ops-core/verify.sh driver-pci-msi-msix-vector exits 0"
+      ],
+      "depends_on": [
+        "rbos-7204"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7206",
+      "tier": 1,
+      "layer": 3,
+      "component": "mm-page-migrate-numa-hint",
+      "title": "Add NUMA-aware page migration with hint-fault and demotion policy",
+      "goal": "Add NUMA-aware page migration with hint-fault and demotion policy",
+      "accept": [
+        "ops-core/verify.sh mm-page-migrate-numa-hint exits 0"
+      ],
+      "depends_on": [
+        "rbos-7205"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7207",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-overlayfs-whiteout-merge",
+      "title": "Implement overlayfs whiteout, opaque directory, and redirect merging",
+      "goal": "Implement overlayfs whiteout, opaque directory, and redirect merging",
+      "accept": [
+        "ops-core/verify.sh vfs-overlayfs-whiteout-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-7206"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7208",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-fsnotify-inode-mark",
+      "title": "Add inode-mark fsnotify event delivery",
+      "goal": "Add inode-mark fsnotify event delivery",
+      "accept": [
+        "ops-core/verify.sh vfs-fsnotify-inode-mark exits 0"
+      ],
+      "depends_on": [
+        "rbos-7207"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7209",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-libc-numa-affinity-api",
+      "title": "Expose NUMA topology and memory policy APIs in libc",
+      "goal": "Expose NUMA topology and memory policy APIs in libc",
+      "accept": [
+        "ops-core/verify.sh userland-libc-numa-affinity-api exits 0"
+      ],
+      "depends_on": [
+        "rbos-7208"
       ],
       "status": "pending",
       "timeout_min": 120
