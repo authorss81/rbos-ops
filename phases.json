@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7388,
+  "pending": 7415,
   "completed": 30,
   "phases": [
     {
@@ -118842,6 +118842,438 @@
       ],
       "depends_on": [
         "rbos-7420"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7422",
+      "tier": 2,
+      "layer": 1,
+      "component": "riscv64-sbi-dtb-console",
+      "title": "Tier 2 RISC-V 64 Layer 1: OpenSBI Boot, DTB Parse & SBI Console",
+      "goal": "Tier 2 RISC-V 64 Layer 1: OpenSBI Boot, DTB Parse & SBI Console",
+      "accept": [
+        "ops-core/verify.sh riscv64-sbi-dtb-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-7421"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7423",
+      "tier": 2,
+      "layer": 1,
+      "component": "riscv64-trap-csr-plic-irq",
+      "title": "Tier 2 RISC-V 64 Layer 1: Trap Vectors, CSR Context & PLIC External IRQs",
+      "goal": "Tier 2 RISC-V 64 Layer 1: Trap Vectors, CSR Context & PLIC External IRQs",
+      "accept": [
+        "ops-core/verify.sh riscv64-trap-csr-plic-irq exits 0"
+      ],
+      "depends_on": [
+        "rbos-7422"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7424",
+      "tier": 2,
+      "layer": 2,
+      "component": "riscv64-sv39-mmu-paging",
+      "title": "Tier 2 RISC-V 64 Layer 2: Sv39 Three-Level Paging, ASIDs & TLB Fence",
+      "goal": "Tier 2 RISC-V 64 Layer 2: Sv39 Three-Level Paging, ASIDs & TLB Fence",
+      "accept": [
+        "ops-core/verify.sh riscv64-sv39-mmu-paging exits 0"
+      ],
+      "depends_on": [
+        "rbos-7423"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7425",
+      "tier": 2,
+      "layer": 3,
+      "component": "riscv64-ecall-syscall-uaccess",
+      "title": "Tier 2 RISC-V 64 Layer 3: ECALL Syscall ABI, Safe User Access & Signal Return",
+      "goal": "Tier 2 RISC-V 64 Layer 3: ECALL Syscall ABI, Safe User Access & Signal Return",
+      "accept": [
+        "ops-core/verify.sh riscv64-ecall-syscall-uaccess exits 0"
+      ],
+      "depends_on": [
+        "rbos-7424"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7426",
+      "tier": 2,
+      "layer": 3,
+      "component": "riscv64-clint-timer-smp-ipi",
+      "title": "Tier 2 RISC-V 64 Layer 3: CLINT Timer, SBI HSM SMP Bring-Up & IPI Scheduling",
+      "goal": "Tier 2 RISC-V 64 Layer 3: CLINT Timer, SBI HSM SMP Bring-Up & IPI Scheduling",
+      "accept": [
+        "ops-core/verify.sh riscv64-clint-timer-smp-ipi exits 0"
+      ],
+      "depends_on": [
+        "rbos-7425"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7427",
+      "tier": 2,
+      "layer": 4,
+      "component": "riscv64-virtio-mmio-transport",
+      "title": "Tier 2 RISC-V 64 Layer 4: VirtIO-MMIO Transport, Feature Negotiation & Queue Setup",
+      "goal": "Tier 2 RISC-V 64 Layer 4: VirtIO-MMIO Transport, Feature Negotiation & Queue Setup",
+      "accept": [
+        "ops-core/verify.sh riscv64-virtio-mmio-transport exits 0"
+      ],
+      "depends_on": [
+        "rbos-7426"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7428",
+      "tier": 2,
+      "layer": 4,
+      "component": "riscv64-virtio-blk-net-driver",
+      "title": "Tier 2 RISC-V 64 Layer 4: VirtIO Block I/O & VirtIO Net RX/TX Drivers",
+      "goal": "Tier 2 RISC-V 64 Layer 4: VirtIO Block I/O & VirtIO Net RX/TX Drivers",
+      "accept": [
+        "ops-core/verify.sh riscv64-virtio-blk-net-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-7427"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7429",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-riscv64-dma-page-cache-coherency",
+      "title": "Tier 2 RISC-V 64 Layer 5: VFS Page-Cache DMA Coherency & Fence Maintenance",
+      "goal": "Tier 2 RISC-V 64 Layer 5: VFS Page-Cache DMA Coherency & Fence Maintenance",
+      "accept": [
+        "ops-core/verify.sh vfs-riscv64-dma-page-cache-coherency exits 0"
+      ],
+      "depends_on": [
+        "rbos-7428"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7430",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-riscv64-elf-init",
+      "title": "Tier 2 RISC-V 64 Layer 6: ELF64 User Loader, PID 1 Init & Minimal Shell",
+      "goal": "Tier 2 RISC-V 64 Layer 6: ELF64 User Loader, PID 1 Init & Minimal Shell",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-riscv64-elf-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-7429"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7431",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-riscv64-virt-rootfs-smoke",
+      "title": "Tier 2 RISC-V 64 Layer 6: QEMU virt Multi-Hart RootFS Boot & Syscall Smoke Harness",
+      "goal": "Tier 2 RISC-V 64 Layer 6: QEMU virt Multi-Hart RootFS Boot & Syscall Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-riscv64-virt-rootfs-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7430"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7432",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-percpu-runqueue-scheduler",
+      "title": "Add per-CPU runqueue scheduler",
+      "goal": "Add per-CPU runqueue scheduler",
+      "accept": [
+        "ops-core/verify.sh kernel-percpu-runqueue-scheduler exits 0"
+      ],
+      "depends_on": [
+        "rbos-7431"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7433",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-smp-tlb-shootdown",
+      "title": "Implement cross-CPU TLB shootdown",
+      "goal": "Implement cross-CPU TLB shootdown",
+      "accept": [
+        "ops-core/verify.sh kernel-smp-tlb-shootdown exits 0"
+      ],
+      "depends_on": [
+        "rbos-7432"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7434",
+      "tier": 1,
+      "layer": 3,
+      "component": "mm-kernel-slab-allocator",
+      "title": "Add slab allocator for kernel objects",
+      "goal": "Add slab allocator for kernel objects",
+      "accept": [
+        "ops-core/verify.sh mm-kernel-slab-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-7433"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7435",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-ext2-readonly-mount",
+      "title": "Support read-only ext2 mounts",
+      "goal": "Support read-only ext2 mounts",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-readonly-mount exits 0"
+      ],
+      "depends_on": [
+        "rbos-7434"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7436",
+      "tier": 1,
+      "layer": 5,
+      "component": "driver-pci-msix-interrupts",
+      "title": "Add PCI MSI-X interrupt support",
+      "goal": "Add PCI MSI-X interrupt support",
+      "accept": [
+        "ops-core/verify.sh driver-pci-msix-interrupts exits 0"
+      ],
+      "depends_on": [
+        "rbos-7435"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7437",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-rbos-x86-64-elf-init",
+      "title": "Launch x86_64 ELF init from kernel",
+      "goal": "Launch x86_64 ELF init from kernel",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-x86-64-elf-init exits 0"
+      ],
+      "depends_on": [
+        "rbos-7436"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7438",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-boot-smoke",
+      "title": "Add QEMU x86_64 boot smoke test",
+      "goal": "Add QEMU x86_64 boot smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7437"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7439",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-irq-nested-threaded-oneshot",
+      "title": "Nested threaded IRQ handling with ONESHOT mask and unmask",
+      "goal": "Nested threaded IRQ handling with ONESHOT mask and unmask",
+      "accept": [
+        "ops-core/verify.sh kernel-irq-nested-threaded-oneshot exits 0"
+      ],
+      "depends_on": [
+        "rbos-7438"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7440",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-vma-anon-cow-write-fault",
+      "title": "Anonymous COW write-fault splitting with shared page refcounts",
+      "goal": "Anonymous COW write-fault splitting with shared page refcounts",
+      "accept": [
+        "ops-core/verify.sh mm-vma-anon-cow-write-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-7439"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7441",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-slab-percpu-magazine-drain",
+      "title": "Per-CPU slab magazine refill and drain under memory pressure",
+      "goal": "Per-CPU slab magazine refill and drain under memory pressure",
+      "accept": [
+        "ops-core/verify.sh mm-slab-percpu-magazine-drain exits 0"
+      ],
+      "depends_on": [
+        "rbos-7440"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7442",
+      "tier": 1,
+      "layer": 3,
+      "component": "kernel-sched-cfs-load-balance",
+      "title": "CFS periodic and idle load balancing across runqueues",
+      "goal": "CFS periodic and idle load balancing across runqueues",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-cfs-load-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-7441"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7443",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-pci-aer-dpc-isolation",
+      "title": "PCIe AER capture with Downstream Port Containment isolation",
+      "goal": "PCIe AER capture with Downstream Port Containment isolation",
+      "accept": [
+        "ops-core/verify.sh driver-pci-aer-dpc-isolation exits 0"
+      ],
+      "depends_on": [
+        "rbos-7442"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7444",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-virtio-net-multiqueue-steering",
+      "title": "Virtio-net multiqueue RX/TX steering and affinity",
+      "goal": "Virtio-net multiqueue RX/TX steering and affinity",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-net-multiqueue-steering exits 0"
+      ],
+      "depends_on": [
+        "rbos-7443"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7445",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-fanotify-path-mark",
+      "title": "Fanotify path and mount marks with permission-event gating",
+      "goal": "Fanotify path and mount marks with permission-event gating",
+      "accept": [
+        "ops-core/verify.sh vfs-fanotify-path-mark exits 0"
+      ],
+      "depends_on": [
+        "rbos-7444"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7446",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-overlayfs-metacopy-dir-merge",
+      "title": "Overlayfs directory merge with metadata copy-up and whiteouts",
+      "goal": "Overlayfs directory merge with metadata copy-up and whiteouts",
+      "accept": [
+        "ops-core/verify.sh vfs-overlayfs-metacopy-dir-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-7445"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7447",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-rbos-init-socket-activation",
+      "title": "Socket-activated service launch for rbos-init",
+      "goal": "Socket-activated service launch for rbos-init",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-init-socket-activation exits 0"
+      ],
+      "depends_on": [
+        "rbos-7446"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7448",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-x86-64-smp-scheduler-smoke",
+      "title": "QEMU x86-64 SMP boot and scheduler smoke test",
+      "goal": "QEMU x86-64 SMP boot and scheduler smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-x86-64-smp-scheduler-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7447"
       ],
       "status": "pending",
       "timeout_min": 120
