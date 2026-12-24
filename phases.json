@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7554,
+  "pending": 7575,
   "completed": 30,
   "phases": [
     {
@@ -121444,6 +121444,342 @@
       ],
       "depends_on": [
         "rbos-7583"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7585",
+      "tier": 2,
+      "layer": 3,
+      "component": "xhci-usb3-port-link-training",
+      "title": "xHCI USB3 port link training and PLS state handling",
+      "goal": "xHCI USB3 port link training and PLS state handling",
+      "accept": [
+        "ops-core/verify.sh xhci-usb3-port-link-training exits 0"
+      ],
+      "depends_on": [
+        "rbos-7584"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7586",
+      "tier": 2,
+      "layer": 3,
+      "component": "xhci-command-ring-doorbell",
+      "title": "xHCI command ring submission and doorbell ringing",
+      "goal": "xHCI command ring submission and doorbell ringing",
+      "accept": [
+        "ops-core/verify.sh xhci-command-ring-doorbell exits 0"
+      ],
+      "depends_on": [
+        "rbos-7585"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7587",
+      "tier": 2,
+      "layer": 3,
+      "component": "xhci-hub-debounce-timer",
+      "title": "xHCI hub port debounce and reset timing",
+      "goal": "xHCI hub port debounce and reset timing",
+      "accept": [
+        "ops-core/verify.sh xhci-hub-debounce-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-7586"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7588",
+      "tier": 2,
+      "layer": 3,
+      "component": "usb-storage-scsi-transparent-bridge",
+      "title": "USB mass storage SCSI transparent command transport",
+      "goal": "USB mass storage SCSI transparent command transport",
+      "accept": [
+        "ops-core/verify.sh usb-storage-scsi-transparent-bridge exits 0"
+      ],
+      "depends_on": [
+        "rbos-7587"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7589",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vtd-dmar-second-level-fault-report",
+      "title": "VT-d DMA remapping second-level fault reporting",
+      "goal": "VT-d DMA remapping second-level fault reporting",
+      "accept": [
+        "ops-core/verify.sh x86-vtd-dmar-second-level-fault-report exits 0"
+      ],
+      "depends_on": [
+        "rbos-7588"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7590",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vtd-dmar-device-iotlb-sync",
+      "title": "VT-d device-specific IOTLB invalidation synchronization",
+      "goal": "VT-d device-specific IOTLB invalidation synchronization",
+      "accept": [
+        "ops-core/verify.sh x86-vtd-dmar-device-iotlb-sync exits 0"
+      ],
+      "depends_on": [
+        "rbos-7589"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7591",
+      "tier": 2,
+      "layer": 2,
+      "component": "pci-msix-vector-mask-table",
+      "title": "PCI MSI-X vector table and mask-bit programming",
+      "goal": "PCI MSI-X vector table and mask-bit programming",
+      "accept": [
+        "ops-core/verify.sh pci-msix-vector-mask-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-7590"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7592",
+      "tier": 2,
+      "layer": 2,
+      "component": "acpi-srat-proximity-domain",
+      "title": "ACPI SRAT memory and CPU proximity domain parsing",
+      "goal": "ACPI SRAT memory and CPU proximity domain parsing",
+      "accept": [
+        "ops-core/verify.sh acpi-srat-proximity-domain exits 0"
+      ],
+      "depends_on": [
+        "rbos-7591"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7593",
+      "tier": 2,
+      "layer": 5,
+      "component": "tmpfs-inode-page-cache",
+      "title": "tmpfs inode and page-cache backing store",
+      "goal": "tmpfs inode and page-cache backing store",
+      "accept": [
+        "ops-core/verify.sh tmpfs-inode-page-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-7592"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7594",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-q35-smbios-table-supply",
+      "title": "QEMU q35 SMBIOS table supply and guest discovery",
+      "goal": "QEMU q35 SMBIOS table supply and guest discovery",
+      "accept": [
+        "ops-core/verify.sh qemu-q35-smbios-table-supply exits 0"
+      ],
+      "depends_on": [
+        "rbos-7593"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7595",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-paging-kernel-direct-map",
+      "title": "Establish kernel direct map and higher-half page tables",
+      "goal": "Establish kernel direct map and higher-half page tables",
+      "accept": [
+        "ops-core/verify.sh x86-paging-kernel-direct-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-7594"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7596",
+      "tier": 1,
+      "layer": 3,
+      "component": "ahci-sata-command-dma",
+      "title": "Implement AHCI port DMA command submission",
+      "goal": "Implement AHCI port DMA command submission",
+      "accept": [
+        "ops-core/verify.sh ahci-sata-command-dma exits 0"
+      ],
+      "depends_on": [
+        "rbos-7595"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7597",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-mount-dentry-lifecycle",
+      "title": "Add VFS mount table and dentry/inode lifecycle",
+      "goal": "Add VFS mount table and dentry/inode lifecycle",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-dentry-lifecycle exits 0"
+      ],
+      "depends_on": [
+        "rbos-7596"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7598",
+      "tier": 2,
+      "layer": 5,
+      "component": "elf64-user-process-loader",
+      "title": "Load and enter static ELF64 user processes",
+      "goal": "Load and enter static ELF64 user processes",
+      "accept": [
+        "ops-core/verify.sh elf64-user-process-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-7597"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7599",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-q35-fw-cfg-handoff",
+      "title": "Consume QEMU q35 fw_cfg boot metadata",
+      "goal": "Consume QEMU q35 fw_cfg boot metadata",
+      "accept": [
+        "ops-core/verify.sh qemu-q35-fw-cfg-handoff exits 0"
+      ],
+      "depends_on": [
+        "rbos-7598"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7600",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-hpet-timer-calibration",
+      "title": "x86 HPET Discovery and Calibration",
+      "goal": "x86 HPET Discovery and Calibration",
+      "accept": [
+        "ops-core/verify.sh x86-hpet-timer-calibration exits 0"
+      ],
+      "depends_on": [
+        "rbos-7599"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7601",
+      "tier": 2,
+      "layer": 4,
+      "component": "acpi-fadt-poweroff",
+      "title": "ACPI FADT Poweroff and Reset Control",
+      "goal": "ACPI FADT Poweroff and Reset Control",
+      "accept": [
+        "ops-core/verify.sh acpi-fadt-poweroff exits 0"
+      ],
+      "depends_on": [
+        "rbos-7600"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7602",
+      "tier": 2,
+      "layer": 3,
+      "component": "pci-msi-msix-allocator",
+      "title": "PCI MSI and MSI-X Vector Allocator",
+      "goal": "PCI MSI and MSI-X Vector Allocator",
+      "accept": [
+        "ops-core/verify.sh pci-msi-msix-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-7601"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7603",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-pci-modern-capabilities",
+      "title": "VirtIO PCI Modern Capability Discovery",
+      "goal": "VirtIO PCI Modern Capability Discovery",
+      "accept": [
+        "ops-core/verify.sh virtio-pci-modern-capabilities exits 0"
+      ],
+      "depends_on": [
+        "rbos-7602"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7604",
+      "tier": 2,
+      "layer": 6,
+      "component": "elf64-auxv-process-startup",
+      "title": "ELF64 Auxiliary Vector and Process Startup Stack",
+      "goal": "ELF64 Auxiliary Vector and Process Startup Stack",
+      "accept": [
+        "ops-core/verify.sh elf64-auxv-process-startup exits 0"
+      ],
+      "depends_on": [
+        "rbos-7603"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7605",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-q35-kernel-cmdline-initrd",
+      "title": "QEMU q35 Kernel Command Line and Initrd Handoff",
+      "goal": "QEMU q35 Kernel Command Line and Initrd Handoff",
+      "accept": [
+        "ops-core/verify.sh qemu-q35-kernel-cmdline-initrd exits 0"
+      ],
+      "depends_on": [
+        "rbos-7604"
       ],
       "status": "pending",
       "timeout_min": 120
