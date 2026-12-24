@@ -558,15 +558,13 @@
       "depends_on": [
         "rbos-029"
       ],
-      "status": "in_progress",
+      "status": "needs_human",
       "timeout_min": 120,
-      "attempts": 8,
+      "attempts": 9,
       "reopened_count": 0,
       "deferred_attempts": 71,
       "needs_human_requeued": 1,
-      "requeued_at": "2026-12-19T04:53:26Z",
-      "claimed_by": "worker-1",
-      "claimed_at": "2026-12-24T22:53:34Z"
+      "requeued_at": "2026-12-19T04:53:26Z"
     },
     {
       "id": "rbos-031",
