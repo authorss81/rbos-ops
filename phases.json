@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6500,
+  "pending": 6528,
   "completed": 29,
   "phases": [
     {
@@ -104654,6 +104654,454 @@
       ],
       "depends_on": [
         "rbos-6533"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6535",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-xcr0-osxsave-enable",
+      "title": "x86-64 XCR0 State Enablement for XSAVE and AVX",
+      "goal": "x86-64 XCR0 State Enablement for XSAVE and AVX",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-xcr0-osxsave-enable exits 0"
+      ],
+      "depends_on": [
+        "rbos-6534"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6536",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-coherent-dma-allocator",
+      "title": "Coherent DMA Pool and PAT Uncached Mapping Allocator",
+      "goal": "Coherent DMA Pool and PAT Uncached Mapping Allocator",
+      "accept": [
+        "ops-core/verify.sh x86-mm-coherent-dma-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-6535"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6537",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-load-average-decay",
+      "title": "Per-CPU Scheduler Load Average with Exponential Decay",
+      "goal": "Per-CPU Scheduler Load Average with Exponential Decay",
+      "accept": [
+        "ops-core/verify.sh x86-sched-load-average-decay exits 0"
+      ],
+      "depends_on": [
+        "rbos-6536"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6538",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-bochs-vbe-framebuffer",
+      "title": "Bochs VBE and QEMU stdvga Linear Framebuffer Driver",
+      "goal": "Bochs VBE and QEMU stdvga Linear Framebuffer Driver",
+      "accept": [
+        "ops-core/verify.sh x86-driver-bochs-vbe-framebuffer exits 0"
+      ],
+      "depends_on": [
+        "rbos-6537"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6539",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-pcspk-pit-beep",
+      "title": "PC Speaker Driver over PIT Channel 2 and Port 0x61",
+      "goal": "PC Speaker Driver over PIT Channel 2 and Port 0x61",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pcspk-pit-beep exits 0"
+      ],
+      "depends_on": [
+        "rbos-6538"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6540",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-statx-birth-time",
+      "title": "VFS Birth-Time Tracking and statx STATX_BTIME Reporting",
+      "goal": "VFS Birth-Time Tracking and statx STATX_BTIME Reporting",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-statx-birth-time exits 0"
+      ],
+      "depends_on": [
+        "rbos-6539"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6541",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-stale-file-handle-revalidate",
+      "title": "File Handle Generation Validation and ESTALE Detection",
+      "goal": "File Handle Generation Validation and ESTALE Detection",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-stale-file-handle-revalidate exits 0"
+      ],
+      "depends_on": [
+        "rbos-6540"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6542",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-libc-setjmp-longjmp",
+      "title": "Userland libc Non-Local Jump and Signal Mask Context",
+      "goal": "Userland libc Non-Local Jump and Signal Mask Context",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-setjmp-longjmp exits 0"
+      ],
+      "depends_on": [
+        "rbos-6541"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6543",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-libc-pthread-barrier",
+      "title": "POSIX Thread Barrier with Cancellation and Timed Wait",
+      "goal": "POSIX Thread Barrier with Cancellation and Timed Wait",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-pthread-barrier exits 0"
+      ],
+      "depends_on": [
+        "rbos-6542"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6544",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-stdvga-screendump-smoke",
+      "title": "QEMU stdvga Framebuffer Screendump Smoke Harness",
+      "goal": "QEMU stdvga Framebuffer Screendump Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-stdvga-screendump-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6543"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6545",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-sched-cpu-isolation-nohz",
+      "title": "CPU isolation with adaptive tickless scheduling",
+      "goal": "CPU isolation with adaptive tickless scheduling",
+      "accept": [
+        "ops-core/verify.sh x86-sched-cpu-isolation-nohz exits 0"
+      ],
+      "depends_on": [
+        "rbos-6544"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6546",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-numa-mempolicy-bind",
+      "title": "NUMA mempolicy bind and interleave placement",
+      "goal": "NUMA mempolicy bind and interleave placement",
+      "accept": [
+        "ops-core/verify.sh x86-mm-numa-mempolicy-bind exits 0"
+      ],
+      "depends_on": [
+        "rbos-6545"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6547",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-khugepage-pmd-split",
+      "title": "Transparent hugepage PMD split on partial unmap",
+      "goal": "Transparent hugepage PMD split on partial unmap",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-khugepage-pmd-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-6546"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6548",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-page-idle-bit",
+      "title": "Page idle-bit tracking for reclaim candidate selection",
+      "goal": "Page idle-bit tracking for reclaim candidate selection",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-page-idle-bit exits 0"
+      ],
+      "depends_on": [
+        "rbos-6547"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6549",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vmm-memfd-seal-write",
+      "title": "memfd seal enforcement for writes and truncates",
+      "goal": "memfd seal enforcement for writes and truncates",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-memfd-seal-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-6548"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6550",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-irq-msix-vector-mask",
+      "title": "MSI-X per-vector masking and table updates",
+      "goal": "MSI-X per-vector masking and table updates",
+      "accept": [
+        "ops-core/verify.sh x86-irq-msix-vector-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-6549"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6551",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-xhci-transfer-ring-enqueue",
+      "title": "xHCI transfer ring enqueue and cycle-bit management",
+      "goal": "xHCI transfer ring enqueue and cycle-bit management",
+      "accept": [
+        "ops-core/verify.sh x86-driver-xhci-transfer-ring-enqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-6550"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6552",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-fs-tmpfs-mknod-fifo",
+      "title": "tmpfs mknod support for FIFOs and sockets",
+      "goal": "tmpfs mknod support for FIFOs and sockets",
+      "accept": [
+        "ops-core/verify.sh x86-fs-tmpfs-mknod-fifo exits 0"
+      ],
+      "depends_on": [
+        "rbos-6551"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6553",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-file-lock-lease",
+      "title": "VFS POSIX record locks and lease break notifications",
+      "goal": "VFS POSIX record locks and lease break notifications",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-file-lock-lease exits 0"
+      ],
+      "depends_on": [
+        "rbos-6552"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6554",
+      "tier": 1,
+      "layer": 6,
+      "component": "x86-userland-libc-resolv-conf",
+      "title": "libc resolver configuration parser",
+      "goal": "libc resolver configuration parser",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-resolv-conf exits 0"
+      ],
+      "depends_on": [
+        "rbos-6553"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6555",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-x86-64-virtio-9p-smoke",
+      "title": "QEMU virtio-9p shared-filesystem smoke harness",
+      "goal": "QEMU virtio-9p shared-filesystem smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-virtio-9p-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6554"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6556",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-gdt-tss-rsp0",
+      "title": "Per-CPU TSS rsp0 update on context switch",
+      "goal": "Per-CPU TSS rsp0 update on context switch",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-gdt-tss-rsp0 exits 0"
+      ],
+      "depends_on": [
+        "rbos-6555"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6557",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-pmm-buddy-order-split",
+      "title": "Physical memory buddy allocator order splitting",
+      "goal": "Physical memory buddy allocator order splitting",
+      "accept": [
+        "ops-core/verify.sh x86-mm-pmm-buddy-order-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-6556"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6558",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-irq-ioapic-redirection-mask",
+      "title": "IOAPIC redirection entry mask/unmask",
+      "goal": "IOAPIC redirection entry mask/unmask",
+      "accept": [
+        "ops-core/verify.sh x86-irq-ioapic-redirection-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-6557"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6559",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-dcache-shrink-reclaim",
+      "title": "Dentry cache shrinker reclaim",
+      "goal": "Dentry cache shrinker reclaim",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-dcache-shrink-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-6558"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6560",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-rename-exchange",
+      "title": "Atomic rename exchange",
+      "goal": "Atomic rename exchange",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-rename-exchange exits 0"
+      ],
+      "depends_on": [
+        "rbos-6559"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6561",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-libc-getaddrinfo-hosts",
+      "title": "libc getaddrinfo hosts file lookup",
+      "goal": "libc getaddrinfo hosts file lookup",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-getaddrinfo-hosts exits 0"
+      ],
+      "depends_on": [
+        "rbos-6560"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6562",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-nvme-io-smoke",
+      "title": "QEMU NVMe boot and I/O smoke test",
+      "goal": "QEMU NVMe boot and I/O smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-nvme-io-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6561"
       ],
       "status": "pending",
       "timeout_min": 120
