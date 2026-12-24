@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6474,
+  "pending": 6500,
   "completed": 29,
   "phases": [
     {
@@ -104238,6 +104238,422 @@
       ],
       "depends_on": [
         "rbos-6507"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6509",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-ftrace-function-graph",
+      "title": "Kernel ftrace Function Graph Tracer",
+      "goal": "Kernel ftrace Function Graph Tracer",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-ftrace-function-graph exits 0"
+      ],
+      "depends_on": [
+        "rbos-6508"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6510",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-mm-percpu-page-frag-cache",
+      "title": "Per-CPU Page Fragment Cache",
+      "goal": "Per-CPU Page Fragment Cache",
+      "accept": [
+        "ops-core/verify.sh x86-mm-percpu-page-frag-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-6509"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6511",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-sched-deadline-priority-inherit",
+      "title": "Scheduler Deadline Priority Inheritance",
+      "goal": "Scheduler Deadline Priority Inheritance",
+      "accept": [
+        "ops-core/verify.sh x86-sched-deadline-priority-inherit exits 0"
+      ],
+      "depends_on": [
+        "rbos-6510"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6512",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-driver-iommu-ats-invalidate",
+      "title": "IOMMU ATS Invalidation Handling",
+      "goal": "IOMMU ATS Invalidation Handling",
+      "accept": [
+        "ops-core/verify.sh x86-driver-iommu-ats-invalidate exits 0"
+      ],
+      "depends_on": [
+        "rbos-6511"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6513",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-driver-virtio-gpu-fence-sync",
+      "title": "Virtio GPU Fence Synchronization",
+      "goal": "Virtio GPU Fence Synchronization",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-gpu-fence-sync exits 0"
+      ],
+      "depends_on": [
+        "rbos-6512"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6514",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-fs-xfs-log-recovery-ail",
+      "title": "XFS Log Recovery AIL Tracking",
+      "goal": "XFS Log Recovery AIL Tracking",
+      "accept": [
+        "ops-core/verify.sh x86-fs-xfs-log-recovery-ail exits 0"
+      ],
+      "depends_on": [
+        "rbos-6513"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6515",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-openat2-resolve-cached",
+      "title": "openat2 Resolve Cached Path Lookup",
+      "goal": "openat2 Resolve Cached Path Lookup",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-openat2-resolve-cached exits 0"
+      ],
+      "depends_on": [
+        "rbos-6514"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6516",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-fsnotify-fanotify-perm",
+      "title": "fanotify Permission Event Responses",
+      "goal": "fanotify Permission Event Responses",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-fsnotify-fanotify-perm exits 0"
+      ],
+      "depends_on": [
+        "rbos-6515"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6517",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-libc-getent-mthreads",
+      "title": "libc getent mthreads NSS Resolution",
+      "goal": "libc getent mthreads NSS Resolution",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-getent-mthreads exits 0"
+      ],
+      "depends_on": [
+        "rbos-6516"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6518",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-kvm-nested-rcu-smoke",
+      "title": "QEMU x86-64 KVM Nested RCU Grace Period Smoke",
+      "goal": "QEMU x86-64 KVM Nested RCU Grace Period Smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-kvm-nested-rcu-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6517"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6519",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-apic-vector-allocator",
+      "title": "Dynamic local APIC vector allocator",
+      "goal": "Dynamic local APIC vector allocator",
+      "accept": [
+        "ops-core/verify.sh x86-apic-vector-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-6518"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6520",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-mm-khugep-collapse",
+      "title": "Collapse contiguous anonymous pages into THP",
+      "goal": "Collapse contiguous anonymous pages into THP",
+      "accept": [
+        "ops-core/verify.sh x86-mm-khugep-collapse exits 0"
+      ],
+      "depends_on": [
+        "rbos-6519"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6521",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-sched-idle-load-balance",
+      "title": "Pull work onto idle CPUs during load balance",
+      "goal": "Pull work onto idle CPUs during load balance",
+      "accept": [
+        "ops-core/verify.sh x86-sched-idle-load-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-6520"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6522",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-nvme-io-queue-priority",
+      "title": "NVMe I/O queue weighted priority scheduling",
+      "goal": "NVMe I/O queue weighted priority scheduling",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-io-queue-priority exits 0"
+      ],
+      "depends_on": [
+        "rbos-6521"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6523",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-xhci-event-ring",
+      "title": "xHCI event ring wrap and segment handling",
+      "goal": "xHCI event ring wrap and segment handling",
+      "accept": [
+        "ops-core/verify.sh x86-driver-xhci-event-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-6522"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6524",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-fs-ext4-extent-split",
+      "title": "Split ext4 indexed extents on insert",
+      "goal": "Split ext4 indexed extents on insert",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext4-extent-split exits 0"
+      ],
+      "depends_on": [
+        "rbos-6523"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6525",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-ldso-tls-reloc",
+      "title": "Thread-local storage relocations in dynamic linker",
+      "goal": "Thread-local storage relocations in dynamic linker",
+      "accept": [
+        "ops-core/verify.sh x86-userland-ldso-tls-reloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-6524"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6526",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-pti-tlb-smoke",
+      "title": "KVM smoke test for PTI stale TLB isolation",
+      "goal": "KVM smoke test for PTI stale TLB isolation",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-pti-tlb-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6525"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6527",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-ahci-ncq-slot",
+      "title": "AHCI NCQ slot allocator and command table reuse",
+      "goal": "AHCI NCQ slot allocator and command table reuse",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ahci-ncq-slot exits 0"
+      ],
+      "depends_on": [
+        "rbos-6526"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6528",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-fs-vfat-longname-write",
+      "title": "VFAT LFN directory entry creation and deletion",
+      "goal": "VFAT LFN directory entry creation and deletion",
+      "accept": [
+        "ops-core/verify.sh x86-fs-vfat-longname-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-6527"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6529",
+      "tier": 1,
+      "layer": 5,
+      "component": "x86-userland-libc-posix-spawn",
+      "title": "posix_spawn file-action and attribute support",
+      "goal": "posix_spawn file-action and attribute support",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-posix-spawn exits 0"
+      ],
+      "depends_on": [
+        "rbos-6528"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6530",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-e1000-rx-ring-refill",
+      "title": "e1000 RX descriptor ring refill and backpressure",
+      "goal": "e1000 RX descriptor ring refill and backpressure",
+      "accept": [
+        "ops-core/verify.sh x86-driver-e1000-rx-ring-refill exits 0"
+      ],
+      "depends_on": [
+        "rbos-6529"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6531",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-sched-fair-group-throttle",
+      "title": "CFS group scheduling bandwidth throttling",
+      "goal": "CFS group scheduling bandwidth throttling",
+      "accept": [
+        "ops-core/verify.sh x86-sched-fair-group-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-6530"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6532",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-cow-zero-page",
+      "title": "Read-only shared zero page for anonymous COW faults",
+      "goal": "Read-only shared zero page for anonymous COW faults",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-cow-zero-page exits 0"
+      ],
+      "depends_on": [
+        "rbos-6531"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6533",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-net-socket-epoll-edge-trigger",
+      "title": "Edge-triggered epoll readiness for TCP sockets",
+      "goal": "Edge-triggered epoll readiness for TCP sockets",
+      "accept": [
+        "ops-core/verify.sh x86-net-socket-epoll-edge-trigger exits 0"
+      ],
+      "depends_on": [
+        "rbos-6532"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6534",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-x86-64-smp-tlb-shootdown-smoke",
+      "title": "QEMU SMP TLB shootdown smoke harness",
+      "goal": "QEMU SMP TLB shootdown smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-smp-tlb-shootdown-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6533"
       ],
       "status": "pending",
       "timeout_min": 120
