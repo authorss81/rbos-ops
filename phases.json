@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6808,
+  "pending": 6832,
   "completed": 29,
   "phases": [
     {
@@ -109564,6 +109564,390 @@
       ],
       "depends_on": [
         "rbos-6840"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6842",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-smap-kernel-access-guard",
+      "title": "Enforce SMAP-safe user memory access in kernel copy helpers",
+      "goal": "Enforce SMAP-safe user memory access in kernel copy helpers",
+      "accept": [
+        "ops-core/verify.sh x86-smap-kernel-access-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-6841"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6843",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-tsx-fallback-user-atomic",
+      "title": "Add TSX/RTM detection with lock-prefix fallback for user atomics",
+      "goal": "Add TSX/RTM detection with lock-prefix fallback for user atomics",
+      "accept": [
+        "ops-core/verify.sh x86-tsx-fallback-user-atomic exits 0"
+      ],
+      "depends_on": [
+        "rbos-6842"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6844",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-fsgsbase-thread-swap",
+      "title": "Use FSGSBASE instructions for fast thread-local segment base updates",
+      "goal": "Use FSGSBASE instructions for fast thread-local segment base updates",
+      "accept": [
+        "ops-core/verify.sh x86-fsgsbase-thread-swap exits 0"
+      ],
+      "depends_on": [
+        "rbos-6843"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6845",
+      "tier": 2,
+      "layer": 2,
+      "component": "acpi-srat-numa-topology",
+      "title": "Parse ACPI SRAT and SLIT to expose NUMA node topology",
+      "goal": "Parse ACPI SRAT and SLIT to expose NUMA node topology",
+      "accept": [
+        "ops-core/verify.sh acpi-srat-numa-topology exits 0"
+      ],
+      "depends_on": [
+        "rbos-6844"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6846",
+      "tier": 2,
+      "layer": 4,
+      "component": "pci-aer-error-containment",
+      "title": "Handle PCIe AER correctable and non-fatal error logging",
+      "goal": "Handle PCIe AER correctable and non-fatal error logging",
+      "accept": [
+        "ops-core/verify.sh pci-aer-error-containment exits 0"
+      ],
+      "depends_on": [
+        "rbos-6845"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6847",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-dcache-negative-lookup-invalidation",
+      "title": "Implement negative dentry caching with bounded LRU invalidation",
+      "goal": "Implement negative dentry caching with bounded LRU invalidation",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-negative-lookup-invalidation exits 0"
+      ],
+      "depends_on": [
+        "rbos-6846"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6848",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-writeback-range-cyclic",
+      "title": "Add bounded range writeback for dirty page clusters",
+      "goal": "Add bounded range writeback for dirty page clusters",
+      "accept": [
+        "ops-core/verify.sh vfs-writeback-range-cyclic exits 0"
+      ],
+      "depends_on": [
+        "rbos-6847"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6849",
+      "tier": 2,
+      "layer": 3,
+      "component": "qemu-virtio-gpu-edid-modeset",
+      "title": "Read EDID from QEMU virtio-gpu and select native modeset",
+      "goal": "Read EDID from QEMU virtio-gpu and select native modeset",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-gpu-edid-modeset exits 0"
+      ],
+      "depends_on": [
+        "rbos-6848"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6850",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-tss-iomap-bitmap",
+      "title": "Add per-task TSS I/O permission bitmap switching",
+      "goal": "Add per-task TSS I/O permission bitmap switching",
+      "accept": [
+        "ops-core/verify.sh x86-tss-iomap-bitmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-6849"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6851",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-uffd-copy",
+      "title": "Implement UFFDIO_COPY and UFFDIO_ZEROPAGE for userfaultfd",
+      "goal": "Implement UFFDIO_COPY and UFFDIO_ZEROPAGE for userfaultfd",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-uffd-copy exits 0"
+      ],
+      "depends_on": [
+        "rbos-6850"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6852",
+      "tier": 2,
+      "layer": 3,
+      "component": "virtio-net-rx-mergeable",
+      "title": "Support mergeable receive buffers in the virtio-net driver",
+      "goal": "Support mergeable receive buffers in the virtio-net driver",
+      "accept": [
+        "ops-core/verify.sh virtio-net-rx-mergeable exits 0"
+      ],
+      "depends_on": [
+        "rbos-6851"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6853",
+      "tier": 1,
+      "layer": 3,
+      "component": "nvme-admin-health-log",
+      "title": "Expose NVMe SMART and health log page through the driver",
+      "goal": "Expose NVMe SMART and health log page through the driver",
+      "accept": [
+        "ops-core/verify.sh nvme-admin-health-log exits 0"
+      ],
+      "depends_on": [
+        "rbos-6852"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6854",
+      "tier": 2,
+      "layer": 3,
+      "component": "virtio-gpu-virgl-render-node",
+      "title": "Add a virtio-gpu virgl render node for userland 3D submissions",
+      "goal": "Add a virtio-gpu virgl render node for userland 3D submissions",
+      "accept": [
+        "ops-core/verify.sh virtio-gpu-virgl-render-node exits 0"
+      ],
+      "depends_on": [
+        "rbos-6853"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6855",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-copy-file-range",
+      "title": "Implement copy_file_range for VFS and filesystem backends",
+      "goal": "Implement copy_file_range for VFS and filesystem backends",
+      "accept": [
+        "ops-core/verify.sh vfs-copy-file-range exits 0"
+      ],
+      "depends_on": [
+        "rbos-6854"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6856",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-pipe-splice",
+      "title": "Implement splice and tee between pipes and files in userland libc",
+      "goal": "Implement splice and tee between pipes and files in userland libc",
+      "accept": [
+        "ops-core/verify.sh userland-pipe-splice exits 0"
+      ],
+      "depends_on": [
+        "rbos-6855"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6857",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-malloc-tcache",
+      "title": "Add per-thread tcache bins to userland malloc",
+      "goal": "Add per-thread tcache bins to userland malloc",
+      "accept": [
+        "ops-core/verify.sh userland-malloc-tcache exits 0"
+      ],
+      "depends_on": [
+        "rbos-6856"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6858",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-ptrace-syscall-trace",
+      "title": "Add ptrace syscall tracing and register access to userland debugger interface",
+      "goal": "Add ptrace syscall tracing and register access to userland debugger interface",
+      "accept": [
+        "ops-core/verify.sh userland-ptrace-syscall-trace exits 0"
+      ],
+      "depends_on": [
+        "rbos-6857"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6859",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-fs-dax",
+      "title": "Harness virtio-fs DAX window mapping in QEMU integration tests",
+      "goal": "Harness virtio-fs DAX window mapping in QEMU integration tests",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-fs-dax exits 0"
+      ],
+      "depends_on": [
+        "rbos-6858"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6860",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-vmm-pmd-split-lock",
+      "title": "Serialize huge-page PMD splits under VMM lock",
+      "goal": "Serialize huge-page PMD splits under VMM lock",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-pmd-split-lock exits 0"
+      ],
+      "depends_on": [
+        "rbos-6859"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6861",
+      "tier": 1,
+      "layer": 2,
+      "component": "acpi-madt-lapic-override",
+      "title": "Parse MADT LAPIC address and override entries",
+      "goal": "Parse MADT LAPIC address and override entries",
+      "accept": [
+        "ops-core/verify.sh acpi-madt-lapic-override exits 0"
+      ],
+      "depends_on": [
+        "rbos-6860"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6862",
+      "tier": 2,
+      "layer": 3,
+      "component": "virtio-queue-indirect-descriptor",
+      "title": "Support indirect descriptors in virtio queue submission",
+      "goal": "Support indirect descriptors in virtio queue submission",
+      "accept": [
+        "ops-core/verify.sh virtio-queue-indirect-descriptor exits 0"
+      ],
+      "depends_on": [
+        "rbos-6861"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6863",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-file-lock-fcntl",
+      "title": "Implement POSIX advisory byte-range locks",
+      "goal": "Implement POSIX advisory byte-range locks",
+      "accept": [
+        "ops-core/verify.sh vfs-file-lock-fcntl exits 0"
+      ],
+      "depends_on": [
+        "rbos-6862"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6864",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-futex-robust-list",
+      "title": "Recover robust futexes when a thread exits",
+      "goal": "Recover robust futexes when a thread exits",
+      "accept": [
+        "ops-core/verify.sh userland-futex-robust-list exits 0"
+      ],
+      "depends_on": [
+        "rbos-6863"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6865",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-rng-entropy",
+      "title": "Wire virtio-rng device into kernel entropy pool",
+      "goal": "Wire virtio-rng device into kernel entropy pool",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-rng-entropy exits 0"
+      ],
+      "depends_on": [
+        "rbos-6864"
       ],
       "status": "pending",
       "timeout_min": 120
