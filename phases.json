@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6831,
+  "pending": 6855,
   "completed": 29,
   "phases": [
     {
@@ -109950,6 +109950,390 @@
       ],
       "depends_on": [
         "rbos-6864"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6866",
+      "tier": 1,
+      "layer": 1,
+      "component": "qemu-fw-cfg-dma",
+      "title": "QEMU fw_cfg DMA transport",
+      "goal": "QEMU fw_cfg DMA transport",
+      "accept": [
+        "ops-core/verify.sh qemu-fw-cfg-dma exits 0"
+      ],
+      "depends_on": [
+        "rbos-6865"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6867",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-hpet-clock-source",
+      "title": "HPET clocksource and one-shot timer",
+      "goal": "HPET clocksource and one-shot timer",
+      "accept": [
+        "ops-core/verify.sh x86-hpet-clock-source exits 0"
+      ],
+      "depends_on": [
+        "rbos-6866"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6868",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-ioapic-redirection",
+      "title": "IOAPIC redirection table programming",
+      "goal": "IOAPIC redirection table programming",
+      "accept": [
+        "ops-core/verify.sh x86-ioapic-redirection exits 0"
+      ],
+      "depends_on": [
+        "rbos-6867"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6869",
+      "tier": 1,
+      "layer": 3,
+      "component": "mm-page-fault-cow",
+      "title": "Copy-on-write page fault resolution",
+      "goal": "Copy-on-write page fault resolution",
+      "accept": [
+        "ops-core/verify.sh mm-page-fault-cow exits 0"
+      ],
+      "depends_on": [
+        "rbos-6868"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6870",
+      "tier": 2,
+      "layer": 4,
+      "component": "ahci-port-command-issue",
+      "title": "AHCI port command issue",
+      "goal": "AHCI port command issue",
+      "accept": [
+        "ops-core/verify.sh ahci-port-command-issue exits 0"
+      ],
+      "depends_on": [
+        "rbos-6869"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6871",
+      "tier": 1,
+      "layer": 5,
+      "component": "ext2-directory-write",
+      "title": "ext2 directory mutation support",
+      "goal": "ext2 directory mutation support",
+      "accept": [
+        "ops-core/verify.sh ext2-directory-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-6870"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6872",
+      "tier": 1,
+      "layer": 6,
+      "component": "elf-dynamic-loader",
+      "title": "ELF dynamic loader",
+      "goal": "ELF dynamic loader",
+      "accept": [
+        "ops-core/verify.sh elf-dynamic-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-6871"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6873",
+      "tier": 1,
+      "layer": 6,
+      "component": "posix-futex-wait-queue",
+      "title": "POSIX futex wait and wake",
+      "goal": "POSIX futex wait and wake",
+      "accept": [
+        "ops-core/verify.sh posix-futex-wait-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-6872"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6874",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-debug-register-hw-breakpoint",
+      "title": "x86-64 Hardware Breakpoint Registers and #DB Dispatch",
+      "goal": "x86-64 Hardware Breakpoint Registers and #DB Dispatch",
+      "accept": [
+        "ops-core/verify.sh x86-debug-register-hw-breakpoint exits 0"
+      ],
+      "depends_on": [
+        "rbos-6873"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6875",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-softdirty-pagemap",
+      "title": "x86-64 Soft-Dirty PTE Tracking and Pagemap Export",
+      "goal": "x86-64 Soft-Dirty PTE Tracking and Pagemap Export",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-softdirty-pagemap exits 0"
+      ],
+      "depends_on": [
+        "rbos-6874"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6876",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-pmm-cma-contiguous",
+      "title": "Contiguous Memory Allocator for DMA Buffers",
+      "goal": "Contiguous Memory Allocator for DMA Buffers",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-cma-contiguous exits 0"
+      ],
+      "depends_on": [
+        "rbos-6875"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6877",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-deadline-timer-wheel",
+      "title": "Per-CPU Deadline Timer Wheel and High-Resolution Sleep",
+      "goal": "Per-CPU Deadline Timer Wheel and High-Resolution Sleep",
+      "accept": [
+        "ops-core/verify.sh x86-sched-deadline-timer-wheel exits 0"
+      ],
+      "depends_on": [
+        "rbos-6876"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6878",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-ipc-eventfd-poll",
+      "title": "eventfd Counter Descriptor with Poll and epoll Readiness",
+      "goal": "eventfd Counter Descriptor with Poll and epoll Readiness",
+      "accept": [
+        "ops-core/verify.sh x86-ipc-eventfd-poll exits 0"
+      ],
+      "depends_on": [
+        "rbos-6877"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6879",
+      "tier": 2,
+      "layer": 4,
+      "component": "pci-msix-table-vector-program",
+      "title": "PCI MSI-X Table Mapping and Per-Vector Programming",
+      "goal": "PCI MSI-X Table Mapping and Per-Vector Programming",
+      "accept": [
+        "ops-core/verify.sh pci-msix-table-vector-program exits 0"
+      ],
+      "depends_on": [
+        "rbos-6878"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6880",
+      "tier": 2,
+      "layer": 4,
+      "component": "nvme-reset-recovery",
+      "title": "NVMe Controller Reset and Timeout Recovery",
+      "goal": "NVMe Controller Reset and Timeout Recovery",
+      "accept": [
+        "ops-core/verify.sh nvme-reset-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-6879"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6881",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-bind-mount-namespace",
+      "title": "VFS Bind Mounts and Per-Process Mount Namespaces",
+      "goal": "VFS Bind Mounts and Per-Process Mount Namespaces",
+      "accept": [
+        "ops-core/verify.sh vfs-bind-mount-namespace exits 0"
+      ],
+      "depends_on": [
+        "rbos-6880"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6882",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-posix-mq-message-queue",
+      "title": "POSIX Message Queues with Priority Ordering and Notification",
+      "goal": "POSIX Message Queues with Priority Ordering and Notification",
+      "accept": [
+        "ops-core/verify.sh userland-posix-mq-message-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-6881"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6883",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-smp-numa-boot",
+      "title": "QEMU x86-64 SMP NUMA Topology Boot Harness",
+      "goal": "QEMU x86-64 SMP NUMA Topology Boot Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-smp-numa-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-6882"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6884",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-idt-vector-dispatch",
+      "title": "IDT vector dispatch and exception context",
+      "goal": "IDT vector dispatch and exception context",
+      "accept": [
+        "ops-core/verify.sh x86-idt-vector-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-6883"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6885",
+      "tier": 1,
+      "layer": 3,
+      "component": "virtio-blk-split-virtqueue",
+      "title": "Virtio block split virtqueue I/O",
+      "goal": "Virtio block split virtqueue I/O",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-split-virtqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-6884"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6886",
+      "tier": 2,
+      "layer": 3,
+      "component": "nvme-admin-queue-identify",
+      "title": "NVMe admin queue and Identify",
+      "goal": "NVMe admin queue and Identify",
+      "accept": [
+        "ops-core/verify.sh nvme-admin-queue-identify exits 0"
+      ],
+      "depends_on": [
+        "rbos-6885"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6887",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-path-walk-symlink",
+      "title": "VFS path walking with symlinks and mount crossing",
+      "goal": "VFS path walking with symlinks and mount crossing",
+      "accept": [
+        "ops-core/verify.sh vfs-path-walk-symlink exits 0"
+      ],
+      "depends_on": [
+        "rbos-6886"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6888",
+      "tier": 1,
+      "layer": 5,
+      "component": "qemu-virtio-mmio-probe",
+      "title": "QEMU virtio-mmio transport probe",
+      "goal": "QEMU virtio-mmio transport probe",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-mmio-probe exits 0"
+      ],
+      "depends_on": [
+        "rbos-6887"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6889",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-pid1-orphan-reaper",
+      "title": "PID 1 orphan reaping and signal basics",
+      "goal": "PID 1 orphan reaping and signal basics",
+      "accept": [
+        "ops-core/verify.sh userland-pid1-orphan-reaper exits 0"
+      ],
+      "depends_on": [
+        "rbos-6888"
       ],
       "status": "pending",
       "timeout_min": 120
