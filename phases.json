@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6736,
+  "pending": 6762,
   "completed": 29,
   "phases": [
     {
@@ -108430,6 +108430,422 @@
       ],
       "depends_on": [
         "rbos-6769"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6771",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-cr3-pcid-tagging",
+      "title": "x86 CR3 PCID Tagging and Selective TLB Preservation",
+      "goal": "x86 CR3 PCID Tagging and Selective TLB Preservation",
+      "accept": [
+        "ops-core/verify.sh x86-cr3-pcid-tagging exits 0"
+      ],
+      "depends_on": [
+        "rbos-6770"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6772",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-canonical-page-walk-guard",
+      "title": "x86 Canonical Address Validation and Page-Walk Fault Guards",
+      "goal": "x86 Canonical Address Validation and Page-Walk Fault Guards",
+      "accept": [
+        "ops-core/verify.sh x86-canonical-page-walk-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-6771"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6773",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-pat-mtrr-memory-types",
+      "title": "x86 PAT and MTRR Memory-Type Coherence",
+      "goal": "x86 PAT and MTRR Memory-Type Coherence",
+      "accept": [
+        "ops-core/verify.sh x86-pat-mtrr-memory-types exits 0"
+      ],
+      "depends_on": [
+        "rbos-6772"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6774",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-nvme-admin-identify-queue",
+      "title": "NVMe Controller Reset, Admin Queue, and Identify Discovery",
+      "goal": "NVMe Controller Reset, Admin Queue, and Identify Discovery",
+      "accept": [
+        "ops-core/verify.sh x86-nvme-admin-identify-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-6773"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6775",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-virtio-net-rx-refill",
+      "title": "VirtIO-Net RX Descriptor Refill and Coalescing",
+      "goal": "VirtIO-Net RX Descriptor Refill and Coalescing",
+      "accept": [
+        "ops-core/verify.sh x86-virtio-net-rx-refill exits 0"
+      ],
+      "depends_on": [
+        "rbos-6774"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6776",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ext2-extent-readahead",
+      "title": "Ext2 Sequential Extent Read-Ahead and Readahead Window Control",
+      "goal": "Ext2 Sequential Extent Read-Ahead and Readahead Window Control",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-extent-readahead exits 0"
+      ],
+      "depends_on": [
+        "rbos-6775"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6777",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-posix-rwlock-pi",
+      "title": "POSIX Reader-Writer Lock with Priority Inheritance",
+      "goal": "POSIX Reader-Writer Lock with Priority Inheritance",
+      "accept": [
+        "ops-core/verify.sh userland-posix-rwlock-pi exits 0"
+      ],
+      "depends_on": [
+        "rbos-6776"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6778",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-smp-virtio-blk-boot",
+      "title": "QEMU x86 SMP Boot with VirtIO Block Root Filesystem",
+      "goal": "QEMU x86 SMP Boot with VirtIO Block Root Filesystem",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-smp-virtio-blk-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-6777"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6779",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-userfaultfd-shmem",
+      "title": "Userfaultfd Missing-Shmem Fault Delegation",
+      "goal": "Userfaultfd Missing-Shmem Fault Delegation",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-userfaultfd-shmem exits 0"
+      ],
+      "depends_on": [
+        "rbos-6778"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6780",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-mlock-locked-vma",
+      "title": "mlock/munlock Locked-VMA Accounting and Reclaim Exclusion",
+      "goal": "mlock/munlock Locked-VMA Accounting and Reclaim Exclusion",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mlock-locked-vma exits 0"
+      ],
+      "depends_on": [
+        "rbos-6779"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6781",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-memory-hotplug-offline",
+      "title": "Memory Hotplug Offline and Section Migration",
+      "goal": "Memory Hotplug Offline and Section Migration",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-memory-hotplug-offline exits 0"
+      ],
+      "depends_on": [
+        "rbos-6780"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6782",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-apic-timer-oneshot",
+      "title": "Local APIC One-Shot Timer and Tickless Deadline Programming",
+      "goal": "Local APIC One-Shot Timer and Tickless Deadline Programming",
+      "accept": [
+        "ops-core/verify.sh x86-apic-timer-oneshot exits 0"
+      ],
+      "depends_on": [
+        "rbos-6781"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6783",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-tmpfs-shmem-truncate",
+      "title": "tmpfs/Shmem Hole Punch and Truncate Coherency",
+      "goal": "tmpfs/Shmem Hole Punch and Truncate Coherency",
+      "accept": [
+        "ops-core/verify.sh vfs-tmpfs-shmem-truncate exits 0"
+      ],
+      "depends_on": [
+        "rbos-6782"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6784",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-procfs-sysctl-write",
+      "title": "procfs sysctl Read/Write Handlers with Namespace Scoping",
+      "goal": "procfs sysctl Read/Write Handlers with Namespace Scoping",
+      "accept": [
+        "ops-core/verify.sh vfs-procfs-sysctl-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-6783"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6785",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-musl-pthread-condvar",
+      "title": "POSIX Condvar Timed Wait and Cancellation Semantics",
+      "goal": "POSIX Condvar Timed Wait and Cancellation Semantics",
+      "accept": [
+        "ops-core/verify.sh userland-musl-pthread-condvar exits 0"
+      ],
+      "depends_on": [
+        "rbos-6784"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6786",
+      "tier": 2,
+      "layer": 4,
+      "component": "qemu-x86-virtio-net-boot",
+      "title": "QEMU x86 VirtIO-Net Boot and Packet TX/RX Smoke Path",
+      "goal": "QEMU x86 VirtIO-Net Boot and Packet TX/RX Smoke Path",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-virtio-net-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-6785"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6787",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-idt-ist-stack-switch",
+      "title": "x86-64 IDT IST Stack Switching for NMI, Double Fault, and Machine Check",
+      "goal": "x86-64 IDT IST Stack Switching for NMI, Double Fault, and Machine Check",
+      "accept": [
+        "ops-core/verify.sh x86-idt-ist-stack-switch exits 0"
+      ],
+      "depends_on": [
+        "rbos-6786"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6788",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-pmm-buddy-coalescing",
+      "title": "Buddy Physical Frame Allocator Order Splitting, Coalescing, and Fragmentation Stats",
+      "goal": "Buddy Physical Frame Allocator Order Splitting, Coalescing, and Fragmentation Stats",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-buddy-coalescing exits 0"
+      ],
+      "depends_on": [
+        "rbos-6787"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6789",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-anon-rmap-unmap",
+      "title": "Anonymous Page Reverse Mapping and Range Unmap Invalidation",
+      "goal": "Anonymous Page Reverse Mapping and Range Unmap Invalidation",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-anon-rmap-unmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-6788"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6790",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-load-balance",
+      "title": "SMP Runqueue Load Balancing with CPU Affinity and Idle Pull",
+      "goal": "SMP Runqueue Load Balancing with CPU Affinity and Idle Pull",
+      "accept": [
+        "ops-core/verify.sh x86-sched-load-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-6789"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6791",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-blk-request-merge",
+      "title": "VirtIO-Block Adjacent Request Merging and Completion Reaping",
+      "goal": "VirtIO-Block Adjacent Request Merging and Completion Reaping",
+      "accept": [
+        "ops-core/verify.sh virtio-blk-request-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-6790"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6792",
+      "tier": 2,
+      "layer": 4,
+      "component": "xhci-port-reset-recovery",
+      "title": "xHCI Port Reset, Warm Reset, and Device Re-Enumeration Recovery",
+      "goal": "xHCI Port Reset, Warm Reset, and Device Re-Enumeration Recovery",
+      "accept": [
+        "ops-core/verify.sh xhci-port-reset-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-6791"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6793",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-ext2-orphan-inode-recovery",
+      "title": "Ext2 Orphan Inode List and Crash-Safe Unlink Recovery",
+      "goal": "Ext2 Orphan Inode List and Crash-Safe Unlink Recovery",
+      "accept": [
+        "ops-core/verify.sh vfs-ext2-orphan-inode-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-6792"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6794",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-mount-propagation-tree",
+      "title": "VFS Shared, Slave, and Private Mount Propagation Trees",
+      "goal": "VFS Shared, Slave, and Private Mount Propagation Trees",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-propagation-tree exits 0"
+      ],
+      "depends_on": [
+        "rbos-6793"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6795",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-sigaltstack-onstack",
+      "title": "POSIX sigaltstack and SA_ONSTACK Signal Frame Delivery",
+      "goal": "POSIX sigaltstack and SA_ONSTACK Signal Frame Delivery",
+      "accept": [
+        "ops-core/verify.sh userland-sigaltstack-onstack exits 0"
+      ],
+      "depends_on": [
+        "rbos-6794"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6796",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-smp-futex-stress-boot",
+      "title": "QEMU SMP Futex, Scheduler, and Signal Stress Boot Regression",
+      "goal": "QEMU SMP Futex, Scheduler, and Signal Stress Boot Regression",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-smp-futex-stress-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-6795"
       ],
       "status": "pending",
       "timeout_min": 120
