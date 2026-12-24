@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6762,
+  "pending": 6785,
   "completed": 29,
   "phases": [
     {
@@ -108846,6 +108846,374 @@
       ],
       "depends_on": [
         "rbos-6795"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6797",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-paging-nx-enforce",
+      "title": "NX bit and write-protect enforcement in kernel mappings",
+      "goal": "NX bit and write-protect enforcement in kernel mappings",
+      "accept": [
+        "ops-core/verify.sh x86-paging-nx-enforce exits 0"
+      ],
+      "depends_on": [
+        "rbos-6796"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6798",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-lapic-timer-preempt",
+      "title": "Local APIC periodic timer and preemptive tick",
+      "goal": "Local APIC periodic timer and preemptive tick",
+      "accept": [
+        "ops-core/verify.sh x86-lapic-timer-preempt exits 0"
+      ],
+      "depends_on": [
+        "rbos-6797"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6799",
+      "tier": 1,
+      "layer": 3,
+      "component": "x86-smp-ap-startup",
+      "title": "Application processor bring-up via INIT-SIPI-SIPI",
+      "goal": "Application processor bring-up via INIT-SIPI-SIPI",
+      "accept": [
+        "ops-core/verify.sh x86-smp-ap-startup exits 0"
+      ],
+      "depends_on": [
+        "rbos-6798"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6800",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-net-rx-dma-ring",
+      "title": "Virtio-net DMA receive and transmit rings",
+      "goal": "Virtio-net DMA receive and transmit rings",
+      "accept": [
+        "ops-core/verify.sh virtio-net-rx-dma-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-6799"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6801",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-dcache-inode-reclaim",
+      "title": "Dentry cache and inode reclaim under memory pressure",
+      "goal": "Dentry cache and inode reclaim under memory pressure",
+      "accept": [
+        "ops-core/verify.sh vfs-dcache-inode-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-6800"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6802",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-userland-init-exec",
+      "title": "Userland init process exec and syscall entry",
+      "goal": "Userland init process exec and syscall entry",
+      "accept": [
+        "ops-core/verify.sh qemu-userland-init-exec exits 0"
+      ],
+      "depends_on": [
+        "rbos-6801"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6803",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kpti-pcid-tlb",
+      "title": "x86 KPTI Address-Space Split with PCID-Aware TLB Preservation",
+      "goal": "x86 KPTI Address-Space Split with PCID-Aware TLB Preservation",
+      "accept": [
+        "ops-core/verify.sh x86-kpti-pcid-tlb exits 0"
+      ],
+      "depends_on": [
+        "rbos-6802"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6804",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-tss-iopb-validate",
+      "title": "x86 TSS I/O Permission Bitmap Validation and Per-Task Isolation",
+      "goal": "x86 TSS I/O Permission Bitmap Validation and Per-Task Isolation",
+      "accept": [
+        "ops-core/verify.sh x86-tss-iopb-validate exits 0"
+      ],
+      "depends_on": [
+        "rbos-6803"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6805",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-irq-softirq-defer",
+      "title": "Kernel Deferred Interrupt Work with Bounded Softirq Dispatch",
+      "goal": "Kernel Deferred Interrupt Work with Bounded Softirq Dispatch",
+      "accept": [
+        "ops-core/verify.sh kernel-irq-softirq-defer exits 0"
+      ],
+      "depends_on": [
+        "rbos-6804"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6806",
+      "tier": 2,
+      "layer": 4,
+      "component": "drv-nvme-admin-queue",
+      "title": "NVMe Admin Queue Pair Initialization and Identify Command Support",
+      "goal": "NVMe Admin Queue Pair Initialization and Identify Command Support",
+      "accept": [
+        "ops-core/verify.sh drv-nvme-admin-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-6805"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6807",
+      "tier": 2,
+      "layer": 4,
+      "component": "drv-e1000-tx-ring",
+      "title": "Intel E1000 Transmit Descriptor Ring and Completion Reclamation",
+      "goal": "Intel E1000 Transmit Descriptor Ring and Completion Reclamation",
+      "accept": [
+        "ops-core/verify.sh drv-e1000-tx-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-6806"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6808",
+      "tier": 2,
+      "layer": 6,
+      "component": "user-elf-dynamic-linker",
+      "title": "Userland ELF Dynamic Linker Loader and Shared Library Mapping",
+      "goal": "Userland ELF Dynamic Linker Loader and Shared Library Mapping",
+      "accept": [
+        "ops-core/verify.sh user-elf-dynamic-linker exits 0"
+      ],
+      "depends_on": [
+        "rbos-6807"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6809",
+      "tier": 1,
+      "layer": 2,
+      "component": "qemu-virtio-gpu-framebuffer",
+      "title": "QEMU Virtio-GPU Framebuffer Resource and Scanout Setup",
+      "goal": "QEMU Virtio-GPU Framebuffer Resource and Scanout Setup",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-gpu-framebuffer exits 0"
+      ],
+      "depends_on": [
+        "rbos-6808"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6810",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-swapgs-entry-verify",
+      "title": "x86-64 Syscall and Interrupt Entry SWAPGS State Verification",
+      "goal": "x86-64 Syscall and Interrupt Entry SWAPGS State Verification",
+      "accept": [
+        "ops-core/verify.sh x86-arch-swapgs-entry-verify exits 0"
+      ],
+      "depends_on": [
+        "rbos-6809"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6811",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-pmm-zone-min-watermark-gate",
+      "title": "Physical Page Allocator Zone Min/Low Watermark Gates",
+      "goal": "Physical Page Allocator Zone Min/Low Watermark Gates",
+      "accept": [
+        "ops-core/verify.sh x86-pmm-zone-min-watermark-gate exits 0"
+      ],
+      "depends_on": [
+        "rbos-6810"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6812",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-vma-mapcount-split-merge",
+      "title": "VMA Split/Merge Map-Count and Anon-VMA Accounting",
+      "goal": "VMA Split/Merge Map-Count and Anon-VMA Accounting",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vma-mapcount-split-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-6811"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6813",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-sched-nohz-broadcast-timer",
+      "title": "Tickless Idle with Broadcast Timer Wakeup",
+      "goal": "Tickless Idle with Broadcast Timer Wakeup",
+      "accept": [
+        "ops-core/verify.sh x86-sched-nohz-broadcast-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-6812"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6814",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-nvme-ns-rescan-event",
+      "title": "NVMe Namespace Rescan and Capacity Change Event Handling",
+      "goal": "NVMe Namespace Rescan and Capacity Change Event Handling",
+      "accept": [
+        "ops-core/verify.sh x86-driver-nvme-ns-rescan-event exits 0"
+      ],
+      "depends_on": [
+        "rbos-6813"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6815",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-usb-hid-idle-report",
+      "title": "USB HID SET_IDLE and Report Rate Throttling",
+      "goal": "USB HID SET_IDLE and Report Rate Throttling",
+      "accept": [
+        "ops-core/verify.sh x86-driver-usb-hid-idle-report exits 0"
+      ],
+      "depends_on": [
+        "rbos-6814"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6816",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-vfs-rename-exchange-dentry",
+      "title": "Atomic RENAME_EXCHANGE with Dentry and DCache Coherency",
+      "goal": "Atomic RENAME_EXCHANGE with Dentry and DCache Coherency",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-rename-exchange-dentry exits 0"
+      ],
+      "depends_on": [
+        "rbos-6815"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6817",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-fs-ext2-inode-prealloc-window",
+      "title": "Ext2 Contiguous Block Preallocation Window",
+      "goal": "Ext2 Contiguous Block Preallocation Window",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext2-inode-prealloc-window exits 0"
+      ],
+      "depends_on": [
+        "rbos-6816"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6818",
+      "tier": 2,
+      "layer": 6,
+      "component": "x86-userland-libc-sigqueue-siginfo",
+      "title": "libc sigqueue and siginfo_t Delivery Semantics",
+      "goal": "libc sigqueue and siginfo_t Delivery Semantics",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-sigqueue-siginfo exits 0"
+      ],
+      "depends_on": [
+        "rbos-6817"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6819",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-nohz-exchange-smoke",
+      "title": "QEMU x86-64 Tickless Idle and Atomic Exchange Boot Smoke",
+      "goal": "QEMU x86-64 Tickless Idle and Atomic Exchange Boot Smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-nohz-exchange-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6818"
       ],
       "status": "pending",
       "timeout_min": 120
