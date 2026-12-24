@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7500,
+  "pending": 7529,
   "completed": 30,
   "phases": [
     {
@@ -120580,6 +120580,470 @@
       ],
       "depends_on": [
         "rbos-7529"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7531",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vtd-dmar-root-table-parse",
+      "title": "VT-d DMAR root table and ACPI DRHD parsing",
+      "goal": "VT-d DMAR root table and ACPI DRHD parsing",
+      "accept": [
+        "ops-core/verify.sh x86-vtd-dmar-root-table-parse exits 0"
+      ],
+      "depends_on": [
+        "rbos-7530"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7532",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vtd-dmar-dma-remap-domain",
+      "title": "VT-d second-level DMA remap domain and IOVA map",
+      "goal": "VT-d second-level DMA remap domain and IOVA map",
+      "accept": [
+        "ops-core/verify.sh x86-vtd-dmar-dma-remap-domain exits 0"
+      ],
+      "depends_on": [
+        "rbos-7531"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7533",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vtd-dmar-interrupt-post-msi",
+      "title": "VT-d interrupt remapping with posted MSI entries",
+      "goal": "VT-d interrupt remapping with posted MSI entries",
+      "accept": [
+        "ops-core/verify.sh x86-vtd-dmar-interrupt-post-msi exits 0"
+      ],
+      "depends_on": [
+        "rbos-7532"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7534",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vtd-dmar-svm-pasid-bind",
+      "title": "VT-d scalable-mode PASID table binding",
+      "goal": "VT-d scalable-mode PASID table binding",
+      "accept": [
+        "ops-core/verify.sh x86-vtd-dmar-svm-pasid-bind exits 0"
+      ],
+      "depends_on": [
+        "rbos-7533"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7535",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-xhci-command-ring-alloc",
+      "title": "xHCI command ring allocation and command submission",
+      "goal": "xHCI command ring allocation and command submission",
+      "accept": [
+        "ops-core/verify.sh driver-xhci-command-ring-alloc exits 0"
+      ],
+      "depends_on": [
+        "rbos-7534"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7536",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-xhci-port-route-string-parse",
+      "title": "xHCI port route string decode and USB3 topology",
+      "goal": "xHCI port route string decode and USB3 topology",
+      "accept": [
+        "ops-core/verify.sh driver-xhci-port-route-string-parse exits 0"
+      ],
+      "depends_on": [
+        "rbos-7535"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7537",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-xhci-usb-legacy-handoff",
+      "title": "xHCI EHCI legacy support handoff",
+      "goal": "xHCI EHCI legacy support handoff",
+      "accept": [
+        "ops-core/verify.sh driver-xhci-usb-legacy-handoff exits 0"
+      ],
+      "depends_on": [
+        "rbos-7536"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7538",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-rbos-dmar-iommu-ctl",
+      "title": "rbos-dmar-iommu-ctl device DMA administration tool",
+      "goal": "rbos-dmar-iommu-ctl device DMA administration tool",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-dmar-iommu-ctl exits 0"
+      ],
+      "depends_on": [
+        "rbos-7537"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7539",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-xhci-usb3-boot-smoke",
+      "title": "QEMU xHCI USB3 boot and enumeration smoke",
+      "goal": "QEMU xHCI USB3 boot and enumeration smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-xhci-usb3-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7538"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7540",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-pci-resizable-bar-negotiate",
+      "title": "x86 PCIe Resizable BAR Capability Negotiation and BAR Sizing",
+      "goal": "x86 PCIe Resizable BAR Capability Negotiation and BAR Sizing",
+      "accept": [
+        "ops-core/verify.sh x86-pci-resizable-bar-negotiate exits 0"
+      ],
+      "depends_on": [
+        "rbos-7539"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7541",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-dma-buf-heap-import",
+      "title": "Kernel DMA-BUF Heap Import and Export Helpers",
+      "goal": "Kernel DMA-BUF Heap Import and Export Helpers",
+      "accept": [
+        "ops-core/verify.sh kernel-dma-buf-heap-import exits 0"
+      ],
+      "depends_on": [
+        "rbos-7540"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7542",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-kernel-dma-buf-mmap",
+      "title": "DMA-BUF mmap Fault Handling and Cache Attribute Control",
+      "goal": "DMA-BUF mmap Fault Handling and Cache Attribute Control",
+      "accept": [
+        "ops-core/verify.sh mm-kernel-dma-buf-mmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-7541"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7543",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-gpu-virgl-blob",
+      "title": "Virtio-GPU Virgl Blob Resource Allocation and UUID Linking",
+      "goal": "Virtio-GPU Virgl Blob Resource Allocation and UUID Linking",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-virgl-blob exits 0"
+      ],
+      "depends_on": [
+        "rbos-7542"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7544",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-gpu-blob-map-offset",
+      "title": "Virtio-GPU Blob Mapping Offsets and Host-Visible Memory Regions",
+      "goal": "Virtio-GPU Blob Mapping Offsets and Host-Visible Memory Regions",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-blob-map-offset exits 0"
+      ],
+      "depends_on": [
+        "rbos-7543"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7545",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-drm-gem-prime-import",
+      "title": "VFS/DRM PRIME GEM Handle Import and Export",
+      "goal": "VFS/DRM PRIME GEM Handle Import and Export",
+      "accept": [
+        "ops-core/verify.sh vfs-drm-gem-prime-import exits 0"
+      ],
+      "depends_on": [
+        "rbos-7544"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7546",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-fuse-virtiofs-page-cache",
+      "title": "Virtiofs FUSE Page Cache Coherency and Cache Invalidation",
+      "goal": "Virtiofs FUSE Page Cache Coherency and Cache Invalidation",
+      "accept": [
+        "ops-core/verify.sh vfs-fuse-virtiofs-page-cache exits 0"
+      ],
+      "depends_on": [
+        "rbos-7545"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7547",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-dma-buf-heap-ioctl",
+      "title": "libc DMA-BUF Heap and Sync File IOCTL Wrappers",
+      "goal": "libc DMA-BUF Heap and Sync File IOCTL Wrappers",
+      "accept": [
+        "ops-core/verify.sh userland-libc-dma-buf-heap-ioctl exits 0"
+      ],
+      "depends_on": [
+        "rbos-7546"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7548",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-rbos-gpu-ctl",
+      "title": "rbos-gpu-ctl Virtio-GPU Resource and Blob Management Utility",
+      "goal": "rbos-gpu-ctl Virtio-GPU Resource and Blob Management Utility",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-gpu-ctl exits 0"
+      ],
+      "depends_on": [
+        "rbos-7547"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7549",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-gpu-dmabuf-smoke",
+      "title": "QEMU Smoke Test for Virtio-GPU Blob, PRIME, and DMA-BUF Paths",
+      "goal": "QEMU Smoke Test for Virtio-GPU Blob, PRIME, and DMA-BUF Paths",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-gpu-dmabuf-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7548"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7550",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-vmm-pkru-thread-inherit",
+      "title": "PKRU Inheritance Across Clone, Fork, and execve",
+      "goal": "PKRU Inheritance Across Clone, Fork, and execve",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-pkru-thread-inherit exits 0"
+      ],
+      "depends_on": [
+        "rbos-7549"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7551",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-kernel-zswap-writeback-throttle",
+      "title": "Per-Cgroup zswap Writeback Throttling and Dirty Ratio",
+      "goal": "Per-Cgroup zswap Writeback Throttling and Dirty Ratio",
+      "accept": [
+        "ops-core/verify.sh mm-kernel-zswap-writeback-throttle exits 0"
+      ],
+      "depends_on": [
+        "rbos-7550"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7552",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-sched-dl-deadline-overrun",
+      "title": "Deadline Overrun Handling and Runtime Replenishment for SCHED_DEADLINE",
+      "goal": "Deadline Overrun Handling and Runtime Replenishment for SCHED_DEADLINE",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-dl-deadline-overrun exits 0"
+      ],
+      "depends_on": [
+        "rbos-7551"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7553",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-nvme-zns-zone-flush-append",
+      "title": "NVMe ZNS Zone Flush and Ordered Zone Append Completion",
+      "goal": "NVMe ZNS Zone Flush and Ordered Zone Append Completion",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-zns-zone-flush-append exits 0"
+      ],
+      "depends_on": [
+        "rbos-7552"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7554",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-vsock-transport-reset",
+      "title": "Virtio-vsock Transport Reset and Queue Reinit Recovery",
+      "goal": "Virtio-vsock Transport Reset and Queue Reinit Recovery",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-vsock-transport-reset exits 0"
+      ],
+      "depends_on": [
+        "rbos-7553"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7555",
+      "tier": 1,
+      "layer": 4,
+      "component": "fs-erofs-fragment-reassembly",
+      "title": "EROFS Fragment Reassembly for Shared Tail Data",
+      "goal": "EROFS Fragment Reassembly for Shared Tail Data",
+      "accept": [
+        "ops-core/verify.sh fs-erofs-fragment-reassembly exits 0"
+      ],
+      "depends_on": [
+        "rbos-7554"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7556",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-mount-idmapped-reopen",
+      "title": "Idmapped Mount Reopen and File Handle Translation",
+      "goal": "Idmapped Mount Reopen and File Handle Translation",
+      "accept": [
+        "ops-core/verify.sh vfs-mount-idmapped-reopen exits 0"
+      ],
+      "depends_on": [
+        "rbos-7555"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7557",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-pkey-mprotect",
+      "title": "libc pkey_mprotect and Protection-Key Allocation Wrappers",
+      "goal": "libc pkey_mprotect and Protection-Key Allocation Wrappers",
+      "accept": [
+        "ops-core/verify.sh userland-libc-pkey-mprotect exits 0"
+      ],
+      "depends_on": [
+        "rbos-7556"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7558",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-rbos-nvme-zns-ctl",
+      "title": "rbos-zns-ctl Zone Report, Open, Close, and Flush Utility",
+      "goal": "rbos-zns-ctl Zone Report, Open, Close, and Flush Utility",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-nvme-zns-ctl exits 0"
+      ],
+      "depends_on": [
+        "rbos-7557"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7559",
+      "tier": 1,
+      "layer": 6,
+      "component": "qemu-rbos-pkru-zswap-smoke",
+      "title": "QEMU Smoke: PKRU Inheritance, zswap Throttle, and ZNS Control Path",
+      "goal": "QEMU Smoke: PKRU Inheritance, zswap Throttle, and ZNS Control Path",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-pkru-zswap-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7558"
       ],
       "status": "pending",
       "timeout_min": 120
