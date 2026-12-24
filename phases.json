@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7201,
+  "pending": 7231,
   "completed": 29,
   "phases": [
     {
@@ -115852,6 +115852,486 @@
       ],
       "depends_on": [
         "rbos-7233"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7235",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-iret-frame-validation",
+      "title": "Validate user IRET frames and reject non-canonical returns",
+      "goal": "Validate user IRET frames and reject non-canonical returns",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-iret-frame-validation exits 0"
+      ],
+      "depends_on": [
+        "rbos-7234"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7236",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-pte-accessed-dirty-scan",
+      "title": "Harvest PTE accessed and dirty bits for page reclaim",
+      "goal": "Harvest PTE accessed and dirty bits for page reclaim",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-pte-accessed-dirty-scan exits 0"
+      ],
+      "depends_on": [
+        "rbos-7235"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7237",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-regulator-fixed-core",
+      "title": "Add fixed regulator core with supply topology and refcounting",
+      "goal": "Add fixed regulator core with supply topology and refcounting",
+      "accept": [
+        "ops-core/verify.sh driver-regulator-fixed-core exits 0"
+      ],
+      "depends_on": [
+        "rbos-7236"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7238",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-i2c-gpio-bitbang",
+      "title": "Implement GPIO bit-banged I2C master adapter",
+      "goal": "Implement GPIO bit-banged I2C master adapter",
+      "accept": [
+        "ops-core/verify.sh driver-i2c-gpio-bitbang exits 0"
+      ],
+      "depends_on": [
+        "rbos-7237"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7239",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-seek-hole-data",
+      "title": "Implement SEEK_DATA and SEEK_HOLE VFS positioning",
+      "goal": "Implement SEEK_DATA and SEEK_HOLE VFS positioning",
+      "accept": [
+        "ops-core/verify.sh vfs-seek-hole-data exits 0"
+      ],
+      "depends_on": [
+        "rbos-7238"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7240",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-open-tree-mount-fd",
+      "title": "Implement open_tree mount-fd cloning and attach/detach",
+      "goal": "Implement open_tree mount-fd cloning and attach/detach",
+      "accept": [
+        "ops-core/verify.sh vfs-open-tree-mount-fd exits 0"
+      ],
+      "depends_on": [
+        "rbos-7239"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7241",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-seek-hole-data",
+      "title": "Add SEEK_DATA and SEEK_HOLE libc lseek wrappers",
+      "goal": "Add SEEK_DATA and SEEK_HOLE libc lseek wrappers",
+      "accept": [
+        "ops-core/verify.sh userland-libc-seek-hole-data exits 0"
+      ],
+      "depends_on": [
+        "rbos-7240"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7242",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-rbos-regulator-ctl",
+      "title": "Add userland regulator inspection and control utility",
+      "goal": "Add userland regulator inspection and control utility",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-regulator-ctl exits 0"
+      ],
+      "depends_on": [
+        "rbos-7241"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7243",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-regulator-i2c-gpio-smoke",
+      "title": "QEMU smoke test for fixed regulators and I2C-GPIO transfers",
+      "goal": "QEMU smoke test for fixed regulators and I2C-GPIO transfers",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-regulator-i2c-gpio-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7242"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7244",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-seek-hole-open-tree-smoke",
+      "title": "QEMU smoke test for sparse seeking and open_tree mount fds",
+      "goal": "QEMU smoke test for sparse seeking and open_tree mount fds",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-seek-hole-open-tree-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7243"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7245",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-dma-fence-timeline",
+      "title": "Core DMA fence timeline with signaling callbacks and wait arrays",
+      "goal": "Core DMA fence timeline with signaling callbacks and wait arrays",
+      "accept": [
+        "ops-core/verify.sh kernel-dma-fence-timeline exits 0"
+      ],
+      "depends_on": [
+        "rbos-7244"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7246",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-drm-gem-dumb-buffer",
+      "title": "DRM GEM object handles, shmem backing, and dumb buffer ioctls",
+      "goal": "DRM GEM object handles, shmem backing, and dumb buffer ioctls",
+      "accept": [
+        "ops-core/verify.sh kernel-drm-gem-dumb-buffer exits 0"
+      ],
+      "depends_on": [
+        "rbos-7245"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7247",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-drm-syncobj-timeline",
+      "title": "DRM syncobj binary fences and timeline point synchronization",
+      "goal": "DRM syncobj binary fences and timeline point synchronization",
+      "accept": [
+        "ops-core/verify.sh kernel-drm-syncobj-timeline exits 0"
+      ],
+      "depends_on": [
+        "rbos-7246"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7248",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-gpu-drm-prime-dmabuf",
+      "title": "VirtIO-GPU PRIME dma-buf export, import, and attachment lifecycle",
+      "goal": "VirtIO-GPU PRIME dma-buf export, import, and attachment lifecycle",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-drm-prime-dmabuf exits 0"
+      ],
+      "depends_on": [
+        "rbos-7247"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7249",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-gpu-drm-fence-syncobj",
+      "title": "VirtIO-GPU command completion fences integrated with DRM syncobj",
+      "goal": "VirtIO-GPU command completion fences integrated with DRM syncobj",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-drm-fence-syncobj exits 0"
+      ],
+      "depends_on": [
+        "rbos-7248"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7250",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-drm-render-node-chardev",
+      "title": "VFS character-device registration and render-node ioctl policy",
+      "goal": "VFS character-device registration and render-node ioctl policy",
+      "accept": [
+        "ops-core/verify.sh vfs-drm-render-node-chardev exits 0"
+      ],
+      "depends_on": [
+        "rbos-7249"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7251",
+      "tier": 1,
+      "layer": 4,
+      "component": "vfs-dma-buf-anon-fd",
+      "title": "Anonymous inode file descriptors for dma-buf and syncobj handles",
+      "goal": "Anonymous inode file descriptors for dma-buf and syncobj handles",
+      "accept": [
+        "ops-core/verify.sh vfs-dma-buf-anon-fd exits 0"
+      ],
+      "depends_on": [
+        "rbos-7250"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7252",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libdrm-prime-syncobj",
+      "title": "Userland DRM helper library for dumb buffers, PRIME, and syncobj",
+      "goal": "Userland DRM helper library for dumb buffers, PRIME, and syncobj",
+      "accept": [
+        "ops-core/verify.sh userland-libdrm-prime-syncobj exits 0"
+      ],
+      "depends_on": [
+        "rbos-7251"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7253",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-rbos-dmabuf-sync-selfcheck",
+      "title": "Userland dma-buf and syncobj cross-handle self-check command",
+      "goal": "Userland dma-buf and syncobj cross-handle self-check command",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-dmabuf-sync-selfcheck exits 0"
+      ],
+      "depends_on": [
+        "rbos-7252"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7254",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-drm-prime-syncobj-smoke",
+      "title": "QEMU smoke test for VirtIO-GPU PRIME, syncobj, and render-node path",
+      "goal": "QEMU smoke test for VirtIO-GPU PRIME, syncobj, and render-node path",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-drm-prime-syncobj-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7253"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7255",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-irq-msi-vector-affinity-mask",
+      "title": "Kernel IRQ: MSI/MSI-X Vector Affinity and Masking Control",
+      "goal": "Kernel IRQ: MSI/MSI-X Vector Affinity and Masking Control",
+      "accept": [
+        "ops-core/verify.sh kernel-irq-msi-vector-affinity-mask exits 0"
+      ],
+      "depends_on": [
+        "rbos-7254"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7256",
+      "tier": 2,
+      "layer": 2,
+      "component": "vmm-memory-poison-notifier",
+      "title": "VMM: Memory Poison Containment and Process Notification",
+      "goal": "VMM: Memory Poison Containment and Process Notification",
+      "accept": [
+        "ops-core/verify.sh vmm-memory-poison-notifier exits 0"
+      ],
+      "depends_on": [
+        "rbos-7255"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7257",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-mem-unplug-request",
+      "title": "VirtIO-Mem: Host-Driven Block Unplug and Page Isolation",
+      "goal": "VirtIO-Mem: Host-Driven Block Unplug and Page Isolation",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-mem-unplug-request exits 0"
+      ],
+      "depends_on": [
+        "rbos-7256"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7258",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-pci-sriov-ari-vf-discovery",
+      "title": "PCI SR-IOV: ARI Virtual Function Discovery and Resource Setup",
+      "goal": "PCI SR-IOV: ARI Virtual Function Discovery and Resource Setup",
+      "accept": [
+        "ops-core/verify.sh driver-pci-sriov-ari-vf-discovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-7257"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7259",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-file-range-dedupe",
+      "title": "VFS: FIDEDUPERANGE Content Deduplication and Extent Sharing",
+      "goal": "VFS: FIDEDUPERANGE Content Deduplication and Extent Sharing",
+      "accept": [
+        "ops-core/verify.sh vfs-file-range-dedupe exits 0"
+      ],
+      "depends_on": [
+        "rbos-7258"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7260",
+      "tier": 2,
+      "layer": 4,
+      "component": "fs-zonefs-sequential-write",
+      "title": "ZoneFS: Sequential Zone Append and Write-Pointer Enforcement",
+      "goal": "ZoneFS: Sequential Zone Append and Write-Pointer Enforcement",
+      "accept": [
+        "ops-core/verify.sh fs-zonefs-sequential-write exits 0"
+      ],
+      "depends_on": [
+        "rbos-7259"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7261",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-io-uring-provided-buffers",
+      "title": "Userland libc: io_uring Provided Buffer Ring Wrappers",
+      "goal": "Userland libc: io_uring Provided Buffer Ring Wrappers",
+      "accept": [
+        "ops-core/verify.sh userland-libc-io-uring-provided-buffers exits 0"
+      ],
+      "depends_on": [
+        "rbos-7260"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7262",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-rbos-file-dedupe-ctl",
+      "title": "rbos Userland: File Deduplication Control Utility",
+      "goal": "rbos Userland: File Deduplication Control Utility",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-file-dedupe-ctl exits 0"
+      ],
+      "depends_on": [
+        "rbos-7261"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7263",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-file-range-dedupe-smoke",
+      "title": "QEMU Smoke: File-Range Dedupe and Extent Sharing",
+      "goal": "QEMU Smoke: File-Range Dedupe and Extent Sharing",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-file-range-dedupe-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7262"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7264",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-msi-vector-mask-smoke",
+      "title": "QEMU Smoke: MSI/MSI-X Affinity, Masking, and CPU Offline",
+      "goal": "QEMU Smoke: MSI/MSI-X Affinity, Masking, and CPU Offline",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-msi-vector-mask-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7263"
       ],
       "status": "pending",
       "timeout_min": 120
