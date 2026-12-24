@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7362,
+  "pending": 7388,
   "completed": 30,
   "phases": [
     {
@@ -118426,6 +118426,422 @@
       ],
       "depends_on": [
         "rbos-7394"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7396",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-syscall-swapgs-entry",
+      "title": "x86-64 SYSCALL/SYSRET Entry with Per-CPU SwapGS and MSR Setup",
+      "goal": "x86-64 SYSCALL/SYSRET Entry with Per-CPU SwapGS and MSR Setup",
+      "accept": [
+        "ops-core/verify.sh x86-syscall-swapgs-entry exits 0"
+      ],
+      "depends_on": [
+        "rbos-7395"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7397",
+      "tier": 2,
+      "layer": 2,
+      "component": "vm-copy-on-write-fork",
+      "title": "Copy-on-Write Process Fork with Refcounted Frames and Write-Fault Break",
+      "goal": "Copy-on-Write Process Fork with Refcounted Frames and Write-Fault Break",
+      "accept": [
+        "ops-core/verify.sh vm-copy-on-write-fork exits 0"
+      ],
+      "depends_on": [
+        "rbos-7396"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7398",
+      "tier": 2,
+      "layer": 2,
+      "component": "pmm-dma-coherent-pool",
+      "title": "Coherent DMA Pool Allocator for Physically Contiguous Device Buffers",
+      "goal": "Coherent DMA Pool Allocator for Physically Contiguous Device Buffers",
+      "accept": [
+        "ops-core/verify.sh pmm-dma-coherent-pool exits 0"
+      ],
+      "depends_on": [
+        "rbos-7397"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7399",
+      "tier": 2,
+      "layer": 3,
+      "component": "futex-priority-inheritance",
+      "title": "Futex Priority Inheritance with Waiter Ordering and Chain Unwinding",
+      "goal": "Futex Priority Inheritance with Waiter Ordering and Chain Unwinding",
+      "accept": [
+        "ops-core/verify.sh futex-priority-inheritance exits 0"
+      ],
+      "depends_on": [
+        "rbos-7398"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7400",
+      "tier": 2,
+      "layer": 3,
+      "component": "ipc-unix-stream-socket",
+      "title": "AF_UNIX Stream Sockets with Backpressure, Poll Readiness, and SCM_RIGHTS",
+      "goal": "AF_UNIX Stream Sockets with Backpressure, Poll Readiness, and SCM_RIGHTS",
+      "accept": [
+        "ops-core/verify.sh ipc-unix-stream-socket exits 0"
+      ],
+      "depends_on": [
+        "rbos-7399"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7401",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-indirect-descriptor-ring",
+      "title": "VirtIO Split-Ring Indirect Descriptor Tables and Batched Event Suppression",
+      "goal": "VirtIO Split-Ring Indirect Descriptor Tables and Batched Event Suppression",
+      "accept": [
+        "ops-core/verify.sh virtio-indirect-descriptor-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-7400"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7402",
+      "tier": 2,
+      "layer": 4,
+      "component": "nvme-multiqueue-msix",
+      "title": "NVMe Per-CPU I/O Queues with MSI-X Completion and Controller Recovery",
+      "goal": "NVMe Per-CPU I/O Queues with MSI-X Completion and Controller Recovery",
+      "accept": [
+        "ops-core/verify.sh nvme-multiqueue-msix exits 0"
+      ],
+      "depends_on": [
+        "rbos-7401"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7403",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-rw-block-allocator",
+      "title": "Writable ext2 Block and Inode Allocator with Indirect Mapping and Truncate",
+      "goal": "Writable ext2 Block and Inode Allocator with Indirect Mapping and Truncate",
+      "accept": [
+        "ops-core/verify.sh ext2-rw-block-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-7402"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7404",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-posix-socket-api",
+      "title": "POSIX Socket Syscall and Libc Layer over Kernel AF_INET and AF_UNIX",
+      "goal": "POSIX Socket Syscall and Libc Layer over Kernel AF_INET and AF_UNIX",
+      "accept": [
+        "ops-core/verify.sh userland-posix-socket-api exits 0"
+      ],
+      "depends_on": [
+        "rbos-7403"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7405",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-snapshot-fsck-harness",
+      "title": "QEMU Snapshot/Restore Filesystem Consistency and Fsync Harness",
+      "goal": "QEMU Snapshot/Restore Filesystem Consistency and Fsync Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-snapshot-fsck-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-7404"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7406",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-cet-ssp-token-restore",
+      "title": "x86 CET Shadow-Stack SSP Token Save/Restore",
+      "goal": "x86 CET Shadow-Stack SSP Token Save/Restore",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-cet-ssp-token-restore exits 0"
+      ],
+      "depends_on": [
+        "rbos-7405"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7407",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-user-ibt-plt-trampoline",
+      "title": "x86 User IBT PLT Trampoline Generation",
+      "goal": "x86 User IBT PLT Trampoline Generation",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-user-ibt-plt-trampoline exits 0"
+      ],
+      "depends_on": [
+        "rbos-7406"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7408",
+      "tier": 2,
+      "layer": 2,
+      "component": "kernel-mm-zswap-writeback-threshold",
+      "title": "Kernel Zswap Pool Writeback Watermark Policy",
+      "goal": "Kernel Zswap Pool Writeback Watermark Policy",
+      "accept": [
+        "ops-core/verify.sh kernel-mm-zswap-writeback-threshold exits 0"
+      ],
+      "depends_on": [
+        "rbos-7407"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7409",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-sched-proxy-exec-psi-pressure",
+      "title": "Scheduler Proxy-Execution PSI Pressure Accounting",
+      "goal": "Scheduler Proxy-Execution PSI Pressure Accounting",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-proxy-exec-psi-pressure exits 0"
+      ],
+      "depends_on": [
+        "rbos-7408"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7410",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-virtio-mem-preplug-hint",
+      "title": "VirtIO-MEM Preplug Hint Handling",
+      "goal": "VirtIO-MEM Preplug Hint Handling",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-mem-preplug-hint exits 0"
+      ],
+      "depends_on": [
+        "rbos-7409"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7411",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-pci-msix-vector-coalescing",
+      "title": "PCI MSI-X Vector Coalescing Control",
+      "goal": "PCI MSI-X Vector Coalescing Control",
+      "accept": [
+        "ops-core/verify.sh driver-pci-msix-vector-coalescing exits 0"
+      ],
+      "depends_on": [
+        "rbos-7410"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7412",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-ext4-jbd2-revoke-record-replay",
+      "title": "Ext4 JBD2 Revoke Record Replay Handling",
+      "goal": "Ext4 JBD2 Revoke Record Replay Handling",
+      "accept": [
+        "ops-core/verify.sh vfs-ext4-jbd2-revoke-record-replay exits 0"
+      ],
+      "depends_on": [
+        "rbos-7411"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7413",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-f2fs-checkpoint-roll-forward",
+      "title": "F2FS Checkpoint Roll-Forward Recovery",
+      "goal": "F2FS Checkpoint Roll-Forward Recovery",
+      "accept": [
+        "ops-core/verify.sh vfs-f2fs-checkpoint-roll-forward exits 0"
+      ],
+      "depends_on": [
+        "rbos-7412"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7414",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-rbos-bootctl-efi-variable",
+      "title": "rbos bootctl EFI Variable Management Utility",
+      "goal": "rbos bootctl EFI Variable Management Utility",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-bootctl-efi-variable exits 0"
+      ],
+      "depends_on": [
+        "rbos-7413"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7415",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-mem-preplug-smoke",
+      "title": "QEMU VirtIO-MEM Preplug Smoke Harness",
+      "goal": "QEMU VirtIO-MEM Preplug Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-mem-preplug-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7414"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7416",
+      "tier": 1,
+      "layer": 1,
+      "component": "qemu-rbos-virtio-blk-mq-boot",
+      "title": "QEMU multiqueue virtio-blk boot smoke",
+      "goal": "QEMU multiqueue virtio-blk boot smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-blk-mq-boot exits 0"
+      ],
+      "depends_on": [
+        "rbos-7415"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7417",
+      "tier": 1,
+      "layer": 2,
+      "component": "pmm-zero-page-reclaim",
+      "title": "Zero-page allocation and reclaim accounting",
+      "goal": "Zero-page allocation and reclaim accounting",
+      "accept": [
+        "ops-core/verify.sh pmm-zero-page-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-7416"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7418",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-sched-rt-throttling",
+      "title": "Real-time scheduler bandwidth throttling",
+      "goal": "Real-time scheduler bandwidth throttling",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-rt-throttling exits 0"
+      ],
+      "depends_on": [
+        "rbos-7417"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7419",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-tmpfs-xattr-security",
+      "title": "tmpfs extended attributes for security labels",
+      "goal": "tmpfs extended attributes for security labels",
+      "accept": [
+        "ops-core/verify.sh vfs-tmpfs-xattr-security exits 0"
+      ],
+      "depends_on": [
+        "rbos-7418"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7420",
+      "tier": 1,
+      "layer": 6,
+      "component": "userland-rbos-init-service-graph",
+      "title": "Service dependency graph for rbos init",
+      "goal": "Service dependency graph for rbos init",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-init-service-graph exits 0"
+      ],
+      "depends_on": [
+        "rbos-7419"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7421",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-rbos-pkg-signature-verify",
+      "title": "Signed package verification for rbos-pkg",
+      "goal": "Signed package verification for rbos-pkg",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-pkg-signature-verify exits 0"
+      ],
+      "depends_on": [
+        "rbos-7420"
       ],
       "status": "pending",
       "timeout_min": 120
