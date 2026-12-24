@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7414,
+  "pending": 7438,
   "completed": 30,
   "phases": [
     {
@@ -119276,6 +119276,390 @@
       ],
       "depends_on": [
         "rbos-7447"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7449",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-kernel-speculation-stibp-ssbd",
+      "title": "x86 Speculation Mitigation: STIBP/SSBD Context-Switch MSR State",
+      "goal": "x86 Speculation Mitigation: STIBP/SSBD Context-Switch MSR State",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-speculation-stibp-ssbd exits 0"
+      ],
+      "depends_on": [
+        "rbos-7448"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7450",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-vmap-stack-guard",
+      "title": "x86 VMAP_STACK Kernel Thread Stack Guard Pages",
+      "goal": "x86 VMAP_STACK Kernel Thread Stack Guard Pages",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-vmap-stack-guard exits 0"
+      ],
+      "depends_on": [
+        "rbos-7449"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7451",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-vmm-stack-growsdown-expand",
+      "title": "x86 VM_GROWSDOWN User Stack Expansion on Fault",
+      "goal": "x86 VM_GROWSDOWN User Stack Expansion on Fault",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-stack-growsdown-expand exits 0"
+      ],
+      "depends_on": [
+        "rbos-7450"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7452",
+      "tier": 2,
+      "layer": 3,
+      "component": "ipc-pipe-o-direct-packet",
+      "title": "IPC Pipe O_DIRECT Packet Mode & Boundary Preservation",
+      "goal": "IPC Pipe O_DIRECT Packet Mode & Boundary Preservation",
+      "accept": [
+        "ops-core/verify.sh ipc-pipe-o-direct-packet exits 0"
+      ],
+      "depends_on": [
+        "rbos-7451"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7453",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-gpu-page-flip-event",
+      "title": "Virtio-GPU Page Flip Completion Events & Fence Ordering",
+      "goal": "Virtio-GPU Page Flip Completion Events & Fence Ordering",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-page-flip-event exits 0"
+      ],
+      "depends_on": [
+        "rbos-7452"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7454",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-getcwd-chdir-path",
+      "title": "VFS Getcwd/Chdir Path Reconstruction & Rename Consistency",
+      "goal": "VFS Getcwd/Chdir Path Reconstruction & Rename Consistency",
+      "accept": [
+        "ops-core/verify.sh vfs-getcwd-chdir-path exits 0"
+      ],
+      "depends_on": [
+        "rbos-7453"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7455",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-otmpfile-linkat",
+      "title": "VFS O_TMPFILE Anonymous Inode & linkat Materialization",
+      "goal": "VFS O_TMPFILE Anonymous Inode & linkat Materialization",
+      "accept": [
+        "ops-core/verify.sh vfs-otmpfile-linkat exits 0"
+      ],
+      "depends_on": [
+        "rbos-7454"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7456",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-getcwd-path-utils",
+      "title": "Userland libc getcwd/chdir/realpath Path Utilities",
+      "goal": "Userland libc getcwd/chdir/realpath Path Utilities",
+      "accept": [
+        "ops-core/verify.sh userland-libc-getcwd-path-utils exits 0"
+      ],
+      "depends_on": [
+        "rbos-7455"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7457",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-posix-mqueue",
+      "title": "Userland POSIX Message Queue Library & /dev/mqueue",
+      "goal": "Userland POSIX Message Queue Library & /dev/mqueue",
+      "accept": [
+        "ops-core/verify.sh userland-libc-posix-mqueue exits 0"
+      ],
+      "depends_on": [
+        "rbos-7456"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7458",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-otmpfile-getcwd-smoke",
+      "title": "QEMU Smoke: O_TMPFILE Materialization & Getcwd Rename Consistency",
+      "goal": "QEMU Smoke: O_TMPFILE Materialization & Getcwd Rename Consistency",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-otmpfile-getcwd-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7457"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7459",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-vmm-demand-zero-page-fault",
+      "title": "Demand-zero anonymous page fault handling in user address spaces",
+      "goal": "Demand-zero anonymous page fault handling in user address spaces",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-demand-zero-page-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-7458"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7460",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-clockevents-hpet-timer",
+      "title": "HPET-backed monotonic clock and one-shot timer programming",
+      "goal": "HPET-backed monotonic clock and one-shot timer programming",
+      "accept": [
+        "ops-core/verify.sh kernel-clockevents-hpet-timer exits 0"
+      ],
+      "depends_on": [
+        "rbos-7459"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7461",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-sched-edf-deadline-bandwidth",
+      "title": "EDF deadline scheduling class with admission bandwidth control",
+      "goal": "EDF deadline scheduling class with admission bandwidth control",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-edf-deadline-bandwidth exits 0"
+      ],
+      "depends_on": [
+        "rbos-7460"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7462",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-virtio-blk-writeback-flush",
+      "title": "Virtio-blk request queue with writeback cache and flush support",
+      "goal": "Virtio-blk request queue with writeback cache and flush support",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-blk-writeback-flush exits 0"
+      ],
+      "depends_on": [
+        "rbos-7461"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7463",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-e1000-link-watchdog-recovery",
+      "title": "E1000 link status watchdog with reset recovery",
+      "goal": "E1000 link status watchdog with reset recovery",
+      "accept": [
+        "ops-core/verify.sh driver-e1000-link-watchdog-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-7462"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7464",
+      "tier": 2,
+      "layer": 4,
+      "component": "vfs-inotify-watch-limit-accounting",
+      "title": "Inotify watch descriptor limits and per-user accounting",
+      "goal": "Inotify watch descriptor limits and per-user accounting",
+      "accept": [
+        "ops-core/verify.sh vfs-inotify-watch-limit-accounting exits 0"
+      ],
+      "depends_on": [
+        "rbos-7463"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7465",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-libc-statvfs-path-resolution",
+      "title": "libc statvfs and realpath path resolution helpers",
+      "goal": "libc statvfs and realpath path resolution helpers",
+      "accept": [
+        "ops-core/verify.sh userland-libc-statvfs-path-resolution exits 0"
+      ],
+      "depends_on": [
+        "rbos-7464"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7466",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-vmm-accessed-bit-page-reclaim",
+      "title": "Reclaim user pages using PTE accessed-bit aging",
+      "goal": "Reclaim user pages using PTE accessed-bit aging",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-accessed-bit-page-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-7465"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7467",
+      "tier": 1,
+      "layer": 2,
+      "component": "kernel-sched-percpu-load-balance",
+      "title": "Balance runnable tasks across per-CPU run queues",
+      "goal": "Balance runnable tasks across per-CPU run queues",
+      "accept": [
+        "ops-core/verify.sh kernel-sched-percpu-load-balance exits 0"
+      ],
+      "depends_on": [
+        "rbos-7466"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7468",
+      "tier": 1,
+      "layer": 2,
+      "component": "ipc-eventfd-semaphore-wakeup",
+      "title": "Add eventfd and POSIX semaphore IPC primitives",
+      "goal": "Add eventfd and POSIX semaphore IPC primitives",
+      "accept": [
+        "ops-core/verify.sh ipc-eventfd-semaphore-wakeup exits 0"
+      ],
+      "depends_on": [
+        "rbos-7467"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7469",
+      "tier": 1,
+      "layer": 3,
+      "component": "driver-nvme-io-completion-polling",
+      "title": "Support NVMe I/O queue polling and adaptive completion modes",
+      "goal": "Support NVMe I/O queue polling and adaptive completion modes",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-io-completion-polling exits 0"
+      ],
+      "depends_on": [
+        "rbos-7468"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7470",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-e1000-rss-multiqueue-receive",
+      "title": "Configure e1000 multiqueue receive with RSS distribution",
+      "goal": "Configure e1000 multiqueue receive with RSS distribution",
+      "accept": [
+        "ops-core/verify.sh driver-e1000-rss-multiqueue-receive exits 0"
+      ],
+      "depends_on": [
+        "rbos-7469"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7471",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-posix-spawn-attributes",
+      "title": "Implement posix_spawn with file actions and attributes",
+      "goal": "Implement posix_spawn with file actions and attributes",
+      "accept": [
+        "ops-core/verify.sh userland-libc-posix-spawn-attributes exits 0"
+      ],
+      "depends_on": [
+        "rbos-7470"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7472",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-nvme-ext4-punch-smoke",
+      "title": "Run QEMU NVMe and sparse-file punch-hole smoke test",
+      "goal": "Run QEMU NVMe and sparse-file punch-hole smoke test",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-nvme-ext4-punch-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7471"
       ],
       "status": "pending",
       "timeout_min": 120
