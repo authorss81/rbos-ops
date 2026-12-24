@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6607,
+  "pending": 6635,
   "completed": 29,
   "phases": [
     {
@@ -106366,6 +106366,454 @@
       ],
       "depends_on": [
         "rbos-6640"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6642",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-cr4-pge-global-tlb",
+      "title": "x86 Arch: CR4.PGE Global TLB Handling",
+      "goal": "x86 Arch: CR4.PGE Global TLB Handling",
+      "accept": [
+        "ops-core/verify.sh x86-arch-cr4-pge-global-tlb exits 0"
+      ],
+      "depends_on": [
+        "rbos-6641"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6643",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-thp-split-mapped",
+      "title": "x86 MM: Split Mapped Transparent Huge Pages",
+      "goal": "x86 MM: Split Mapped Transparent Huge Pages",
+      "accept": [
+        "ops-core/verify.sh x86-mm-thp-split-mapped exits 0"
+      ],
+      "depends_on": [
+        "rbos-6642"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6644",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-sched-stop-machine-ipi",
+      "title": "x86 Scheduler: Stop-Machine IPI Coordination",
+      "goal": "x86 Scheduler: Stop-Machine IPI Coordination",
+      "accept": [
+        "ops-core/verify.sh x86-sched-stop-machine-ipi exits 0"
+      ],
+      "depends_on": [
+        "rbos-6643"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6645",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-net-tx-completion-irq",
+      "title": "x86 Driver: VirtIO-Net TX Completion Interrupt Reclaim",
+      "goal": "x86 Driver: VirtIO-Net TX Completion Interrupt Reclaim",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-net-tx-completion-irq exits 0"
+      ],
+      "depends_on": [
+        "rbos-6644"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6646",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-ahci-ncq-error-recovery",
+      "title": "x86 Driver: AHCI Native Command Queuing Error Recovery",
+      "goal": "x86 Driver: AHCI Native Command Queuing Error Recovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-ahci-ncq-error-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-6645"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6647",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-file-handle-export-decode",
+      "title": "x86 VFS: Export and Decode File Handles",
+      "goal": "x86 VFS: Export and Decode File Handles",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-file-handle-export-decode exits 0"
+      ],
+      "depends_on": [
+        "rbos-6646"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6648",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-fs-f2fs-checkpoint-rollback",
+      "title": "x86 FS: F2FS Checkpoint Rollback Recovery",
+      "goal": "x86 FS: F2FS Checkpoint Rollback Recovery",
+      "accept": [
+        "ops-core/verify.sh x86-fs-f2fs-checkpoint-rollback exits 0"
+      ],
+      "depends_on": [
+        "rbos-6647"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6649",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-libc-pthread-robust-list",
+      "title": "x86 Userland libc: Pthread Robust Mutex List",
+      "goal": "x86 Userland libc: Pthread Robust Mutex List",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-pthread-robust-list exits 0"
+      ],
+      "depends_on": [
+        "rbos-6648"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6650",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-init-service-restart-backoff",
+      "title": "x86 Userland Init: Service Restart Backoff",
+      "goal": "x86 Userland Init: Service Restart Backoff",
+      "accept": [
+        "ops-core/verify.sh x86-userland-init-service-restart-backoff exits 0"
+      ],
+      "depends_on": [
+        "rbos-6649"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6651",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-ahci-f2fs-boot-smoke",
+      "title": "QEMU x86-64: AHCI F2FS Boot Smoke Test",
+      "goal": "QEMU x86-64: AHCI F2FS Boot Smoke Test",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-ahci-f2fs-boot-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6650"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6652",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-fsgsbase-swapgs-enable",
+      "title": "Enable FSGSBASE and SWAPGS user/kernel GS-base switching",
+      "goal": "Enable FSGSBASE and SWAPGS user/kernel GS-base switching",
+      "accept": [
+        "ops-core/verify.sh x86-arch-fsgsbase-swapgs-enable exits 0"
+      ],
+      "depends_on": [
+        "rbos-6651"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6653",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-nmi-iret-shadow-stack",
+      "title": "NMI IST shadow stack and IRET fault recovery",
+      "goal": "NMI IST shadow stack and IRET fault recovery",
+      "accept": [
+        "ops-core/verify.sh x86-arch-nmi-iret-shadow-stack exits 0"
+      ],
+      "depends_on": [
+        "rbos-6652"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6654",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-hugetlb-page-fault-restore",
+      "title": "Hugetlb page fault reservation restore and COW",
+      "goal": "Hugetlb page fault reservation restore and COW",
+      "accept": [
+        "ops-core/verify.sh x86-mm-hugetlb-page-fault-restore exits 0"
+      ],
+      "depends_on": [
+        "rbos-6653"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6655",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-sched-rt-push-pull-migration",
+      "title": "RT scheduler push/pull migration across overloaded CPUs",
+      "goal": "RT scheduler push/pull migration across overloaded CPUs",
+      "accept": [
+        "ops-core/verify.sh x86-sched-rt-push-pull-migration exits 0"
+      ],
+      "depends_on": [
+        "rbos-6654"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6656",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-pcie-dpc-containment-recovery",
+      "title": "PCIe Downstream Port Containment and recovery",
+      "goal": "PCIe Downstream Port Containment and recovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-pcie-dpc-containment-recovery exits 0"
+      ],
+      "depends_on": [
+        "rbos-6655"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6657",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-xhci-isoc-trb-ring",
+      "title": "xHCI isochronous TRB ring scheduling and completion",
+      "goal": "xHCI isochronous TRB ring scheduling and completion",
+      "accept": [
+        "ops-core/verify.sh x86-driver-xhci-isoc-trb-ring exits 0"
+      ],
+      "depends_on": [
+        "rbos-6656"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6658",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-driver-virtio-scsi-multiqueue-reset",
+      "title": "Virtio-SCSI multiqueue per-queue reset and I/O recovery",
+      "goal": "Virtio-SCSI multiqueue per-queue reset and I/O recovery",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-scsi-multiqueue-reset exits 0"
+      ],
+      "depends_on": [
+        "rbos-6657"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6659",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-fs-ext4-journal-abort-remount-ro",
+      "title": "ext4 journal abort and read-only remount propagation",
+      "goal": "ext4 journal abort and read-only remount propagation",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext4-journal-abort-remount-ro exits 0"
+      ],
+      "depends_on": [
+        "rbos-6658"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6660",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-libc-resolv-search-ndots",
+      "title": "libc resolver search domains and ndots ordering",
+      "goal": "libc resolver search domains and ndots ordering",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-resolv-search-ndots exits 0"
+      ],
+      "depends_on": [
+        "rbos-6659"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6661",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-dpc-xhci-isoc-smoke",
+      "title": "QEMU x86-64 DPC and xHCI isochronous recovery smoke",
+      "goal": "QEMU x86-64 DPC and xHCI isochronous recovery smoke",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-dpc-xhci-isoc-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6660"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6662",
+      "tier": 2,
+      "layer": 1,
+      "component": "x86-arch-syscall-canonical-rip-check",
+      "title": "Reject Non-Canonical SYSRET Return RIPs Before Privilege Drop",
+      "goal": "Reject Non-Canonical SYSRET Return RIPs Before Privilege Drop",
+      "accept": [
+        "ops-core/verify.sh x86-arch-syscall-canonical-rip-check exits 0"
+      ],
+      "depends_on": [
+        "rbos-6661"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6663",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-mm-uffd-write-protect-fault",
+      "title": "Handle Userfaultfd Write-Protect Faults on Anonymous and Shared Mappings",
+      "goal": "Handle Userfaultfd Write-Protect Faults on Anonymous and Shared Mappings",
+      "accept": [
+        "ops-core/verify.sh x86-mm-uffd-write-protect-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-6662"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6664",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-virtio-net-rx-mergeable-buffer",
+      "title": "Add VirtIO-Net Mergeable RX Buffer Descriptor Chains",
+      "goal": "Add VirtIO-Net Mergeable RX Buffer Descriptor Chains",
+      "accept": [
+        "ops-core/verify.sh x86-driver-virtio-net-rx-mergeable-buffer exits 0"
+      ],
+      "depends_on": [
+        "rbos-6663"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6665",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-mount-idmapped-clone",
+      "title": "Support ID-Mapped Mount Clones with UID/GID Translation",
+      "goal": "Support ID-Mapped Mount Clones with UID/GID Translation",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-mount-idmapped-clone exits 0"
+      ],
+      "depends_on": [
+        "rbos-6664"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6666",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-fs-ext4-extent-split-merge",
+      "title": "Maintain Ext4 Extent Trees Across Splits, Merges, and Depth Growth",
+      "goal": "Maintain Ext4 Extent Trees Across Splits, Merges, and Depth Growth",
+      "accept": [
+        "ops-core/verify.sh x86-fs-ext4-extent-split-merge exits 0"
+      ],
+      "depends_on": [
+        "rbos-6665"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6667",
+      "tier": 2,
+      "layer": 5,
+      "component": "x86-userland-libc-sigaltstack-nested",
+      "title": "Prevent Recursive Signal Frames from Overflowing SIGALTSTACK",
+      "goal": "Prevent Recursive Signal Frames from Overflowing SIGALTSTACK",
+      "accept": [
+        "ops-core/verify.sh x86-userland-libc-sigaltstack-nested exits 0"
+      ],
+      "depends_on": [
+        "rbos-6666"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6668",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-driver-xhci-endpoint-stall-recover",
+      "title": "Recover XHCI Endpoints After STALL and BABBLE Errors",
+      "goal": "Recover XHCI Endpoints After STALL and BABBLE Errors",
+      "accept": [
+        "ops-core/verify.sh x86-driver-xhci-endpoint-stall-recover exits 0"
+      ],
+      "depends_on": [
+        "rbos-6667"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-6669",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-x86-64-zns-uffd-wp-smoke",
+      "title": "QEMU x86-64 Boot Smoke: NVMe ZNS Append and Userfaultfd Write-Protect",
+      "goal": "QEMU x86-64 Boot Smoke: NVMe ZNS Append and Userfaultfd Write-Protect",
+      "accept": [
+        "ops-core/verify.sh qemu-x86-64-zns-uffd-wp-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-6668"
       ],
       "status": "pending",
       "timeout_min": 120
