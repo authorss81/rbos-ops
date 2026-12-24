@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 6995,
+  "pending": 7022,
   "completed": 29,
   "phases": [
     {
@@ -112574,6 +112574,438 @@
       ],
       "depends_on": [
         "rbos-7028"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7030",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-lam-uaccess-tagging",
+      "title": "x86-64 Kernel: Linear Address Masking Enablement and Tagged User Access",
+      "goal": "x86-64 Kernel: Linear Address Masking Enablement and Tagged User Access",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-lam-uaccess-tagging exits 0"
+      ],
+      "depends_on": [
+        "rbos-7029"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7031",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-lam-untagged-page-fault",
+      "title": "x86 VMM: Untagged User Page-Fault Resolution for LAM Addresses",
+      "goal": "x86 VMM: Untagged User Page-Fault Resolution for LAM Addresses",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-lam-untagged-page-fault exits 0"
+      ],
+      "depends_on": [
+        "rbos-7030"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7032",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-nvme-io-uring-uring-cmd",
+      "title": "NVMe Driver: io_uring_cmd Passthrough Command Engine",
+      "goal": "NVMe Driver: io_uring_cmd Passthrough Command Engine",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-io-uring-uring-cmd exits 0"
+      ],
+      "depends_on": [
+        "rbos-7031"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7033",
+      "tier": 2,
+      "layer": 4,
+      "component": "x86-vfs-io-uring-uring-cmd-dispatch",
+      "title": "VFS/io_uring: IORING_OP_URING_CMD Dispatch and Completion",
+      "goal": "VFS/io_uring: IORING_OP_URING_CMD Dispatch and Completion",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-io-uring-uring-cmd-dispatch exits 0"
+      ],
+      "depends_on": [
+        "rbos-7032"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7034",
+      "tier": 1,
+      "layer": 4,
+      "component": "x86-vfs-xattrat-get-list-remove",
+      "title": "VFS: getxattrat, listxattrat and removexattrat AT-Flag Semantics",
+      "goal": "VFS: getxattrat, listxattrat and removexattrat AT-Flag Semantics",
+      "accept": [
+        "ops-core/verify.sh x86-vfs-xattrat-get-list-remove exits 0"
+      ],
+      "depends_on": [
+        "rbos-7033"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7035",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-arch-prctl-lam",
+      "title": "Userland libc: arch_prctl LAM Enablement and Untag-Mask Helpers",
+      "goal": "Userland libc: arch_prctl LAM Enablement and Untag-Mask Helpers",
+      "accept": [
+        "ops-core/verify.sh userland-libc-arch-prctl-lam exits 0"
+      ],
+      "depends_on": [
+        "rbos-7034"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7036",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-xattrat-wrappers",
+      "title": "Userland libc: xattrat AT-Flag Wrappers",
+      "goal": "Userland libc: xattrat AT-Flag Wrappers",
+      "accept": [
+        "ops-core/verify.sh userland-libc-xattrat-wrappers exits 0"
+      ],
+      "depends_on": [
+        "rbos-7035"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7037",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-lam-smoke",
+      "title": "QEMU Smoke: LAM Tagged User Pointer Access",
+      "goal": "QEMU Smoke: LAM Tagged User Pointer Access",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-lam-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7036"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7038",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-io-uring-uring-cmd-smoke",
+      "title": "QEMU Smoke: NVMe io_uring_cmd Passthrough Lifecycle",
+      "goal": "QEMU Smoke: NVMe io_uring_cmd Passthrough Lifecycle",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-io-uring-uring-cmd-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7037"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7039",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-xattrat-smoke",
+      "title": "QEMU Smoke: xattrat Get/List/Remove Across Filesystems",
+      "goal": "QEMU Smoke: xattrat Get/List/Remove Across Filesystems",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-xattrat-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7038"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7040",
+      "tier": 1,
+      "layer": 1,
+      "component": "x86-kernel-lapic-timer-tsc-deadline",
+      "title": "x86 Kernel: LAPIC Timer One-Shot TSC Deadline Mode",
+      "goal": "x86 Kernel: LAPIC Timer One-Shot TSC Deadline Mode",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-lapic-timer-tsc-deadline exits 0"
+      ],
+      "depends_on": [
+        "rbos-7039"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7041",
+      "tier": 1,
+      "layer": 2,
+      "component": "x86-vmm-mprotect-split-pmd-preserve",
+      "title": "x86 VMM: Preserve 2 MiB PMD Mappings Across mprotect",
+      "goal": "x86 VMM: Preserve 2 MiB PMD Mappings Across mprotect",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-mprotect-split-pmd-preserve exits 0"
+      ],
+      "depends_on": [
+        "rbos-7040"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7042",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-sched-pelt-util-avg-tracking",
+      "title": "x86 Scheduler: PELT Utilization Average Tracking",
+      "goal": "x86 Scheduler: PELT Utilization Average Tracking",
+      "accept": [
+        "ops-core/verify.sh x86-sched-pelt-util-avg-tracking exits 0"
+      ],
+      "depends_on": [
+        "rbos-7041"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7043",
+      "tier": 2,
+      "layer": 3,
+      "component": "driver-nvme-admin-passthrough-ioctl",
+      "title": "NVMe Driver: Admin Command Passthrough via ioctl",
+      "goal": "NVMe Driver: Admin Command Passthrough via ioctl",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-admin-passthrough-ioctl exits 0"
+      ],
+      "depends_on": [
+        "rbos-7042"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7044",
+      "tier": 1,
+      "layer": 4,
+      "component": "fs-vfs-openat2-resolve-in-root",
+      "title": "VFS: openat2 RESOLVE_IN_ROOT Confinement",
+      "goal": "VFS: openat2 RESOLVE_IN_ROOT Confinement",
+      "accept": [
+        "ops-core/verify.sh fs-vfs-openat2-resolve-in-root exits 0"
+      ],
+      "depends_on": [
+        "rbos-7043"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7045",
+      "tier": 1,
+      "layer": 5,
+      "component": "userland-libc-getrandom-vdso-fastpath",
+      "title": "Userland libc: getrandom vDSO Fast Path",
+      "goal": "Userland libc: getrandom vDSO Fast Path",
+      "accept": [
+        "ops-core/verify.sh userland-libc-getrandom-vdso-fastpath exits 0"
+      ],
+      "depends_on": [
+        "rbos-7044"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7046",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-coreutils-statx-mount-id",
+      "title": "Userland coreutils: statx Extended Attribute Display",
+      "goal": "Userland coreutils: statx Extended Attribute Display",
+      "accept": [
+        "ops-core/verify.sh userland-coreutils-statx-mount-id exits 0"
+      ],
+      "depends_on": [
+        "rbos-7045"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7047",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-openat2-resolve-in-root-smoke",
+      "title": "QEMU Smoke: openat2 RESOLVE_IN_ROOT Confinement",
+      "goal": "QEMU Smoke: openat2 RESOLVE_IN_ROOT Confinement",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-openat2-resolve-in-root-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7046"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7048",
+      "tier": 2,
+      "layer": 3,
+      "component": "x86-vmm-uffd-wp-pmd-write-protect",
+      "title": "Userfaultfd Write-Protect on PMD-Mapped Anonymous Ranges",
+      "goal": "Userfaultfd Write-Protect on PMD-Mapped Anonymous Ranges",
+      "accept": [
+        "ops-core/verify.sh x86-vmm-uffd-wp-pmd-write-protect exits 0"
+      ],
+      "depends_on": [
+        "rbos-7047"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7049",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-gpu-virgl-capset",
+      "title": "Virtio-GPU Virgl Context Capset Negotiation and Resource Blobs",
+      "goal": "Virtio-GPU Virgl Context Capset Negotiation and Resource Blobs",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-gpu-virgl-capset exits 0"
+      ],
+      "depends_on": [
+        "rbos-7048"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7050",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-nvme-zns-append-zone-boundary",
+      "title": "NVMe ZNS Zone Append Boundary and Write Pointer Handling",
+      "goal": "NVMe ZNS Zone Append Boundary and Write Pointer Handling",
+      "accept": [
+        "ops-core/verify.sh driver-nvme-zns-append-zone-boundary exits 0"
+      ],
+      "depends_on": [
+        "rbos-7049"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7051",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-vfs-statmount-reconfigure",
+      "title": "VFS Statmount and Reconfigure Mount Attribute Support",
+      "goal": "VFS Statmount and Reconfigure Mount Attribute Support",
+      "accept": [
+        "ops-core/verify.sh fs-vfs-statmount-reconfigure exits 0"
+      ],
+      "depends_on": [
+        "rbos-7050"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7052",
+      "tier": 2,
+      "layer": 5,
+      "component": "fs-fuse-notify-poll-wakeup",
+      "title": "FUSE Notification Poll Wakeup and Invalidation Delivery",
+      "goal": "FUSE Notification Poll Wakeup and Invalidation Delivery",
+      "accept": [
+        "ops-core/verify.sh fs-fuse-notify-poll-wakeup exits 0"
+      ],
+      "depends_on": [
+        "rbos-7051"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7053",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-kernel-posix-timer-clock-nanosleep",
+      "title": "POSIX Per-Process Timers and Clock Nanosleep with Clock Selection",
+      "goal": "POSIX Per-Process Timers and Clock Nanosleep with Clock Selection",
+      "accept": [
+        "ops-core/verify.sh x86-kernel-posix-timer-clock-nanosleep exits 0"
+      ],
+      "depends_on": [
+        "rbos-7052"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7054",
+      "tier": 2,
+      "layer": 2,
+      "component": "x86-net-tcp-pacing-fq",
+      "title": "TCP Fair-Queue Pacing Scheduler and SO_MAX_PACING_RATE",
+      "goal": "TCP Fair-Queue Pacing Scheduler and SO_MAX_PACING_RATE",
+      "accept": [
+        "ops-core/verify.sh x86-net-tcp-pacing-fq exits 0"
+      ],
+      "depends_on": [
+        "rbos-7053"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7055",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-libc-timerfd-adjtime",
+      "title": "libc timerfd and adjtimex Clock Adjustment Wrappers",
+      "goal": "libc timerfd and adjtimex Clock Adjustment Wrappers",
+      "accept": [
+        "ops-core/verify.sh userland-libc-timerfd-adjtime exits 0"
+      ],
+      "depends_on": [
+        "rbos-7054"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7056",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-virtio-gpu-virgl-smoke",
+      "title": "QEMU Smoke Test for Virtio-GPU Virgl Context and Blob Mapping",
+      "goal": "QEMU Smoke Test for Virtio-GPU Virgl Context and Blob Mapping",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-virtio-gpu-virgl-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-7055"
       ],
       "status": "pending",
       "timeout_min": 120
