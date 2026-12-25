@@ -3,7 +3,7 @@
   "target": "authorss81/rbos",
   "locked": false,
   "lock_reason": "Unlocked at Redblue core v0.4.1 (Phases 001-135 complete). Tier 1 OS Simulator active immediately; Tier 2 bare-metal layers chained via depends_on.",
-  "pending": 7634,
+  "pending": 7662,
   "completed": 30,
   "phases": [
     {
@@ -122725,6 +122725,454 @@
       ],
       "depends_on": [
         "rbos-7663"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7665",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-page-cache-file-mmap",
+      "title": "Unified Page Cache and File-Backed mmap Support",
+      "goal": "Unified Page Cache and File-Backed mmap Support",
+      "accept": [
+        "ops-core/verify.sh mm-page-cache-file-mmap exits 0"
+      ],
+      "depends_on": [
+        "rbos-7664"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7666",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-waitqueue-timeout",
+      "title": "Blocking Wait Queues with Deadlines and Wake-One/Wake-All",
+      "goal": "Blocking Wait Queues with Deadlines and Wake-One/Wake-All",
+      "accept": [
+        "ops-core/verify.sh kernel-waitqueue-timeout exits 0"
+      ],
+      "depends_on": [
+        "rbos-7665"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7667",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-process-fork-exec-wait",
+      "title": "Kernel Process Lifecycle: fork, execve, wait, and Reaping",
+      "goal": "Kernel Process Lifecycle: fork, execve, wait, and Reaping",
+      "accept": [
+        "ops-core/verify.sh kernel-process-fork-exec-wait exits 0"
+      ],
+      "depends_on": [
+        "rbos-7666"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7668",
+      "tier": 2,
+      "layer": 4,
+      "component": "serial-16550-irq-console",
+      "title": "Interrupt-Driven 16550 UART Console with RX/TX Ring Buffers",
+      "goal": "Interrupt-Driven 16550 UART Console with RX/TX Ring Buffers",
+      "accept": [
+        "ops-core/verify.sh serial-16550-irq-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-7667"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7669",
+      "tier": 2,
+      "layer": 5,
+      "component": "tty-line-discipline-termios",
+      "title": "TTY Core, Line Discipline, and termios for /dev/tty",
+      "goal": "TTY Core, Line Discipline, and termios for /dev/tty",
+      "accept": [
+        "ops-core/verify.sh tty-line-discipline-termios exits 0"
+      ],
+      "depends_on": [
+        "rbos-7668"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7670",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-process-fd-pipe",
+      "title": "Per-Process File Descriptor Tables and Kernel Anonymous Pipes",
+      "goal": "Per-Process File Descriptor Tables and Kernel Anonymous Pipes",
+      "accept": [
+        "ops-core/verify.sh vfs-process-fd-pipe exits 0"
+      ],
+      "depends_on": [
+        "rbos-7669"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7671",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-rw-bitmap-allocator",
+      "title": "Read-Write Ext2 with Bitmap Allocation and Metadata Ordering",
+      "goal": "Read-Write Ext2 with Bitmap Allocation and Metadata Ordering",
+      "accept": [
+        "ops-core/verify.sh ext2-rw-bitmap-allocator exits 0"
+      ],
+      "depends_on": [
+        "rbos-7670"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7672",
+      "tier": 2,
+      "layer": 5,
+      "component": "net-socket-fd-poll",
+      "title": "Socket File Descriptors with Blocking I/O and poll Readiness",
+      "goal": "Socket File Descriptors with Blocking I/O and poll Readiness",
+      "accept": [
+        "ops-core/verify.sh net-socket-fd-poll exits 0"
+      ],
+      "depends_on": [
+        "rbos-7671"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7673",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-shell-pipelines",
+      "title": "Process-Based Shell with Pipelines, Redirection, and Job Status",
+      "goal": "Process-Based Shell with Pipelines, Redirection, and Job Status",
+      "accept": [
+        "ops-core/verify.sh userland-shell-pipelines exits 0"
+      ],
+      "depends_on": [
+        "rbos-7672"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7674",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-ext2-rw-fsck-harness",
+      "title": "Headless QEMU Writable Ext2 Persistence and fsck Harness",
+      "goal": "Headless QEMU Writable Ext2 Persistence and fsck Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-ext2-rw-fsck-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-7673"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7675",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-mmap-anonymous-shared",
+      "title": "Anonymous private/shared mmap with demand-zero pages and munmap teardown",
+      "goal": "Anonymous private/shared mmap with demand-zero pages and munmap teardown",
+      "accept": [
+        "ops-core/verify.sh mm-mmap-anonymous-shared exits 0"
+      ],
+      "depends_on": [
+        "rbos-7674"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7676",
+      "tier": 2,
+      "layer": 3,
+      "component": "virtio-gpu-framebuffer-console",
+      "title": "Virtio-gpu 2D resource transfer and kernel framebuffer console",
+      "goal": "Virtio-gpu 2D resource transfer and kernel framebuffer console",
+      "accept": [
+        "ops-core/verify.sh virtio-gpu-framebuffer-console exits 0"
+      ],
+      "depends_on": [
+        "rbos-7675"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7677",
+      "tier": 2,
+      "layer": 3,
+      "component": "pci-msi-routing-table",
+      "title": "PCI MSI capability parsing and IOAPIC/LAPIC vector allocation",
+      "goal": "PCI MSI capability parsing and IOAPIC/LAPIC vector allocation",
+      "accept": [
+        "ops-core/verify.sh pci-msi-routing-table exits 0"
+      ],
+      "depends_on": [
+        "rbos-7676"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7678",
+      "tier": 2,
+      "layer": 4,
+      "component": "ext2-rw-inode-block-map",
+      "title": "Ext2 read-write inode allocation, indirect block mapping, and truncate",
+      "goal": "Ext2 read-write inode allocation, indirect block mapping, and truncate",
+      "accept": [
+        "ops-core/verify.sh ext2-rw-inode-block-map exits 0"
+      ],
+      "depends_on": [
+        "rbos-7677"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7679",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-job-control-shell",
+      "title": "Interactive shell process groups, foreground/background jobs, and signals",
+      "goal": "Interactive shell process groups, foreground/background jobs, and signals",
+      "accept": [
+        "ops-core/verify.sh userland-job-control-shell exits 0"
+      ],
+      "depends_on": [
+        "rbos-7678"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7680",
+      "tier": 2,
+      "layer": 4,
+      "component": "net-loopback-udp-socket",
+      "title": "Loopback network interface and UDP socket send/receive path",
+      "goal": "Loopback network interface and UDP socket send/receive path",
+      "accept": [
+        "ops-core/verify.sh net-loopback-udp-socket exits 0"
+      ],
+      "depends_on": [
+        "rbos-7679"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7681",
+      "tier": 2,
+      "layer": 5,
+      "component": "kernel-elf-relocation-loader",
+      "title": "ELF64 dynamic loader support for PIE executables and shared objects",
+      "goal": "ELF64 dynamic loader support for PIE executables and shared objects",
+      "accept": [
+        "ops-core/verify.sh kernel-elf-relocation-loader exits 0"
+      ],
+      "depends_on": [
+        "rbos-7680"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7682",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-ext2-rw-crash-harness",
+      "title": "QEMU harness for ext2 read-write crash consistency and fsck validation",
+      "goal": "QEMU harness for ext2 read-write crash consistency and fsck validation",
+      "accept": [
+        "ops-core/verify.sh qemu-ext2-rw-crash-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-7681"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7683",
+      "tier": 2,
+      "layer": 4,
+      "component": "ext2-rw-directory-ops",
+      "title": "Ext2 Writable Directory Operations and Dirent Mutation",
+      "goal": "Ext2 Writable Directory Operations and Dirent Mutation",
+      "accept": [
+        "ops-core/verify.sh ext2-rw-directory-ops exits 0"
+      ],
+      "depends_on": [
+        "rbos-7682"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7684",
+      "tier": 2,
+      "layer": 4,
+      "component": "ext2-rw-truncate-free",
+      "title": "Ext2 Writable Truncate, Block Freeing, and Sparse Accounting",
+      "goal": "Ext2 Writable Truncate, Block Freeing, and Sparse Accounting",
+      "accept": [
+        "ops-core/verify.sh ext2-rw-truncate-free exits 0"
+      ],
+      "depends_on": [
+        "rbos-7683"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7685",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-fsync-writeback",
+      "title": "VFS fsync, fdatasync, and Dirty Inode Writeback",
+      "goal": "VFS fsync, fdatasync, and Dirty Inode Writeback",
+      "accept": [
+        "ops-core/verify.sh vfs-fsync-writeback exits 0"
+      ],
+      "depends_on": [
+        "rbos-7684"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7686",
+      "tier": 2,
+      "layer": 3,
+      "component": "kernel-fork-wait-reap",
+      "title": "Kernel fork, Zombie Reaping, and waitpid Process Lifecycle",
+      "goal": "Kernel fork, Zombie Reaping, and waitpid Process Lifecycle",
+      "accept": [
+        "ops-core/verify.sh kernel-fork-wait-reap exits 0"
+      ],
+      "depends_on": [
+        "rbos-7685"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7687",
+      "tier": 2,
+      "layer": 4,
+      "component": "pci-msix-vector-masking",
+      "title": "PCI MSI/MSI-X Vector Masking and Affinity Steering",
+      "goal": "PCI MSI/MSI-X Vector Masking and Affinity Steering",
+      "accept": [
+        "ops-core/verify.sh pci-msix-vector-masking exits 0"
+      ],
+      "depends_on": [
+        "rbos-7686"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7688",
+      "tier": 2,
+      "layer": 5,
+      "component": "vfs-rename-atomic",
+      "title": "Atomic VFS rename Across Directories and Replacement Targets",
+      "goal": "Atomic VFS rename Across Directories and Replacement Targets",
+      "accept": [
+        "ops-core/verify.sh vfs-rename-atomic exits 0"
+      ],
+      "depends_on": [
+        "rbos-7687"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7689",
+      "tier": 2,
+      "layer": 6,
+      "component": "kernel-execve-shebang-script",
+      "title": "Execve Binfmt Shebang and Interpreter Argument Rewriting",
+      "goal": "Execve Binfmt Shebang and Interpreter Argument Rewriting",
+      "accept": [
+        "ops-core/verify.sh kernel-execve-shebang-script exits 0"
+      ],
+      "depends_on": [
+        "rbos-7688"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7690",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-ext2-fsck",
+      "title": "Userland ext2 Consistency Checker with Structured Exit Codes",
+      "goal": "Userland ext2 Consistency Checker with Structured Exit Codes",
+      "accept": [
+        "ops-core/verify.sh userland-ext2-fsck exits 0"
+      ],
+      "depends_on": [
+        "rbos-7689"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7691",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-ext2-rw-persistence-harness",
+      "title": "QEMU ext2 Read-Write Persistence Reboot Harness",
+      "goal": "QEMU ext2 Read-Write Persistence Reboot Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-ext2-rw-persistence-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-7690"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-7692",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-ext2-rw-corruption-harness",
+      "title": "QEMU ext2 Corruption Injection and Safe-Failure Harness",
+      "goal": "QEMU ext2 Corruption Injection and Safe-Failure Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-ext2-rw-corruption-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-7691"
       ],
       "status": "pending",
       "timeout_min": 120
