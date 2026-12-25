@@ -558,13 +558,14 @@
       "depends_on": [
         "rbos-029"
       ],
-      "status": "needs_human",
+      "status": "pending",
       "timeout_min": 120,
-      "attempts": 9,
+      "attempts": 0,
       "reopened_count": 0,
       "deferred_attempts": 71,
       "needs_human_requeued": 1,
-      "requeued_at": "2026-12-19T04:53:26Z"
+      "requeued_at": "2026-12-19T04:53:26Z",
+      "note": "re-armed after WIP review-state & GH_PAT fixes"
     },
     {
       "id": "rbos-031",
@@ -599,13 +600,13 @@
       "depends_on": [
         "rbos-029"
       ],
-      "status": "needs_human",
+      "status": "pending",
       "timeout_min": 84,
-      "attempts": 9,
+      "attempts": 0,
       "deferred_attempts": 28,
       "reopened_count": 0,
       "requeued_at": "2026-12-12T01:23:36Z",
-      "note": "re-armed: deferred by the review gate refusing to run (the target repo's opencode.json had no strict reviewer block) and by spent free-tier keys, with attempts=0, so no attempt budget was used"
+      "note": "re-armed after WIP review-state & GH_PAT fixes"
     },
     {
       "id": "rbos-033",
