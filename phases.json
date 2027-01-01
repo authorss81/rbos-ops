@@ -2,7 +2,7 @@
   "project": "authorss81",
   "target": "authorss81/rbos",
   "locked": false,
-  "pending": 14634,
+  "pending": 14633,
   "completed": 31,
   "phases": [
     {
@@ -5062,9 +5062,11 @@
         "ops-core/verify.sh arch-x86-64-kpti-pcid-context exits 0"
       ],
       "depends_on": [],
-      "status": "pending",
-      "timeout_min": 120,
-      "priority": "important"
+      "status": "in_progress",
+      "timeout_min": 54,
+      "priority": "important",
+      "claimed_by": "worker-1",
+      "claimed_at": "2027-01-01T18:57:24Z"
     },
     {
       "id": "rbos-4974",
