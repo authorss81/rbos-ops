@@ -2,7 +2,7 @@
   "project": "authorss81",
   "target": "authorss81/rbos",
   "locked": false,
-  "pending": 14621,
+  "pending": 14622,
   "completed": 31,
   "phases": [
     {
@@ -2108,10 +2108,11 @@
         "ops-core/verify.sh workqueue-deferred exits 0"
       ],
       "depends_on": [],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 120,
-      "claimed_by": "worker-1",
-      "claimed_at": "2027-01-01T16:48:43Z"
+      "attempts": 0,
+      "deferred_attempts": 1,
+      "reopened_count": 0
     },
     {
       "id": "rbos-122",
