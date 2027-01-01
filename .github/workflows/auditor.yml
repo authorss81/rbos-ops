@@ -701,7 +701,10 @@ jobs:
           data["completed"] = sum(1 for p in phases if p.get("status") == "completed")
 
           with open("phases.json", "w", encoding="utf-8", newline="\n") as fh:
-              json.dump(data, fh, indent=2)
+              if len(phases) > 2000:
+                  json.dump(data, fh, separators=(",", ":"))
+              else:
+                  json.dump(data, fh, indent=2)
               fh.write("\n")
 
           print(f"Auditor complete: synthesized {len(added)} new phase(s): {added}", file=__import__("sys").stderr)
