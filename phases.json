@@ -2,7 +2,7 @@
   "project": "authorss81",
   "target": "authorss81/rbos",
   "locked": false,
-  "pending": 14636,
+  "pending": 14635,
   "completed": 31,
   "phases": [
     {
@@ -586,15 +586,17 @@
       "depends_on": [
         "rbos-029"
       ],
-      "status": "pending",
-      "timeout_min": 120,
+      "status": "in_progress",
+      "timeout_min": 105,
       "attempts": 0,
       "reopened_count": 0,
       "deferred_attempts": 1140,
       "needs_human_requeued": 1,
       "requeued_at": "2026-12-19T04:53:26Z",
       "note": "re-armed after WIP review-state & GH_PAT fixes",
-      "priority": "core"
+      "priority": "core",
+      "claimed_by": "worker-1",
+      "claimed_at": "2027-01-01T18:06:21Z"
     },
     {
       "id": "rbos-031",
