@@ -2,7 +2,7 @@
   "project": "authorss81",
   "target": "authorss81/rbos",
   "locked": false,
-  "pending": 14635,
+  "pending": 14634,
   "completed": 31,
   "phases": [
     {
@@ -4142,9 +4142,11 @@
         "ops-core/verify.sh x86-acpi-hmat-memory-latency exits 0"
       ],
       "depends_on": [],
-      "status": "pending",
-      "timeout_min": 120,
-      "priority": "important"
+      "status": "in_progress",
+      "timeout_min": 77,
+      "priority": "important",
+      "claimed_by": "worker-1",
+      "claimed_at": "2027-01-01T18:34:10Z"
     },
     {
       "id": "rbos-2964",
