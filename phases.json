@@ -2,7 +2,7 @@
   "project": "authorss81",
   "target": "authorss81/rbos",
   "locked": false,
-  "pending": 14633,
+  "pending": 14634,
   "completed": 31,
   "phases": [
     {
@@ -1053,11 +1053,12 @@
         "ops-core/verify.sh mm-slab-redzone-hardening exits 0"
       ],
       "depends_on": [],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 120,
       "priority": "core",
-      "claimed_by": "worker-1",
-      "claimed_at": "2027-01-01T16:59:43Z"
+      "attempts": 0,
+      "deferred_attempts": 1,
+      "reopened_count": 0
     },
     {
       "id": "rbos-599",
