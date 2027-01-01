@@ -2,7 +2,7 @@
   "project": "authorss81",
   "target": "authorss81/rbos",
   "locked": false,
-  "pending": 14634,
+  "pending": 14633,
   "completed": 31,
   "phases": [
     {
@@ -981,9 +981,11 @@
         "ops-core/verify.sh irq-ioapic-msi-routing exits 0"
       ],
       "depends_on": [],
-      "status": "pending",
+      "status": "in_progress",
       "timeout_min": 120,
-      "priority": "core"
+      "priority": "core",
+      "claimed_by": "worker-1",
+      "claimed_at": "2027-01-01T16:57:48Z"
     },
     {
       "id": "rbos-275",
