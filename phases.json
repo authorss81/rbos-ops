@@ -2,7 +2,7 @@
   "project": "authorss81",
   "target": "authorss81/rbos",
   "locked": false,
-  "pending": 14633,
+  "pending": 14634,
   "completed": 31,
   "phases": [
     {
@@ -10045,14 +10045,12 @@
         "ops-core/verify.sh acpi-rsdp-discovery exits 0"
       ],
       "depends_on": [],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 120,
       "attempts": 0,
-      "deferred_attempts": 1,
+      "deferred_attempts": 2,
       "reopened_count": 0,
-      "priority": "important",
-      "claimed_by": "worker-3",
-      "claimed_at": "2027-01-01T19:04:25Z"
+      "priority": "important"
     },
     {
       "id": "rbos-062",
