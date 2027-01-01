@@ -2,7 +2,7 @@
   "project": "authorss81",
   "target": "authorss81/rbos",
   "locked": false,
-  "pending": 17886,
+  "pending": 17892,
   "completed": 31,
   "phases": [
     {
@@ -286826,6 +286826,102 @@
       ],
       "depends_on": [
         "rbos-17919"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17921",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-rndis-message-codec",
+      "title": "RNDIS control message and packet-per-transfer framing codec",
+      "goal": "RNDIS control message and packet-per-transfer framing codec",
+      "accept": [
+        "ops-core/verify.sh kernel-rndis-message-codec exits 0"
+      ],
+      "depends_on": [
+        "rbos-17920"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17922",
+      "tier": 1,
+      "layer": 2,
+      "component": "driver-usb-rndis-adapter",
+      "title": "USB RNDIS adapter probe, control channel, and bulk netdev driver",
+      "goal": "USB RNDIS adapter probe, control channel, and bulk netdev driver",
+      "accept": [
+        "ops-core/verify.sh driver-usb-rndis-adapter exits 0"
+      ],
+      "depends_on": [
+        "rbos-17921"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17923",
+      "tier": 2,
+      "layer": 3,
+      "component": "vfs-rndis-netdev-sysfs",
+      "title": "RNDIS netdev sysfs attributes and device-node lifecycle",
+      "goal": "RNDIS netdev sysfs attributes and device-node lifecycle",
+      "accept": [
+        "ops-core/verify.sh vfs-rndis-netdev-sysfs exits 0"
+      ],
+      "depends_on": [
+        "rbos-17922"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17924",
+      "tier": 1,
+      "layer": 4,
+      "component": "userland-rndisctl-link-tool",
+      "title": "rndisctl adapter inspection and link-control CLI",
+      "goal": "rndisctl adapter inspection and link-control CLI",
+      "accept": [
+        "ops-core/verify.sh userland-rndisctl-link-tool exits 0"
+      ],
+      "depends_on": [
+        "rbos-17923"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17925",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-usbnetd-rndis-daemon",
+      "title": "usbnetd RNDIS hotplug, link management, and IPv4 provisioning daemon",
+      "goal": "usbnetd RNDIS hotplug, link management, and IPv4 provisioning daemon",
+      "accept": [
+        "ops-core/verify.sh userland-usbnetd-rndis-daemon exits 0"
+      ],
+      "depends_on": [
+        "rbos-17924"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17926",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-usb-rndis-smoke",
+      "title": "Headless QEMU USB RNDIS enumeration and connectivity smoke harness",
+      "goal": "Headless QEMU USB RNDIS enumeration and connectivity smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-usb-rndis-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-17925"
       ],
       "status": "pending",
       "timeout_min": 120
