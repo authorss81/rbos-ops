@@ -2,7 +2,7 @@
   "project": "authorss81",
   "target": "authorss81/rbos",
   "locked": false,
-  "pending": 17892,
+  "pending": 17897,
   "completed": 31,
   "phases": [
     {
@@ -286922,6 +286922,86 @@
       ],
       "depends_on": [
         "rbos-17925"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17927",
+      "tier": 2,
+      "layer": 2,
+      "component": "vm-swap-page-reclaim",
+      "title": "Swap-backed anonymous page eviction, fault-in, and reclaim",
+      "goal": "Swap-backed anonymous page eviction, fault-in, and reclaim",
+      "accept": [
+        "ops-core/verify.sh vm-swap-page-reclaim exits 0"
+      ],
+      "depends_on": [
+        "rbos-17926"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17928",
+      "tier": 2,
+      "layer": 3,
+      "component": "sched-threads-clone-tls",
+      "title": "Kernel thread groups, clone flags, TLS base, and futex join",
+      "goal": "Kernel thread groups, clone flags, TLS base, and futex join",
+      "accept": [
+        "ops-core/verify.sh sched-threads-clone-tls exits 0"
+      ],
+      "depends_on": [
+        "rbos-17927"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17929",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-vsock-host-bridge",
+      "title": "VirtIO-VSOCK PCI transport and host CID socket bridge",
+      "goal": "VirtIO-VSOCK PCI transport and host CID socket bridge",
+      "accept": [
+        "ops-core/verify.sh virtio-vsock-host-bridge exits 0"
+      ],
+      "depends_on": [
+        "rbos-17928"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17930",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-write-create-unlink",
+      "title": "Ext2 read-write file and directory creation, allocation, and unlink",
+      "goal": "Ext2 read-write file and directory creation, allocation, and unlink",
+      "accept": [
+        "ops-core/verify.sh ext2-write-create-unlink exits 0"
+      ],
+      "depends_on": [
+        "rbos-17929"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17931",
+      "tier": 2,
+      "layer": 6,
+      "component": "posix-epoll-pipe-eventfd",
+      "title": "POSIX pipes, eventfd, and epoll readiness multiplexing",
+      "goal": "POSIX pipes, eventfd, and epoll readiness multiplexing",
+      "accept": [
+        "ops-core/verify.sh posix-epoll-pipe-eventfd exits 0"
+      ],
+      "depends_on": [
+        "rbos-17930"
       ],
       "status": "pending",
       "timeout_min": 120
