@@ -2,7 +2,7 @@
   "project": "authorss81",
   "target": "authorss81/rbos",
   "locked": false,
-  "pending": 14634,
+  "pending": 14633,
   "completed": 31,
   "phases": [
     {
@@ -2129,8 +2129,10 @@
         "Theme toggle updates live desktop windows and settings panel tabs switch cleanly"
       ],
       "depends_on": [],
-      "status": "pending",
-      "timeout_min": 120
+      "status": "in_progress",
+      "timeout_min": 120,
+      "claimed_by": "worker-1",
+      "claimed_at": "2027-01-01T17:17:30Z"
     },
     {
       "id": "rbos-830",
