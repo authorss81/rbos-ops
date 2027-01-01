@@ -2,7 +2,7 @@
   "project": "authorss81",
   "target": "authorss81/rbos",
   "locked": false,
-  "pending": 14622,
+  "pending": 14621,
   "completed": 31,
   "phases": [
     {
@@ -2244,8 +2244,10 @@
         "ops-core/verify.sh vmm-ioremap-mmio exits 0"
       ],
       "depends_on": [],
-      "status": "pending",
-      "timeout_min": 120
+      "status": "in_progress",
+      "timeout_min": 120,
+      "claimed_by": "worker-1",
+      "claimed_at": "2027-01-01T16:52:35Z"
     },
     {
       "id": "rbos-130",
