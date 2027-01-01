@@ -2,7 +2,7 @@
   "project": "authorss81",
   "target": "authorss81/rbos",
   "locked": false,
-  "pending": 14634,
+  "pending": 14633,
   "completed": 31,
   "phases": [
     {
@@ -4360,9 +4360,11 @@
         "ops-core/verify.sh kernel-slab-percpu-cache-drain exits 0"
       ],
       "depends_on": [],
-      "status": "pending",
-      "timeout_min": 120,
-      "priority": "important"
+      "status": "in_progress",
+      "timeout_min": 71,
+      "priority": "important",
+      "claimed_by": "worker-1",
+      "claimed_at": "2027-01-01T18:40:06Z"
     },
     {
       "id": "rbos-3434",
