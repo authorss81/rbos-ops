@@ -2,7 +2,7 @@
   "project": "authorss81",
   "target": "authorss81/rbos",
   "locked": false,
-  "pending": 17912,
+  "pending": 17911,
   "completed": 31,
   "phases": [
     {
@@ -622,13 +622,15 @@
       "depends_on": [
         "rbos-029"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "timeout_min": 120,
       "attempts": 5,
       "deferred_attempts": 687,
       "reopened_count": 0,
       "requeued_at": "2026-12-12T01:23:36Z",
-      "note": "re-armed: deferred by the review gate refusing to run (the target repo's opencode.json had no strict reviewer block) and by spent free-tier keys, with attempts=0, so no attempt budget was used"
+      "note": "re-armed: deferred by the review gate refusing to run (the target repo's opencode.json had no strict reviewer block) and by spent free-tier keys, with attempts=0, so no attempt budget was used",
+      "claimed_by": "worker-1",
+      "claimed_at": "2027-01-01T14:12:18Z"
     },
     {
       "id": "rbos-034",
