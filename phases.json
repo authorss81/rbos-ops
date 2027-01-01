@@ -2,7 +2,7 @@
   "project": "authorss81",
   "target": "authorss81/rbos",
   "locked": false,
-  "pending": 17898,
+  "pending": 17902,
   "completed": 31,
   "phases": [
     {
@@ -287000,6 +287000,70 @@
       ],
       "depends_on": [
         "rbos-17930"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17932",
+      "tier": 1,
+      "layer": 2,
+      "component": "vmm-page-table-mapper",
+      "title": "4-level page table mapper with kernel/user split and guard pages",
+      "goal": "4-level page table mapper with kernel/user split and guard pages",
+      "accept": [
+        "ops-core/verify.sh vmm-page-table-mapper exits 0"
+      ],
+      "depends_on": [
+        "rbos-17931"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17933",
+      "tier": 1,
+      "layer": 3,
+      "component": "local-apic-timer-preemption",
+      "title": "Per-CPU local APIC timer with preemptive round-robin scheduling",
+      "goal": "Per-CPU local APIC timer with preemptive round-robin scheduling",
+      "accept": [
+        "ops-core/verify.sh local-apic-timer-preemption exits 0"
+      ],
+      "depends_on": [
+        "rbos-17932"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17934",
+      "tier": 2,
+      "layer": 5,
+      "component": "ext2-vfs-inode-bridge",
+      "title": "VFS layer with ext2 read/write backend and path resolution",
+      "goal": "VFS layer with ext2 read/write backend and path resolution",
+      "accept": [
+        "ops-core/verify.sh ext2-vfs-inode-bridge exits 0"
+      ],
+      "depends_on": [
+        "rbos-17933"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17935",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-init-shell-qemu",
+      "title": "Userland init, minimal shell, and QEMU boot smoke suite",
+      "goal": "Userland init, minimal shell, and QEMU boot smoke suite",
+      "accept": [
+        "ops-core/verify.sh userland-init-shell-qemu exits 0"
+      ],
+      "depends_on": [
+        "rbos-17934"
       ],
       "status": "pending",
       "timeout_min": 120
