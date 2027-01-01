@@ -2,7 +2,7 @@
   "project": "authorss81",
   "target": "authorss81/rbos",
   "locked": false,
-  "pending": 17906,
+  "pending": 17911,
   "completed": 31,
   "phases": [
     {
@@ -287146,6 +287146,86 @@
       ],
       "depends_on": [
         "rbos-17939"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17941",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-xsave-context",
+      "title": "x86-64 XSAVE/XRSTOR Extended FPU Context Switching",
+      "goal": "x86-64 XSAVE/XRSTOR Extended FPU Context Switching",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-xsave-context exits 0"
+      ],
+      "depends_on": [
+        "rbos-17940"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17942",
+      "tier": 2,
+      "layer": 2,
+      "component": "mm-dax-shared-window-mapping",
+      "title": "DAX Shared-Memory Window and File-Backed Page Mapping",
+      "goal": "DAX Shared-Memory Window and File-Backed Page Mapping",
+      "accept": [
+        "ops-core/verify.sh mm-dax-shared-window-mapping exits 0"
+      ],
+      "depends_on": [
+        "rbos-17941"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17943",
+      "tier": 2,
+      "layer": 3,
+      "component": "ipc-fuse-request-ring-queue",
+      "title": "FUSE Request/Reply Ring Queue and Waiter Wakeup Core",
+      "goal": "FUSE Request/Reply Ring Queue and Waiter Wakeup Core",
+      "accept": [
+        "ops-core/verify.sh ipc-fuse-request-ring-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-17942"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17944",
+      "tier": 2,
+      "layer": 4,
+      "component": "driver-virtio-fs-pci-queue",
+      "title": "VirtIO-FS PCI Device Driver and Virtqueue Transport",
+      "goal": "VirtIO-FS PCI Device Driver and Virtqueue Transport",
+      "accept": [
+        "ops-core/verify.sh driver-virtio-fs-pci-queue exits 0"
+      ],
+      "depends_on": [
+        "rbos-17943"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17945",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-virtio-fs-shared-dir-smoke",
+      "title": "Headless QEMU virtio-fs Shared-Directory Smoke Harness",
+      "goal": "Headless QEMU virtio-fs Shared-Directory Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh qemu-virtio-fs-shared-dir-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-17944"
       ],
       "status": "pending",
       "timeout_min": 120
