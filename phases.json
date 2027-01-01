@@ -2,7 +2,7 @@
   "project": "authorss81",
   "target": "authorss81/rbos",
   "locked": false,
-  "pending": 14634,
+  "pending": 14633,
   "completed": 31,
   "phases": [
     {
@@ -2308,9 +2308,11 @@
         "ops-core/verify.sh userland-rbos-fbdev-damage-compositor exits 0"
       ],
       "depends_on": [],
-      "status": "pending",
+      "status": "in_progress",
       "timeout_min": 120,
-      "priority": "gui"
+      "priority": "gui",
+      "claimed_by": "worker-1",
+      "claimed_at": "2027-01-01T17:21:35Z"
     },
     {
       "id": "rbos-15302",
