@@ -2,7 +2,7 @@
   "project": "authorss81",
   "target": "authorss81/rbos",
   "locked": false,
-  "pending": 17881,
+  "pending": 17887,
   "completed": 31,
   "phases": [
     {
@@ -286728,6 +286728,102 @@
       ],
       "depends_on": [
         "rbos-17913"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17915",
+      "tier": 1,
+      "layer": 1,
+      "component": "kernel-watchdog-pretimeout-state-machine",
+      "title": "Kernel watchdog state machine with timeout, pretimeout and nowayout semantics",
+      "goal": "Kernel watchdog state machine with timeout, pretimeout and nowayout semantics",
+      "accept": [
+        "ops-core/verify.sh kernel-watchdog-pretimeout-state-machine exits 0"
+      ],
+      "depends_on": [
+        "rbos-17914"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17916",
+      "tier": 1,
+      "layer": 2,
+      "component": "driver-i6300esb-pci-watchdog-regs",
+      "title": "QEMU i6300esb PCI watchdog register driver",
+      "goal": "QEMU i6300esb PCI watchdog register driver",
+      "accept": [
+        "ops-core/verify.sh driver-i6300esb-pci-watchdog-regs exits 0"
+      ],
+      "depends_on": [
+        "rbos-17915"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17917",
+      "tier": 1,
+      "layer": 3,
+      "component": "vfs-watchdog-devfs-sysfs-abi",
+      "title": "Watchdog devfs character device and sysfs control ABI",
+      "goal": "Watchdog devfs character device and sysfs control ABI",
+      "accept": [
+        "ops-core/verify.sh vfs-watchdog-devfs-sysfs-abi exits 0"
+      ],
+      "depends_on": [
+        "rbos-17916"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17918",
+      "tier": 1,
+      "layer": 4,
+      "component": "userland-rbos-wdctl-control-cli",
+      "title": "rbos-wdctl watchdog configuration and status CLI",
+      "goal": "rbos-wdctl watchdog configuration and status CLI",
+      "accept": [
+        "ops-core/verify.sh userland-rbos-wdctl-control-cli exits 0"
+      ],
+      "depends_on": [
+        "rbos-17917"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17919",
+      "tier": 2,
+      "layer": 5,
+      "component": "userland-watchdogd-heartbeat-supervisor",
+      "title": "watchdogd heartbeat supervisor with pretimeout grace handling",
+      "goal": "watchdogd heartbeat supervisor with pretimeout grace handling",
+      "accept": [
+        "ops-core/verify.sh userland-watchdogd-heartbeat-supervisor exits 0"
+      ],
+      "depends_on": [
+        "rbos-17918"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17920",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-watchdog-pretimeout-smoke",
+      "title": "QEMU i6300esb watchdog boot, heartbeat and pretimeout smoke harness",
+      "goal": "QEMU i6300esb watchdog boot, heartbeat and pretimeout smoke harness",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-watchdog-pretimeout-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-17919"
       ],
       "status": "pending",
       "timeout_min": 120
