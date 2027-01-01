@@ -2,7 +2,7 @@
   "project": "authorss81",
   "target": "authorss81/rbos",
   "locked": false,
-  "pending": 14634,
+  "pending": 14633,
   "completed": 31,
   "phases": [
     {
@@ -1977,8 +1977,10 @@
         "Taskbar renders active window tabs, launcher menu opens/launches apps, and clock updates cleanly"
       ],
       "depends_on": [],
-      "status": "pending",
-      "timeout_min": 120
+      "status": "in_progress",
+      "timeout_min": 120,
+      "claimed_by": "worker-1",
+      "claimed_at": "2027-01-01T17:14:03Z"
     },
     {
       "id": "rbos-17948",
