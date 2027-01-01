@@ -2,7 +2,7 @@
   "project": "authorss81",
   "target": "authorss81/rbos",
   "locked": false,
-  "pending": 14634,
+  "pending": 14633,
   "completed": 31,
   "phases": [
     {
@@ -4306,9 +4306,11 @@
         "ops-core/verify.sh x86-arch-pcid-tlb-context exits 0"
       ],
       "depends_on": [],
-      "status": "pending",
-      "timeout_min": 120,
-      "priority": "important"
+      "status": "in_progress",
+      "timeout_min": 73,
+      "priority": "important",
+      "claimed_by": "worker-1",
+      "claimed_at": "2027-01-01T18:38:26Z"
     },
     {
       "id": "rbos-3381",
