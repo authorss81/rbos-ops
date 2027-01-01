@@ -1,6 +1,6 @@
-# rbl-os/ops
+# authorss81/rbos-ops
 
-Autonomous orchestrator for [`rbl-os/rbos`](https://github.com/rbl-os/rbos) (Redblue Sovereign OS (4-Worker Track)).
+Autonomous orchestrator for [`authorss81/rbos`](https://github.com/authorss81/rbos) (Redblue Sovereign OS (3-Worker Fallback on authorss81)).
 
 ## Workflows
 - `.github/workflows/worker.yml`: Up to 18 parallel OpenCode workers (2 reserved CI slots), executing `ops-core/dispatch.sh`.
