@@ -2,7 +2,7 @@
   "project": "authorss81",
   "target": "authorss81/rbos",
   "locked": false,
-  "pending": 14634,
+  "pending": 14635,
   "completed": 31,
   "phases": [
     {
@@ -2051,13 +2051,11 @@
         "Draw command decoder rejects malformed commands safely and renders sample rbl-gui surface"
       ],
       "depends_on": [],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 120,
       "attempts": 0,
-      "deferred_attempts": 1,
-      "reopened_count": 0,
-      "claimed_by": "worker-3",
-      "claimed_at": "2027-01-01T19:01:00Z"
+      "deferred_attempts": 2,
+      "reopened_count": 0
     },
     {
       "id": "rbos-17952",
