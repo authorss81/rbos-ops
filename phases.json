@@ -2,7 +2,7 @@
   "project": "authorss81",
   "target": "authorss81/rbos",
   "locked": false,
-  "pending": 14634,
+  "pending": 14633,
   "completed": 31,
   "phases": [
     {
@@ -5224,9 +5224,11 @@
         "ops-core/verify.sh boot-x86-64-efi-acpi-rsdp-tables exits 0"
       ],
       "depends_on": [],
-      "status": "pending",
-      "timeout_min": 120,
-      "priority": "important"
+      "status": "in_progress",
+      "timeout_min": 50,
+      "priority": "important",
+      "claimed_by": "worker-1",
+      "claimed_at": "2027-01-01T19:01:53Z"
     },
     {
       "id": "rbos-5399",
