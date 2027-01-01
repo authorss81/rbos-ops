@@ -2,7 +2,7 @@
   "project": "authorss81",
   "target": "authorss81/rbos",
   "locked": false,
-  "pending": 17875,
+  "pending": 17881,
   "completed": 31,
   "phases": [
     {
@@ -286632,6 +286632,102 @@
       ],
       "depends_on": [
         "rbos-17907"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17909",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-vmx-vt-x",
+      "title": "x86-64 VMX/VT-x CPU Virtualization Extension Enablement",
+      "goal": "x86-64 VMX/VT-x CPU Virtualization Extension Enablement",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-vmx-vt-x exits 0"
+      ],
+      "depends_on": [
+        "rbos-17908"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17910",
+      "tier": 2,
+      "layer": 2,
+      "component": "vmx-nested-paging-ept",
+      "title": "VMX EPT Four-Level Nested Paging and Memory Permission Enforcement",
+      "goal": "VMX EPT Four-Level Nested Paging and Memory Permission Enforcement",
+      "accept": [
+        "ops-core/verify.sh vmx-nested-paging-ept exits 0"
+      ],
+      "depends_on": [
+        "rbos-17909"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17911",
+      "tier": 2,
+      "layer": 3,
+      "component": "kvm-hypervisor-vcpu-run",
+      "title": "In-Kernel KVM-Style VM and vCPU Execution Interface",
+      "goal": "In-Kernel KVM-Style VM and vCPU Execution Interface",
+      "accept": [
+        "ops-core/verify.sh kvm-hypervisor-vcpu-run exits 0"
+      ],
+      "depends_on": [
+        "rbos-17910"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17912",
+      "tier": 2,
+      "layer": 4,
+      "component": "virtio-vsock-pci-driver",
+      "title": "VirtIO-VSock PCI Device Driver and Stream Credit Transport",
+      "goal": "VirtIO-VSock PCI Device Driver and Stream Credit Transport",
+      "accept": [
+        "ops-core/verify.sh virtio-vsock-pci-driver exits 0"
+      ],
+      "depends_on": [
+        "rbos-17911"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17913",
+      "tier": 2,
+      "layer": 5,
+      "component": "af-vsock-socket-layer",
+      "title": "AF_VSOCK Socket Family Bridging VFS Socket API to VirtIO-VSock",
+      "goal": "AF_VSOCK Socket Family Bridging VFS Socket API to VirtIO-VSock",
+      "accept": [
+        "ops-core/verify.sh af-vsock-socket-layer exits 0"
+      ],
+      "depends_on": [
+        "rbos-17912"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17914",
+      "tier": 2,
+      "layer": 6,
+      "component": "userland-vsock-qemu-harness",
+      "title": "Userland VSock Echo Agent and QEMU vhost-vsock Smoke Harness",
+      "goal": "Userland VSock Echo Agent and QEMU vhost-vsock Smoke Harness",
+      "accept": [
+        "ops-core/verify.sh userland-vsock-qemu-harness exits 0"
+      ],
+      "depends_on": [
+        "rbos-17913"
       ],
       "status": "pending",
       "timeout_min": 120
