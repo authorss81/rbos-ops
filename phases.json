@@ -2,7 +2,7 @@
   "project": "authorss81",
   "target": "authorss81/rbos",
   "locked": false,
-  "pending": 17901,
+  "pending": 17906,
   "completed": 31,
   "phases": [
     {
@@ -287066,6 +287066,86 @@
       ],
       "depends_on": [
         "rbos-17934"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17936",
+      "tier": 2,
+      "layer": 1,
+      "component": "arch-x86-64-smm-smi-trampoline",
+      "title": "x86-64 SMM/SMI Entry, Save State and Handoff",
+      "goal": "x86-64 SMM/SMI Entry, Save State and Handoff",
+      "accept": [
+        "ops-core/verify.sh arch-x86-64-smm-smi-trampoline exits 0"
+      ],
+      "depends_on": [
+        "rbos-17935"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17937",
+      "tier": 1,
+      "layer": 2,
+      "component": "mm-deferred-tlb-flush-batch",
+      "title": "Batched Deferred TLB Flush and Shootdown Coalescing",
+      "goal": "Batched Deferred TLB Flush and Shootdown Coalescing",
+      "accept": [
+        "ops-core/verify.sh mm-deferred-tlb-flush-batch exits 0"
+      ],
+      "depends_on": [
+        "rbos-17936"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17938",
+      "tier": 1,
+      "layer": 3,
+      "component": "ipc-posix-mqueue-sigevent-notify",
+      "title": "POSIX Message Queue Notification with sigevent and SIGEV_THREAD",
+      "goal": "POSIX Message Queue Notification with sigevent and SIGEV_THREAD",
+      "accept": [
+        "ops-core/verify.sh ipc-posix-mqueue-sigevent-notify exits 0"
+      ],
+      "depends_on": [
+        "rbos-17937"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17939",
+      "tier": 1,
+      "layer": 5,
+      "component": "vfs-open-tree-move-mount-api",
+      "title": "Modern VFS Mount API: open_tree, move_mount and mount_setattr",
+      "goal": "Modern VFS Mount API: open_tree, move_mount and mount_setattr",
+      "accept": [
+        "ops-core/verify.sh vfs-open-tree-move-mount-api exits 0"
+      ],
+      "depends_on": [
+        "rbos-17938"
+      ],
+      "status": "pending",
+      "timeout_min": 120
+    },
+    {
+      "id": "rbos-17940",
+      "tier": 2,
+      "layer": 6,
+      "component": "qemu-rbos-mqueue-virgl-mount-smoke",
+      "title": "QEMU q35 Integration Smoke for Message Queues, VirGL Fences and Mount API",
+      "goal": "QEMU q35 Integration Smoke for Message Queues, VirGL Fences and Mount API",
+      "accept": [
+        "ops-core/verify.sh qemu-rbos-mqueue-virgl-mount-smoke exits 0"
+      ],
+      "depends_on": [
+        "rbos-17939"
       ],
       "status": "pending",
       "timeout_min": 120
