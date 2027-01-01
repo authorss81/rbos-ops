@@ -2,7 +2,7 @@
   "project": "authorss81",
   "target": "authorss81/rbos",
   "locked": false,
-  "pending": 14633,
+  "pending": 14634,
   "completed": 31,
   "phases": [
     {
@@ -3622,11 +3622,12 @@
         "ops-core/verify.sh x86-kernel-timer-tickless-idle exits 0"
       ],
       "depends_on": [],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 117,
       "priority": "important",
-      "claimed_by": "worker-1",
-      "claimed_at": "2027-01-01T17:54:23Z"
+      "attempts": 0,
+      "deferred_attempts": 1,
+      "reopened_count": 0
     },
     {
       "id": "rbos-1919",
