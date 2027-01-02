@@ -1,0 +1,61 @@
+ROUND=1
+timestamp=2027-01-02T09:38:13.484Z level=INFO run=4018e270 message="watcher started" path=/home/runner/work/rbos-ops/rbos-ops/target-repo/.git/HEAD type=file backend=node ignores=0 http.span=643 role=server
+[0m
+> reviewer · deepseek-v4.1-flash-free
+[0m✱ [0mGlob "**/*" [90min . · 200 matches[0m
+[0m✱ [0mGrep "ioapic|IOAPIC|irq|IRQ|069|routing" [90min . · 100 matches[0m
+> reviewer · deepseek-v4.1-flash-free
+[0m→ [0mRead sim/tests/sim-irq-timer_test.rb 
+[0m→ [0mRead sim/src/irq_timer.rb 
+> reviewer · deepseek-v4.1-flash-free
+[BLOCKER] IO-APIC pins 16–23 are unreachable through the controller. Handler table is fixed to `PIC_IRQ_COUNT` and all controller operations reject `irq >= 16`, despite `IOAPIC_PINS == 24` (`sim/src/irq_timer.rb:15`, `sim/src/irq_timer.rb:779-787`, `sim/src/irq_timer.rb:835`, `sim/src/irq_timer.rb:849`, `sim/src/irq_timer.rb:872`, `sim/src/irq_timer.rb:883`, `sim/src/irq_timer.rb:908`, `sim/src/irq_timer.rb:964`). Fix with a mode-aware IRQ space and handler table supporting all 24 pins, plus end-to-end tests for pins 16–23. If this cannot be done without a missing core primitive, add an explicit `[BLOCKED_BY_CORE]` ledger entry.
+
+[BLOCKER] `ioapic_new_with` has no upper bound: `clamp_positive` only checks `<= 0`, so a huge/float `pin_count` causes unbounded allocation and loop iteration (`sim/src/irq_timer.rb:32-37`, `sim/src/irq_timer.rb:307-315`, `sim/src/irq_timer.rb:317-328`). Validate integer range `1..IOAPIC_PINS` and reject invalid inputs; test zero, negative, >24, huge, and non-integer values.
+
+[BLOCKER] IO-APIC routing is structurally shallow: `trigger`, `polarity`, and `delivery` fields are created but never configurable, validated, or used (`sim/src/irq_timer.rb:295-305`, `sim/src/irq_timer.rb:350-361`, `sim/src/irq_timer.rb:383-399`, `sim/src/irq_timer.rb:401-416`). There is no vector range/reserved-vector validation, destination/APIC-ID validation, delivery-mode handling, or remote-IRR/pending lifecycle for level-triggered IRQs. `ioapic_route` blindly accepts any vector/dest and unmasks (`sim/src/irq_timer.rb:350-361`). Implement complete redirection-entry validation and state semantics (or ledger the missing primitive), plus negative and boundary tests.
+
+[BLOCKER] PIC/APIC mode transition and timer integration is incomplete: `irq_set_mode(..., "apic")` only flips the mode and enables the LAPIC, without migrating PIC masks/routes, routing the timer IRQ, or configuring the IO-APIC (`sim/src/irq_timer.rb:822-832`). `irq_timer_new` only configures PIC route 0 (`sim/src/irq_timer.rb:980-991`), so after switching to APIC mode the timer IRQ hits the default-masked IO-APIC entry and is dropped (`sim/src/irq_timer.rb:912-929`). The APIC timer is never coupled to the controller at all. Validate mode switches, transactionally configure routes/handlers, use APIC timer in APIC mode, and test PIC→APIC→PIC behavior.
+
+[MAJOR] `irq_route` in APIC mode accepts arbitrary vectors and destinations: only `vector < 0` is defaulted; values >255 or reserved exception vectors are accepted, as are invalid destinations (`sim/src/irq_timer.rb:886-898`). `irq_raise` also delivers through the IO-APIC without checking `apic.enabled` (`sim/src/irq_timer.rb:912-929`). Validate vectors `32..255`, destination IDs, APIC enable state, and reject invalid routes without mutating state.
+
+[MAJOR] PIC routing has hardware-semantics and validation gaps: `pic_remap_to` accepts arbitrary bases that can overlap CPU exceptions or exceed 255 (`sim/src/irq_timer.rb:189-199`); slave IRQs 8–15 are routed/unmasked without unmasking cascade IRQ 2 (`sim/src/irq_timer.rb:899-904`), and `irq_raise` checks only the target mask, not cascade mask, for slave IRQs (`sim/src/irq_timer.rb:930-941`). Add range/non-overlap validation, cascade mask handling, and tests.
+
+[MAJOR] APIC timer has API/validation/DoS defects: `apic_timer_start` always sets `periodic = yes`, duplicating `apic_timer_start_periodic` and never providing one-shot startup (`sim/src/irq_timer.rb:508-518`); `apic_set_timer` validates neither vector nor legal divider values nor boolean flags (`sim/src/irq_timer.rb:488-506`); timer ticks fire even when the APIC is disabled (`sim/src/irq_timer.rb:528-551`); `apic_timer_advance` accepts negative cycles as `ok yes` and performs an unbounded O(cycles) loop with unbounded `events` growth (`sim/src/irq_timer.rb:553-574`). Validate inputs, cap/reject excessive advances, enforce enable state, fix one-shot semantics, and test all invalid/huge/negative cases.
+
+[MAJOR] PIT timer has similar validation/DoS/lifecycle bugs: no upper/integer bound on `hz`, so high frequencies yield `ns_per_tick == 0` and silently disable the running timer (`sim/src/irq_timer.rb:32-37`, `sim/src/irq_timer.rb:603-606`, `sim/src/irq_timer.rb:701-703`); `timer_advance` with huge `ns` creates unbounded tick events (`sim/src/irq_timer.rb:704-733`); `timer_controller_tick` accepts negative counts as success and loops unboundedly on huge counts (`sim/src/irq_timer.rb:1021-1037`); `timer_start_oneshot` does not reset elapsed/ticks, so switching a periodic timer to one-shot can make it never fire (`sim/src/irq_timer.rb:687-691`, `sim/src/irq_timer.rb:710-724`). Add bounds, input validation, event caps/streaming, and mode-transition reset tests.
+
+[MAJOR] Handler lifecycle and unhandled-IRQ behavior are unsafe/incomplete: `irq_register` silently overwrites existing handlers and accepts arbitrary/empty names without validation (`sim/src/irq_timer.rb:848-865`); `irq_raise` returns `ok: yes` and increments dispatch/count even when `present == no` (`sim/src/irq_timer.rb:943-956`); `irq_unregister` leaves stale count/vector state (`sim/src/irq_timer.rb:871-880`); `spurious` is initialized but never updated or exposed meaningfully (`sim/src/irq_timer.rb:799-800`). Reject duplicate registrations, validate names, define unhandled/spurious handling, and add tests.
+
+[MAJOR] Low-level bit helpers are unvalidated and can be abused for CPU DoS: `clamp_byte` is dead code while `bit_place` performs an unbounded repeat loop on any index, including negative/huge values (`sim/src/irq_timer.rb:21-30`, `sim/src/irq_timer.rb:39-65`). Restrict indices to bounded integer ranges, reject invalid values, and test boundaries.
+
+[MAJOR] Tests are happy-path-only and miss multiple public APIs/boundaries: controller tests cover only IRQ 0 and 3, never pins 16–23 (`sim/tests/sim-irq-timer_test.rb:145-205`); IO-APIC tests cover only one valid route plus masked/bad pin, with no vector/dest/trigger/polarity/delivery validation or `ioapic_new_with` bounds (`sim/tests/sim-irq-timer_test.rb:68-101`); APIC timer tests omit `apic_timer_start`, `apic_timer_start_periodic`, `apic_timer_start_oneshot`, disabled-APIC behavior, invalid dividers/vectors, negative cycles, and huge advances (`sim/tests/sim-irq-timer_test.rb:103-143`); PIT tests omit high/invalid Hz, huge/overflow advances, negative controller ticks, and periodic→one-shot transitions (`sim/tests/sim-irq-timer_test.rb:207-260`); controller-timer tests only exercise PIC mode (`sim/tests/sim-irq-timer_test.rb:262-303`). Add adversarial boundary/security/regression tests for every gap above.
+
+NEEDS_MORE_SLICES: complete 24-GSI mode-aware controller routing, full IO-APIC redirection validation/state semantics, safe bounded PIC/APIC/PIT timer behavior, mode-transition migration, and adversarial test coverage.
+timestamp=2027-01-02T09:39:33.993Z level=INFO run=4018e270 message="Sent HTTP response" http.span=81012 role=server http.method=GET http.url=/api/event http.status=200
+timestamp=2027-01-02T09:39:34.002Z level=INFO run=4018e270 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2027-01-02T09:39:34.002Z level=INFO run=4018e270 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo/.git/HEAD type=file http.span=81161 role=server
+timestamp=2027-01-02T09:39:34.007Z level=INFO run=4018e270 message="watcher stopped" path=/home/runner/CLAUDE.md type=file role=server
+timestamp=2027-01-02T09:39:34.008Z level=INFO run=4018e270 message="watcher stopped" path=/home/runner/AGENTS.md type=file role=server
+timestamp=2027-01-02T09:39:34.008Z level=INFO run=4018e270 message="watcher stopped" path=/home/runner/work/CLAUDE.md type=file role=server
+timestamp=2027-01-02T09:39:34.008Z level=INFO run=4018e270 message="watcher stopped" path=/home/runner/work/AGENTS.md type=file role=server
+timestamp=2027-01-02T09:39:34.008Z level=INFO run=4018e270 message="watcher stopped" path=/home/runner/work/rbos-ops/CLAUDE.md type=file role=server
+timestamp=2027-01-02T09:39:34.008Z level=INFO run=4018e270 message="watcher stopped" path=/home/runner/work/rbos-ops/AGENTS.md type=file role=server
+timestamp=2027-01-02T09:39:34.008Z level=INFO run=4018e270 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/CLAUDE.md type=file role=server
+timestamp=2027-01-02T09:39:34.008Z level=INFO run=4018e270 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/AGENTS.md type=file role=server
+timestamp=2027-01-02T09:39:34.009Z level=INFO run=4018e270 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo/CLAUDE.md type=file role=server
+timestamp=2027-01-02T09:39:34.009Z level=INFO run=4018e270 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo/AGENTS.md type=file role=server
+timestamp=2027-01-02T09:39:34.009Z level=INFO run=4018e270 message="watcher stopped" path=/home/runner/.config/opencode/AGENTS.md type=file role=server
+timestamp=2027-01-02T09:39:34.010Z level=INFO run=4018e270 message="watcher stopped" path=/home/runner/.config/opencode/skill type=file role=server
+timestamp=2027-01-02T09:39:34.010Z level=INFO run=4018e270 message="watcher stopped" path=/home/runner/.config/opencode/skills type=file role=server
+timestamp=2027-01-02T09:39:34.010Z level=INFO run=4018e270 message="watcher stopped" path=/home/runner/.opencode/skill type=file role=server
+timestamp=2027-01-02T09:39:34.010Z level=INFO run=4018e270 message="watcher stopped" path=/home/runner/.opencode/skills type=file role=server
+timestamp=2027-01-02T09:39:34.023Z level=INFO run=4018e270 message="watcher stopped" path=/etc type=entries http.span=81182 role=server
+timestamp=2027-01-02T09:39:34.023Z level=INFO run=4018e270 message="watcher stopped" path=/ type=entries http.span=81182 role=server
+timestamp=2027-01-02T09:39:34.023Z level=INFO run=4018e270 message="watcher stopped" path=/home type=entries http.span=81182 role=server
+timestamp=2027-01-02T09:39:34.023Z level=INFO run=4018e270 message="watcher stopped" path=/home/runner type=entries http.span=81182 role=server
+timestamp=2027-01-02T09:39:34.023Z level=INFO run=4018e270 message="watcher stopped" path=/home/runner/work type=entries http.span=81182 role=server
+timestamp=2027-01-02T09:39:34.023Z level=INFO run=4018e270 message="watcher stopped" path=/home/runner/work/rbos-ops type=entries http.span=81182 role=server
+timestamp=2027-01-02T09:39:34.023Z level=INFO run=4018e270 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops type=entries http.span=81182 role=server
+timestamp=2027-01-02T09:39:34.023Z level=INFO run=4018e270 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo type=entries http.span=81182 role=server
+timestamp=2027-01-02T09:39:34.024Z level=INFO run=4018e270 message="watcher stopped" path=/home/runner/.config/opencode type=directory http.span=81183 role=server
+timestamp=2027-01-02T09:39:34.025Z level=INFO run=4018e270 message="watcher stopped" path=/home/runner/.opencode type=directory http.span=81184 role=server
