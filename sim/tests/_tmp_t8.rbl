@@ -1,0 +1,27 @@
+test "ps2-keyboard-irq: pause prefix is skipped and unknown scancodes are counted"
+    import SimPs2Keyboard
+    set kbd to SimPs2Keyboard.keyboard_init(SimPs2Keyboard.keyboard_new())
+    set pause to SimPs2Keyboard.keyboard_send_bytes(kbd, [225, 20, 119, 225, 240, 20, 240, 119])
+    set pause_ev to SimPs2Keyboard.keyboard_irq(pause.keyboard)
+    expect pause_ev.count to be 0
+    expect pause_ev.text to be ""
+    expect pause_ev.keyboard.unknown to be 0
+    expect pause_ev.keyboard.pause_remaining to be 0
+    set after_pause to SimPs2Keyboard.keyboard_send_bytes(pause_ev.keyboard, [28])
+    set after_ev to SimPs2Keyboard.keyboard_irq(after_pause.keyboard)
+    expect after_ev.text to be "a"
+    set set1 to SimPs2Keyboard.keyboard_new_set(1)
+    set set1_pause to SimPs2Keyboard.keyboard_send_bytes(set1, [225, 29, 69, 225, 157, 197])
+    set set1_pause_ev to SimPs2Keyboard.keyboard_irq(set1_pause.keyboard)
+    expect set1_pause_ev.count to be 0
+    expect set1_pause_ev.text to be ""
+    expect set1_pause_ev.keyboard.unknown to be 0
+    set set1_after to SimPs2Keyboard.keyboard_send_bytes(set1_pause_ev.keyboard, [30])
+    set set1_after_ev to SimPs2Keyboard.keyboard_irq(set1_after.keyboard)
+    expect set1_after_ev.text to be "a"
+    set unknown to SimPs2Keyboard.keyboard_send_bytes(after_ev.keyboard, [0])
+    set unknown_ev to SimPs2Keyboard.keyboard_irq(unknown.keyboard)
+    expect unknown_ev.events[0].name to be "unknown"
+    expect unknown_ev.text to be ""
+    expect unknown_ev.keyboard.unknown to be 1
+end

@@ -1,0 +1,32 @@
+test "ps2-keyboard-irq: full read_char drain stays bounded and leaves no residue"
+    import SimPs2Keyboard
+    set kbd to SimPs2Keyboard.keyboard_new()
+    set q to []
+    repeat PS2_QUEUE_CAP times
+        set q to push(q, "a")
+    end
+    set kbd.queue to q
+    set got to 0
+    set all_ok to yes
+    set cur to kbd
+    while got < PS2_QUEUE_CAP
+        set r to SimPs2Keyboard.keyboard_read_char(cur)
+        if r.ok is no or r.text is not "a" then
+            set all_ok to no
+        end
+        set cur to r.keyboard
+        expect cur.reads to be got + 1
+        expect length(cur.queue) - cur.queue_index to be PS2_QUEUE_CAP - got - 1
+        if got + 1 is PS2_QUEUE_CAP / 2 then
+            expect length(cur.queue) to be PS2_QUEUE_CAP / 2
+            expect cur.queue_index to be 0
+        end
+        set got to got + 1
+    end
+    expect got to be PS2_QUEUE_CAP
+    expect all_ok to be yes
+    expect cur.reads to be PS2_QUEUE_CAP
+    expect length(cur.queue) to be 0
+    expect cur.queue_index to be 0
+    expect SimPs2Keyboard.keyboard_read_char(cur).reason to be "empty"
+end

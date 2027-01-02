@@ -1,0 +1,40 @@
+test "ps2-keyboard-irq: LED writes defer while busy and never claim success when disabled"
+    import SimPs2Keyboard
+    set kbd to SimPs2Keyboard.keyboard_init(SimPs2Keyboard.keyboard_new())
+    set busy to SimPs2Keyboard.controller_command(kbd.controller, PS2_CMD_WRITE_CONFIG)
+    set kbd.controller to busy.controller
+    set press to SimPs2Keyboard.keyboard_send(kbd, 88)
+    set pressed to SimPs2Keyboard.keyboard_irq(press.keyboard)
+    expect pressed.keyboard.caps to be yes
+    expect pressed.keyboard.leds to be 0
+    expect pressed.keyboard.led_writes to be 0
+    expect pressed.keyboard.led_pending to be yes
+    expect pressed.keyboard.controller.config to be 1
+    expect pressed.keyboard.controller.pending to be "write_config"
+    set finish to SimPs2Keyboard.controller_write_data(pressed.keyboard.controller, 1)
+    expect finish.ok to be yes
+    expect finish.controller.pending to be ""
+    set waiting to pressed.keyboard
+    set waiting.controller to finish.controller
+    set synced to SimPs2Keyboard.keyboard_sync_leds(waiting)
+    expect synced.leds to be KBD_LED_CAPS
+    expect synced.led_writes to be 1
+    expect synced.led_pending to be no
+    expect synced.controller.pending to be ""
+    set kbd2 to SimPs2Keyboard.keyboard_init(SimPs2Keyboard.keyboard_new())
+    set disabled to SimPs2Keyboard.controller_command(kbd2.controller, PS2_CMD_DISABLE_KBD)
+    set kbd2.controller to disabled.controller
+    set decoded to SimPs2Keyboard.keyboard_decode(kbd2, 88)
+    expect decoded.keyboard.caps to be yes
+    expect decoded.keyboard.leds to be 0
+    expect decoded.keyboard.led_writes to be 0
+    expect decoded.keyboard.led_pending to be yes
+    expect decoded.keyboard.controller.pending to be ""
+    set enabled to SimPs2Keyboard.controller_command(decoded.keyboard.controller, PS2_CMD_ENABLE_KBD)
+    set wake to decoded.keyboard
+    set wake.controller to enabled.controller
+    set synced2 to SimPs2Keyboard.keyboard_sync_leds(wake)
+    expect synced2.leds to be KBD_LED_CAPS
+    expect synced2.led_writes to be 1
+    expect synced2.led_pending to be no
+end

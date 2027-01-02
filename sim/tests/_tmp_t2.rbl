@@ -1,0 +1,21 @@
+test "ps2-keyboard-irq: init handshake self-tests the controller and enables IRQ1"
+    import SimPs2Keyboard
+    set kbd to SimPs2Keyboard.keyboard_init(SimPs2Keyboard.keyboard_new())
+    expect kbd.kind to be "ps2-keyboard"
+    expect kbd.init to be yes
+    expect kbd.self_test to be yes
+    expect kbd.interface_ok to be yes
+    expect kbd.config to be 1
+    expect kbd.controller.config to be 1
+    expect kbd.controller.irq_enabled to be yes
+    expect kbd.controller.keyboard_enabled to be yes
+    expect kbd.controller.self_test_ok to be yes
+    expect SimPs2Keyboard.controller_irq_line(kbd.controller) to be 0
+    expect SimPs2Keyboard.keyboard_pending(kbd) to be 0
+    set stats to SimPs2Keyboard.keyboard_stats(kbd)
+    expect stats.scancode_set to be 2
+    expect stats.init to be yes
+    expect stats.config to be 1
+    expect stats.pending to be 0
+    expect stats.irq_line to be 0
+end

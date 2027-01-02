@@ -1,0 +1,6 @@
+import ZzSplit3
+set i to 0
+while i < 50
+    set k to ZzSplit3.keyboard_new()
+    set i to i + 1
+end

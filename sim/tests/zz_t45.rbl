@@ -1,0 +1,23 @@
+test "ps2-keyboard-irq: failed write_kbd_out does not count an ack and decode drops count"
+    import SimPs2Keyboard
+    set ctrl to SimPs2Keyboard.controller_new()
+    set occupied to SimPs2Keyboard.controller_receive(ctrl, 28)
+    expect occupied.ok to be yes
+    set cmd to SimPs2Keyboard.controller_command(occupied.controller, PS2_CMD_WRITE_KBD_OUT)
+    expect cmd.ok to be yes
+    set write to SimPs2Keyboard.controller_write_data(cmd.controller, 65)
+    expect write.ok to be no
+    expect write.reason to be "overrun"
+    expect write.controller.acks to be 0
+    expect write.controller.dropped to be 1
+    expect write.controller.pending to be ""
+    expect write.controller.overrun to be yes
+    set kbd to SimPs2Keyboard.keyboard_new()
+    set bad to SimPs2Keyboard.keyboard_decode(kbd, -1)
+    expect bad.ok to be no
+    expect bad.reason to be "bad_byte"
+    expect bad.keyboard.dropped to be 1
+    set fractional to SimPs2Keyboard.keyboard_decode(bad.keyboard, 1.5)
+    expect fractional.ok to be no
+    expect fractional.keyboard.dropped to be 2
+end

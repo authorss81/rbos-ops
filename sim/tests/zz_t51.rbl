@@ -1,0 +1,25 @@
+test "ps2-keyboard-irq: fail-closed clears buffers even when invoked directly"
+    import SimPs2Keyboard
+    set kbd to SimPs2Keyboard.keyboard_init(SimPs2Keyboard.keyboard_new())
+    set kbd.queue to ["a"]
+    set kbd.queue_index to 0
+    set kbd.typed to "a"
+    set kbd.inbox to [28]
+    set kbd.events to [0]
+    set recv to SimPs2Keyboard.controller_receive(kbd.controller, 28)
+    set kbd.controller to recv.controller
+    set failed to SimPs2Keyboard.keyboard_fail_closed(kbd, "forced")
+    expect failed.init to be no
+    expect failed.init_reason to be "forced"
+    expect failed.queue to be []
+    expect failed.queue_index to be 0
+    expect failed.inbox to be []
+    expect failed.typed to be ""
+    expect failed.events to be []
+    expect failed.controller.out to be []
+    expect failed.controller.out_index to be 0
+    expect failed.controller.self_test_ok to be no
+    expect failed.self_test to be no
+    expect failed.interface_ok to be no
+    expect failed.dropped to be 2
+end

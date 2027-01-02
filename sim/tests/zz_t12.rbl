@@ -1,0 +1,37 @@
+test "ps2-keyboard-irq: controller output is single-byte bounded and reports overrun edges"
+    import SimPs2Keyboard
+    set ctrl to SimPs2Keyboard.controller_new()
+    set cfg_cmd to SimPs2Keyboard.controller_command(ctrl, PS2_CMD_WRITE_CONFIG)
+    set cfg to SimPs2Keyboard.controller_write_data(cfg_cmd.controller, 1)
+    expect cfg.ok to be yes
+    set ctrl to cfg.controller
+    expect ctrl.irq_enabled to be yes
+    set first to SimPs2Keyboard.controller_receive(ctrl, 28)
+    expect first.ok to be yes
+    expect first.value to be 28
+    expect first.irq to be 1
+    expect first.controller.irqs to be 1
+    set second to SimPs2Keyboard.controller_receive(first.controller, 29)
+    expect second.ok to be no
+    expect second.reason to be "overrun"
+    expect second.value to be 0
+    expect second.irq to be 1
+    expect second.controller.irqs to be 1
+    expect second.controller.overrun to be yes
+    expect SimPs2Keyboard.controller_pending_output(second.controller) to be 1
+    expect SimPs2Keyboard.controller_status(second.controller) to be 65
+    set read to SimPs2Keyboard.controller_read_data(second.controller)
+    expect read.value to be 28
+    expect read.controller.overrun to be no
+    expect SimPs2Keyboard.controller_status(read.controller) to be 0
+    set flood to SimPs2Keyboard.controller_new()
+    set i to 0
+    while i < 1000
+        set flood_result to SimPs2Keyboard.controller_receive(flood, i % 256)
+        set flood to flood_result.controller
+        set i to i + 1
+    end
+    expect SimPs2Keyboard.controller_pending_output(flood) to be 1
+    expect flood.dropped to be 999
+    expect flood.overrun to be yes
+end

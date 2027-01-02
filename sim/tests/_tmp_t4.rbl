@@ -1,0 +1,52 @@
+test "ps2-keyboard-irq: shift caps ctrl alt and lock keys update modifiers and shifted text"
+    import SimPs2Keyboard
+    set kbd to SimPs2Keyboard.keyboard_init(SimPs2Keyboard.keyboard_new())
+    set punct to SimPs2Keyboard.keyboard_send_bytes(kbd, [18, 22, 14, 78, 85, 84, 91, 93, 76, 82, 65, 73, 74])
+    set marks to SimPs2Keyboard.keyboard_irq(punct.keyboard)
+    expect marks.text to be "!~_+{}|:\"<>?"
+    expect marks.events[1].text to be "!"
+    expect marks.events[3].text to be "_"
+    set ctrl to SimPs2Keyboard.keyboard_send_bytes(marks.keyboard, [240, 18, 20, 28])
+    set ctrl_ev to SimPs2Keyboard.keyboard_irq(ctrl.keyboard)
+    expect ctrl_ev.text to be ""
+    expect ctrl_ev.events[2].ctrl to be yes
+    expect ctrl_ev.events[2].text to be ""
+    set release_ctrl to SimPs2Keyboard.keyboard_send_bytes(ctrl_ev.keyboard, [240, 20, 28])
+    set after_ctrl to SimPs2Keyboard.keyboard_irq(release_ctrl.keyboard)
+    expect after_ctrl.text to be "a"
+    expect after_ctrl.keyboard.ctrl to be no
+    set alt to SimPs2Keyboard.keyboard_send_bytes(after_ctrl.keyboard, [17, 50])
+    set alt_ev to SimPs2Keyboard.keyboard_irq(alt.keyboard)
+    expect alt_ev.text to be ""
+    expect alt_ev.events[1].alt to be yes
+    set release_alt to SimPs2Keyboard.keyboard_send_bytes(alt_ev.keyboard, [240, 17, 50])
+    set after_alt to SimPs2Keyboard.keyboard_irq(release_alt.keyboard)
+    expect after_alt.text to be "b"
+    expect after_alt.keyboard.alt to be no
+    set caps_on to SimPs2Keyboard.keyboard_send_bytes(after_alt.keyboard, [88, 28])
+    set caps_ev to SimPs2Keyboard.keyboard_irq(caps_on.keyboard)
+    expect caps_ev.keyboard.caps to be yes
+    expect caps_ev.text to be "A"
+    expect caps_ev.keyboard.leds to be KBD_LED_CAPS
+    expect caps_ev.keyboard.led_writes to be 1
+    expect caps_ev.keyboard.controller.pending to be ""
+    set caps_off to SimPs2Keyboard.keyboard_send_bytes(caps_ev.keyboard, [240, 88, 88, 28])
+    set caps_off_ev to SimPs2Keyboard.keyboard_irq(caps_off.keyboard)
+    expect caps_off_ev.keyboard.caps to be no
+    expect caps_off_ev.text to be "a"
+    expect caps_off_ev.keyboard.led_writes to be 2
+    set locks to SimPs2Keyboard.keyboard_send_bytes(caps_off_ev.keyboard, [119, 126])
+    set lock_ev to SimPs2Keyboard.keyboard_irq(locks.keyboard)
+    expect lock_ev.keyboard.num to be yes
+    expect lock_ev.keyboard.scroll to be yes
+    expect lock_ev.keyboard.leds to be KBD_LED_SCROLL + KBD_LED_NUM
+    expect lock_ev.keyboard.led_writes to be 4
+    set mods to SimPs2Keyboard.keyboard_modifiers(lock_ev.keyboard)
+    expect mods.shift to be no
+    expect mods.ctrl to be no
+    expect mods.alt to be no
+    expect mods.caps to be no
+    expect mods.num to be yes
+    expect mods.scroll to be yes
+    expect mods.leds to be 3
+end

@@ -1,0 +1,448 @@
+test "ps2-keyboard-irq: empty output buffer with stale bat_pending still surfaces BAT"
+    import SimPs2Keyboard
+    set ctrl to SimPs2Keyboard.controller_new()
+    set ctrl.bat_pending to yes
+    set read to SimPs2Keyboard.controller_read_data(ctrl)
+    expect read.ok to be yes
+    expect read.value to be 170
+    expect read.reason to be "bat"
+    expect read.response to be yes
+    expect read.controller.bat_pending to be no
+    expect SimPs2Keyboard.controller_pending_output(read.controller) to be 0
+end
+test "ps2-keyboard-irq: controller command is rejected while a data command is pending"
+    import SimPs2Keyboard
+    set ctrl to SimPs2Keyboard.controller_new()
+    set pending to SimPs2Keyboard.controller_command(ctrl, PS2_CMD_WRITE_CONFIG)
+    expect pending.reason to be "pending_config"
+    set blocked to SimPs2Keyboard.controller_command(pending.controller, PS2_CMD_READ_CONFIG)
+    expect blocked.ok to be no
+    expect blocked.reason to be "command_pending"
+    expect blocked.controller.pending to be "write_config"
+    expect blocked.controller.dropped to be 1
+    set applied to SimPs2Keyboard.controller_write_data(blocked.controller, 1)
+    expect applied.ok to be yes
+    expect applied.reason to be "write_config"
+    expect applied.controller.pending to be ""
+end
+test "ps2-keyboard-irq: controller sane bounds oversized out and response flags with drop accounting"
+    import SimPs2Keyboard
+    set ctrl to SimPs2Keyboard.controller_new()
+    set big_out to []
+    set big_flags to []
+    repeat 3000 times
+        set big_out to push(big_out, 28)
+        set big_flags to push(big_flags, yes)
+    end
+    set ctrl.out to big_out
+    set ctrl.response_flags to big_flags
+    set sane to SimPs2Keyboard.controller_note_irq(ctrl)
+    expect length(sane.out) to be PS2_OUT_CAP
+    expect length(sane.response_flags) to be PS2_OUT_CAP
+    expect sane.dropped to be 3000 - PS2_OUT_CAP
+    expect sane.overrun to be yes
+    expect SimPs2Keyboard.controller_pending_output(sane) to be PS2_OUT_CAP
+end
+test "ps2-keyboard-irq: keyboard_irq fails closed when output and response flags desync"
+    import SimPs2Keyboard
+    set kbd to SimPs2Keyboard.keyboard_init(SimPs2Keyboard.keyboard_new())
+    set ctrl to kbd.controller
+    set ctrl.out to [28]
+    set ctrl.response_flags to []
+    set kbd.controller to ctrl
+    set serviced to SimPs2Keyboard.keyboard_irq(kbd)
+    expect serviced.ok to be no
+    expect serviced.reason to be "bad_controller_state"
+    expect serviced.count to be 0
+    expect serviced.text to be ""
+    expect serviced.keyboard.typed to be ""
+    expect serviced.keyboard.bytes to be 0
+    expect serviced.keyboard.controller.out to be []
+    expect serviced.keyboard.controller.response_flags to be []
+    expect serviced.keyboard.controller.dropped to be 1
+    expect serviced.keyboard.dropped to be 1
+    expect SimPs2Keyboard.keyboard_has_irq(serviced.keyboard) to be 0
+    set pending_kbd to SimPs2Keyboard.keyboard_init(SimPs2Keyboard.keyboard_new())
+    set pending_ctrl to pending_kbd.controller
+    set pending_ctrl.out to []
+    set pending_ctrl.response_flags to [yes, yes]
+    set pending_kbd.controller to pending_ctrl
+    set pending_serviced to SimPs2Keyboard.keyboard_irq(pending_kbd)
+    expect pending_serviced.ok to be no
+    expect pending_serviced.reason to be "bad_controller_state"
+    expect pending_serviced.count to be 0
+    expect pending_serviced.keyboard.controller.response_flags to be []
+    expect pending_serviced.keyboard.controller.out to be []
+end
+test "ps2-keyboard-irq: disabled controller drops buffered responses without attesting"
+    import SimPs2Keyboard
+    set kbd to SimPs2Keyboard.keyboard_init(SimPs2Keyboard.keyboard_new())
+    set ctrl to kbd.controller
+    set ctrl.keyboard_enabled to no
+    set ctrl.self_test_ok to no
+    set ctrl.bat_pending to yes
+    set ctrl.out to []
+    set ctrl.response_flags to []
+    set kbd.controller to ctrl
+    set services_before to SimPs2Keyboard.keyboard_stats(kbd).dropped
+    set serviced to SimPs2Keyboard.keyboard_irq(kbd)
+    expect serviced.ok to be no
+    expect serviced.reason to be "keyboard_disabled"
+    expect serviced.keyboard.controller.bat_pending to be no
+    expect serviced.keyboard.controller.self_test_ok to be no
+    expect SimPs2Keyboard.keyboard_stats(serviced.keyboard).dropped to be services_before + 1
+end
+test "ps2-keyboard-irq: controller sane bounds orphaned response flags without inventing bytes"
+    import SimPs2Keyboard
+    set ctrl to SimPs2Keyboard.controller_new()
+    set big_flags to []
+    repeat 3000 times
+        set big_flags to push(big_flags, yes)
+    end
+    set ctrl.out to []
+    set ctrl.response_flags to big_flags
+    set sane to SimPs2Keyboard.controller_note_irq(ctrl)
+    expect length(sane.out) to be 0
+    expect length(sane.response_flags) to be PS2_OUT_CAP
+    expect sane.dropped to be 0
+    set read to SimPs2Keyboard.controller_read_data(sane)
+    expect read.ok to be no
+    expect read.reason to be "bad_controller_state"
+    expect length(read.controller.out) to be 0
+    expect length(read.controller.response_flags) to be 0
+end
+test "ps2-keyboard-irq: controller sane bounding is idempotent across repeated normalization"
+    import SimPs2Keyboard
+    set ctrl to SimPs2Keyboard.controller_new()
+    set big_out to []
+    set big_flags to []
+    repeat 3000 times
+        set big_out to push(big_out, 28)
+        set big_flags to push(big_flags, no)
+    end
+    set ctrl.out to big_out
+    set ctrl.response_flags to big_flags
+    set first to SimPs2Keyboard.controller_note_irq(ctrl)
+    expect length(first.out) to be PS2_OUT_CAP
+    expect length(first.response_flags) to be PS2_OUT_CAP
+    expect first.dropped to be 3000 - PS2_OUT_CAP
+    set second to SimPs2Keyboard.controller_note_irq(first)
+    expect length(second.out) to be PS2_OUT_CAP
+    expect length(second.response_flags) to be PS2_OUT_CAP
+    expect second.dropped to be first.dropped
+    expect second.overrun to be yes
+end
+
+test "ps2-keyboard-irq: pause abort replay re-enters the prefix-aware decoder"
+    import SimPs2Keyboard
+    set kbd to SimPs2Keyboard.keyboard_new()
+    set kbd.pause_expected to [20, 240]
+    set kbd.pause_remaining to 1
+    set kbd.pause_buffer to [225]
+    set decoded to SimPs2Keyboard.keyboard_decode(kbd, 28)
+    expect decoded.ok to be yes
+    expect decoded.text to be "a"
+    expect length(decoded.events) to be 1
+    expect decoded.events[0].name to be "a"
+    expect decoded.events[0].extended to be no
+    expect decoded.keyboard.unknown to be 0
+    expect decoded.keyboard.extended to be no
+    expect decoded.keyboard.pause_remaining to be 0
+end
+test "ps2-keyboard-irq: aborted pause prefix replay does not decode E1 or F0 as data"
+    import SimPs2Keyboard
+    set kbd to SimPs2Keyboard.keyboard_new()
+    set kbd.pause_expected to [20, 240, 119]
+    set kbd.pause_remaining to 3
+    set kbd.pause_buffer to [20, 119, 225, 240]
+    set aborted to SimPs2Keyboard.keyboard_decode(kbd, 28)
+    expect aborted.ok to be yes
+    expect aborted.keyboard.pause_remaining to be 0
+    expect aborted.keyboard.unknown to be 0
+    expect aborted.keyboard.makes to be 2
+    expect aborted.keyboard.breaks to be 1
+    set i to 0
+    while i < length(aborted.events)
+        expect aborted.events[i].name is not "unknown" to be yes
+        set i to i + 1
+    end
+end
+test "ps2-keyboard-irq: break prefix pending before pause is recovered on abort"
+    import SimPs2Keyboard
+    set kbd to SimPs2Keyboard.keyboard_new()
+    set brk to SimPs2Keyboard.keyboard_decode(kbd, PS2_PREFIX_BREAK_SET2)
+    expect brk.keyboard.break_pending to be yes
+    set paused to SimPs2Keyboard.keyboard_decode(brk.keyboard, PS2_PREFIX_PAUSE)
+    expect paused.reason to be "pause"
+    expect paused.keyboard.break_pending to be no
+    expect paused.keyboard.pause_remaining to be 7
+    set aborted to SimPs2Keyboard.keyboard_decode(paused.keyboard, 28)
+    expect aborted.ok to be yes
+    expect aborted.event.name to be "a"
+    expect aborted.event.pressed to be yes
+    expect aborted.text to be "a"
+    expect aborted.keyboard.break_pending to be no
+    expect aborted.keyboard.makes to be 1
+    expect aborted.keyboard.breaks to be 0
+end
+test "ps2-keyboard-irq: extended prefix pending before pause is recovered on abort"
+    import SimPs2Keyboard
+    set kbd to SimPs2Keyboard.keyboard_new()
+    set ext to SimPs2Keyboard.keyboard_decode(kbd, PS2_PREFIX_EXTENDED)
+    expect ext.keyboard.extended to be yes
+    set paused to SimPs2Keyboard.keyboard_decode(ext.keyboard, PS2_PREFIX_PAUSE)
+    expect paused.reason to be "pause"
+    expect paused.keyboard.extended to be no
+    set aborted to SimPs2Keyboard.keyboard_decode(paused.keyboard, 117)
+    expect aborted.ok to be yes
+    expect aborted.event.name is not "up" to be yes
+    expect aborted.event.extended to be no
+    expect aborted.keyboard.extended to be no
+    expect aborted.keyboard.unknown to be 0
+end
+test "ps2-keyboard-irq: pending prefix is consumed by a completed pause"
+    import SimPs2Keyboard
+    set kbd to SimPs2Keyboard.keyboard_new()
+    set ext to SimPs2Keyboard.keyboard_decode(kbd, PS2_PREFIX_EXTENDED)
+    set paused to SimPs2Keyboard.keyboard_decode(ext.keyboard, PS2_PREFIX_PAUSE)
+    set cur to paused.keyboard
+    set seq to [20, 119, 225, 240, 20, 240, 119]
+    set i to 0
+    while i < length(seq)
+        set step to SimPs2Keyboard.keyboard_decode(cur, seq[i])
+        expect step.reason to be "skipped"
+        set cur to step.keyboard
+        set i to i + 1
+    end
+    expect cur.pause_remaining to be 0
+    expect cur.extended to be no
+    expect cur.break_pending to be no
+    expect cur.makes to be 0
+    expect cur.breaks to be 0
+    expect cur.unknown to be 0
+end
+test "ps2-keyboard-irq: decode entry clamps tampered event and inbox caps"
+    import SimPs2Keyboard
+    set kbd to SimPs2Keyboard.keyboard_new()
+    set events to []
+    repeat PS2_EVENT_CAP + 3 times
+        set events to push(events, 0)
+    end
+    set inbox to []
+    repeat PS2_KBD_INBOX_CAP + 2 times
+        set inbox to push(inbox, 28)
+    end
+    set kbd.events to events
+    set kbd.inbox to inbox
+    set decoded to SimPs2Keyboard.keyboard_decode(kbd, 28)
+    expect decoded.ok to be yes
+    expect length(decoded.keyboard.events) to be PS2_EVENT_CAP
+    expect length(decoded.keyboard.inbox) to be PS2_KBD_INBOX_CAP
+    expect decoded.keyboard.overflow to be 4
+    expect decoded.keyboard.dropped to be 2
+    expect decoded.keyboard.makes to be 1
+end
+test "ps2-keyboard-irq: controller error drains resync the irq line counter"
+    import SimPs2Keyboard
+    set kbd to SimPs2Keyboard.keyboard_init(SimPs2Keyboard.keyboard_new())
+    set ctrl to kbd.controller
+    set ctrl.irq_level to 1
+    set ctrl.out to [28]
+    set ctrl.response_flags to []
+    set kbd.controller to ctrl
+    set irqs_before to ctrl.irqs
+    set serviced to SimPs2Keyboard.keyboard_irq(kbd)
+    expect serviced.ok to be no
+    expect serviced.reason to be "bad_controller_state"
+    expect serviced.keyboard.controller.irq_level to be 0
+    expect serviced.keyboard.controller.irqs to be irqs_before
+    set sent to SimPs2Keyboard.keyboard_send(serviced.keyboard, 28)
+    expect sent.ok to be yes
+    expect sent.keyboard.controller.irq_level to be 1
+    expect sent.keyboard.controller.irqs to be irqs_before + 1
+end
+test "ps2-keyboard-irq: disabled error drain resyncs the irq line counter"
+    import SimPs2Keyboard
+    set kbd to SimPs2Keyboard.keyboard_init(SimPs2Keyboard.keyboard_new())
+    set ctrl to kbd.controller
+    set ctrl.keyboard_enabled to no
+    set ctrl.irq_level to 1
+    set ctrl.out to [30]
+    set ctrl.response_flags to [no]
+    set kbd.controller to ctrl
+    set irqs_before to ctrl.irqs
+    set serviced to SimPs2Keyboard.keyboard_irq(kbd)
+    expect serviced.ok to be no
+    expect serviced.reason to be "keyboard_disabled"
+    expect serviced.keyboard.controller.irq_level to be 0
+    expect length(serviced.keyboard.controller.out) to be 0
+    set enable to SimPs2Keyboard.controller_command(serviced.keyboard.controller, PS2_CMD_ENABLE_KBD)
+    set recovered to serviced.keyboard
+    set recovered.controller to enable.controller
+    set sent to SimPs2Keyboard.keyboard_send(recovered, 28)
+    expect sent.ok to be yes
+    expect sent.keyboard.controller.irq_level to be 1
+    expect sent.keyboard.controller.irqs to be irqs_before + 1
+end
+test "ps2-keyboard-irq: controller config and output are byte bounded"
+    import SimPs2Keyboard
+    set ctrl to SimPs2Keyboard.controller_new()
+    set ctrl.config to 300
+    set read_cfg to SimPs2Keyboard.controller_command(ctrl, PS2_CMD_READ_CONFIG)
+    expect read_cfg.ok to be yes
+    expect read_cfg.response to be 44
+    expect read_cfg.controller.config to be 44
+    set out_ctrl to SimPs2Keyboard.controller_new()
+    set out_ctrl.out to [300, -1, 28, "bad", 2.5]
+    set out_ctrl.response_flags to [yes, no, yes, no, yes]
+    set sane to SimPs2Keyboard.controller_note_irq(out_ctrl)
+    expect sane.overrun to be yes
+    expect sane.dropped >= 4 to be yes
+    expect sane.out to be [28]
+    expect length(sane.out) to be PS2_OUT_CAP
+    set read to SimPs2Keyboard.controller_read_data(out_ctrl)
+    expect read.ok to be yes
+    expect read.value to be 28
+    expect read.response to be yes
+    expect length(read.controller.out) to be 0
+    set wrapped to SimPs2Keyboard.controller_new()
+    set wrapped.out to [300, -1, 256, -256]
+    set wrapped.response_flags to [yes, yes, yes, yes]
+    set wrapped_sane to SimPs2Keyboard.controller_note_irq(wrapped)
+    expect length(wrapped_sane.out) to be 0
+    expect wrapped_sane.dropped to be 4
+    expect wrapped_sane.overrun to be yes
+    set wrapped_read to SimPs2Keyboard.controller_read_data(wrapped)
+    expect wrapped_read.ok to be no
+    expect wrapped_read.reason to be "empty"
+    expect length(wrapped_read.controller.out) to be 0
+end
+test "ps2-keyboard-irq: truthy fail-closed and set-error flags cannot be bypassed"
+    import SimPs2Keyboard
+    set closed_text to SimPs2Keyboard.keyboard_new()
+    set closed_text.failed_closed to "yes"
+    set closed_text_decode to SimPs2Keyboard.keyboard_decode(closed_text, 28)
+    expect closed_text_decode.ok to be no
+    expect closed_text_decode.reason to be "fail_closed"
+    expect closed_text_decode.keyboard.failed_closed to be yes
+    set closed_one to SimPs2Keyboard.keyboard_new()
+    set closed_one.failed_closed to 1
+    set closed_one_decode to SimPs2Keyboard.keyboard_decode(closed_one, 28)
+    expect closed_one_decode.ok to be no
+    expect closed_one_decode.reason to be "fail_closed"
+    expect closed_one_decode.keyboard.failed_closed to be yes
+    set err_text to SimPs2Keyboard.keyboard_new()
+    set err_text.set_error to "true"
+    set err_text_decode to SimPs2Keyboard.keyboard_decode(err_text, 28)
+    expect err_text_decode.ok to be no
+    expect err_text_decode.reason to be "bad_scancode_set"
+    set err_one to SimPs2Keyboard.keyboard_new()
+    set err_one.set_error to 1
+    set err_one_decode to SimPs2Keyboard.keyboard_decode(err_one, 28)
+    expect err_one_decode.ok to be no
+    expect err_one_decode.reason to be "bad_scancode_set"
+end
+
+test "ps2-keyboard-irq: output sanitizing cannot mask a response flag desync"
+    import SimPs2Keyboard
+    set ctrl to SimPs2Keyboard.controller_new()
+    set ctrl.out to [28, "bad", 30]
+    set ctrl.response_flags to [no, yes]
+    set read to SimPs2Keyboard.controller_read_data(ctrl)
+    expect read.ok to be no
+    expect read.reason to be "bad_controller_state"
+    expect length(read.controller.out) to be 0
+    expect length(read.controller.response_flags) to be 0
+    expect read.controller.dropped >= 3 to be yes
+    expect read.controller.overrun to be yes
+end
+test "ps2-keyboard-irq: primitive list and scalar helpers reject malformed values"
+    import SimPs2Keyboard
+    expect SimPs2Keyboard.pk_list_set([1, 2, 3], 1, 9) to be [1, 9, 3]
+    expect SimPs2Keyboard.pk_list_set([1, 2, 3], 9, 9) to be [1, 2, 3]
+    expect SimPs2Keyboard.pk_zero_list(0, "x") to be []
+    expect SimPs2Keyboard.pk_zero_list(2, 7) to be [7, 7]
+    set popped to SimPs2Keyboard.pk_pop([7, 8])
+    expect popped.ok to be yes
+    expect popped.value to be 7
+    expect popped.items to be [8]
+    set empty to SimPs2Keyboard.pk_pop([])
+    expect empty.ok to be no
+    expect empty.reason to be "empty"
+    expect SimPs2Keyboard.pk_clamped_index(nothing, 5) to be 0
+    expect SimPs2Keyboard.pk_clamped_index(-3, 5) to be 0
+    expect SimPs2Keyboard.pk_clamped_index(2.5, 5) to be 0
+    expect SimPs2Keyboard.pk_clamped_index(9, 5) to be 5
+    expect SimPs2Keyboard.pk_clamped_index(3, 5) to be 3
+    expect SimPs2Keyboard.pk_ensure_list("x") to be []
+    expect SimPs2Keyboard.pk_ensure_text(5) to be ""
+    expect SimPs2Keyboard.pk_ensure_count(-1) to be 0
+    expect SimPs2Keyboard.pk_ensure_count(1.5) to be 0
+    expect SimPs2Keyboard.pk_ensure_count("x") to be 0
+    expect SimPs2Keyboard.pk_ensure_count(4) to be 4
+    expect SimPs2Keyboard.pk_cap_text("abcdef", 3) to be "abc"
+    expect SimPs2Keyboard.pk_cap_text(5, 3) to be ""
+end
+test "ps2-keyboard-irq: pause and byte containers discard malformed or oversized state"
+    import SimPs2Keyboard
+    expect SimPs2Keyboard.pk_byte_list(nothing).ok to be no
+    expect SimPs2Keyboard.pk_byte_list([1, 2]).ok to be yes
+    expect SimPs2Keyboard.pk_byte_list([1, 2]).items to be [1, 2]
+    expect SimPs2Keyboard.pk_byte_list([1, 256]).ok to be no
+    set big to []
+    repeat PS2_PAUSE_CAP + 1 times
+        set big to push(big, 1)
+    end
+    expect SimPs2Keyboard.pk_byte_list(big).ok to be no
+    set malformed to SimPs2Keyboard.keyboard_new()
+    set malformed.pause_remaining to 2
+    set malformed.pause_expected to "bad"
+    set malformed.pause_buffer to [3]
+    set sane to SimPs2Keyboard.pk_pause_sane(malformed)
+    expect sane.pause_remaining to be 0
+    expect sane.pause_expected to be []
+    expect sane.pause_buffer to be []
+    set short to SimPs2Keyboard.keyboard_new()
+    set short.pause_remaining to 5
+    set short.pause_expected to [1, 2]
+    set short.pause_buffer to [3, 4]
+    set clamped to SimPs2Keyboard.pk_pause_sane(short)
+    expect clamped.pause_remaining to be 0
+    expect clamped.pause_expected to be []
+    expect clamped.pause_buffer to be []
+    set consistent to SimPs2Keyboard.keyboard_new()
+    set consistent.pause_remaining to 2
+    set consistent.pause_expected to [1, 2]
+    set consistent.pause_buffer to [3, 4]
+    set kept to SimPs2Keyboard.pk_pause_sane(consistent)
+    expect kept.pause_remaining to be 2
+    expect kept.pause_expected to be [1, 2]
+    expect kept.pause_buffer to be [3, 4]
+end
+test "ps2-keyboard-irq: queue helpers clamp cursors and admit past a full ring"
+    import SimPs2Keyboard
+    set kbd to SimPs2Keyboard.keyboard_new()
+    set kbd.queue to ["a", "b"]
+    set kbd.queue_index to 1
+    expect SimPs2Keyboard.pk_queue_pending(kbd) to be 1
+    set kbd.queue_index to 99
+    expect SimPs2Keyboard.pk_queue_pending(kbd) to be 0
+    set kbd.queue_index to 1
+    set compacted to SimPs2Keyboard.pk_queue_compact(kbd)
+    expect compacted.queue to be ["b"]
+    expect compacted.queue_index to be 0
+    set admitted to SimPs2Keyboard.pk_queue_admit(SimPs2Keyboard.keyboard_new(), "x")
+    expect admitted.ok to be yes
+    expect admitted.evicted to be no
+    expect admitted.keyboard.queue to be ["x"]
+    set full to SimPs2Keyboard.keyboard_new()
+    set full.queue to []
+    repeat PS2_QUEUE_CAP times
+        set full.queue to push(full.queue, "a")
+    end
+    set evicted to SimPs2Keyboard.pk_queue_admit(full, "b")
+    expect evicted.ok to be yes
+    expect evicted.evicted to be yes
+    expect length(evicted.keyboard.queue) to be PS2_QUEUE_CAP
+    expect evicted.keyboard.queue[PS2_QUEUE_CAP - 1] to be "b"
+end

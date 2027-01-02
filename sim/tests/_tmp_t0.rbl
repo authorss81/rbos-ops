@@ -1,0 +1,28 @@
+test "ps2-keyboard-irq: i8042 controller exposes status flags and a draining output buffer"
+    import SimPs2Keyboard
+    set ctrl to SimPs2Keyboard.controller_new()
+    expect ctrl.kind to be "i8042"
+    expect ctrl.config to be 0
+    expect SimPs2Keyboard.controller_status(ctrl) to be 0
+    expect SimPs2Keyboard.controller_has_output(ctrl) to be no
+    expect SimPs2Keyboard.controller_pending_output(ctrl) to be 0
+    expect SimPs2Keyboard.controller_irq_line(ctrl) to be 0
+    set empty to SimPs2Keyboard.controller_read_data(ctrl)
+    expect empty.ok to be no
+    expect empty.value to be 0
+    expect empty.reason to be "empty"
+    set ctrl to empty.controller
+    set sent to SimPs2Keyboard.controller_receive(ctrl, 28)
+    expect sent.ok to be yes
+    expect sent.value to be 28
+    expect sent.irq to be 0
+    set ctrl to sent.controller
+    expect SimPs2Keyboard.controller_pending_output(ctrl) to be 1
+    expect SimPs2Keyboard.controller_status(ctrl) to be PS2_STATUS_OBF
+    set read to SimPs2Keyboard.controller_read_data(ctrl)
+    expect read.ok to be yes
+    expect read.value to be 28
+    set ctrl to read.controller
+    expect SimPs2Keyboard.controller_has_output(ctrl) to be no
+    expect SimPs2Keyboard.controller_status(ctrl) to be 0
+end

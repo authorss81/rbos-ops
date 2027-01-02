@@ -1,0 +1,38 @@
+test "ps2-keyboard-irq: controller aliases and push helpers fail closed when disabled or full"
+    import SimPs2Keyboard
+    expect SimPs2Keyboard.new_controller().kind to be "i8042"
+    expect SimPs2Keyboard.ps2_new().kind to be "i8042"
+    expect SimPs2Keyboard.pk_is_controller(SimPs2Keyboard.controller_new()) to be yes
+    expect SimPs2Keyboard.pk_is_controller(SimPs2Keyboard.keyboard_new()) to be no
+    expect SimPs2Keyboard.pk_is_controller({}) to be no
+    expect SimPs2Keyboard.pk_controller_shape({kind: "i8042"}) to be yes
+    expect SimPs2Keyboard.pk_controller_shape({kind: "other"}) to be no
+    expect SimPs2Keyboard.pk_controller_sane(nothing).kind to be "i8042"
+    expect SimPs2Keyboard.pk_ensure_controller("bad").kind to be "i8042"
+    set bad to SimPs2Keyboard.controller_try_push_marked(SimPs2Keyboard.controller_new(), 1.5, no)
+    expect bad.ok to be no
+    expect bad.reason to be "bad_byte"
+    expect bad.controller.dropped to be 1
+    set full to SimPs2Keyboard.controller_new()
+    set full.out to [28]
+    set full.response_flags to [no]
+    set over to SimPs2Keyboard.controller_try_push_marked(full, 29, no)
+    expect over.ok to be no
+    expect over.reason to be "overrun"
+    expect over.controller.overrun to be yes
+    expect over.controller.dropped to be 1
+    set off to SimPs2Keyboard.controller_new()
+    set off.keyboard_enabled to no
+    set disabled to SimPs2Keyboard.controller_try_push_output(off, 28)
+    expect disabled.ok to be no
+    expect disabled.reason to be "keyboard_disabled"
+    set pushed to SimPs2Keyboard.controller_push_output(off, 28)
+    expect SimPs2Keyboard.controller_has_output(pushed) to be no
+    set resp to SimPs2Keyboard.controller_try_push_response(SimPs2Keyboard.controller_new(), 85)
+    expect resp.ok to be yes
+    expect SimPs2Keyboard.controller_has_output(resp.controller) to be yes
+    set read to SimPs2Keyboard.controller_read(resp.controller)
+    expect read.ok to be yes
+    expect read.value to be 85
+    expect read.response to be yes
+end

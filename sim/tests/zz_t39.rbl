@@ -1,0 +1,51 @@
+test "ps2-keyboard-irq: machine wrapper sends services and reads through the keyboard lifecycle"
+    import SimPs2Keyboard
+    set machine to SimPs2Keyboard.keyboard_machine_new()
+    expect machine.keyboard.init to be yes
+    expect machine.irqs to be 0
+    expect machine.handled to be 0
+    set first to SimPs2Keyboard.keyboard_machine_send(machine, 28)
+    expect first.ok to be yes
+    expect first.machine.irqs to be 1
+    set machine to first.machine
+    set second to SimPs2Keyboard.keyboard_machine_send(machine, 50)
+    expect second.ok to be yes
+    expect second.reason to be "queued"
+    expect second.machine.irqs to be 1
+    set machine to second.machine
+    set serviced to SimPs2Keyboard.keyboard_machine_irq(machine)
+    expect serviced.count to be 2
+    expect serviced.text to be "ab"
+    expect serviced.machine.handled to be 1
+    expect serviced.machine.irqs to be 2
+    set machine to serviced.machine
+    set enter to SimPs2Keyboard.keyboard_machine_send(machine, 90)
+    expect enter.machine.irqs to be 3
+    set enter_irq to SimPs2Keyboard.keyboard_machine_irq(enter.machine)
+    expect enter_irq.text to be "\n"
+    expect enter_irq.machine.handled to be 2
+    set machine to enter_irq.machine
+    set lined to SimPs2Keyboard.keyboard_machine_read_line(machine)
+    expect lined.ok to be yes
+    expect lined.text to be "ab\n"
+    set machine to lined.machine
+    set more to SimPs2Keyboard.keyboard_machine_send(machine, 51)
+    expect more.machine.irqs to be 4
+    set machine to more.machine
+    set char_irq to SimPs2Keyboard.keyboard_machine_irq(machine)
+    expect char_irq.text to be "h"
+    expect char_irq.machine.handled to be 3
+    set machine to char_irq.machine
+    set ch to SimPs2Keyboard.keyboard_machine_read_char(machine)
+    expect ch.ok to be yes
+    expect ch.text to be "h"
+    set machine to ch.machine
+    set stats to SimPs2Keyboard.keyboard_machine_stats(machine)
+    expect stats.kind to be "ps2-keyboard-machine"
+    expect stats.irqs to be 4
+    expect stats.handled to be 3
+    expect stats.keyboard.queued to be 0
+    set flushed to SimPs2Keyboard.keyboard_machine_flush(machine)
+    expect flushed.machine.keyboard.queue to be []
+    expect flushed.machine.keyboard.inbox to be []
+end

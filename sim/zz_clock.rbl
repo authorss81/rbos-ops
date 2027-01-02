@@ -1,0 +1,8 @@
+import SimPs2Keyboard
+set t0 to clock()
+set i to 0
+while i < 20
+    set k to SimPs2Keyboard.keyboard_new()
+    set i to i + 1
+end
+print clock() - t0

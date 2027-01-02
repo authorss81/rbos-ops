@@ -1,0 +1,20 @@
+test "ps2-keyboard-irq: bit and count predicates reject fractional and out-of-range values"
+    import SimPs2Keyboard
+    expect SimPs2Keyboard.pk_valid_bit_index(0) to be yes
+    expect SimPs2Keyboard.pk_valid_bit_index(63) to be yes
+    expect SimPs2Keyboard.pk_valid_bit_index(64) to be no
+    expect SimPs2Keyboard.pk_valid_bit_index(-1) to be no
+    expect SimPs2Keyboard.pk_valid_bit_index(1.5) to be no
+    expect SimPs2Keyboard.pk_valid_bit_index(nothing) to be no
+    expect SimPs2Keyboard.pk_valid_mask(0) to be yes
+    expect SimPs2Keyboard.pk_valid_mask(-1) to be no
+    expect SimPs2Keyboard.pk_valid_mask(1.5) to be no
+    expect SimPs2Keyboard.pk_valid_mask("x") to be no
+    expect SimPs2Keyboard.pk_is_bool(yes) to be yes
+    expect SimPs2Keyboard.pk_is_bool(no) to be yes
+    expect SimPs2Keyboard.pk_is_bool(1) to be no
+    expect SimPs2Keyboard.pk_is_count(0) to be yes
+    expect SimPs2Keyboard.pk_is_count(-1) to be no
+    expect SimPs2Keyboard.pk_is_count(1.5) to be no
+    expect SimPs2Keyboard.pk_is_count("x") to be no
+end

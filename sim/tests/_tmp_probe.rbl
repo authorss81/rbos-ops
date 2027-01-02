@@ -1,0 +1,27 @@
+test "probe"
+    import SimPs2Keyboard
+    set kbd to SimPs2Keyboard.keyboard_init(SimPs2Keyboard.keyboard_new())
+    set ctrl to kbd.controller
+    expect ctrl.pending to be ""
+    expect ctrl.keyboard_enabled to be yes
+    expect SimPs2Keyboard.controller_has_output(ctrl) to be no
+    set cmd to SimPs2Keyboard.controller_command(ctrl, PS2_CMD_WRITE_KBD_OUT)
+    expect cmd.ok to be yes
+    set c1 to cmd.controller
+    expect c1.pending to be "write_kbd_out"
+    set w1 to SimPs2Keyboard.controller_write_data(c1, PS2_CMD_SET_LEDS)
+    expect w1.ok to be yes
+    set c2 to w1.controller
+    expect length(c2.out) to be 1
+    expect c2.out[0] to be PS2_CMD_SET_LEDS
+    expect c2.device_ack_pending to be yes
+    set r1 to SimPs2Keyboard.controller_read_data(c2)
+    expect r1.value to be PS2_CMD_SET_LEDS
+    expect r1.response to be no
+    set c3 to r1.controller
+    expect length(c3.out) to be 1
+    expect c3.out[0] to be PS2_ACK
+    set r2 to SimPs2Keyboard.controller_read_data(c3)
+    expect r2.value to be PS2_ACK
+    expect r2.response to be yes
+end

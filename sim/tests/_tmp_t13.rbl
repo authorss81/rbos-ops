@@ -1,0 +1,35 @@
+test "ps2-keyboard-irq: byte normalization rejects nil negatives and out of range values"
+    import SimPs2Keyboard
+    set ctrl to SimPs2Keyboard.controller_new()
+    set bad to SimPs2Keyboard.controller_receive(ctrl, -5)
+    expect bad.ok to be no
+    expect bad.reason to be "bad_byte"
+    expect bad.value to be 0
+    expect bad.controller.dropped to be 1
+    set nil_byte to SimPs2Keyboard.controller_receive(bad.controller, nothing)
+    expect nil_byte.ok to be no
+    expect nil_byte.reason to be "bad_byte"
+    set high to SimPs2Keyboard.controller_receive(nil_byte.controller, 256)
+    expect high.ok to be no
+    expect high.reason to be "bad_byte"
+    set good to SimPs2Keyboard.controller_receive(high.controller, 255)
+    expect good.ok to be yes
+    expect good.value to be 255
+    set kbd to SimPs2Keyboard.keyboard_new()
+    set kbad to SimPs2Keyboard.keyboard_decode(kbd, -1)
+    expect kbad.ok to be no
+    expect kbad.reason to be "bad_byte"
+    expect kbad.event to be nothing
+    set knil to SimPs2Keyboard.keyboard_decode(kbad.keyboard, nothing)
+    expect knil.ok to be no
+    expect knil.reason to be "bad_byte"
+    set pending to SimPs2Keyboard.controller_command(SimPs2Keyboard.controller_new(), PS2_CMD_WRITE_CONFIG)
+    set wbad to SimPs2Keyboard.controller_write_data(pending.controller, -1)
+    expect wbad.ok to be no
+    expect wbad.reason to be "bad_byte"
+    expect wbad.controller.pending to be "write_config"
+    expect wbad.controller.config to be 0
+    set wok to SimPs2Keyboard.controller_write_data(wbad.controller, 1)
+    expect wok.ok to be yes
+    expect wok.controller.config to be 1
+end

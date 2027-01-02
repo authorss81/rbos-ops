@@ -1,0 +1,32 @@
+test "ps2-keyboard-irq: set 2 make and break codes produce letters digits punctuation and text"
+    import SimPs2Keyboard
+    set kbd to SimPs2Keyboard.keyboard_init(SimPs2Keyboard.keyboard_new())
+    set typed to SimPs2Keyboard.keyboard_send_bytes(kbd, [22, 30, 38, 37, 46, 54, 61, 62, 70, 69])
+    set decoded to SimPs2Keyboard.keyboard_irq(typed.keyboard)
+    expect decoded.count to be 10
+    expect decoded.text to be "1234567890"
+    expect decoded.events[0].name to be "1"
+    expect decoded.events[9].name to be "0"
+    set letters to SimPs2Keyboard.keyboard_send_bytes(decoded.keyboard, [28, 50, 33, 240, 28, 28, 35, 36])
+    set word to SimPs2Keyboard.keyboard_irq(letters.keyboard)
+    expect word.text to be "abcade"
+    expect word.events[0].pressed to be yes
+    expect word.events[3].pressed to be no
+    expect word.events[4].name to be "a"
+    expect word.events[6].name to be "e"
+    set shifted_input to SimPs2Keyboard.keyboard_send_bytes(word.keyboard, [18, 51, 240, 18, 36, 75, 75, 68])
+    set hello to SimPs2Keyboard.keyboard_irq(shifted_input.keyboard)
+    expect hello.text to be "Hello"
+    expect hello.events[1].shift to be yes
+    expect hello.events[2].name to be "left_shift"
+    expect hello.events[2].pressed to be no
+    set control_input to SimPs2Keyboard.keyboard_send_bytes(hello.keyboard, [41, 90, 102, 13, 118])
+    set control to SimPs2Keyboard.keyboard_irq(control_input.keyboard)
+    expect control.text to be " \n\t"
+    expect control.events[0].name to be "space"
+    expect control.events[1].name to be "enter"
+    expect control.events[2].name to be "backspace"
+    expect control.events[2].text to be ""
+    expect control.events[3].name to be "tab"
+    expect control.events[4].name to be "escape"
+end

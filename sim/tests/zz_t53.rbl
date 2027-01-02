@@ -1,0 +1,41 @@
+test "ps2-keyboard-irq: interleaved read_line consumption stays under the hard queue cap"
+    import SimPs2Keyboard
+    set kbd to SimPs2Keyboard.keyboard_new()
+    set i to 0
+    while i < 1024
+        set decoded to SimPs2Keyboard.keyboard_decode(kbd, 28)
+        set kbd to decoded.keyboard
+        set decoded to SimPs2Keyboard.keyboard_decode(kbd, 90)
+        set kbd to decoded.keyboard
+        expect length(kbd.queue) to be 2
+        set line to SimPs2Keyboard.keyboard_read_line(kbd)
+        expect line.ok to be yes
+        expect line.text to be "a\n"
+        set kbd to line.keyboard
+        expect length(kbd.queue) to be 0
+        expect kbd.queue_index to be 0
+        set i to i + 1
+    end
+    expect length(kbd.queue) to be 0
+    expect kbd.overflow to be 0
+    set kbd2 to SimPs2Keyboard.keyboard_new()
+    set j to 0
+    while j < PS2_QUEUE_CAP
+        set decoded to SimPs2Keyboard.keyboard_decode(kbd2, 28)
+        set kbd2 to decoded.keyboard
+        set j to j + 1
+    end
+    expect length(kbd2.queue) to be PS2_QUEUE_CAP
+    expect kbd2.overflow to be 0
+    set kbd2.events to []
+    set overflow_before to kbd2.overflow
+    set extra to SimPs2Keyboard.keyboard_decode(kbd2, 28)
+    set kbd2 to extra.keyboard
+    expect length(kbd2.queue) to be PS2_QUEUE_CAP
+    expect kbd2.overflow to be overflow_before + 1
+    set partial to SimPs2Keyboard.keyboard_read_line(kbd2)
+    expect partial.ok to be no
+    expect partial.reason to be "partial"
+    expect length(partial.keyboard.queue) to be PS2_QUEUE_CAP
+    expect partial.keyboard.queue_index to be 0
+end

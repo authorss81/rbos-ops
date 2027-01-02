@@ -1,0 +1,8 @@
+import SimPs2Keyboard
+set k to SimPs2Keyboard.keyboard_new()
+set i to 0
+while i < 100
+    set d to SimPs2Keyboard.keyboard_decode(k, 28)
+    set k to d.keyboard
+    set i to i + 1
+end

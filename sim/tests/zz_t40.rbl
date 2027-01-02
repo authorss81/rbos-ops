@@ -1,0 +1,67 @@
+test "ps2-keyboard-irq: machine wrappers reject nil malformed wrong-kind and nested state fail closed"
+    import SimPs2Keyboard
+    set sent_nil to SimPs2Keyboard.keyboard_machine_send(nothing, 28)
+    expect sent_nil.ok to be no
+    expect sent_nil.reason to be "bad_machine_state"
+    expect sent_nil.machine.kind to be "ps2-keyboard-machine"
+    expect sent_nil.machine.bad_state to be yes
+    expect sent_nil.machine.keyboard.kind to be "ps2-keyboard"
+    expect sent_nil.machine.keyboard.failed_closed to be yes
+    expect sent_nil.machine.irqs to be 0
+    set irq_nil to SimPs2Keyboard.keyboard_machine_irq(nothing)
+    expect irq_nil.ok to be no
+    expect irq_nil.reason to be "bad_machine_state"
+    expect irq_nil.count to be 0
+    expect irq_nil.machine.bad_state to be yes
+    set sent_empty to SimPs2Keyboard.keyboard_machine_send({}, 50)
+    expect sent_empty.ok to be no
+    expect sent_empty.reason to be "bad_machine_state"
+    expect sent_empty.machine.bad_state to be yes
+    set sent_wrong to SimPs2Keyboard.keyboard_machine_send({kind: "other"}, 28)
+    expect sent_wrong.ok to be no
+    expect sent_wrong.reason to be "bad_machine_state"
+    expect sent_wrong.machine.bad_state to be yes
+    set nested to {kind: "ps2-keyboard-machine", keyboard: nothing, irqs: "bad", handled: -1}
+    set sent_nested to SimPs2Keyboard.keyboard_machine_send(nested, 28)
+    expect sent_nested.ok to be no
+    expect sent_nested.reason to be "bad_machine_state"
+    expect sent_nested.machine.bad_state to be yes
+    expect sent_nested.keyboard.kind to be "ps2-keyboard"
+    expect sent_nested.machine.irqs to be 0
+    expect sent_nested.machine.handled to be 0
+    set serviced_nested to SimPs2Keyboard.keyboard_machine_irq(sent_nested.machine)
+    expect serviced_nested.ok to be no
+    expect serviced_nested.reason to be "bad_machine_state"
+    expect serviced_nested.count to be 0
+    set bytes_nil to SimPs2Keyboard.keyboard_machine_send_bytes(nothing, [28, 50])
+    expect bytes_nil.ok to be no
+    expect bytes_nil.reason to be "bad_machine_state"
+    expect length(bytes_nil.results) to be 0
+    set char_nil to SimPs2Keyboard.keyboard_machine_read_char(nothing)
+    expect char_nil.ok to be no
+    expect char_nil.reason to be "bad_machine_state"
+    expect char_nil.machine.bad_state to be yes
+    set line_nil to SimPs2Keyboard.keyboard_machine_read_line(nothing)
+    expect line_nil.ok to be no
+    expect line_nil.reason to be "bad_machine_state"
+    set flush_nil to SimPs2Keyboard.keyboard_machine_flush(nothing)
+    expect flush_nil.ok to be no
+    expect flush_nil.reason to be "bad_machine_state"
+    expect flush_nil.machine.bad_state to be yes
+    set stats_nil to SimPs2Keyboard.keyboard_machine_stats(nothing)
+    expect stats_nil.bad_state to be yes
+    expect stats_nil.irq to be 1
+    expect stats_nil.vector to be 33
+    expect stats_nil.irqs to be 0
+    expect stats_nil.handled to be 0
+    set valid to SimPs2Keyboard.keyboard_machine_new()
+    set valid.irqs to "bad"
+    set valid.handled to -3
+    set valid.vector to "nope"
+    set stats_fixed to SimPs2Keyboard.keyboard_machine_stats(valid)
+    expect stats_fixed.irqs to be 0
+    expect stats_fixed.handled to be 0
+    expect stats_fixed.vector to be 33
+    expect stats_fixed.bad_state to be no
+    expect stats_fixed.keyboard.init to be yes
+end

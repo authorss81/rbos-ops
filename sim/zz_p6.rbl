@@ -1,0 +1,7 @@
+import SimPs2Keyboard
+set k to SimPs2Keyboard.pk_lease_body_keyboard_new()
+set i to 0
+while i < 50
+    SimPs2Keyboard.pk_cache_note_result(k)
+    set i to i + 1
+end

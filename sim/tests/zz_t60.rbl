@@ -1,0 +1,14 @@
+test "ps2-keyboard-irq: bit helpers reject invalid indexes instead of spinning"
+    import SimPs2Keyboard
+    set base to 5
+    expect SimPs2Keyboard.pk_set_bit(base, -1, 1) to be 5
+    expect SimPs2Keyboard.pk_set_bit(base, 1.5, 1) to be 5
+    expect SimPs2Keyboard.pk_set_bit(base, nothing, 1) to be 5
+    expect SimPs2Keyboard.pk_set_bit(base, 64, 1) to be 5
+    expect SimPs2Keyboard.pk_bit_value(base, -1) to be 0
+    expect SimPs2Keyboard.pk_bit_value(base, 1.5) to be 0
+    expect SimPs2Keyboard.pk_bit_value(base, nothing) to be 0
+    expect SimPs2Keyboard.pk_bit_value(base, 64) to be 0
+    expect SimPs2Keyboard.pk_set_bit(base, 1, 1) to be 7
+    expect SimPs2Keyboard.pk_bit_value(base, 2) to be 1
+end

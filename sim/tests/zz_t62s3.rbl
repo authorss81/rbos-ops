@@ -1,0 +1,87 @@
+test "ps2-keyboard-irq: every single byte decodes without error on fresh and reused keyboards"
+    import ZzSplit3
+    set i to 0
+    while i < 256
+        set kbd to ZzSplit3.keyboard_new()
+        set r to ZzSplit3.keyboard_decode(kbd, i)
+        expect r.ok to be yes
+        expect is_text(r.reason) to be yes
+        expect r.keyboard.kind to be "ps2-keyboard"
+        expect length(r.keyboard.queue) <= PS2_QUEUE_CAP to be yes
+        expect length(r.keyboard.events) <= PS2_EVENT_CAP to be yes
+        expect length(r.keyboard.inbox) <= PS2_KBD_INBOX_CAP to be yes
+        expect r.keyboard.queue_index >= 0 to be yes
+        expect r.keyboard.queue_index <= length(r.keyboard.queue) to be yes
+        expect r.keyboard.dropped >= 0 to be yes
+        expect r.keyboard.dropped <= PS2_MASK_CAP to be yes
+        expect r.keyboard.overflow >= 0 to be yes
+        expect r.keyboard.overflow <= PS2_MASK_CAP to be yes
+        expect r.keyboard.bytes <= 1 to be yes
+        expect length(r.events) <= 1 to be yes
+        if r.event is nothing then
+            expect length(r.events) to be 0
+            expect r.text to be ""
+        else
+            expect length(r.events) to be 1
+            expect r.events[0].name to be r.event.name
+            expect r.events[0].code to be r.event.code
+            expect r.events[0].scan_set to be 2
+            expect r.event.pressed to be yes
+            expect is_text(r.event.name) to be yes
+        end
+        set i to i + 1
+    end
+    set cur to ZzSplit3.keyboard_new()
+    set j to 0
+    while j < 256
+        set prev_dropped to cur.dropped
+        set prev_overflow to cur.overflow
+        set prev_bytes to cur.bytes
+        set decoded to ZzSplit3.keyboard_decode(cur, j)
+        expect decoded.ok to be yes
+        expect is_text(decoded.reason) to be yes
+        expect length(decoded.keyboard.queue) <= PS2_QUEUE_CAP to be yes
+        expect length(decoded.keyboard.events) <= PS2_EVENT_CAP to be yes
+        expect length(decoded.keyboard.inbox) <= PS2_KBD_INBOX_CAP to be yes
+        expect decoded.keyboard.queue_index >= 0 to be yes
+        expect decoded.keyboard.queue_index <= length(decoded.keyboard.queue) to be yes
+        expect decoded.keyboard.dropped >= prev_dropped to be yes
+        expect decoded.keyboard.dropped <= PS2_MASK_CAP to be yes
+        expect decoded.keyboard.overflow >= prev_overflow to be yes
+        expect decoded.keyboard.overflow <= PS2_MASK_CAP to be yes
+        expect decoded.keyboard.bytes >= prev_bytes to be yes
+        expect decoded.keyboard.bytes <= PS2_MASK_CAP to be yes
+        expect length(decoded.events) <= 1 to be yes
+        if decoded.event is nothing then
+            expect length(decoded.events) to be 0
+            expect decoded.text to be ""
+        else
+            expect length(decoded.events) to be 1
+            expect decoded.events[0].name to be decoded.event.name
+            expect decoded.events[0].code to be decoded.event.code
+            expect decoded.events[0].scan_set to be 2
+            expect is_text(decoded.event.name) to be yes
+        end
+        set cur to decoded.keyboard
+        set j to j + 1
+    end
+    set rev to ZzSplit3.keyboard_new()
+    set k to 255
+    while k >= 0
+        set rdec to ZzSplit3.keyboard_decode(rev, k)
+        expect rdec.ok to be yes
+        expect length(rdec.keyboard.queue) <= PS2_QUEUE_CAP to be yes
+        expect length(rdec.keyboard.events) <= PS2_EVENT_CAP to be yes
+        expect rdec.keyboard.queue_index <= length(rdec.keyboard.queue) to be yes
+        expect rdec.keyboard.dropped >= 0 to be yes
+        expect rdec.keyboard.overflow >= 0 to be yes
+        expect length(rdec.events) <= 1 to be yes
+        if rdec.event is nothing then
+            expect length(rdec.events) to be 0
+        else
+            expect rdec.events[0].name to be rdec.event.name
+        end
+        set rev to rdec.keyboard
+        set k to k - 1
+    end
+end

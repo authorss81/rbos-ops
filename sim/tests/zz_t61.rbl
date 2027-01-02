@@ -1,0 +1,14 @@
+test "ps2-keyboard-irq: clear and flush account for dropped inbox bytes"
+    import SimPs2Keyboard
+    set kbd to SimPs2Keyboard.keyboard_new()
+    set kbd.inbox to [28, 29, 30]
+    set cleared to SimPs2Keyboard.keyboard_clear_buffer(kbd)
+    expect cleared.inbox to be []
+    expect cleared.dropped to be 3
+    set kbd2 to SimPs2Keyboard.keyboard_new()
+    set kbd2.inbox to [28, 29]
+    set kbd2.dropped to 1
+    set flushed to SimPs2Keyboard.keyboard_flush(kbd2)
+    expect flushed.inbox to be []
+    expect flushed.dropped to be 3
+end

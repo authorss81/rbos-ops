@@ -1,0 +1,22 @@
+test "ps2-keyboard-irq: name tables and keypad classifier expose bounded lookups"
+    import SimPs2Keyboard
+    set n2 to SimPs2Keyboard.pk_set2_names()
+    expect length(n2) to be 128
+    expect n2[28] to be "a"
+    expect n2[105] to be "keypad_1"
+    expect n2[0] to be ""
+    set kp to SimPs2Keyboard.pk_set1_keypad_names()
+    expect kp[71] to be "keypad_7"
+    set ext to SimPs2Keyboard.pk_set2_ext_names()
+    expect ext[105] to be "end"
+    set s1 to SimPs2Keyboard.pk_set1_names()
+    expect s1[30] to be "a"
+    set x1 to SimPs2Keyboard.pk_set1_ext_names()
+    expect x1[28] to be "keypad_enter"
+    expect SimPs2Keyboard.pk_set2_keypad_code(105) to be yes
+    expect SimPs2Keyboard.pk_set2_keypad_code(100) to be no
+    expect SimPs2Keyboard.pk_set2_keypad_code(1.5) to be no
+    expect SimPs2Keyboard.pk_name_at(n2, 1.5) to be ""
+    expect SimPs2Keyboard.pk_name_at("bad", 1) to be ""
+    expect SimPs2Keyboard.pk_name_at(n2, 999) to be ""
+end

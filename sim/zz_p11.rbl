@@ -1,0 +1,8 @@
+import SimPs2Keyboard
+set i to 0
+while i < 50
+    set d to SimPs2Keyboard.pk_attest_lease_enter()
+    set k to SimPs2Keyboard.pk_lease_body_keyboard_new()
+    SimPs2Keyboard.pk_attest_lease_leave(d)
+    set i to i + 1
+end

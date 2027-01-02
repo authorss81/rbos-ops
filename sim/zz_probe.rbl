@@ -1,0 +1,7 @@
+import ZzProbe
+set k to ZzProbe.pk_lease_body_keyboard_new()
+set i to 0
+while i < 10
+    set r to ZzProbe.keyboard_new()
+    set i to i + 1
+end

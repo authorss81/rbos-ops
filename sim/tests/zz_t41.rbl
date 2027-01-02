@@ -1,0 +1,47 @@
+test "ps2-keyboard-irq: machine wrappers recover nested keyboard shapes and replay events"
+    import SimPs2Keyboard
+    set machine to SimPs2Keyboard.keyboard_machine_new()
+    set queued to SimPs2Keyboard.keyboard_machine_send_bytes(machine, [225, 20, 28])
+    expect queued.ok to be yes
+    set serviced to SimPs2Keyboard.keyboard_machine_irq(queued.machine)
+    expect serviced.ok to be yes
+    expect serviced.count to be 1
+    expect serviced.text to be "a"
+    expect length(serviced.events) to be 1
+    expect serviced.events[0].name to be "a"
+    expect serviced.events[0].pressed to be yes
+    expect serviced.events[0].text to be "a"
+    expect serviced.machine.handled to be 1
+    expect serviced.keyboard.ctrl to be no
+    expect serviced.keyboard.left_ctrl to be no
+    set partial to {kind: "ps2-keyboard-machine", keyboard: {kind: "ps2-keyboard"}, irqs: 2, handled: 1}
+    set sent_partial to SimPs2Keyboard.keyboard_machine_send(partial, 28)
+    expect sent_partial.ok to be no
+    expect sent_partial.reason to be "bad_scancode_set"
+    expect sent_partial.keyboard.kind to be "ps2-keyboard"
+    expect sent_partial.keyboard.controller.kind to be "i8042"
+    expect sent_partial.machine.irqs to be 2
+    expect sent_partial.machine.handled to be 1
+    set wrong_nested to {kind: "ps2-keyboard-machine", keyboard: {kind: "other"}, irqs: 5, handled: 4}
+    set char_wrong to SimPs2Keyboard.keyboard_machine_read_char(wrong_nested)
+    expect char_wrong.ok to be no
+    expect char_wrong.reason to be "bad_machine_state"
+    expect char_wrong.keyboard.kind to be "ps2-keyboard"
+    expect char_wrong.keyboard.failed_closed to be yes
+    expect char_wrong.machine.bad_state to be yes
+    expect char_wrong.machine.irqs to be 5
+    expect char_wrong.machine.handled to be 4
+    set list_nested to {kind: "ps2-keyboard-machine", keyboard: ["bad"], irqs: 3, handled: 2}
+    set flush_list to SimPs2Keyboard.keyboard_machine_flush(list_nested)
+    expect flush_list.ok to be no
+    expect flush_list.reason to be "bad_machine_state"
+    expect flush_list.keyboard.kind to be "ps2-keyboard"
+    expect flush_list.machine.bad_state to be yes
+    expect flush_list.machine.irqs to be 3
+    expect flush_list.machine.handled to be 2
+    set stats_list to SimPs2Keyboard.keyboard_machine_stats([1, 2, 3])
+    expect stats_list.kind to be "ps2-keyboard-machine"
+    expect stats_list.bad_state to be yes
+    expect stats_list.irqs to be 0
+    expect stats_list.handled to be 0
+end

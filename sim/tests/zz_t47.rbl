@@ -1,0 +1,28 @@
+test "ps2-keyboard-irq: disabled keyboard rejects write_kbd_out and push injection"
+    import SimPs2Keyboard
+    set kbd to SimPs2Keyboard.keyboard_init(SimPs2Keyboard.keyboard_new())
+    set disabled to SimPs2Keyboard.controller_command(kbd.controller, PS2_CMD_DISABLE_KBD)
+    set kbd.controller to disabled.controller
+    set cmd to SimPs2Keyboard.controller_command(kbd.controller, PS2_CMD_WRITE_KBD_OUT)
+    expect cmd.ok to be yes
+    set acks_before to cmd.controller.acks
+    set write to SimPs2Keyboard.controller_write_data(cmd.controller, 28)
+    expect write.ok to be no
+    expect write.reason to be "keyboard_disabled"
+    expect SimPs2Keyboard.controller_has_output(write.controller) to be no
+    expect write.controller.acks to be acks_before
+    expect write.controller.pending to be ""
+    set kbd.controller to write.controller
+    set irq to SimPs2Keyboard.keyboard_irq(kbd)
+    expect irq.text to be ""
+    expect irq.count to be 0
+    expect irq.keyboard.queue to be []
+    set push to SimPs2Keyboard.controller_try_push_output(write.controller, 28)
+    expect push.ok to be no
+    expect push.reason to be "keyboard_disabled"
+    expect SimPs2Keyboard.controller_has_output(push.controller) to be no
+    set enabled to SimPs2Keyboard.controller_command(push.controller, PS2_CMD_ENABLE_KBD)
+    set allowed to SimPs2Keyboard.controller_try_push_output(enabled.controller, 28)
+    expect allowed.ok to be yes
+    expect allowed.value to be 28
+end
