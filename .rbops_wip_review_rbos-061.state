@@ -1,0 +1,61 @@
+ROUND=1
+> reviewer · deepseek-v4.1-flash-free
+[0m→ [0mRead kernel/mem/vmm.h [90m[limit=400][0m
+[0m→ [0mRead kernel/mem/vmm.c [90m[limit=1000][0m
+[0m→ [0mRead kernel/mem/mmap.h [90m[limit=400][0m
+[0m→ [0mRead kernel/mem/mem_selftest.c [90m[limit=1500][0m
+[0m→ [0mRead kernel/mem/mmap.c [90m[limit=1000][0m
+[0m→ [0mRead tests/headless_qemu/check_mmap_demand.sh [90m[limit=600][0m
+> reviewer · deepseek-v4.1-flash-free
+[0m→ [0mRead kernel/mem/mmap.c [90m[offset=1001, limit=3000][0m
+[0m✱ [0mGrep "RBOS_L2_MMAP_(SELFTEST|EDGE|MALFORMED|API|INVARIANTS)_OK|mmap_selftest" [90min . · 13 matches[0m
+> reviewer · deepseek-v4.1-flash-free
+[0m→ [0mRead kernel/mem/mmap.c [90m[offset=2600, limit=1400][0m
+> reviewer · deepseek-v4.1-flash-free
+[BLOCKER] No real address-space isolation / fork semantics are broken. Every process maps into one shared `kernel_pml4` (`kernel/mem/vmm.c:15`, `kernel/mem/vmm.c:84`, `kernel/mem/vmm.c:128-141`); `mmap_set_current_space()` only changes a software pointer and never switches CR3 (`kernel/mem/mmap.c:1524-1535`); all pages get `PTE_USER` (`kernel/mem/mmap.c:409`); fork allocates the child at unrelated global VAs rather than preserving parent virtual addresses (`kernel/mem/mmap.c:1358-1365`). Any ring-3 code can therefore read/write another space’s mapped pages, and parent/child mappings coexist in the same CR3. The tests explicitly rely on this flaw (`kernel/mem/mmap.c:1723`, `kernel/mem/mmap.c:1750-1762`).
+
+[BLOCKER] No SMP TLB shootdown. `vmm_invlpg()` only invalidates the local CPU (`kernel/mem/vmm.c:360-363`), while COW/mprotect/unmap/protect use it for security-critical PTE changes (`kernel/mem/vmm.c:150`, `vmm.c:189`, `vmm.c:229`, `vmm.c:270`, `kernel/mem/mmap.c:1462-1466`). With shared page tables on SMP, another CPU can retain a stale writable/unmapped TLB entry after fork, mprotect, or unmap, defeating COW and risking writes into freed/reused frames.
+
+[BLOCKER] `vmm.c` accepts non-canonical virtual addresses and aliases them via masked page-table indices. `vmm_map_page()` checks only page alignment (`kernel/mem/vmm.c:119-126`); the same missing canonical/high-bit check exists in unmap/remap/protect/query/translate (`kernel/mem/vmm.c:155-164`, `vmm.c:193-202`, `vmm.c:233-242`, `vmm.c:274-279`, `vmm.c:314-323`). A value such as an address with unexpected bits 63:48 set silently indexes the same PML4 slot as a low address, allowing page-table corruption or unintended unmap/remap/query. Flags are also silently masked rather than validated (`kernel/mem/vmm.c:147-149`, `vmm.c:226-228`, `vmm.c:267-269`), including `VMM_FLAG_NX` on CPUs without NX support (`kernel/mem/vmm.c:18-38`, `vmm.c:85`).
+
+[BLOCKER] Stale or forged `struct mmap_space *` handles alias reused slots and dereference arbitrary memory. APIs only test `space->used` (e.g. `kernel/mem/mmap.c:774`, `mmap.c:981`, `mmap.c:1091`, `mmap.c:1236`, `mmap.c:1337`, `mmap.c:1507`, `mmap.c:1528`), while destroy+create reuses the same static slot (`kernel/mem/mmap.c:594-602`, `mmap.c:610-627`). A stale pointer after destroy/recreate silently controls a live process space; `next_space_id` is assigned (`kernel/mem/mmap.c:53`, `mmap.c:598`) but never validated. The public API test only checks the destroyed pointer before reuse (`kernel/mem/mmap.c:3738-3741`).
+
+[MAJOR] Read permission is not enforced for write-only/execute-only mappings. `page_protection()` always sets `PTE_USER` and only conditionally sets WRITABLE/NX (`kernel/mem/mmap.c:407-419`); on x86 a present PTE is readable even when `MMAP_PROT_READ` is absent. `mmap_handle_page_fault()` software-checks `readable` (`kernel/mem/mmap.c:1569-1585`), but hardware reads never fault, so `PROT_WRITE|!READ` or `PROT_EXEC|!READ` pages remain readable by ring 3. `mmap_anon()`/`mmap_mprotect()` do not reject these unsupported protection combinations (`kernel/mem/mmap.c:760-782`, `mmap.c:953-965`).
+
+[MAJOR] Reclaim only scans the faulting space and is an interrupt-disabled algorithmic DoS. `reclaim_victim_locked()` scans only `space->areas` (`kernel/mem/mmap.c:266-299`) even when other spaces hold reclaimable frames (`mmap.c:438-440`, `mmap.c:486-488`, `mmap.c:533-536`), causing false OOM/DoS. Its nested loop calls linear `cow_lookup()` over all `MMAP_COW_SLOTS` (`kernel/mem/mmap.c:167-176`, `mmap.c:274-297`) while holding the global spinlock with interrupts disabled (`kernel/mem/mmap.c:70-88`), producing worst-case multi-million-iteration stall windows; the single retry after reclaim also races with concurrent frame allocators.
+
+[MAJOR] `mmap_user_range_lock()` holds the global spinlock with interrupts disabled across the returned lock, mutates earlier pages on a later error without rollback, and can self-deadlock if the caller faults. Evidence: lock acquired at `kernel/mem/mmap.c:1090-1094`, pages faulted/COW-split in a loop with early returns at `mmap.c:1096-1146`, lock returned still held at `mmap.c:1149`, and callers are expected to copy user memory before unlocking (`mmap.c:1153-1156`). Any page fault during that copy re-enters `mmap_handle_page_fault()` and spins forever on the already-held non-recursive lock; long ranges also disable interrupts and spin other CPUs.
+
+[MAJOR] Fault validation is incomplete and fail-open for supervisor faults. `mmap_handle_page_fault()` rejects only reserved bits (`kernel/mem/mmap.c:1551-1554`) but never requires `MMAP_FAULT_USER`, accepts contradictory combinations such as `INSTRUCTION|WRITE`, and services faults based only on metadata permissions (`kernel/mem/mmap.c:1569-1603`). Kernel-mode faults into user VMAs are silently resolved instead of failing closed, masking bad kernel pointers and creating a permission-check bypass path for malformed error codes.
+
+[MAJOR] Test coverage is self-referential and misses the security-critical failures. Selftests live in production source (`kernel/mem/mmap.c:1614-3897`) and the shell test only greps marker strings (`tests/headless_qemu/check_mmap_demand.sh:22-60`). Fork tests codify the broken model by locating the child with `mmap_area_base(child, ...)` and accessing parent memory while the child is current (`kernel/mem/mmap.c:1723`, `mmap.c:1761`, `mmap.c:2241`, `mmap.c:2750-2760`). No test covers cross-space ring-3 access, stale space-pointer reuse, non-canonical vmm addresses, SMP TLB shootdown, interrupt-off copy duration, partial `mmap_user_range_lock` failure, or read-down on write-only/exec-only mappings.
+
+NEEDS_MORE_SLICES: Introduce per-space page tables and CR3 switching with synchronized TLB shootdown, validate canonical addresses/handles/permissions fail-closed, redesign range locking without IRQ-off user copies, fix global reclaim/DoS behavior, and add adversarial isolation tests.
+timestamp=2027-01-02T03:47:00.567Z level=INFO run=c77e8eb5 message="Sent HTTP response" http.span=151987 role=server http.method=GET http.url=/api/event http.status=200
+timestamp=2027-01-02T03:47:00.577Z level=INFO run=c77e8eb5 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2027-01-02T03:47:00.578Z level=INFO run=c77e8eb5 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo/.git/HEAD type=file http.span=152127 role=server
+timestamp=2027-01-02T03:47:00.584Z level=INFO run=c77e8eb5 message="watcher stopped" path=/home/runner/CLAUDE.md type=file role=server
+timestamp=2027-01-02T03:47:00.584Z level=INFO run=c77e8eb5 message="watcher stopped" path=/home/runner/AGENTS.md type=file role=server
+timestamp=2027-01-02T03:47:00.584Z level=INFO run=c77e8eb5 message="watcher stopped" path=/home/runner/work/CLAUDE.md type=file role=server
+timestamp=2027-01-02T03:47:00.584Z level=INFO run=c77e8eb5 message="watcher stopped" path=/home/runner/work/AGENTS.md type=file role=server
+timestamp=2027-01-02T03:47:00.585Z level=INFO run=c77e8eb5 message="watcher stopped" path=/home/runner/work/rbos-ops/CLAUDE.md type=file role=server
+timestamp=2027-01-02T03:47:00.585Z level=INFO run=c77e8eb5 message="watcher stopped" path=/home/runner/work/rbos-ops/AGENTS.md type=file role=server
+timestamp=2027-01-02T03:47:00.585Z level=INFO run=c77e8eb5 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/CLAUDE.md type=file role=server
+timestamp=2027-01-02T03:47:00.585Z level=INFO run=c77e8eb5 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/AGENTS.md type=file role=server
+timestamp=2027-01-02T03:47:00.585Z level=INFO run=c77e8eb5 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo/CLAUDE.md type=file role=server
+timestamp=2027-01-02T03:47:00.586Z level=INFO run=c77e8eb5 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo/AGENTS.md type=file role=server
+timestamp=2027-01-02T03:47:00.586Z level=INFO run=c77e8eb5 message="watcher stopped" path=/home/runner/.config/opencode/AGENTS.md type=file role=server
+timestamp=2027-01-02T03:47:00.587Z level=INFO run=c77e8eb5 message="watcher stopped" path=/home/runner/.config/opencode/skill type=file role=server
+timestamp=2027-01-02T03:47:00.587Z level=INFO run=c77e8eb5 message="watcher stopped" path=/home/runner/.config/opencode/skills type=file role=server
+timestamp=2027-01-02T03:47:00.587Z level=INFO run=c77e8eb5 message="watcher stopped" path=/home/runner/.opencode/skill type=file role=server
+timestamp=2027-01-02T03:47:00.587Z level=INFO run=c77e8eb5 message="watcher stopped" path=/home/runner/.opencode/skills type=file role=server
+timestamp=2027-01-02T03:47:00.600Z level=INFO run=c77e8eb5 message="watcher stopped" path=/etc type=entries http.span=152149 role=server
+timestamp=2027-01-02T03:47:00.601Z level=INFO run=c77e8eb5 message="watcher stopped" path=/ type=entries http.span=152150 role=server
+timestamp=2027-01-02T03:47:00.601Z level=INFO run=c77e8eb5 message="watcher stopped" path=/home type=entries http.span=152150 role=server
+timestamp=2027-01-02T03:47:00.601Z level=INFO run=c77e8eb5 message="watcher stopped" path=/home/runner type=entries http.span=152150 role=server
+timestamp=2027-01-02T03:47:00.601Z level=INFO run=c77e8eb5 message="watcher stopped" path=/home/runner/work type=entries http.span=152150 role=server
+timestamp=2027-01-02T03:47:00.601Z level=INFO run=c77e8eb5 message="watcher stopped" path=/home/runner/work/rbos-ops type=entries http.span=152150 role=server
+timestamp=2027-01-02T03:47:00.601Z level=INFO run=c77e8eb5 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops type=entries http.span=152150 role=server
+timestamp=2027-01-02T03:47:00.601Z level=INFO run=c77e8eb5 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo type=entries http.span=152150 role=server
+timestamp=2027-01-02T03:47:00.601Z level=INFO run=c77e8eb5 message="watcher stopped" path=/home/runner/.config/opencode type=directory http.span=152150 role=server
+timestamp=2027-01-02T03:47:00.601Z level=INFO run=c77e8eb5 message="watcher stopped" path=/home/runner/.opencode type=directory http.span=152150 role=server
