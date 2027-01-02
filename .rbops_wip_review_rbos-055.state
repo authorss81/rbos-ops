@@ -1,0 +1,61 @@
+ROUND=1
+> reviewer · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r = await tools.grep({pattern:\"tty|TTY|termios|ICANON|line_discipline|line discipline|erase|kill_char|VINTR|canonical|isatty|STDIN_FILENO|ECHO|Ctrl|ctrl\", path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo\", include:\"*.{rb,c,h}\", limit:200});\nreturn r.entry ? r : r;"} 
+> reviewer · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const [a,b,c,d] = await Promise.all([\n tools.glob({pattern:\"**/*\", path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo/sim/src\"}),\n tools.glob({pattern:\"**/*\", path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo/sim/tests\"}),\n tools.glob({pattern:\"*tty*\", path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo\"}),\n tools.glob({pattern:\"**/*line*\", path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo/sim\"})\n]);\nreturn {a,b,c,d};"} 
+> reviewer · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const [a,b] = await Promise.all([\n tools.grep({pattern:\"rbos-055|055|tty|console|stdin|STDIN|read_line|termios|erase|backspace|signal|SIGINT|EOF|eof|line\", path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo/sim/tests/sim-syscall-entry_test.rb\", limit:200}),\n tools.grep({pattern:\"tty|console|stdin|STDIN|read_line|termios|erase|backspace|SIGINT|EOF|eof|line_discipline|lin|keyboard\", path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo/sim/src/syscall.rb\", limit:200})\n]);\nreturn {a,b};"} 
+> reviewer · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const [a,b,c] = await Promise.all([\n tools.glob({pattern:\"**/*.rbl\", path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo\"}),\n tools.glob({pattern:\"sim/**/*.rb\", path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo\"}),\n tools.glob({pattern:\"kernel/**/*\", path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo\"})\n]);\nreturn {rbl:a, sim:b, kernel:c};"} 
+> reviewer · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const [r1,r2,r3] = await Promise.all([\n tools.grep({pattern:\"ICANON|termios|line_discipline|tty_line|tty-line|VINTR|erase_char|kill_line|canonical\", path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo\", limit:100}),\n tools.read({path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo/desktop/terminal.c\"}),\n tools.read({path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo/desktop/terminal.h\"})\n]);\nreturn {grep:r1, terminal_c:r2, terminal_h:r3};"} 
+> reviewer · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r = await tools.read({path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo/sim/src/syscall.rb\", offset:650, limit:520});\nreturn r;"} 
+> reviewer · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const [p1,p2,g1,g2,g3] = await Promise.all([\n tools.read({path:\"/home/runner/work/rbos-ops/rbos-ops\"}),\n tools.read({path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo\"}),\n tools.grep({pattern:\"\\\\btty\\\\b|TTY|termios|ICANON|line discipline|line_discipline|ECHO|VINTR|isatty|TIOC\", path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo\", include:\"*.{c,h,rb,rbl}\", limit:100}),\n tools.grep({pattern:\"console_in|console_reads|stdin\", path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo\", include:\"*.{c,h,rb,rbl}\", limit:100}),\n tools.glob({pattern:\"**/tty*\", path:\"/home/runner/work/rbos-ops/rbos-ops\", hidden:false})\n]);\nreturn {p1,p2,g1,g2,g3};"} 
+> reviewer · deepseek-v4.1-flash-free
+[BLOCKER] `tty-line-discipline` feature is entirely absent/stubbed in `sim/src/syscall.rb:991-1004`. Stdin is treated as a raw byte stream (`console_in` sliced at byte offset) with no TTY/line-discipline state, no canonical line buffer, no newline framing, no echo, no erase/kill/EOF (`^D`), no `CR/LF` translation, no termios/mode per-FD, and no integration with the PS2 keyboard/desktop console. Grep confirms no `tty`, `termios`, `ICANON`, `ECHO`, `isatty`, or `TIOC*` implementation exists in `sim/src/`. Per repo policy this must either be implemented end-to-end or explicitly recorded as `[BLOCKED_BY_CORE]` in `docs/OUT_OF_SCOPE_FINDINGS_LEDGER.md` (no such entry found).
+
+[BLOCKER] Tests are shallow and encode raw-read semantics rather than TTY line discipline. `sim/tests/sim-syscall-entry_test.rb:173-201` only verifies byte-slice reads from `console_in`, `console_reads`, and `result to be 0` on empty input (`sim/tests/sim-syscall-entry_test.rb:187-190`). There are zero tests for canonical line buffering, partial-line retention across reads, echo output, backspace/kill/werase reprint, `^C` signal vs `^D` EOF, CRLF/ICRNL, multi-line queues, saturated buffers, or malformed/Unicode input. Add those after implementing the discipline.
+
+[MAJOR] Stdin EOF/blocking semantics are undefined and indistinguishable. `sim/src/syscall.rb:991-1004` returns `0` whenever `console_in` is exhausted, with no EOF state, no EAGAIN/blocked state, and no distinction between “no line yet”, “empty write”, and “hangup”. A canonical implementation must define these states and return them consistently; current tests bake in the ambiguous zero return at `sim/tests/sim-syscall-entry_test.rb:187-189`.
+
+[MAJOR] Accounting is mutated before user-memory write failure. In `sim/src/syscall.rb:1002`, `console_reads` is incremented before `mem_write` at `sim/src/syscall.rb:1014-1018`; on `EFAULT` the read accounting is permanently wrong and the input offset is not advanced while `console_reads` claims bytes were read. Move counters after successful `mem_write` or roll them back.
+
+[MAJOR] Unbounded console buffers and allocations create trivial memory/DoS exposure. `console_in` and `console_out` are unbounded strings (`sim/src/syscall.rb:829-830`) concatenated without cap (`sim/src/syscall.rb:938,941`); `sys_read` accepts arbitrary positive `count` and allocates full `count` for `/dev/zero`/files via `zero_bytes`/`list_slice` (`sim/src/syscall.rb:1028-1038`). Add hard caps, reject overflow/huge counts, and bound line-buffer length with overflow behavior (e.g., line drop/truncation or ENOBUFS) rather than silent unbounded growth.
+
+[MAJOR] Byte/UTF-8 and control-character handling has no policy. `console_in` is converted wholesale via `bytes_from_text` (`sim/src/syscall.rb:992`) and sliced by raw offset; there is no validation of malformed UTF-8, invalid control bytes, NULs, or Unicode erase/word boundaries, and erase must operate on codepoint boundaries rather than bytes to avoid splitting UTF-8 sequences. Add explicit byte-vs-codepoint semantics and tests with multi-byte and malformed inputs.
+
+[MAJOR] No adversarial/lifecycle coverage: no test or implementation for FD aliasing/dup sharing of TTY state, close/read/write race shaping, signal interruption while a line is pending, per-tty vs global console state, or recovery after fault/overflow. `fds_new`/`state_new_full` (`sim/src/syscall.rb:745-843`) expose only file-backed descriptors; a proper tty layer needs explicit per-device state ownership and deterministic error paths.
+
+NEEDS_MORE_SLICES: Implement a complete bounded canonical/raw TTY line-discipline layer (termios-style modes, dedicated per-TTY input/output queues, echo/erase/kill/EOF/signal handling, UTF-8-safe editing, blocking/EOF/error semantics, DoS caps, and accounting correctness) and add exhaustive adversarial tests in `sim/tests/` before re-review.
+
+VERDICT: NOT CLEAN
+timestamp=2027-01-02T00:56:07.989Z level=INFO run=c97c0234 message="Sent HTTP response" http.span=43478 role=server http.method=GET http.url=/api/event http.status=200
+timestamp=2027-01-02T00:56:07.997Z level=INFO run=c97c0234 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2027-01-02T00:56:07.997Z level=INFO run=c97c0234 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo/.git/HEAD type=file http.span=43611 role=server
+timestamp=2027-01-02T00:56:08.000Z level=INFO run=c97c0234 message="watcher stopped" path=/home/runner/CLAUDE.md type=file role=server
+timestamp=2027-01-02T00:56:08.000Z level=INFO run=c97c0234 message="watcher stopped" path=/home/runner/AGENTS.md type=file role=server
+timestamp=2027-01-02T00:56:08.000Z level=INFO run=c97c0234 message="watcher stopped" path=/home/runner/work/CLAUDE.md type=file role=server
+timestamp=2027-01-02T00:56:08.000Z level=INFO run=c97c0234 message="watcher stopped" path=/home/runner/work/AGENTS.md type=file role=server
+timestamp=2027-01-02T00:56:08.001Z level=INFO run=c97c0234 message="watcher stopped" path=/home/runner/work/rbos-ops/CLAUDE.md type=file role=server
+timestamp=2027-01-02T00:56:08.001Z level=INFO run=c97c0234 message="watcher stopped" path=/home/runner/work/rbos-ops/AGENTS.md type=file role=server
+timestamp=2027-01-02T00:56:08.001Z level=INFO run=c97c0234 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/CLAUDE.md type=file role=server
+timestamp=2027-01-02T00:56:08.001Z level=INFO run=c97c0234 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/AGENTS.md type=file role=server
+timestamp=2027-01-02T00:56:08.001Z level=INFO run=c97c0234 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo/CLAUDE.md type=file role=server
+timestamp=2027-01-02T00:56:08.001Z level=INFO run=c97c0234 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo/AGENTS.md type=file role=server
+timestamp=2027-01-02T00:56:08.001Z level=INFO run=c97c0234 message="watcher stopped" path=/home/runner/.config/opencode/AGENTS.md type=file role=server
+timestamp=2027-01-02T00:56:08.002Z level=INFO run=c97c0234 message="watcher stopped" path=/home/runner/.config/opencode/skill type=file role=server
+timestamp=2027-01-02T00:56:08.002Z level=INFO run=c97c0234 message="watcher stopped" path=/home/runner/.config/opencode/skills type=file role=server
+timestamp=2027-01-02T00:56:08.002Z level=INFO run=c97c0234 message="watcher stopped" path=/home/runner/.opencode/skill type=file role=server
+timestamp=2027-01-02T00:56:08.002Z level=INFO run=c97c0234 message="watcher stopped" path=/home/runner/.opencode/skills type=file role=server
+timestamp=2027-01-02T00:56:08.023Z level=INFO run=c97c0234 message="watcher stopped" path=/etc type=entries http.span=43637 role=server
+timestamp=2027-01-02T00:56:08.023Z level=INFO run=c97c0234 message="watcher stopped" path=/ type=entries http.span=43637 role=server
+timestamp=2027-01-02T00:56:08.023Z level=INFO run=c97c0234 message="watcher stopped" path=/home type=entries http.span=43637 role=server
+timestamp=2027-01-02T00:56:08.023Z level=INFO run=c97c0234 message="watcher stopped" path=/home/runner type=entries http.span=43637 role=server
+timestamp=2027-01-02T00:56:08.023Z level=INFO run=c97c0234 message="watcher stopped" path=/home/runner/work type=entries http.span=43637 role=server
+timestamp=2027-01-02T00:56:08.023Z level=INFO run=c97c0234 message="watcher stopped" path=/home/runner/work/rbos-ops type=entries http.span=43637 role=server
+timestamp=2027-01-02T00:56:08.023Z level=INFO run=c97c0234 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops type=entries http.span=43637 role=server
+timestamp=2027-01-02T00:56:08.023Z level=INFO run=c97c0234 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo type=entries http.span=43637 role=server
+timestamp=2027-01-02T00:56:08.024Z level=INFO run=c97c0234 message="watcher stopped" path=/home/runner/.config/opencode type=directory http.span=43638 role=server
+timestamp=2027-01-02T00:56:08.024Z level=INFO run=c97c0234 message="watcher stopped" path=/home/runner/.opencode type=directory http.span=43638 role=server
