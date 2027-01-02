@@ -2,7 +2,7 @@
   "project": "authorss81",
   "target": "authorss81/rbos",
   "locked": false,
-  "pending": 14634,
+  "pending": 14635,
   "completed": 31,
   "phases": [
     {
@@ -671,14 +671,12 @@
         "ops-core/verify.sh vfs-symlink-hardlink exits 0"
       ],
       "depends_on": [],
-      "status": "in_progress",
+      "status": "pending",
       "timeout_min": 40,
       "priority": "core",
       "attempts": 0,
-      "deferred_attempts": 5,
-      "reopened_count": 0,
-      "claimed_by": "worker-3",
-      "claimed_at": "2027-01-02T14:54:18Z"
+      "deferred_attempts": 6,
+      "reopened_count": 0
     },
     {
       "id": "rbos-137",
