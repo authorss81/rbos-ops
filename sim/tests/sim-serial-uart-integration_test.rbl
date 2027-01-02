@@ -1,0 +1,172 @@
+test "serial-uart integration: CPU 0x3F8..0x3FF register semantics and loopback"
+    import SimCpu
+    import SimSerialUart
+    set cpu to SimCpu.new_cpu()
+    expect cpu.serial.initialized to be yes
+    expect SimCpu.cpu_serial_irq_vector(cpu) to be COM1_VECTOR
+    set initial_lsr to SimCpu.cpu_load(cpu, COM1_BASE + 5, 1, 0)
+    expect SimCpu.u64_to_number(initial_lsr.value) to be 96
+
+    set cpu to SimCpu.cpu_store(cpu, COM1_BASE + 3, 1, SimCpu.u64_from_number(131), 0).cpu
+    set cpu to SimCpu.cpu_store(cpu, COM1_BASE + 0, 1, SimCpu.u64_from_number(3), 0).cpu
+    set cpu to SimCpu.cpu_store(cpu, COM1_BASE + 1, 1, SimCpu.u64_from_number(0), 0).cpu
+    expect SimCpu.u64_to_number(SimCpu.cpu_load(cpu, COM1_BASE + 0, 1, 0).value) to be 3
+    expect SimCpu.u64_to_number(SimCpu.cpu_load(cpu, COM1_BASE + 1, 1, 0).value) to be 0
+    set cpu to SimCpu.cpu_store(cpu, COM1_BASE + 3, 1, SimCpu.u64_from_number(3), 0).cpu
+    expect SimCpu.u64_to_number(SimCpu.cpu_load(cpu, COM1_BASE + 3, 1, 0).value) to be 3
+    expect cpu.serial.divisor to be 3
+
+    set cpu to SimCpu.cpu_store(cpu, COM1_BASE + 7, 1, SimCpu.u64_from_number(165), 0).cpu
+    expect SimCpu.u64_to_number(SimCpu.cpu_load(cpu, COM1_BASE + 7, 1, 0).value) to be 165
+
+    set cpu to SimCpu.cpu_store(cpu, COM1_BASE + 2, 1, SimCpu.u64_from_number(1), 0).cpu
+    set cpu to SimCpu.cpu_store(cpu, COM1_BASE + 4, 1, SimCpu.u64_from_number(27), 0).cpu
+    expect cpu.serial.loopback to be yes
+    set cpu to SimCpu.cpu_store(cpu, COM1_BASE + 0, 1, SimCpu.u64_from_number(65), 0).cpu
+    set cpu to SimCpu.cpu_store(cpu, COM1_BASE + 0, 1, SimCpu.u64_from_number(66), 0).cpu
+    expect cpu.serial.tx_sent to be 2
+    expect cpu.serial.rx_received to be 2
+    expect SimCpu.u64_to_number(SimCpu.cpu_load(cpu, COM1_BASE + 5, 1, 0).value) to be 97
+    set r1 to SimCpu.cpu_load(cpu, COM1_BASE + 0, 1, 0)
+    expect SimCpu.u64_to_number(r1.value) to be 65
+    set r2 to SimCpu.cpu_load(r1.cpu, COM1_BASE + 0, 1, 0)
+    expect SimCpu.u64_to_number(r2.value) to be 66
+
+    set out_cpu to SimCpu.new_cpu()
+    set out_cpu to SimCpu.cpu_store(out_cpu, COM1_BASE + 0, 1, SimCpu.u64_from_number(72), 0).cpu
+    expect SimCpu.cpu_uart_output(out_cpu) to be "H"
+    expect out_cpu.uart.writes to be 1
+end
+
+test "serial-uart integration: CPU IRQ 4 delivers and services COM1 at vector 36"
+    import SimCpu
+    import SimSerialUart
+    import SimIrqTimer
+    set cpu to SimCpu.new_cpu()
+    expect cpu.irq.handlers[4].present to be yes
+    expect cpu.irq.handlers[4].vector to be COM1_VECTOR
+    set rx to SimSerialUart.uart_receive(cpu.serial, 90)
+    set cpu.serial to rx.uart
+    expect cpu.serial.irq_pending to be yes
+    set synced to SimCpu.cpu_irq_sync(cpu)
+    expect synced.irq.handlers[4].count to be 1
+    expect synced.irq.dispatched to be 1
+    expect synced.serial_irq_latched to be yes
+    set svc to SimCpu.cpu_service_serial_irq(synced)
+    expect svc.ok to be yes
+    expect svc.handled to be yes
+    expect svc.vector to be COM1_VECTOR
+    expect svc.rx_drained to be 1
+    expect svc.cpu.serial.irq_pending to be no
+    expect svc.cpu.irq.eois to be 1
+    expect svc.cpu.serial.rx_received to be 1
+    set popped to SimCpu.cpu_load(svc.cpu, COM1_BASE + 0, 1, 0)
+    expect SimCpu.u64_to_number(popped.value) to be 90
+
+    set controller to SimIrqTimer.irq_controller_new()
+    set reg to SimIrqTimer.irq_register(controller, 4, "uart")
+    set controller to reg.controller
+    set route to SimIrqTimer.irq_route(controller, 4, 36, 0)
+    set controller to route.controller
+    expect route.vector to be 36
+    set pic_raise to SimIrqTimer.irq_raise(controller, 4)
+    expect pic_raise.ok to be yes
+    expect pic_raise.vector to be 36
+    expect pic_raise.handler to be "uart"
+
+    set apic_c to SimIrqTimer.irq_set_mode(controller, "apic").controller
+    set apic_route to SimIrqTimer.irq_route(apic_c, 4, 36, 1)
+    expect apic_route.ok to be yes
+    set apic_c to apic_route.controller
+    set apic_raise to SimIrqTimer.irq_raise(apic_c, 4)
+    expect apic_raise.ok to be yes
+    expect apic_raise.vector to be 36
+    expect apic_raise.handler to be "uart"
+end
+
+test "serial-uart integration: /dev/uart VFS writes and reads through UART state"
+    import SimVfs
+    import SimSerialUart
+    set dev to SimVfs.devfs_new()
+    expect dev.dev_uart.initialized to be yes
+    expect SimVfs.fs_read_file(dev, "/dev/uart").data to be "uart"
+
+    set wr to SimVfs.fs_write_file(dev, "/dev/uart", "Hi", 438)
+    expect wr.ok to be yes
+    expect wr.written to be 2
+    expect bytes_text(wr.fs.dev_uart.tx_out) to be "Hi"
+    expect wr.fs.dev_uart.tx_sent to be 2
+    expect SimVfs.fs_read_file(wr.fs, "/dev/uart").data to be "uart"
+
+    set uart to SimSerialUart.uart_init(SimSerialUart.uart_new())
+    set loop to SimSerialUart.uart_write_reg(uart, REG_MCR, 27)
+    expect loop.ok to be yes
+    set attached to SimVfs.devfs_uart_attach(dev, loop.uart)
+    expect attached.dev_uart.loopback to be yes
+    set wr2 to SimVfs.fs_write_file(attached, "/dev/uart", "AB", 438)
+    expect wr2.ok to be yes
+    expect wr2.written to be 2
+    set op to SimVfs.fs_open(wr2.fs, "/dev/uart", 0)
+    expect op.ok to be yes
+    set rd to SimVfs.fs_read_fd(op.fs, op.fd, 4)
+    expect rd.ok to be yes
+    expect rd.data to be "AB"
+    expect rd.read to be 2
+    set rd2 to SimVfs.fs_read_fd(rd.fs, op.fd, 4)
+    expect rd2.ok to be yes
+    expect rd2.data to be ""
+    expect rd2.read to be 0
+
+    set opw to SimVfs.fs_open(rd2.fs, "/dev/uart", 1)
+    expect opw.ok to be yes
+    set fw to SimVfs.fs_write_fd(opw.fs, opw.fd, "Z")
+    expect fw.ok to be yes
+    expect fw.written to be 1
+    expect fw.fs.dev_uart.tx_sent to be 3
+end
+
+test "serial-uart integration: post-IRQ CPU RBR and LSR agree without software fallback"
+    import SimCpu
+    import SimSerialUart
+    set cpu to SimCpu.new_cpu()
+    set r1 to SimSerialUart.uart_receive(cpu.serial, 81)
+    set r2 to SimSerialUart.uart_receive(r1.uart, 82)
+    set c_rx to cpu
+    set c_rx.serial to r2.uart
+    set svc to SimCpu.cpu_service_serial_irq(c_rx)
+    expect svc.handled to be yes
+    expect svc.rx_drained to be 2
+    // uart_read_reg itself (not cpu.rb fallback) now returns drained bytes and LSR DR=1.
+    set direct_lsr to SimSerialUart.uart_read_reg(svc.cpu.serial, REG_LSR)
+    expect direct_lsr.ok to be yes
+    expect direct_lsr.value % 2 to be 1
+    set direct_rbr to SimSerialUart.uart_read_reg(svc.cpu.serial, REG_RBR_THR_DLL)
+    expect direct_rbr.ok to be yes
+    expect direct_rbr.value to be 81
+    set lsr_mmio to SimCpu.cpu_load(svc.cpu, COM1_BASE + 5, 1, 0)
+    expect SimCpu.u64_to_number(lsr_mmio.value) % 2 to be 1
+    set rbr1_mmio to SimCpu.cpu_load(lsr_mmio.cpu, COM1_BASE + 0, 1, 0)
+    expect SimCpu.u64_to_number(rbr1_mmio.value) to be 81
+    set rbr2_mmio to SimCpu.cpu_load(rbr1_mmio.cpu, COM1_BASE + 0, 1, 0)
+    expect SimCpu.u64_to_number(rbr2_mmio.value) to be 82
+    set lsr_end to SimCpu.cpu_load(rbr2_mmio.cpu, COM1_BASE + 5, 1, 0)
+    expect SimCpu.u64_to_number(lsr_end.value) % 2 to be 0
+end
+
+test "serial-uart integration: /dev/uart VFS read returns bytes after IRQ service"
+    import SimVfs
+    import SimSerialUart
+    set dev to SimVfs.devfs_new()
+    set uart to SimSerialUart.uart_init(SimSerialUart.uart_new())
+    set r to SimSerialUart.uart_receive(SimSerialUart.uart_receive(uart, 88).uart, 89)
+    set served to SimSerialUart.uart_irq(r.uart)
+    expect length(served.uart.hw_rx) to be 0
+    expect SimSerialUart.uart_pending_rx(served.uart) to be 2
+    set attached to SimVfs.devfs_uart_attach(dev, served.uart)
+    set rd to SimVfs.devfs_uart_read_fs(attached, 8)
+    expect rd.ok to be yes
+    expect rd.data to be "XY"
+    expect rd.read to be 2
+    set empty_rd to SimVfs.devfs_uart_read_fs(rd.fs, 8)
+    expect empty_rd.read to be 0
+end

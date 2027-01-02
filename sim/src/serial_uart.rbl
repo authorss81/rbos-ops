@@ -1,0 +1,2663 @@
+module SimSerialUart
+    constant UART_KIND to "uart16550"
+    constant COM1_BASE to 1016
+    constant COM1_IRQ to 4
+    constant COM1_VECTOR to 36
+    constant UART_CLOCK_HZ to 1843200
+    constant UART_RX_CAP to 16
+    constant UART_TX_CAP to 16
+    constant UART_HW_FIFO_CAP to 16
+    constant UART_TX_LOG_CAP to 4096
+    constant UART_BAUD_MIN to 50
+    constant UART_BAUD_MAX to 115200
+    constant UART_DATA_BITS_MIN to 5
+    constant UART_DATA_BITS_MAX to 8
+    constant UART_STOP_BITS_ONE to 1
+    constant UART_STOP_BITS_TWO to 2
+    constant UART_PARITY_NONE to 0
+    constant UART_PARITY_ODD to 1
+    constant UART_PARITY_EVEN to 2
+    constant UART_PARITY_MARK to 3
+    constant UART_PARITY_SPACE to 4
+    constant REG_RBR_THR_DLL to 0
+    constant REG_IER_DLM to 1
+    constant REG_IIR_FCR to 2
+    constant REG_LCR to 3
+    constant REG_MCR to 4
+    constant REG_LSR to 5
+    constant REG_MSR to 6
+    constant REG_SCR to 7
+    constant IER_RX_DATA to 1
+    constant IER_TX_EMPTY to 2
+    constant IER_LINE_STATUS to 4
+    constant IER_MODEM_STATUS to 8
+    constant IER_MASK to 15
+    constant FCR_FIFO_ENABLE to 1
+    constant FCR_CLEAR_RX to 2
+    constant FCR_CLEAR_TX to 4
+    constant FCR_DMA_MODE to 8
+    constant FCR_TRIGGER_SHIFT to 6
+    constant FCR_TRIGGER_MASK to 192
+    constant FCR_DEFAULT to 1
+    constant LCR_DLAB to 128
+    constant LCR_WORD_MASK to 3
+    constant LCR_STOP_BIT to 4
+    constant LCR_PARITY_ENABLE to 8
+    constant LCR_PARITY_EVEN to 16
+    constant LCR_PARITY_STICK to 32
+    constant LCR_BREAK to 64
+    constant MCR_DTR to 1
+    constant MCR_RTS to 2
+    constant MCR_OUT1 to 4
+    constant MCR_OUT2 to 8
+    constant MCR_LOOPBACK to 16
+    constant MCR_DEFAULT to 11
+    constant LSR_RX_DATA_READY to 1
+    constant LSR_OVERRUN_ERROR to 2
+    constant LSR_PARITY_ERROR to 4
+    constant LSR_FRAMING_ERROR to 8
+    constant LSR_BREAK_INTERRUPT to 16
+    constant LSR_THR_EMPTY to 32
+    constant LSR_TX_EMPTY to 64
+    constant LSR_FIFO_ERROR to 128
+    constant LSR_ERROR_MASK to 30
+    constant LSR_IDLE_MASK to 96
+    constant IIR_NO_PENDING to 1
+    constant IIR_MODEM_STATUS to 0
+    constant IIR_TX_EMPTY to 2
+    constant IIR_RX_DATA to 4
+    constant IIR_LINE_STATUS to 6
+    constant IIR_TIMEOUT to 12
+    constant MSR_DCTS to 1
+    constant MSR_DDSR to 2
+    constant MSR_TERI to 4
+    constant MSR_DDCD to 8
+    constant MSR_CTS to 16
+    constant MSR_DSR to 32
+    constant MSR_RI to 64
+    constant MSR_DCD to 128
+    constant MSR_DEFAULT to 176
+    constant UART_SAFE_INT_MAX to 9007199254740991
+    constant UART_RING_MAX_CAP to 1024
+    constant UART_BASE_MAX to 65528
+    constant UART_IRQ_MAX to 15
+    constant UART_VECTOR_MAX to 255
+    constant UART_RX_TIMEOUT_TICKS to 4
+    constant UART_WRITE_MAX to 1024
+
+    to su_is_int(v_suisint_value)
+        if is_number(v_suisint_value) is no then
+            give back no
+        end
+        if v_suisint_value is not v_suisint_value then
+            give back no
+        end
+        if v_suisint_value < -UART_SAFE_INT_MAX or v_suisint_value > UART_SAFE_INT_MAX then
+            give back no
+        end
+        if v_suisint_value - v_suisint_value is not 0 then
+            give back no
+        end
+        if floor(v_suisint_value) is not v_suisint_value then
+            give back no
+        end
+        give back yes
+    end
+
+    to su_is_byte(v_suisbyte_value)
+        if su_is_int(v_suisbyte_value) is no then
+            give back no
+        end
+        if v_suisbyte_value < 0 then
+            give back no
+        end
+        if v_suisbyte_value > 255 then
+            give back no
+        end
+        give back yes
+    end
+
+    to su_is_count(v_suiscount_value)
+        if su_is_int(v_suiscount_value) is no then
+            give back no
+        end
+        if v_suiscount_value < 0 then
+            give back no
+        end
+        give back yes
+    end
+
+    to su_count_or(v_sucountor_value, v_sucountor_fallback)
+        if su_is_count(v_sucountor_value) is no then
+            give back v_sucountor_fallback
+        end
+        give back v_sucountor_value
+    end
+
+    to su_byte_or(v_subyteor_value, v_subyteor_fallback)
+        if su_is_byte(v_subyteor_value) is no then
+            give back v_subyteor_fallback
+        end
+        give back v_subyteor_value
+    end
+
+    to su_bit(v_subit_value, v_subit_index)
+        if su_is_count(v_subit_value) is no then
+            give back 0
+        end
+        if su_is_count(v_subit_index) is no then
+            give back 0
+        end
+        if v_subit_index > 53 then
+            give back 0
+        end
+        set v_subit_place to 1
+        repeat v_subit_index times
+            set v_subit_place to v_subit_place * 2
+        end
+        give back floor(v_subit_value / v_subit_place) % 2
+    end
+
+    to su_has_bit(v_suhasbit_value, v_suhasbit_mask)
+        if su_is_count(v_suhasbit_value) is no then
+            give back no
+        end
+        if su_is_count(v_suhasbit_mask) is no then
+            give back no
+        end
+        if v_suhasbit_mask <= 0 then
+            give back no
+        end
+        if floor(v_suhasbit_value / v_suhasbit_mask) % 2 is 1 then
+            give back yes
+        end
+        give back no
+    end
+
+    to su_is_record(v_suisrecord_value)
+        try
+            set v_suisrecord_probe to v_suisrecord_value.kind
+            give back yes
+        catch v_suisrecord_err
+            give back no
+        end
+    end
+
+    to su_ring_cap_or(v_suhcap_value, v_suhcap_fallback)
+        if su_is_count(v_suhcap_value) is no then
+            give back v_suhcap_fallback
+        end
+        if v_suhcap_value < 1 or v_suhcap_value > UART_RING_MAX_CAP then
+            give back v_suhcap_fallback
+        end
+        give back v_suhcap_value
+    end
+
+    to su_bool_or(v_subool_value, v_subool_fallback)
+        if v_subool_value is yes then
+            give back yes
+        end
+        if v_subool_value is no then
+            give back no
+        end
+        give back v_subool_fallback
+    end
+
+    to su_inc(v_suinc_value)
+        set v_suinc_c to su_count_or(v_suinc_value, 0)
+        if v_suinc_c >= UART_SAFE_INT_MAX then
+            give back UART_SAFE_INT_MAX
+        end
+        give back v_suinc_c + 1
+    end
+
+    to su_add_count(v_suaddcount_a, v_suaddcount_b)
+        set v_suaddcount_x to su_count_or(v_suaddcount_a, 0)
+        set v_suaddcount_y to su_count_or(v_suaddcount_b, 0)
+        if v_suaddcount_x >= UART_SAFE_INT_MAX then
+            give back UART_SAFE_INT_MAX
+        end
+        if v_suaddcount_y >= UART_SAFE_INT_MAX - v_suaddcount_x then
+            give back UART_SAFE_INT_MAX
+        end
+        give back v_suaddcount_x + v_suaddcount_y
+    end
+
+    to su_base_or(v_subase_value)
+        if su_is_int(v_subase_value) is no then
+            give back COM1_BASE
+        end
+        if v_subase_value < 0 or v_subase_value > UART_BASE_MAX then
+            give back COM1_BASE
+        end
+        give back v_subase_value
+    end
+
+    to su_irq_or(v_suirq_value)
+        if su_is_int(v_suirq_value) is no then
+            give back COM1_IRQ
+        end
+        if v_suirq_value < 0 or v_suirq_value > UART_IRQ_MAX then
+            give back COM1_IRQ
+        end
+        give back v_suirq_value
+    end
+
+    to su_vector_or(v_suvector_value)
+        if su_is_int(v_suvector_value) is no then
+            give back COM1_VECTOR
+        end
+        if v_suvector_value < 0 or v_suvector_value > UART_VECTOR_MAX then
+            give back COM1_VECTOR
+        end
+        give back v_suvector_value
+    end
+
+    to su_divisor_or(v_sudiv_value)
+        if su_is_int(v_sudiv_value) is no then
+            give back 1
+        end
+        if v_sudiv_value < 0 or v_sudiv_value > 65535 then
+            give back 1
+        end
+        give back v_sudiv_value
+    end
+
+    to su_divisor_raw_or(v_sudivraw_value)
+        if su_is_int(v_sudivraw_value) is no then
+            give back 1
+        end
+        if v_sudivraw_value < 0 or v_sudivraw_value > 65535 then
+            give back 1
+        end
+        give back v_sudivraw_value
+    end
+
+    to su_hw_rx_cap_or(v_suhwcap_value)
+        set v_suhwcap_c to su_count_or(v_suhwcap_value, UART_HW_FIFO_CAP)
+        if v_suhwcap_c < 1 or v_suhwcap_c > UART_HW_FIFO_CAP then
+            give back UART_HW_FIFO_CAP
+        end
+        give back v_suhwcap_c
+    end
+
+    to su_fcr_stored(v_sufcr_value)
+        set v_sufcr_b to su_byte_or(v_sufcr_value, 0)
+        give back floor(v_sufcr_b / 8) * 8 + (v_sufcr_b % 2)
+    end
+
+    to su_fifo_enabled(v_sufifo_value)
+        set v_sufifo_fcr to su_fcr_stored(v_sufifo_value)
+        if su_has_bit(v_sufifo_fcr, FCR_FIFO_ENABLE) is yes then
+            give back yes
+        end
+        give back no
+    end
+
+    to su_hw_eff_cap(v_suhweff_uart)
+        if su_is_record(v_suhweff_uart) is no then
+            give back 1
+        end
+        if su_fifo_enabled(v_suhweff_uart.fcr) is no then
+            give back 1
+        end
+        give back su_hw_rx_cap_or(v_suhweff_uart.hw_rx_cap)
+    end
+
+    to su_mask_or(v_sumaskor_value)
+        if su_is_int(v_sumaskor_value) is no then
+            give back 0
+        end
+        if v_sumaskor_value < 0 then
+            give back 0
+        end
+        if v_sumaskor_value > 255 then
+            give back 0
+        end
+        // Line-status metadata may ONLY carry real error bits LSR_ERROR_MASK=30
+        // (OE=2, PE=4, FE=8, BI=16). Explicitly extract bits 1..4 only: bit 0
+        // (LSR_RX_DATA_READY=1) and bits 5..7 (32, 64, 128) are always stripped,
+        // never folded via modulo arithmetic.
+        set v_sumaskor_masked to (su_bit(v_sumaskor_value, 1) * LSR_OVERRUN_ERROR) + (su_bit(v_sumaskor_value, 2) * LSR_PARITY_ERROR) + (su_bit(v_sumaskor_value, 3) * LSR_FRAMING_ERROR) + (su_bit(v_sumaskor_value, 4) * LSR_BREAK_INTERRUPT)
+        give back v_sumaskor_masked
+    end
+
+    to su_mask_merge(v_sumergemerge_a, v_sumergemerge_b)
+        set v_sumergemerge_x to su_mask_or(v_sumergemerge_a)
+        set v_sumergemerge_y to su_mask_or(v_sumergemerge_b)
+        set v_sumergemerge_out to 0
+        set v_sumergemerge_place to 1
+        set v_sumergemerge_i to 0
+        while v_sumergemerge_i < 6
+            if su_bit(v_sumergemerge_x, v_sumergemerge_i) is 1 or su_bit(v_sumergemerge_y, v_sumergemerge_i) is 1 then
+                set v_sumergemerge_out to v_sumergemerge_out + v_sumergemerge_place
+            end
+            set v_sumergemerge_place to v_sumergemerge_place * 2
+            set v_sumergemerge_i to v_sumergemerge_i + 1
+        end
+        give back v_sumergemerge_out
+    end
+
+    to su_meta_aligned(v_suentialign_uart, v_suentialign_len)
+        if su_is_record(v_suentialign_uart) is no then
+            give back v_suentialign_uart
+        end
+        set v_suentialign_next to v_suentialign_uart
+        set v_suentialign_src to []
+        if is_list(v_suentialign_next.hw_rx_meta) is yes then
+            set v_suentialign_src to v_suentialign_next.hw_rx_meta
+        end
+        set v_suentialign_n to su_count_or(v_suentialign_len, 0)
+        if v_suentialign_n > UART_RING_MAX_CAP then
+            set v_suentialign_n to UART_RING_MAX_CAP
+        end
+        // Fast path: an already-aligned, already-normalized metadata list does
+        // not need to be rebuilt on every FIFO operation.
+        if is_list(v_suentialign_next.hw_rx_meta) is yes and length(v_suentialign_src) is v_suentialign_n then
+            set v_suentialign_i to 0
+            set v_suentialign_clean to yes
+            while v_suentialign_i < v_suentialign_n and v_suentialign_clean is yes
+                if su_mask_or(v_suentialign_src[v_suentialign_i]) is not v_suentialign_src[v_suentialign_i] then
+                    set v_suentialign_clean to no
+                end
+                set v_suentialign_i to v_suentialign_i + 1
+            end
+            if v_suentialign_clean is yes then
+                give back v_suentialign_next
+            end
+        end
+        set v_suentialign_out to []
+        set v_suentialign_i to 0
+        while v_suentialign_i < v_suentialign_n
+            set v_suentialign_m to 0
+            if v_suentialign_i < length(v_suentialign_src) then
+                set v_suentialign_m to su_mask_or(v_suentialign_src[v_suentialign_i])
+            end
+            set v_suentialign_out to push(v_suentialign_out, v_suentialign_m)
+            set v_suentialign_i to v_suentialign_i + 1
+        end
+        set v_suentialign_next.hw_rx_meta to v_suentialign_out
+        give back v_suentialign_next
+    end
+
+    to su_meta_head_mask(v_sumetahead_uart)
+        if su_is_record(v_sumetahead_uart) is no then
+            give back 0
+        end
+        if is_list(v_sumetahead_uart.hw_rx) is no then
+            give back 0
+        end
+        if is_list(v_sumetahead_uart.hw_rx_meta) is no then
+            give back 0
+        end
+        set v_sumetahead_len to length(v_sumetahead_uart.hw_rx)
+        if length(v_sumetahead_uart.hw_rx_meta) < v_sumetahead_len then
+            set v_sumetahead_len to length(v_sumetahead_uart.hw_rx_meta)
+        end
+        set v_sumetahead_cap to su_hw_eff_cap(v_sumetahead_uart)
+        if v_sumetahead_cap < v_sumetahead_len then
+            set v_sumetahead_len to v_sumetahead_cap
+        end
+        set v_sumetahead_m to 0
+        set v_sumetahead_found to no
+        set v_sumetahead_i to 0
+        while v_sumetahead_i < v_sumetahead_len and v_sumetahead_found is no
+            if su_is_byte(v_sumetahead_uart.hw_rx[v_sumetahead_i]) is yes then
+                set v_sumetahead_m to su_mask_or(v_sumetahead_uart.hw_rx_meta[v_sumetahead_i])
+                set v_sumetahead_found to yes
+            end
+            set v_sumetahead_i to v_sumetahead_i + 1
+        end
+        give back v_sumetahead_m
+    end
+
+    to su_meta_any_line_error(v_suenza_uart)
+        if su_is_record(v_suenza_uart) is no then
+            give back no
+        end
+        if is_list(v_suenza_uart.hw_rx) is no then
+            give back no
+        end
+        if is_list(v_suenza_uart.hw_rx_meta) is no then
+            give back no
+        end
+        set v_suenza_len to length(v_suenza_uart.hw_rx)
+        if length(v_suenza_uart.hw_rx_meta) < v_suenza_len then
+            set v_suenza_len to length(v_suenza_uart.hw_rx_meta)
+        end
+        set v_suenza_cap to su_hw_eff_cap(v_suenza_uart)
+        if v_suenza_cap < v_suenza_len then
+            set v_suenza_len to v_suenza_cap
+        end
+        set v_suenza_i to 0
+        while v_suenza_i < v_suenza_len
+            if su_is_byte(v_suenza_uart.hw_rx[v_suenza_i]) is yes then
+                if su_mask_or(v_suenza_uart.hw_rx_meta[v_suenza_i]) > 0 then
+                    give back yes
+                end
+            end
+            set v_suenza_i to v_suenza_i + 1
+        end
+        give back no
+    end
+
+    to su_refresh_latches(v_surefresh_uart)
+        if su_is_record(v_surefresh_uart) is no then
+            give back v_surefresh_uart
+        end
+        set v_surefresh_next to v_surefresh_uart
+        if v_surefresh_next.initialized is not yes then
+            give back v_surefresh_next
+        end
+        if is_list(v_surefresh_next.hw_rx) is no then
+            set v_surefresh_next.hw_rx to []
+        end
+        set v_surefresh_len to length(v_surefresh_next.hw_rx)
+        set v_surefresh_cap to su_hw_eff_cap(v_surefresh_next)
+        if v_surefresh_len > v_surefresh_cap then
+            set v_surefresh_len to v_surefresh_cap
+        end
+        if v_surefresh_len > UART_HW_FIFO_CAP then
+            set v_surefresh_len to UART_HW_FIFO_CAP
+        end
+        set v_surefresh_next to su_meta_aligned(v_surefresh_next, length(v_surefresh_next.hw_rx))
+        set v_surefresh_pe to no
+        set v_surefresh_fe to no
+        set v_surefresh_bi to no
+        set v_surefresh_drop to su_mask_or(v_surefresh_next.hw_drop_err)
+        if su_has_bit(v_surefresh_drop, LSR_PARITY_ERROR) is yes then
+            set v_surefresh_pe to yes
+        end
+        if su_has_bit(v_surefresh_drop, LSR_FRAMING_ERROR) is yes then
+            set v_surefresh_fe to yes
+        end
+        if su_has_bit(v_surefresh_drop, LSR_BREAK_INTERRUPT) is yes then
+            set v_surefresh_bi to yes
+        end
+        set v_surefresh_fifo_error to no
+        set v_surefresh_i to 0
+        while v_surefresh_i < v_surefresh_len
+            if su_is_byte(v_surefresh_next.hw_rx[v_surefresh_i]) is yes then
+                set v_surefresh_m to su_mask_or(v_surefresh_next.hw_rx_meta[v_surefresh_i])
+                if v_surefresh_m > 0 then
+                    set v_surefresh_fifo_error to yes
+                end
+                if su_has_bit(v_surefresh_m, LSR_PARITY_ERROR) is yes then
+                    set v_surefresh_pe to yes
+                end
+                if su_has_bit(v_surefresh_m, LSR_FRAMING_ERROR) is yes then
+                    set v_surefresh_fe to yes
+                end
+                if su_has_bit(v_surefresh_m, LSR_BREAK_INTERRUPT) is yes then
+                    set v_surefresh_bi to yes
+                end
+            end
+            set v_surefresh_i to v_surefresh_i + 1
+        end
+        set v_surefresh_next.hw_pe to v_surefresh_pe
+        set v_surefresh_next.hw_fe to v_surefresh_fe
+        set v_surefresh_next.hw_bi to v_surefresh_bi
+        set v_surefresh_next.hw_fifo_error to v_surefresh_fifo_error
+        give back v_surefresh_next
+    end
+
+    to su_trim_hw_rx_raw(v_sutrim_uart, v_sutrim_cap)
+        if su_is_record(v_sutrim_uart) is no then
+            give back uart_new()
+        end
+        set v_sutrim_next to v_sutrim_uart
+        set v_sutrim_next.hw_rx_cap to su_hw_rx_cap_or(v_sutrim_next.hw_rx_cap)
+        set v_sutrim_next.hw_drop_err to su_mask_or(v_sutrim_next.hw_drop_err)
+        set v_sutrim_eff_cap to su_ring_cap_or(v_sutrim_cap, 1)
+        if v_sutrim_eff_cap < 1 then
+            set v_sutrim_eff_cap to 1
+        end
+        if v_sutrim_eff_cap > UART_HW_FIFO_CAP then
+            set v_sutrim_eff_cap to UART_HW_FIFO_CAP
+        end
+        if is_list(v_sutrim_next.hw_rx) is no then
+            set v_sutrim_next.hw_rx to []
+            set v_sutrim_next.hw_rx_meta to []
+            give back v_sutrim_next
+        end
+        // Bound every working length to UART_RING_MAX_CAP (1024) BEFORE
+        // aligning metadata so hw_rx_meta length == v_sutrim_len and all
+        // loops/indices below are provably inside [0, UART_RING_MAX_CAP).
+        set v_sutrim_raw_len to length(v_sutrim_next.hw_rx)
+        set v_sutrim_len to v_sutrim_raw_len
+        if v_sutrim_len > UART_RING_MAX_CAP then
+            set v_sutrim_len to UART_RING_MAX_CAP
+        end
+        set v_sutrim_next to su_meta_aligned(v_sutrim_next, v_sutrim_len)
+        if v_sutrim_len <= v_sutrim_eff_cap then
+            give back v_sutrim_next
+        end
+        // Keep oldest bytes (FIFO order), drop newest overflow bytes.
+        set v_sutrim_drop to v_sutrim_raw_len - v_sutrim_eff_cap
+        set v_sutrim_kept to []
+        set v_sutrim_kept_meta to []
+        set v_sutrim_i to 0
+        while v_sutrim_i < v_sutrim_eff_cap
+            set v_sutrim_kept to push(v_sutrim_kept, v_sutrim_next.hw_rx[v_sutrim_i])
+            set v_sutrim_kept_meta to push(v_sutrim_kept_meta, v_sutrim_next.hw_rx_meta[v_sutrim_i])
+            set v_sutrim_i to v_sutrim_i + 1
+        end
+        // Preserve line-status metadata of dropped overflow frames so a
+        // trimmed FIFO never forgets which error latches were raised.
+        // Scan is bounded: i in [eff_cap, v_sutrim_len) with v_sutrim_len <= 1024
+        // and length(hw_rx_meta) == v_sutrim_len (no forged-tail loop).
+        set v_sutrim_drop_err to su_mask_or(v_sutrim_next.hw_drop_err)
+        set v_sutrim_i to v_sutrim_eff_cap
+        while v_sutrim_i < v_sutrim_len
+            if su_is_byte(v_sutrim_next.hw_rx[v_sutrim_i]) is yes then
+                set v_sutrim_drop_err to su_mask_merge(v_sutrim_drop_err, v_sutrim_next.hw_rx_meta[v_sutrim_i])
+            end
+            set v_sutrim_i to v_sutrim_i + 1
+        end
+        set v_sutrim_next.hw_drop_err to v_sutrim_drop_err
+        set v_sutrim_next.hw_rx to v_sutrim_kept
+        set v_sutrim_next.hw_rx_meta to v_sutrim_kept_meta
+        set v_sutrim_next.hw_oe to yes
+        set v_sutrim_next.rx_overruns to su_inc(v_sutrim_next.rx_overruns)
+        set v_sutrim_next.rx_dropped to su_add_count(v_sutrim_next.rx_dropped, v_sutrim_drop)
+        set v_sutrim_next.rx_timeout_ticks to 0
+        set v_sutrim_next.rx_timeout_pending to no
+        if v_sutrim_next.initialized is yes then
+            set v_sutrim_next to su_refresh_latches(v_sutrim_next)
+        end
+        give back v_sutrim_next
+    end
+
+    to su_trim_hw_rx(v_sutrim_uart, v_sutrim_cap)
+        if su_is_record(v_sutrim_uart) is no then
+            give back uart_new()
+        end
+        if v_sutrim_uart.initialized is not yes then
+            give back v_sutrim_uart
+        end
+        give back su_trim_hw_rx_raw(v_sutrim_uart, v_sutrim_cap)
+    end
+
+    // Explicit FCR reconfiguration path (used by uart_write_reg FCR writes):
+    // resize hardware FIFO to the new mode's effective depth WITHOUT overrun
+    // accounting (never sets hw_oe and never increments rx_overruns or
+    // rx_dropped). Already-queued top bytes (up to new depth) are preserved in
+    // FIFO order; genuine line-error bits of discarded tail frames are merged
+    // into hw_drop_err so real errors are not forgotten. FCR_CLEAR_RX already
+    // cleared hw_rx/hw_drop_err before this call and is likewise counter-free.
+    to su_reconfigure_hw_rx(v_sureconf_uart, v_sureconf_cap)
+        if su_is_record(v_sureconf_uart) is no then
+            give back uart_new()
+        end
+        set v_sureconf_next to v_sureconf_uart
+        if is_list(v_sureconf_next.hw_rx) is no then
+            set v_sureconf_next.hw_rx to []
+            set v_sureconf_next.hw_rx_meta to []
+            give back v_sureconf_next
+        end
+        set v_sureconf_eff_cap to su_ring_cap_or(v_sureconf_cap, UART_HW_FIFO_CAP)
+        if v_sureconf_eff_cap > UART_HW_FIFO_CAP then
+            set v_sureconf_eff_cap to UART_HW_FIFO_CAP
+        end
+        set v_sureconf_n to length(v_sureconf_next.hw_rx)
+        if v_sureconf_n > UART_RING_MAX_CAP then
+            set v_sureconf_n to UART_RING_MAX_CAP
+        end
+        set v_sureconf_next to su_meta_aligned(v_sureconf_next, v_sureconf_n)
+        set v_sureconf_keep to v_sureconf_n
+        if v_sureconf_keep > v_sureconf_eff_cap then
+            set v_sureconf_keep to v_sureconf_eff_cap
+        end
+        set v_sureconf_kept to []
+        set v_sureconf_kept_meta to []
+        set v_sureconf_i to 0
+        while v_sureconf_i < v_sureconf_keep
+            set v_sureconf_kept to push(v_sureconf_kept, v_sureconf_next.hw_rx[v_sureconf_i])
+            set v_sureconf_kept_meta to push(v_sureconf_kept_meta, v_sureconf_next.hw_rx_meta[v_sureconf_i])
+            set v_sureconf_i to v_sureconf_i + 1
+        end
+        set v_sureconf_drop_err to su_mask_or(v_sureconf_next.hw_drop_err)
+        set v_sureconf_i to v_sureconf_keep
+        while v_sureconf_i < v_sureconf_n
+            if su_is_byte(v_sureconf_next.hw_rx[v_sureconf_i]) is yes then
+                set v_sureconf_drop_err to su_mask_merge(v_sureconf_drop_err, v_sureconf_next.hw_rx_meta[v_sureconf_i])
+            end
+            set v_sureconf_i to v_sureconf_i + 1
+        end
+        set v_sureconf_next.hw_rx to v_sureconf_kept
+        set v_sureconf_next.hw_rx_meta to v_sureconf_kept_meta
+        set v_sureconf_next.hw_drop_err to v_sureconf_drop_err
+        if length(v_sureconf_kept) < su_rx_trigger_level(v_sureconf_next, v_sureconf_next.fcr) then
+            set v_sureconf_next.rx_timeout_ticks to 0
+            set v_sureconf_next.rx_timeout_pending to no
+        end
+        if v_sureconf_next.initialized is yes then
+            set v_sureconf_next to su_refresh_latches(v_sureconf_next)
+            set v_sureconf_next to uart_update_irq(v_sureconf_next)
+        end
+        give back v_sureconf_next
+    end
+
+    to su_rx_trigger_level(uart, v_trigger_fcr)
+        if su_fifo_enabled(v_trigger_fcr) is no then
+            give back 1
+        end
+        set v_trigger_bits to floor(su_fcr_stored(v_trigger_fcr) / 64) % 4
+        if v_trigger_bits is 0 then
+            give back 1
+        end
+        if v_trigger_bits is 1 then
+            give back 4
+        end
+        if v_trigger_bits is 2 then
+            give back 8
+        end
+        give back 14
+    end
+
+    to su_bit_changed(v_suchanged_a, v_suchanged_b, v_suchanged_mask)
+        set v_suchanged_has_a to su_has_bit(v_suchanged_a, v_suchanged_mask)
+        set v_suchanged_has_b to su_has_bit(v_suchanged_b, v_suchanged_mask)
+        if v_suchanged_has_a is not v_suchanged_has_b then
+            give back yes
+        end
+        give back no
+    end
+
+    to su_list_set(v_sulistset_items, v_sulistset_index, v_sulistset_value)
+        if is_list(v_sulistset_items) is no then
+            give back []
+        end
+        set v_sulistset_out to []
+        set v_sulistset_n to length(v_sulistset_items)
+        if v_sulistset_n > UART_RING_MAX_CAP then
+            set v_sulistset_n to UART_RING_MAX_CAP
+        end
+        // Bounded scan: v_sulistset_i in [0, v_sulistset_n) with n <= 1024.
+        set v_sulistset_i to 0
+        while v_sulistset_i < v_sulistset_n
+            if v_sulistset_i is v_sulistset_index then
+                set v_sulistset_out to push(v_sulistset_out, v_sulistset_value)
+            else
+                set v_sulistset_out to push(v_sulistset_out, v_sulistset_items[v_sulistset_i])
+            end
+            set v_sulistset_i to v_sulistset_i + 1
+        end
+        give back v_sulistset_out
+    end
+
+    to su_zero_list(v_suzerolist_count)
+        set v_suzerolist_out to []
+        set v_suzerolist_n to su_count_or(v_suzerolist_count, 0)
+        if v_suzerolist_n > UART_RING_MAX_CAP then
+            set v_suzerolist_n to UART_RING_MAX_CAP
+        end
+        set v_suzerolist_i to 0
+        while v_suzerolist_i < v_suzerolist_n
+            set v_suzerolist_out to push(v_suzerolist_out, 0)
+            set v_suzerolist_i to v_suzerolist_i + 1
+        end
+        give back v_suzerolist_out
+    end
+
+    to su_append_bounded(v_suappendbounded_items, v_suappendbounded_value, v_suappendbounded_cap)
+        set v_suappendbounded_out to v_suappendbounded_items
+        if is_list(v_suappendbounded_out) is no then
+            set v_suappendbounded_out to []
+        end
+        set v_suappendbounded_eff_cap to su_count_or(v_suappendbounded_cap, UART_TX_LOG_CAP)
+        if v_suappendbounded_eff_cap < 1 then
+            set v_suappendbounded_eff_cap to 1
+        end
+        if v_suappendbounded_eff_cap > UART_TX_LOG_CAP then
+            set v_suappendbounded_eff_cap to UART_TX_LOG_CAP
+        end
+        // Clamp source to its first UART_TX_LOG_CAP (4096) entries so every
+        // index below is a low offset < UART_TX_LOG_CAP regardless of forged len.
+        set v_suappendbounded_srclen to length(v_suappendbounded_out)
+        if v_suappendbounded_srclen > UART_TX_LOG_CAP then
+            set v_suappendbounded_srclen to UART_TX_LOG_CAP
+        end
+        set v_suappendbounded_keep to v_suappendbounded_srclen
+        if v_suappendbounded_keep > v_suappendbounded_eff_cap - 1 then
+            set v_suappendbounded_keep to v_suappendbounded_eff_cap - 1
+        end
+        set v_suappendbounded_trimmed to []
+        set v_suappendbounded_i to 0
+        while v_suappendbounded_i < v_suappendbounded_keep
+            set v_suappendbounded_srcidx to v_suappendbounded_srclen - v_suappendbounded_keep + v_suappendbounded_i
+            set v_suappendbounded_trimmed to push(v_suappendbounded_trimmed, v_suappendbounded_out[v_suappendbounded_srcidx])
+            set v_suappendbounded_i to v_suappendbounded_i + 1
+        end
+        set v_suappendbounded_out to v_suappendbounded_trimmed
+        give back push(v_suappendbounded_out, v_suappendbounded_value)
+    end
+
+    to su_append_many_bounded(v_suappendmanybounded_items, v_suappendmanybounded_values, v_suappendmanybounded_cap)
+        set v_suappendmanybounded_src to []
+        if is_list(v_suappendmanybounded_items) is yes then
+            set v_suappendmanybounded_src to v_suappendmanybounded_items
+        end
+        set v_suappendmanybounded_add to []
+        if is_list(v_suappendmanybounded_values) is yes then
+            set v_suappendmanybounded_add to v_suappendmanybounded_values
+        end
+        set v_suappendmanybounded_eff_cap to su_count_or(v_suappendmanybounded_cap, UART_TX_LOG_CAP)
+        if v_suappendmanybounded_eff_cap < 1 then
+            set v_suappendmanybounded_eff_cap to 1
+        end
+        if v_suappendmanybounded_eff_cap > UART_TX_LOG_CAP then
+            set v_suappendmanybounded_eff_cap to UART_TX_LOG_CAP
+        end
+        // Bound source lengths to UART_TX_LOG_CAP (4096) BEFORE computing any
+        // window offsets: all indices below stay < UART_TX_LOG_CAP (low offsets)
+        // and iteration counts are bounded by eff_cap + eff_cap (<= 8192).
+        set v_suappendmanybounded_src_len to length(v_suappendmanybounded_src)
+        if v_suappendmanybounded_src_len > UART_TX_LOG_CAP then
+            set v_suappendmanybounded_src_len to UART_TX_LOG_CAP
+        end
+        set v_suappendmanybounded_add_len to length(v_suappendmanybounded_add)
+        if v_suappendmanybounded_add_len > UART_TX_LOG_CAP then
+            set v_suappendmanybounded_add_len to UART_TX_LOG_CAP
+        end
+        set v_suappendmanybounded_total to v_suappendmanybounded_src_len + v_suappendmanybounded_add_len
+        set v_suappendmanybounded_start to 0
+        if v_suappendmanybounded_total > v_suappendmanybounded_eff_cap then
+            set v_suappendmanybounded_start to v_suappendmanybounded_total - v_suappendmanybounded_eff_cap
+        end
+        set v_suappendmanybounded_out to []
+        set v_suappendmanybounded_i to v_suappendmanybounded_start
+        while v_suappendmanybounded_i < v_suappendmanybounded_src_len
+            set v_suappendmanybounded_out to push(v_suappendmanybounded_out, v_suappendmanybounded_src[v_suappendmanybounded_i])
+            set v_suappendmanybounded_i to v_suappendmanybounded_i + 1
+        end
+        set v_suappendmanybounded_add_start to 0
+        if v_suappendmanybounded_start > v_suappendmanybounded_src_len then
+            set v_suappendmanybounded_add_start to v_suappendmanybounded_start - v_suappendmanybounded_src_len
+        end
+        set v_suappendmanybounded_i to v_suappendmanybounded_add_start
+        while v_suappendmanybounded_i < v_suappendmanybounded_add_len
+            set v_suappendmanybounded_out to push(v_suappendmanybounded_out, v_suappendmanybounded_add[v_suappendmanybounded_i])
+            set v_suappendmanybounded_i to v_suappendmanybounded_i + 1
+        end
+        give back v_suappendmanybounded_out
+    end
+
+    to su_ring_normalize(v_suringnormalize_ring, v_suringnormalize_head, v_suringnormalize_tail, v_suringnormalize_count, v_suringnormalize_cap)
+        set v_suringnormalize_safe_cap to su_count_or(v_suringnormalize_cap, 1)
+        if v_suringnormalize_safe_cap < 1 or v_suringnormalize_safe_cap > UART_RING_MAX_CAP then
+            set v_suringnormalize_safe_cap to 1
+        end
+        if is_list(v_suringnormalize_ring) is no then
+            give back {ring: su_zero_list(v_suringnormalize_safe_cap), head: 0, tail: 0, count: 0}
+        end
+        if length(v_suringnormalize_ring) is not v_suringnormalize_safe_cap then
+            give back {ring: su_zero_list(v_suringnormalize_safe_cap), head: 0, tail: 0, count: 0}
+        end
+        if su_is_count(v_suringnormalize_head) is no or su_is_count(v_suringnormalize_tail) is no then
+            give back {ring: su_zero_list(v_suringnormalize_safe_cap), head: 0, tail: 0, count: 0}
+        end
+        if v_suringnormalize_head >= v_suringnormalize_safe_cap or v_suringnormalize_tail >= v_suringnormalize_safe_cap then
+            give back {ring: su_zero_list(v_suringnormalize_safe_cap), head: 0, tail: 0, count: 0}
+        end
+        if su_is_count(v_suringnormalize_count) is no then
+            give back {ring: su_zero_list(v_suringnormalize_safe_cap), head: 0, tail: 0, count: 0}
+        end
+        if v_suringnormalize_count > v_suringnormalize_safe_cap then
+            give back {ring: su_zero_list(v_suringnormalize_safe_cap), head: 0, tail: 0, count: 0}
+        end
+        set v_suringnormalize_expected_tail to (v_suringnormalize_head + v_suringnormalize_count) % v_suringnormalize_safe_cap
+        if v_suringnormalize_tail is not v_suringnormalize_expected_tail then
+            give back {ring: su_zero_list(v_suringnormalize_safe_cap), head: 0, tail: 0, count: 0}
+        end
+        set v_suringnormalize_i to 0
+        while v_suringnormalize_i < v_suringnormalize_safe_cap
+            if su_is_byte(v_suringnormalize_ring[v_suringnormalize_i]) is no then
+                give back {ring: su_zero_list(v_suringnormalize_safe_cap), head: 0, tail: 0, count: 0}
+            end
+            set v_suringnormalize_i to v_suringnormalize_i + 1
+        end
+        give back {ring: v_suringnormalize_ring, head: v_suringnormalize_head, tail: v_suringnormalize_tail, count: v_suringnormalize_count}
+    end
+
+    to su_ring_push(v_suringpush_ring_state, v_suringpush_value, v_suringpush_cap)
+        if su_is_record(v_suringpush_ring_state) is no then
+            give back {ok: no, ring: [], head: 0, tail: 0, count: 0, reason: "bad_ring"}
+        end
+        set v_suringpush_norm to su_ring_normalize(v_suringpush_ring_state.ring, v_suringpush_ring_state.head, v_suringpush_ring_state.tail, v_suringpush_ring_state.count, v_suringpush_cap)
+        set v_suringpush_eff_cap to length(v_suringpush_norm.ring)
+        if su_is_byte(v_suringpush_value) is no then
+            give back {ok: no, ring: v_suringpush_norm.ring, head: v_suringpush_norm.head, tail: v_suringpush_norm.tail, count: v_suringpush_norm.count, reason: "bad_byte"}
+        end
+        if v_suringpush_norm.count >= v_suringpush_eff_cap then
+            give back {ok: no, ring: v_suringpush_norm.ring, head: v_suringpush_norm.head, tail: v_suringpush_norm.tail, count: v_suringpush_norm.count, reason: "full"}
+        end
+        set v_suringpush_ring to su_list_set(v_suringpush_norm.ring, v_suringpush_norm.tail, v_suringpush_value)
+        set v_suringpush_next_tail to v_suringpush_norm.tail + 1
+        if v_suringpush_next_tail >= v_suringpush_eff_cap then
+            set v_suringpush_next_tail to 0
+        end
+        give back {ok: yes, ring: v_suringpush_ring, head: v_suringpush_norm.head, tail: v_suringpush_next_tail, count: v_suringpush_norm.count + 1, reason: "ok"}
+    end
+
+    to su_ring_pop(v_suringpop_ring_state, v_suringpop_cap)
+        if su_is_record(v_suringpop_ring_state) is no then
+            give back {ok: no, value: 0, ring: [], head: 0, tail: 0, count: 0, reason: "bad_ring"}
+        end
+        set v_suringpop_norm to su_ring_normalize(v_suringpop_ring_state.ring, v_suringpop_ring_state.head, v_suringpop_ring_state.tail, v_suringpop_ring_state.count, v_suringpop_cap)
+        set v_suringpop_eff_cap to length(v_suringpop_norm.ring)
+        if v_suringpop_norm.count <= 0 then
+            give back {ok: no, value: 0, ring: v_suringpop_norm.ring, head: v_suringpop_norm.head, tail: v_suringpop_norm.tail, count: 0, reason: "empty"}
+        end
+        set v_suringpop_value to v_suringpop_norm.ring[v_suringpop_norm.head]
+        set v_suringpop_ring to su_list_set(v_suringpop_norm.ring, v_suringpop_norm.head, 0)
+        set v_suringpop_next_head to v_suringpop_norm.head + 1
+        if v_suringpop_next_head >= v_suringpop_eff_cap then
+            set v_suringpop_next_head to 0
+        end
+        give back {ok: yes, value: v_suringpop_value, ring: v_suringpop_ring, head: v_suringpop_next_head, tail: v_suringpop_norm.tail, count: v_suringpop_norm.count - 1, reason: "ok"}
+    end
+
+    to su_ring_clear(v_suringclear_cap)
+        give back {ring: su_zero_list(su_ring_cap_or(v_suringclear_cap, 1)), head: 0, tail: 0, count: 0}
+    end
+
+    to uart_new_with(v_uartnewwith_base, v_uartnewwith_irq, v_uartnewwith_vector)
+        set v_uartnewwith_b to su_base_or(v_uartnewwith_base)
+        set v_uartnewwith_i to su_irq_or(v_uartnewwith_irq)
+        set v_uartnewwith_v to su_vector_or(v_uartnewwith_vector)
+        give back {
+            kind: UART_KIND,
+            base: v_uartnewwith_b,
+            irq: v_uartnewwith_i,
+            vector: v_uartnewwith_v,
+            initialized: no,
+            loopback: no,
+            ier: 0,
+            fcr: 0,
+            lcr: 3,
+            mcr: 0,
+            divisor: 1,
+            dlab: no,
+            scratch: 0,
+            mcr_irq_enabled: no,
+            rx_cap: UART_RX_CAP,
+            rx_ring: su_zero_list(UART_RX_CAP),
+            rx_head: 0,
+            rx_tail: 0,
+            rx_count: 0,
+            tx_cap: UART_TX_CAP,
+            tx_ring: su_zero_list(UART_TX_CAP),
+            tx_head: 0,
+            tx_tail: 0,
+            tx_count: 0,
+            hw_rx: [],
+            hw_rx_meta: [],
+            hw_drop_err: 0,
+            hw_rx_cap: UART_HW_FIFO_CAP,
+            hw_fifo_error: no,
+            msr_status: MSR_DEFAULT,
+            msr_delta: 0,
+            rx_timeout_ticks: 0,
+            rx_timeout_pending: no,
+            tx_out: [],
+            tx_sent: 0,
+            rx_received: 0,
+            rx_dropped: 0,
+            rx_overruns: 0,
+            rx_parity: 0,
+            rx_framing: 0,
+            rx_break: 0,
+            tx_overruns: 0,
+            irqs: 0,
+            rx_irqs: 0,
+            tx_irqs: 0,
+            line_irqs: 0,
+            msr_irqs: 0,
+            hw_oe: no,
+            hw_pe: no,
+            hw_fe: no,
+            hw_bi: no,
+            irq_pending: no,
+            irq_line: 0
+        }
+    end
+
+    to uart_new()
+        give back uart_new_with(COM1_BASE, COM1_IRQ, COM1_VECTOR)
+    end
+
+    to uart16550_new()
+        give back uart_new()
+    end
+
+    to serial_uart_new()
+        give back uart_new()
+    end
+
+    to uart_reset(v_uartreset_uart)
+        if su_is_record(v_uartreset_uart) is no then
+            give back uart_new()
+        end
+        set v_uartreset_fresh to uart_new_with(v_uartreset_uart.base, v_uartreset_uart.irq, v_uartreset_uart.vector)
+        give back v_uartreset_fresh
+    end
+
+    to uart_divisor_for(v_uartdivisorfor_baud)
+        if su_is_int(v_uartdivisorfor_baud) is no then
+            give back {ok: no, divisor: 0, reason: "bad_baud"}
+        end
+        if v_uartdivisorfor_baud < UART_BAUD_MIN or v_uartdivisorfor_baud > UART_BAUD_MAX then
+            give back {ok: no, divisor: 0, reason: "bad_baud"}
+        end
+        set v_uartdivisorfor_div to floor((UART_CLOCK_HZ + (8 * v_uartdivisorfor_baud)) / (16 * v_uartdivisorfor_baud))
+        if v_uartdivisorfor_div < 1 then
+            set v_uartdivisorfor_div to 1
+        end
+        if v_uartdivisorfor_div > 65535 then
+            give back {ok: no, divisor: 0, reason: "bad_baud"}
+        end
+        give back {ok: yes, divisor: v_uartdivisorfor_div, reason: "ok"}
+    end
+
+    to uart_lcr_for(v_uartlcrfor_data_bits, v_uartlcrfor_stop_bits, v_uartlcrfor_parity)
+        if su_is_int(v_uartlcrfor_data_bits) is no then
+            give back {ok: no, lcr: 3, reason: "bad_data_bits"}
+        end
+        if v_uartlcrfor_data_bits < UART_DATA_BITS_MIN or v_uartlcrfor_data_bits > UART_DATA_BITS_MAX then
+            give back {ok: no, lcr: 3, reason: "bad_data_bits"}
+        end
+        if su_is_int(v_uartlcrfor_stop_bits) is no then
+            give back {ok: no, lcr: 3, reason: "bad_stop_bits"}
+        end
+        if v_uartlcrfor_stop_bits is not UART_STOP_BITS_ONE and v_uartlcrfor_stop_bits is not UART_STOP_BITS_TWO then
+            give back {ok: no, lcr: 3, reason: "bad_stop_bits"}
+        end
+        if su_is_int(v_uartlcrfor_parity) is no then
+            give back {ok: no, lcr: 3, reason: "bad_parity"}
+        end
+        if v_uartlcrfor_parity < UART_PARITY_NONE or v_uartlcrfor_parity > UART_PARITY_SPACE then
+            give back {ok: no, lcr: 3, reason: "bad_parity"}
+        end
+        set v_uartlcrfor_lcr to v_uartlcrfor_data_bits - 5
+        if v_uartlcrfor_stop_bits is UART_STOP_BITS_TWO then
+            set v_uartlcrfor_lcr to v_uartlcrfor_lcr + LCR_STOP_BIT
+        end
+        if v_uartlcrfor_parity is UART_PARITY_ODD then
+            set v_uartlcrfor_lcr to v_uartlcrfor_lcr + LCR_PARITY_ENABLE
+        end
+        if v_uartlcrfor_parity is UART_PARITY_EVEN then
+            set v_uartlcrfor_lcr to v_uartlcrfor_lcr + LCR_PARITY_ENABLE + LCR_PARITY_EVEN
+        end
+        if v_uartlcrfor_parity is UART_PARITY_MARK then
+            set v_uartlcrfor_lcr to v_uartlcrfor_lcr + LCR_PARITY_ENABLE + LCR_PARITY_STICK
+        end
+        if v_uartlcrfor_parity is UART_PARITY_SPACE then
+            set v_uartlcrfor_lcr to v_uartlcrfor_lcr + LCR_PARITY_ENABLE + LCR_PARITY_EVEN + LCR_PARITY_STICK
+        end
+        give back {ok: yes, lcr: v_uartlcrfor_lcr, reason: "ok"}
+    end
+
+    to uart_configure(v_uartconfigure_uart, v_uartconfigure_baud, v_uartconfigure_data_bits, v_uartconfigure_stop_bits, v_uartconfigure_parity)
+        if su_is_record(v_uartconfigure_uart) is no then
+            give back {ok: no, uart: uart_new(), divisor: 0, reason: "bad_uart"}
+        end
+        set v_uartconfigure_div_result to uart_divisor_for(v_uartconfigure_baud)
+        if v_uartconfigure_div_result.ok is no then
+            give back {ok: no, uart: v_uartconfigure_uart, divisor: 0, reason: v_uartconfigure_div_result.reason}
+        end
+        set v_uartconfigure_lcr_result to uart_lcr_for(v_uartconfigure_data_bits, v_uartconfigure_stop_bits, v_uartconfigure_parity)
+        if v_uartconfigure_lcr_result.ok is no then
+            give back {ok: no, uart: v_uartconfigure_uart, divisor: 0, reason: v_uartconfigure_lcr_result.reason}
+        end
+        set v_uartconfigure_next to v_uartconfigure_uart
+        set v_uartconfigure_next.divisor to v_uartconfigure_div_result.divisor
+        set v_uartconfigure_next.lcr to v_uartconfigure_lcr_result.lcr
+        set v_uartconfigure_next.dlab to no
+        give back {ok: yes, uart: v_uartconfigure_next, divisor: v_uartconfigure_div_result.divisor, reason: "ok"}
+    end
+
+    to uart_init(v_uartinit_uart)
+        if su_is_record(v_uartinit_uart) is no then
+            give back uart_init(uart_new())
+        end
+        set v_uartinit_next to v_uartinit_uart
+        set v_uartinit_div_result to uart_divisor_for(115200)
+        set v_uartinit_next.divisor to v_uartinit_div_result.divisor
+        set v_uartinit_next.lcr to 3
+        set v_uartinit_next.dlab to no
+        set v_uartinit_next.ier to IER_RX_DATA + IER_TX_EMPTY + IER_LINE_STATUS
+        set v_uartinit_next.fcr to FCR_DEFAULT
+        set v_uartinit_next.mcr to MCR_DEFAULT
+        set v_uartinit_next.mcr_irq_enabled to yes
+        set v_uartinit_next.loopback to no
+        set v_uartinit_next.initialized to yes
+        set v_uartinit_next.rx_cap to su_ring_cap_or(v_uartinit_next.rx_cap, UART_RX_CAP)
+        set v_uartinit_next.tx_cap to su_ring_cap_or(v_uartinit_next.tx_cap, UART_TX_CAP)
+        set v_uartinit_next.hw_rx_cap to su_hw_rx_cap_or(v_uartinit_next.hw_rx_cap)
+        set v_uartinit_next.scratch to 0
+        set v_uartinit_next.base to su_base_or(v_uartinit_next.base)
+        set v_uartinit_next.irq to su_irq_or(v_uartinit_next.irq)
+        set v_uartinit_next.vector to su_vector_or(v_uartinit_next.vector)
+        if v_uartinit_next.kind is not UART_KIND then
+            set v_uartinit_next.kind to UART_KIND
+        end
+        set v_uartinit_rx_state to su_ring_clear(v_uartinit_next.rx_cap)
+        set v_uartinit_next.rx_ring to v_uartinit_rx_state.ring
+        set v_uartinit_next.rx_head to v_uartinit_rx_state.head
+        set v_uartinit_next.rx_tail to v_uartinit_rx_state.tail
+        set v_uartinit_next.rx_count to v_uartinit_rx_state.count
+        set v_uartinit_tx_state to su_ring_clear(v_uartinit_next.tx_cap)
+        set v_uartinit_next.tx_ring to v_uartinit_tx_state.ring
+        set v_uartinit_next.tx_head to v_uartinit_tx_state.head
+        set v_uartinit_next.tx_tail to v_uartinit_tx_state.tail
+        set v_uartinit_next.tx_count to v_uartinit_tx_state.count
+        set v_uartinit_next.hw_rx to []
+        set v_uartinit_next.hw_rx_meta to []
+        set v_uartinit_next.hw_drop_err to 0
+        set v_uartinit_next.tx_out to []
+        set v_uartinit_next.hw_oe to no
+        set v_uartinit_next.hw_pe to no
+        set v_uartinit_next.hw_fe to no
+        set v_uartinit_next.hw_bi to no
+        set v_uartinit_next.hw_fifo_error to no
+        set v_uartinit_next.msr_status to MSR_DEFAULT
+        set v_uartinit_next.msr_delta to 0
+        set v_uartinit_next.rx_timeout_ticks to 0
+        set v_uartinit_next.rx_timeout_pending to no
+        set v_uartinit_next.irq_pending to no
+        set v_uartinit_next.irq_line to 0
+        set v_uartinit_next.tx_sent to 0
+        set v_uartinit_next.rx_received to 0
+        set v_uartinit_next.rx_dropped to 0
+        set v_uartinit_next.rx_overruns to 0
+        set v_uartinit_next.rx_parity to 0
+        set v_uartinit_next.rx_framing to 0
+        set v_uartinit_next.rx_break to 0
+        set v_uartinit_next.tx_overruns to 0
+        set v_uartinit_next.irqs to 0
+        set v_uartinit_next.rx_irqs to 0
+        set v_uartinit_next.tx_irqs to 0
+        set v_uartinit_next.line_irqs to 0
+        set v_uartinit_next.msr_irqs to 0
+        give back v_uartinit_next
+    end
+
+    to uart_init_with(v_uartinitwith_uart, v_uartinitwith_baud, v_uartinitwith_data_bits, v_uartinitwith_stop_bits, v_uartinitwith_parity)
+        set v_uartinitwith_orig to v_uartinitwith_uart
+        if su_is_record(v_uartinitwith_orig) is no then
+            set v_uartinitwith_orig to uart_new()
+        end
+        set v_uartinitwith_div_result to uart_divisor_for(v_uartinitwith_baud)
+        if v_uartinitwith_div_result.ok is no then
+            give back {ok: no, uart: v_uartinitwith_orig, reason: v_uartinitwith_div_result.reason}
+        end
+        set v_uartinitwith_lcr_result to uart_lcr_for(v_uartinitwith_data_bits, v_uartinitwith_stop_bits, v_uartinitwith_parity)
+        if v_uartinitwith_lcr_result.ok is no then
+            give back {ok: no, uart: v_uartinitwith_orig, reason: v_uartinitwith_lcr_result.reason}
+        end
+        set v_uartinitwith_prepared to uart_init(v_uartinitwith_orig)
+        set v_uartinitwith_configured to uart_configure(v_uartinitwith_prepared, v_uartinitwith_baud, v_uartinitwith_data_bits, v_uartinitwith_stop_bits, v_uartinitwith_parity)
+        if v_uartinitwith_configured.ok is no then
+            give back {ok: no, uart: v_uartinitwith_orig, reason: v_uartinitwith_configured.reason}
+        end
+        give back {ok: yes, uart: v_uartinitwith_configured.uart, reason: "ok"}
+    end
+
+    to uart_has_line_error(v_uarthaslineerror_uart)
+        if su_is_record(v_uarthaslineerror_uart) is no then
+            give back no
+        end
+        if v_uarthaslineerror_uart.hw_oe is yes then
+            give back yes
+        end
+        set v_uarthaslineerror_effective to su_mask_merge(su_meta_head_mask(v_uarthaslineerror_uart), v_uarthaslineerror_uart.hw_drop_err)
+        if v_uarthaslineerror_effective > 0 then
+            give back yes
+        end
+        give back no
+    end
+
+    to su_msr_status_for(v_sumsr_uart)
+        if su_is_record(v_sumsr_uart) is no then
+            give back MSR_DEFAULT
+        end
+        if v_sumsr_uart.loopback is not yes then
+            give back MSR_DEFAULT
+        end
+        set v_sumsr_val to 0
+        if su_has_bit(v_sumsr_uart.mcr, MCR_RTS) is yes then
+            set v_sumsr_val to v_sumsr_val + MSR_CTS
+        end
+        if su_has_bit(v_sumsr_uart.mcr, MCR_DTR) is yes then
+            set v_sumsr_val to v_sumsr_val + MSR_DSR
+        end
+        if su_has_bit(v_sumsr_uart.mcr, MCR_OUT1) is yes then
+            set v_sumsr_val to v_sumsr_val + MSR_RI
+        end
+        if su_has_bit(v_sumsr_uart.mcr, MCR_OUT2) is yes then
+            set v_sumsr_val to v_sumsr_val + MSR_DCD
+        end
+        give back v_sumsr_val
+    end
+
+    to su_sync_msr(v_susync_uart)
+        if su_is_record(v_susync_uart) is no then
+            give back v_susync_uart
+        end
+        if v_susync_uart.initialized is not yes then
+            give back v_susync_uart
+        end
+        set v_susync_next to v_susync_uart
+        set v_susync_prev to su_count_or(v_susync_next.msr_status, MSR_DEFAULT)
+        set v_susync_now to su_msr_status_for(v_susync_next)
+        set v_susync_delta to su_count_or(v_susync_next.msr_delta, 0) % 16
+        if su_bit_changed(v_susync_prev, v_susync_now, MSR_CTS) is yes and su_has_bit(v_susync_delta, MSR_DCTS) is no then
+            set v_susync_delta to v_susync_delta + MSR_DCTS
+        end
+        if su_bit_changed(v_susync_prev, v_susync_now, MSR_DSR) is yes and su_has_bit(v_susync_delta, MSR_DDSR) is no then
+            set v_susync_delta to v_susync_delta + MSR_DDSR
+        end
+        if su_has_bit(v_susync_prev, MSR_RI) is yes and su_has_bit(v_susync_now, MSR_RI) is no and su_has_bit(v_susync_delta, MSR_TERI) is no then
+            set v_susync_delta to v_susync_delta + MSR_TERI
+        end
+        if su_bit_changed(v_susync_prev, v_susync_now, MSR_DCD) is yes and su_has_bit(v_susync_delta, MSR_DDCD) is no then
+            set v_susync_delta to v_susync_delta + MSR_DDCD
+        end
+        set v_susync_next.msr_status to v_susync_now
+        set v_susync_next.msr_delta to v_susync_delta
+        give back v_susync_next
+    end
+
+    to uart_lsr(v_uartlsr_uart)
+        if su_is_record(v_uartlsr_uart) is no then
+            give back LSR_IDLE_MASK
+        end
+        if v_uartlsr_uart.initialized is not yes then
+            give back LSR_IDLE_MASK
+        end
+        set v_uartlsr_lsr to 0
+        if su_count_or(v_uartlsr_uart.tx_count, 0) is 0 then
+            set v_uartlsr_lsr to v_uartlsr_lsr + LSR_IDLE_MASK
+        end
+        // Unified RX visibility: DR (bit 0) reflects ALL unread bytes in the
+        // logical RX stream (software ISR ring rx_ring + hardware FIFO hw_rx),
+        // so bytes drained by uart_irq into rx_ring never become invisible to
+        // LSR-polling drivers.
+        set v_uartlsr_valid to su_rx_readable_count(v_uartlsr_uart)
+        if v_uartlsr_valid > 0 then
+            set v_uartlsr_lsr to v_uartlsr_lsr + LSR_RX_DATA_READY
+        end
+        if v_uartlsr_uart.hw_oe is yes then
+            set v_uartlsr_lsr to v_uartlsr_lsr + LSR_OVERRUN_ERROR
+        end
+        // Top-of-FIFO line status semantics: queued error bits come from the
+        // first valid FIFO entry; dropped-frame latches are only used when no
+        // queued entry carries an error.
+        set v_uartlsr_line to su_meta_head_mask(v_uartlsr_uart)
+        if v_uartlsr_line is 0 then
+            set v_uartlsr_line to su_mask_or(v_uartlsr_uart.hw_drop_err)
+            if v_uartlsr_valid is 0 then
+                if v_uartlsr_uart.hw_pe is yes then
+                    set v_uartlsr_line to su_mask_merge(v_uartlsr_line, LSR_PARITY_ERROR)
+                end
+                if v_uartlsr_uart.hw_fe is yes then
+                    set v_uartlsr_line to su_mask_merge(v_uartlsr_line, LSR_FRAMING_ERROR)
+                end
+                if v_uartlsr_uart.hw_bi is yes then
+                    set v_uartlsr_line to su_mask_merge(v_uartlsr_line, LSR_BREAK_INTERRUPT)
+                end
+            end
+        end
+        if su_has_bit(v_uartlsr_line, LSR_PARITY_ERROR) is yes then
+            set v_uartlsr_lsr to v_uartlsr_lsr + LSR_PARITY_ERROR
+        end
+        if su_has_bit(v_uartlsr_line, LSR_FRAMING_ERROR) is yes then
+            set v_uartlsr_lsr to v_uartlsr_lsr + LSR_FRAMING_ERROR
+        end
+        if su_has_bit(v_uartlsr_line, LSR_BREAK_INTERRUPT) is yes then
+            set v_uartlsr_lsr to v_uartlsr_lsr + LSR_BREAK_INTERRUPT
+        end
+        if su_meta_any_line_error(v_uartlsr_uart) is yes or v_uartlsr_uart.hw_fifo_error is yes then
+            set v_uartlsr_lsr to v_uartlsr_lsr + LSR_FIFO_ERROR
+        end
+        give back v_uartlsr_lsr
+    end
+
+    to uart_iir(v_uartiir_uart)
+        if su_is_record(v_uartiir_uart) is no then
+            give back IIR_NO_PENDING
+        end
+        if v_uartiir_uart.initialized is not yes then
+            give back IIR_NO_PENDING
+        end
+        if su_has_bit(v_uartiir_uart.ier, IER_LINE_STATUS) is yes and uart_has_line_error(v_uartiir_uart) is yes then
+            give back IIR_LINE_STATUS
+        end
+        set v_uartiir_hw_count to su_hw_rx_valid_count(v_uartiir_uart)
+        if su_has_bit(v_uartiir_uart.ier, IER_RX_DATA) is yes then
+            set v_uartiir_trigger to su_rx_trigger_level(v_uartiir_uart, v_uartiir_uart.fcr)
+            if v_uartiir_hw_count >= v_uartiir_trigger then
+                give back IIR_RX_DATA
+            end
+            if v_uartiir_hw_count > 0 and su_fifo_enabled(v_uartiir_uart.fcr) is yes and v_uartiir_uart.rx_timeout_pending is yes then
+                give back IIR_TIMEOUT
+            end
+        end
+        if su_has_bit(v_uartiir_uart.ier, IER_TX_EMPTY) is yes and su_count_or(v_uartiir_uart.tx_count, 0) > 0 then
+            give back IIR_TX_EMPTY
+        end
+        if su_has_bit(v_uartiir_uart.ier, IER_MODEM_STATUS) is yes and su_count_or(v_uartiir_uart.msr_delta, 0) % 16 > 0 then
+            give back IIR_MODEM_STATUS
+        end
+        give back IIR_NO_PENDING
+    end
+
+    to uart_update_irq(v_uartupdateirq_uart)
+        if su_is_record(v_uartupdateirq_uart) is no then
+            give back uart_new()
+        end
+        if v_uartupdateirq_uart.initialized is yes then
+            set v_uartupdateirq_uart to su_sync_msr(v_uartupdateirq_uart)
+        end
+        set v_uartupdateirq_iir to uart_iir(v_uartupdateirq_uart)
+        if v_uartupdateirq_iir is IIR_NO_PENDING then
+            set v_uartupdateirq_uart.irq_pending to no
+            set v_uartupdateirq_uart.irq_line to 0
+            give back v_uartupdateirq_uart
+        end
+        if v_uartupdateirq_uart.mcr_irq_enabled is not yes then
+            set v_uartupdateirq_uart.irq_pending to no
+            set v_uartupdateirq_uart.irq_line to 0
+            give back v_uartupdateirq_uart
+        end
+        set v_uartupdateirq_uart.irq_pending to yes
+        set v_uartupdateirq_uart.irq_line to 1
+        give back v_uartupdateirq_uart
+    end
+
+    // Total bytes readable through the unified RX stream (RBR / uart_read_byte).
+    // uart_hw_rx_pending() reports hardware FIFO occupancy only (used by IIR).
+    to su_rx_readable_count(v_surxc_uart)
+        if su_is_record(v_surxc_uart) is no then
+            give back 0
+        end
+        if v_surxc_uart.initialized is not yes then
+            give back 0
+        end
+        set v_surxc_cap to su_ring_cap_or(v_surxc_uart.rx_cap, UART_RX_CAP)
+        set v_surxc_ring to su_ring_normalize(v_surxc_uart.rx_ring, v_surxc_uart.rx_head, v_surxc_uart.rx_tail, v_surxc_uart.rx_count, v_surxc_cap)
+        give back v_surxc_ring.count + su_hw_rx_valid_count(v_surxc_uart)
+    end
+
+    to uart_pending_rx(v_uartpendingrx_uart)
+        give back su_rx_readable_count(v_uartpendingrx_uart)
+    end
+
+    to uart_pending_tx(v_uartpendingtx_uart)
+        if su_is_record(v_uartpendingtx_uart) is no then
+            give back 0
+        end
+        if v_uartpendingtx_uart.initialized is not yes then
+            give back 0
+        end
+        set v_uartpendingtx_tx_state to su_ring_normalize(v_uartpendingtx_uart.tx_ring, v_uartpendingtx_uart.tx_head, v_uartpendingtx_uart.tx_tail, v_uartpendingtx_uart.tx_count, v_uartpendingtx_uart.tx_cap)
+        give back v_uartpendingtx_tx_state.count
+    end
+
+    to su_hw_rx_valid_count(v_suhwvalid_uart)
+        if su_is_record(v_suhwvalid_uart) is no then
+            give back 0
+        end
+        if v_suhwvalid_uart.initialized is not yes then
+            give back 0
+        end
+        if is_list(v_suhwvalid_uart.hw_rx) is no then
+            give back 0
+        end
+        set v_suhwvalid_cap to su_hw_eff_cap(v_suhwvalid_uart)
+        set v_suhwvalid_len to length(v_suhwvalid_uart.hw_rx)
+        if v_suhwvalid_len > v_suhwvalid_cap then
+            set v_suhwvalid_len to v_suhwvalid_cap
+        end
+        set v_suhwvalid_n to 0
+        set v_suhwvalid_i to 0
+        while v_suhwvalid_i < v_suhwvalid_len
+            if su_is_byte(v_suhwvalid_uart.hw_rx[v_suhwvalid_i]) is yes then
+                set v_suhwvalid_n to v_suhwvalid_n + 1
+            end
+            set v_suhwvalid_i to v_suhwvalid_i + 1
+        end
+        give back v_suhwvalid_n
+    end
+
+    to uart_hw_rx_pending(v_uarthwrxpending_uart)
+        give back su_hw_rx_valid_count(v_uarthwrxpending_uart)
+    end
+
+    to su_data_mask_for(v_sudatamask_uart)
+        if su_is_record(v_sudatamask_uart) is no then
+            give back 255
+        end
+        set v_sudatamask_lcr to su_byte_or(v_sudatamask_uart.lcr, 3)
+        set v_sudatamask_bits to (v_sudatamask_lcr % 4) + 5
+        set v_sudatamask_place to 1
+        set v_sudatamask_i to 0
+        while v_sudatamask_i < v_sudatamask_bits
+            set v_sudatamask_place to v_sudatamask_place * 2
+            set v_sudatamask_i to v_sudatamask_i + 1
+        end
+        give back v_sudatamask_place - 1
+    end
+
+    to su_expected_parity_bit(v_suexpectedp_lcr, v_suexpectedp_data)
+        set v_suexpectedp_lcr_safe to su_byte_or(v_suexpectedp_lcr, 3)
+        set v_suexpectedp_lcr to v_suexpectedp_lcr_safe
+        set v_suexpectedp_data to su_byte_or(v_suexpectedp_data, 0)
+        set v_suexpectedp_bits to (v_suexpectedp_lcr % 4) + 5
+        set v_suexpectedp_ones to 0
+        set v_suexpectedp_i to 0
+        while v_suexpectedp_i < v_suexpectedp_bits
+            if su_bit(v_suexpectedp_data, v_suexpectedp_i) is 1 then
+                set v_suexpectedp_ones to v_suexpectedp_ones + 1
+            end
+            set v_suexpectedp_i to v_suexpectedp_i + 1
+        end
+        if su_has_bit(v_suexpectedp_lcr, LCR_PARITY_EVEN) is yes then
+            if su_has_bit(v_suexpectedp_lcr, LCR_PARITY_STICK) is yes then
+                give back 0
+            end
+            give back v_suexpectedp_ones % 2
+        end
+        if su_has_bit(v_suexpectedp_lcr, LCR_PARITY_STICK) is yes then
+            give back 1
+        end
+        give back 1 - (v_suexpectedp_ones % 2)
+    end
+
+    to su_frame_errors(v_suframe_uart, v_suframe_byte)
+        if su_is_record(v_suframe_uart) is no then
+            give back {masked: su_byte_or(v_suframe_byte, 0), pe: no, fe: no, bi: no}
+        end
+        set v_suframe_lcr to su_byte_or(v_suframe_uart.lcr, 3)
+        set v_suframe_byte_safe to su_byte_or(v_suframe_byte, 0)
+        set v_suframe_masked to su_rx_byte_for(v_suframe_uart, v_suframe_byte_safe)
+        set v_suframe_pe to no
+        set v_suframe_fe to no
+        set v_suframe_bi to no
+        // LCR break control drives TX only; RX break is injected via LSR_BREAK_INTERRUPT.
+        // Byte payload encoding (when bits fit in a byte):
+        //   bits [0 .. data_bits-1] = data
+        //   bit  data_bits          = parity bit (only when parity enabled AND data_bits < 8)
+        //   bit  data_bits + p      = stop-bit-bad marker (p=1 if parity encoded, else 0), when < 8
+        // For 8-bit data (or 7-bit+parity stop bit) there is no room for parity/stop
+        // markers in a single byte payload; uart_receive() byte-payload injection
+        // cannot infer those bits from data alone. Callers needing PE/FE sampling
+        // in EVERY LCR mode (5/6/7/8 data bits, none/odd/even/mark/space parity,
+        // 1/2 stop bits) must use uart_receive_frame(uart, byte, parity_bit, stop_bit)
+        // (explicit sampled parity/stop bits) or uart_receive_error (LSR flags).
+        set v_suframe_bits to (v_suframe_lcr % 4) + 5
+        set v_suframe_marker_bit to v_suframe_bits
+        if su_has_bit(v_suframe_lcr, LCR_PARITY_ENABLE) is yes then
+            if v_suframe_bits < 8 then
+                set v_suframe_mask to su_data_mask_for(v_suframe_uart)
+                set v_suframe_pbit to floor(v_suframe_byte_safe / (v_suframe_mask + 1)) % 2
+                set v_suframe_expected to su_expected_parity_bit(v_suframe_lcr, v_suframe_masked)
+                if v_suframe_pbit is not v_suframe_expected then
+                    set v_suframe_pe to yes
+                end
+                set v_suframe_marker_bit to v_suframe_bits + 1
+            end
+        end
+        // Stop-bit-bad marker: representable only when marker bit fits in a byte.
+        if v_suframe_marker_bit < 8 then
+            set v_suframe_marker_place to 1
+            set v_suframe_mi to 0
+            while v_suframe_mi < v_suframe_marker_bit
+                set v_suframe_marker_place to v_suframe_marker_place * 2
+                set v_suframe_mi to v_suframe_mi + 1
+            end
+            set v_suframe_stop_bad to floor(v_suframe_byte_safe / v_suframe_marker_place) % 2
+            if v_suframe_stop_bad is 1 then
+                set v_suframe_fe to yes
+            end
+        end
+        give back {masked: v_suframe_masked, pe: v_suframe_pe, fe: v_suframe_fe, bi: v_suframe_bi}
+    end
+
+    to su_frame_errors_explicit(v_suframex_uart, v_suframex_byte, v_suframex_parity, v_suframex_stop)
+        if su_is_record(v_suframex_uart) is no then
+            give back {masked: su_byte_or(v_suframex_byte, 0), pe: no, fe: no, bi: no}
+        end
+        set v_suframex_lcr to su_byte_or(v_suframex_uart.lcr, 3)
+        set v_suframex_byte_safe to su_byte_or(v_suframex_byte, 0)
+        set v_suframex_masked to su_rx_byte_for(v_suframex_uart, v_suframex_byte_safe)
+        set v_suframex_pe to no
+        set v_suframex_fe to no
+        if su_has_bit(v_suframex_lcr, LCR_PARITY_ENABLE) is yes then
+            set v_suframex_pbit to 0
+            if su_is_int(v_suframex_parity) is yes then
+                if v_suframex_parity >= 0 then
+                    set v_suframex_pbit to floor(v_suframex_parity) % 2
+                end
+            end
+            set v_suframex_expected to su_expected_parity_bit(v_suframex_lcr, v_suframex_masked)
+            if v_suframex_pbit is not v_suframex_expected then
+                set v_suframex_pe to yes
+            end
+        end
+        // An explicitly sampled stop bit of 0 is a framing error in every LCR
+        // width, including 8E1/8O1/7E1 where the byte payload has no spare bit.
+        if su_is_int(v_suframex_stop) is yes then
+            if v_suframex_stop is 0 then
+                set v_suframex_fe to yes
+            end
+        end
+        give back {masked: v_suframex_masked, pe: v_suframex_pe, fe: v_suframex_fe, bi: no}
+    end
+
+    to su_receive_apply_frame(v_surec_uart, v_surec_frame)
+        if su_is_record(v_surec_uart) is no then
+            give back {ok: no, uart: uart_new(), irq_line: 0, reason: "bad_uart"}
+        end
+        if su_is_record(v_surec_frame) is no then
+            give back {ok: no, uart: v_surec_uart, irq_line: su_count_or(v_surec_uart.irq_line, 0), reason: "bad_frame"}
+        end
+        set v_surec_next to v_surec_uart
+        set v_surec_mask to 0
+        if v_surec_frame.pe is yes then
+            set v_surec_mask to su_mask_merge(v_surec_mask, LSR_PARITY_ERROR)
+        end
+        if v_surec_frame.fe is yes then
+            set v_surec_mask to su_mask_merge(v_surec_mask, LSR_FRAMING_ERROR)
+        end
+        if v_surec_frame.bi is yes then
+            set v_surec_mask to su_mask_merge(v_surec_mask, LSR_BREAK_INTERRUPT)
+        end
+        set v_surec_result to su_uart_fifo_push_meta(v_surec_next, v_surec_frame.masked, v_surec_mask)
+        set v_surec_updated to v_surec_result.uart
+        if v_surec_result.ok is yes then
+            set v_surec_updated.rx_received to su_inc(v_surec_updated.rx_received)
+        end
+        if v_surec_frame.pe is yes then
+            set v_surec_updated.rx_parity to su_inc(v_surec_updated.rx_parity)
+        end
+        if v_surec_frame.fe is yes then
+            set v_surec_updated.rx_framing to su_inc(v_surec_updated.rx_framing)
+        end
+        if v_surec_frame.bi is yes then
+            set v_surec_updated.rx_break to su_inc(v_surec_updated.rx_break)
+        end
+        set v_surec_updated to su_refresh_latches(v_surec_updated)
+        set v_surec_updated to uart_update_irq(v_surec_updated)
+        give back {ok: v_surec_result.ok, uart: v_surec_updated, irq_line: su_count_or(v_surec_updated.irq_line, 0), reason: v_surec_result.reason}
+    end
+
+    to su_rx_byte_for(v_surxbyte_uart, v_surxbyte_byte)
+        set v_surxbyte_mask to su_data_mask_for(v_surxbyte_uart)
+        set v_surxbyte_byte_safe to su_byte_or(v_surxbyte_byte, 0)
+        give back v_surxbyte_byte_safe % (v_surxbyte_mask + 1)
+    end
+
+    to su_tx_byte_for(v_sutxbyte_uart, v_sutxbyte_byte)
+        if su_is_record(v_sutxbyte_uart) is no then
+            give back su_byte_or(v_sutxbyte_byte, 0)
+        end
+        set v_sutxbyte_lcr to su_byte_or(v_sutxbyte_uart.lcr, 3)
+        if su_has_bit(v_sutxbyte_lcr, LCR_BREAK) is yes then
+            give back 0
+        end
+        give back su_rx_byte_for(v_sutxbyte_uart, v_sutxbyte_byte)
+    end
+
+    to su_uart_fifo_push_meta(v_sufifopush_uart, v_sufifopush_byte, v_sufifopush_err)
+        if su_is_record(v_sufifopush_uart) is no then
+            give back {ok: no, uart: uart_new(), irq_line: 0, reason: "bad_uart"}
+        end
+        if v_sufifopush_uart.initialized is not yes then
+            give back {ok: no, uart: v_sufifopush_uart, irq_line: su_count_or(v_sufifopush_uart.irq_line, 0), reason: "not_initialized"}
+        end
+        set v_sufifopush_next to v_sufifopush_uart
+        if su_is_byte(v_sufifopush_byte) is no then
+            give back {ok: no, uart: v_sufifopush_next, irq_line: su_count_or(v_sufifopush_next.irq_line, 0), reason: "bad_byte"}
+        end
+        if is_list(v_sufifopush_next.hw_rx) is no then
+            set v_sufifopush_next.hw_rx to []
+        end
+        set v_sufifopush_next.hw_rx_cap to su_hw_rx_cap_or(v_sufifopush_next.hw_rx_cap)
+        set v_sufifopush_next.hw_drop_err to su_mask_or(v_sufifopush_next.hw_drop_err)
+        set v_sufifopush_err_mask to su_mask_or(v_sufifopush_err)
+        set v_sufifopush_next to su_meta_aligned(v_sufifopush_next, length(v_sufifopush_next.hw_rx))
+        set v_sufifopush_cap to su_hw_eff_cap(v_sufifopush_next)
+        if length(v_sufifopush_next.hw_rx) > v_sufifopush_cap then
+            set v_sufifopush_next to su_trim_hw_rx_raw(v_sufifopush_next, v_sufifopush_cap)
+        end
+        if length(v_sufifopush_next.hw_rx) >= v_sufifopush_cap then
+            set v_sufifopush_next.hw_oe to yes
+            set v_sufifopush_next.hw_drop_err to su_mask_merge(v_sufifopush_next.hw_drop_err, v_sufifopush_err_mask)
+            set v_sufifopush_next.rx_overruns to su_inc(v_sufifopush_next.rx_overruns)
+            set v_sufifopush_next.rx_dropped to su_inc(v_sufifopush_next.rx_dropped)
+            set v_sufifopush_next to su_refresh_latches(v_sufifopush_next)
+            set v_sufifopush_next to uart_update_irq(v_sufifopush_next)
+            give back {ok: no, uart: v_sufifopush_next, irq_line: su_count_or(v_sufifopush_next.irq_line, 0), reason: "overrun"}
+        end
+        set v_sufifopush_next.hw_rx to push(v_sufifopush_next.hw_rx, v_sufifopush_byte)
+        set v_sufifopush_next.hw_rx_meta to push(v_sufifopush_next.hw_rx_meta, v_sufifopush_err_mask)
+        set v_sufifopush_next.rx_timeout_ticks to 0
+        set v_sufifopush_next.rx_timeout_pending to no
+        set v_sufifopush_next to su_refresh_latches(v_sufifopush_next)
+        set v_sufifopush_next to uart_update_irq(v_sufifopush_next)
+        give back {ok: yes, uart: v_sufifopush_next, irq_line: su_count_or(v_sufifopush_next.irq_line, 0), reason: "ok"}
+    end
+
+    to su_uart_fifo_push(v_sufifopush_uart, v_sufifopush_byte)
+        give back su_uart_fifo_push_meta(v_sufifopush_uart, v_sufifopush_byte, 0)
+    end
+
+    // Byte-payload receive convenience API:
+    //   - 5/6/7-bit data without parity: bit data_bits of payload = bad-stop marker
+    //     when data_bits < 8 (bit 8 never exists in a byte).
+    //   - 5/6-bit data with parity: bit data_bits = sampled parity bit,
+    //     bit data_bits+1 = bad-stop marker.
+    //   - 7-bit parity, 8N1, 8E1, 8O1: use uart_receive_frame(uart, data, p, stop)
+    //     to supply explicit sampled parity/stop bits (works for ALL LCR modes).
+    to uart_receive(v_uartreceive_uart, v_uartreceive_byte)
+        if su_is_record(v_uartreceive_uart) is no then
+            give back {ok: no, uart: uart_new(), irq_line: 0, reason: "bad_uart"}
+        end
+        if v_uartreceive_uart.initialized is not yes then
+            give back {ok: no, uart: v_uartreceive_uart, irq_line: 0, reason: "not_initialized"}
+        end
+        if su_is_byte(v_uartreceive_byte) is no then
+            give back {ok: no, uart: v_uartreceive_uart, irq_line: su_count_or(v_uartreceive_uart.irq_line, 0), reason: "bad_byte"}
+        end
+        set v_uartreceive_next to v_uartreceive_uart
+        set v_uartreceive_frame to su_frame_errors(v_uartreceive_next, v_uartreceive_byte)
+        give back su_receive_apply_frame(v_uartreceive_next, v_uartreceive_frame)
+    end
+
+    to uart_receive_frame(v_uartreceiveframe_uart, v_uartreceiveframe_byte, v_uartreceiveframe_parity, v_uartreceiveframe_stop)
+        if su_is_record(v_uartreceiveframe_uart) is no then
+            give back {ok: no, uart: uart_new(), irq_line: 0, reason: "bad_uart"}
+        end
+        if v_uartreceiveframe_uart.initialized is not yes then
+            give back {ok: no, uart: v_uartreceiveframe_uart, irq_line: 0, reason: "not_initialized"}
+        end
+        if su_is_byte(v_uartreceiveframe_byte) is no then
+            give back {ok: no, uart: v_uartreceiveframe_uart, irq_line: su_count_or(v_uartreceiveframe_uart.irq_line, 0), reason: "bad_byte"}
+        end
+        if su_is_int(v_uartreceiveframe_parity) is no or su_is_int(v_uartreceiveframe_stop) is no then
+            give back {ok: no, uart: v_uartreceiveframe_uart, irq_line: su_count_or(v_uartreceiveframe_uart.irq_line, 0), reason: "bad_frame"}
+        end
+        if v_uartreceiveframe_parity < 0 or v_uartreceiveframe_parity > 1 or v_uartreceiveframe_stop < 0 or v_uartreceiveframe_stop > 1 then
+            give back {ok: no, uart: v_uartreceiveframe_uart, irq_line: su_count_or(v_uartreceiveframe_uart.irq_line, 0), reason: "bad_frame"}
+        end
+        set v_uartreceiveframe_next to v_uartreceiveframe_uart
+        set v_uartreceiveframe_result to su_frame_errors_explicit(v_uartreceiveframe_next, v_uartreceiveframe_byte, v_uartreceiveframe_parity, v_uartreceiveframe_stop)
+        give back su_receive_apply_frame(v_uartreceiveframe_next, v_uartreceiveframe_result)
+    end
+
+    to uart_receive_error(v_uartreceiveerror_uart, v_uartreceiveerror_byte, v_uartreceiveerror_flags)
+        if su_is_record(v_uartreceiveerror_uart) is no then
+            give back {ok: no, uart: uart_new(), irq_line: 0, reason: "bad_uart"}
+        end
+        if v_uartreceiveerror_uart.initialized is not yes then
+            give back {ok: no, uart: v_uartreceiveerror_uart, irq_line: 0, reason: "not_initialized"}
+        end
+        if su_is_byte(v_uartreceiveerror_flags) is no then
+            give back {ok: no, uart: v_uartreceiveerror_uart, irq_line: su_count_or(v_uartreceiveerror_uart.irq_line, 0), reason: "bad_error"}
+        end
+        if v_uartreceiveerror_flags > LSR_ERROR_MASK then
+            give back {ok: no, uart: v_uartreceiveerror_uart, irq_line: su_count_or(v_uartreceiveerror_uart.irq_line, 0), reason: "bad_error"}
+        end
+        if v_uartreceiveerror_flags % 2 is 1 then
+            give back {ok: no, uart: v_uartreceiveerror_uart, irq_line: su_count_or(v_uartreceiveerror_uart.irq_line, 0), reason: "bad_error"}
+        end
+        if su_is_byte(v_uartreceiveerror_byte) is no then
+            give back {ok: no, uart: v_uartreceiveerror_uart, irq_line: su_count_or(v_uartreceiveerror_uart.irq_line, 0), reason: "bad_byte"}
+        end
+        set v_uartreceiveerror_next to v_uartreceiveerror_uart
+        set v_uartreceiveerror_frame to su_frame_errors(v_uartreceiveerror_next, v_uartreceiveerror_byte)
+        set v_uartreceiveerror_all_flags to v_uartreceiveerror_flags
+        set v_uartreceiveerror_explicit_pe to su_has_bit(v_uartreceiveerror_flags, LSR_PARITY_ERROR)
+        if su_has_bit(v_uartreceiveerror_all_flags, LSR_BREAK_INTERRUPT) is yes then
+            // A received break is an all-zero frame with a framing error. Recompute
+            // PE/FE strictly from the normalized all-zero frame, never from the
+            // discarded payload byte.
+            set v_uartreceiveerror_frame.masked to 0
+            set v_uartreceiveerror_all_flags to su_mask_merge(v_uartreceiveerror_all_flags, LSR_FRAMING_ERROR)
+            set v_uartreceiveerror_break_lcr to su_byte_or(v_uartreceiveerror_next.lcr, 3)
+            set v_uartreceiveerror_break_expected to 0
+            if su_has_bit(v_uartreceiveerror_break_lcr, LCR_PARITY_ENABLE) is yes then
+                set v_uartreceiveerror_break_expected to su_expected_parity_bit(v_uartreceiveerror_break_lcr, 0)
+            end
+            if v_uartreceiveerror_break_expected is 1 then
+                set v_uartreceiveerror_all_flags to su_mask_merge(v_uartreceiveerror_all_flags, LSR_PARITY_ERROR)
+            else
+                if v_uartreceiveerror_explicit_pe is yes then
+                    // Preserve explicitly injected parity flag; clear only derived PE.
+                    if su_has_bit(v_uartreceiveerror_all_flags, LSR_PARITY_ERROR) is no then
+                        set v_uartreceiveerror_all_flags to su_mask_merge(v_uartreceiveerror_all_flags, LSR_PARITY_ERROR)
+                    end
+                else
+                    if su_has_bit(v_uartreceiveerror_all_flags, LSR_PARITY_ERROR) is yes then
+                        set v_uartreceiveerror_all_flags to v_uartreceiveerror_all_flags - LSR_PARITY_ERROR
+                    end
+                end
+            end
+        else
+            if v_uartreceiveerror_frame.pe is yes and su_has_bit(v_uartreceiveerror_all_flags, LSR_PARITY_ERROR) is no then
+                set v_uartreceiveerror_all_flags to v_uartreceiveerror_all_flags + LSR_PARITY_ERROR
+            end
+            if v_uartreceiveerror_frame.fe is yes and su_has_bit(v_uartreceiveerror_all_flags, LSR_FRAMING_ERROR) is no then
+                set v_uartreceiveerror_all_flags to v_uartreceiveerror_all_flags + LSR_FRAMING_ERROR
+            end
+            if v_uartreceiveerror_frame.bi is yes and su_has_bit(v_uartreceiveerror_all_flags, LSR_BREAK_INTERRUPT) is no then
+                set v_uartreceiveerror_all_flags to v_uartreceiveerror_all_flags + LSR_BREAK_INTERRUPT
+            end
+        end
+        set v_uartreceiveerror_mask to 0
+        if su_has_bit(v_uartreceiveerror_all_flags, LSR_PARITY_ERROR) is yes then
+            set v_uartreceiveerror_mask to su_mask_merge(v_uartreceiveerror_mask, LSR_PARITY_ERROR)
+        end
+        if su_has_bit(v_uartreceiveerror_all_flags, LSR_FRAMING_ERROR) is yes then
+            set v_uartreceiveerror_mask to su_mask_merge(v_uartreceiveerror_mask, LSR_FRAMING_ERROR)
+        end
+        if su_has_bit(v_uartreceiveerror_all_flags, LSR_BREAK_INTERRUPT) is yes then
+            set v_uartreceiveerror_mask to su_mask_merge(v_uartreceiveerror_mask, LSR_BREAK_INTERRUPT)
+        end
+        set v_uartreceiveerror_push to su_uart_fifo_push_meta(v_uartreceiveerror_next, v_uartreceiveerror_frame.masked, v_uartreceiveerror_mask)
+        set v_uartreceiveerror_next to v_uartreceiveerror_push.uart
+        if v_uartreceiveerror_push.ok is yes then
+            set v_uartreceiveerror_next.rx_received to su_inc(v_uartreceiveerror_next.rx_received)
+        end
+        if su_has_bit(v_uartreceiveerror_all_flags, LSR_OVERRUN_ERROR) is yes then
+            set v_uartreceiveerror_next.hw_oe to yes
+            if v_uartreceiveerror_push.ok is yes then
+                set v_uartreceiveerror_next.rx_overruns to su_inc(v_uartreceiveerror_next.rx_overruns)
+            end
+        end
+        if su_has_bit(v_uartreceiveerror_all_flags, LSR_PARITY_ERROR) is yes then
+            set v_uartreceiveerror_next.rx_parity to su_inc(v_uartreceiveerror_next.rx_parity)
+        end
+        if su_has_bit(v_uartreceiveerror_all_flags, LSR_FRAMING_ERROR) is yes then
+            set v_uartreceiveerror_next.rx_framing to su_inc(v_uartreceiveerror_next.rx_framing)
+        end
+        if su_has_bit(v_uartreceiveerror_all_flags, LSR_BREAK_INTERRUPT) is yes then
+            set v_uartreceiveerror_next.rx_break to su_inc(v_uartreceiveerror_next.rx_break)
+        end
+        // Per-entry metadata and drop latches were updated by fifo push/overrun path.
+        set v_uartreceiveerror_next to su_refresh_latches(v_uartreceiveerror_next)
+        set v_uartreceiveerror_next to uart_update_irq(v_uartreceiveerror_next)
+        give back {ok: v_uartreceiveerror_push.ok, uart: v_uartreceiveerror_next, irq_line: su_count_or(v_uartreceiveerror_next.irq_line, 0), reason: v_uartreceiveerror_push.reason}
+    end
+
+    to uart_write_byte(v_uartwritebyte_uart, v_uartwritebyte_byte)
+        if su_is_record(v_uartwritebyte_uart) is no then
+            give back {ok: no, uart: uart_new(), reason: "bad_uart"}
+        end
+        if v_uartwritebyte_uart.initialized is not yes then
+            give back {ok: no, uart: v_uartwritebyte_uart, reason: "not_initialized"}
+        end
+        if su_is_byte(v_uartwritebyte_byte) is no then
+            give back {ok: no, uart: v_uartwritebyte_uart, reason: "bad_byte"}
+        end
+        set v_uartwritebyte_next to v_uartwritebyte_uart
+        set v_uartwritebyte_next.tx_cap to su_ring_cap_or(v_uartwritebyte_next.tx_cap, UART_TX_CAP)
+        set v_uartwritebyte_pushed to su_ring_push({ring: v_uartwritebyte_next.tx_ring, head: v_uartwritebyte_next.tx_head, tail: v_uartwritebyte_next.tx_tail, count: v_uartwritebyte_next.tx_count}, v_uartwritebyte_byte, v_uartwritebyte_next.tx_cap)
+        if v_uartwritebyte_pushed.ok is no then
+            set v_uartwritebyte_next.tx_ring to v_uartwritebyte_pushed.ring
+            set v_uartwritebyte_next.tx_head to v_uartwritebyte_pushed.head
+            set v_uartwritebyte_next.tx_tail to v_uartwritebyte_pushed.tail
+            set v_uartwritebyte_next.tx_count to v_uartwritebyte_pushed.count
+            set v_uartwritebyte_next.tx_overruns to su_inc(v_uartwritebyte_next.tx_overruns)
+            set v_uartwritebyte_next to uart_update_irq(v_uartwritebyte_next)
+            give back {ok: no, uart: v_uartwritebyte_next, reason: "full"}
+        end
+        set v_uartwritebyte_next.tx_ring to v_uartwritebyte_pushed.ring
+        set v_uartwritebyte_next.tx_head to v_uartwritebyte_pushed.head
+        set v_uartwritebyte_next.tx_tail to v_uartwritebyte_pushed.tail
+        set v_uartwritebyte_next.tx_count to v_uartwritebyte_pushed.count
+        set v_uartwritebyte_next to uart_update_irq(v_uartwritebyte_next)
+        give back {ok: yes, uart: v_uartwritebyte_next, reason: "ok"}
+    end
+
+    // Partial-write contract (documented): validates the whole input first
+    // (no partial commit on bad_list/bad_byte/too_large). Once valid, commits
+    // the longest byte prefix that fits in tx_ring and stops at the first
+    // TX-full slot (no later bytes are written around a full ring). Returns
+    // ok:no, reason:"full", written:<committed prefix length> when truncated,
+    // and increments tx_overruns by EXACTLY 1 per failed burst (never per
+    // rejected byte). Batch ring write runs in O(tx_cap + n), not O(n * tx_cap).
+    to uart_write(v_uartwrite_uart, v_uartwrite_bytes)
+        if su_is_record(v_uartwrite_uart) is no then
+            give back {ok: no, written: 0, uart: uart_new(), reason: "bad_uart"}
+        end
+        if v_uartwrite_uart.initialized is not yes then
+            give back {ok: no, written: 0, uart: v_uartwrite_uart, reason: "not_initialized"}
+        end
+        if is_list(v_uartwrite_bytes) is no then
+            give back {ok: no, written: 0, uart: v_uartwrite_uart, reason: "bad_list"}
+        end
+        set v_uartwrite_check_len to length(v_uartwrite_bytes)
+        if v_uartwrite_check_len > UART_WRITE_MAX then
+            give back {ok: no, written: 0, uart: v_uartwrite_uart, reason: "too_large"}
+        end
+        set v_uartwrite_i to 0
+        while v_uartwrite_i < v_uartwrite_check_len
+            if su_is_byte(v_uartwrite_bytes[v_uartwrite_i]) is no then
+                give back {ok: no, written: 0, uart: v_uartwrite_uart, reason: "bad_byte"}
+            end
+            set v_uartwrite_i to v_uartwrite_i + 1
+        end
+        set v_uartwrite_next to v_uartwrite_uart
+        set v_uartwrite_cap to su_ring_cap_or(v_uartwrite_next.tx_cap, UART_TX_CAP)
+        set v_uartwrite_next.tx_cap to v_uartwrite_cap
+        set v_uartwrite_state to su_ring_normalize(v_uartwrite_next.tx_ring, v_uartwrite_next.tx_head, v_uartwrite_next.tx_tail, v_uartwrite_next.tx_count, v_uartwrite_cap)
+        set v_uartwrite_avail to v_uartwrite_cap - v_uartwrite_state.count
+        if v_uartwrite_avail < 0 then
+            set v_uartwrite_avail to 0
+        end
+        set v_uartwrite_written to v_uartwrite_check_len
+        if v_uartwrite_written > v_uartwrite_avail then
+            set v_uartwrite_written to v_uartwrite_avail
+        end
+        // Single-pass rebuild of the ring array: slot j receives input byte
+        // (j - tail + cap) % cap iff j is among the `written` contiguous tail
+        // positions [tail, tail + written) mod cap.
+        set v_uartwrite_ring to []
+        set v_uartwrite_j to 0
+        set v_uartwrite_tail to v_uartwrite_state.tail
+        while v_uartwrite_j < v_uartwrite_cap
+            set v_uartwrite_rel to (v_uartwrite_j - v_uartwrite_tail + v_uartwrite_cap) % v_uartwrite_cap
+            if v_uartwrite_rel < v_uartwrite_written then
+                set v_uartwrite_ring to push(v_uartwrite_ring, v_uartwrite_bytes[v_uartwrite_rel])
+            else
+                set v_uartwrite_ring to push(v_uartwrite_ring, v_uartwrite_state.ring[v_uartwrite_j])
+            end
+            set v_uartwrite_j to v_uartwrite_j + 1
+        end
+        set v_uartwrite_next.tx_ring to v_uartwrite_ring
+        set v_uartwrite_next.tx_head to v_uartwrite_state.head
+        set v_uartwrite_next.tx_tail to (v_uartwrite_tail + v_uartwrite_written) % v_uartwrite_cap
+        set v_uartwrite_next.tx_count to v_uartwrite_state.count + v_uartwrite_written
+        if v_uartwrite_written < v_uartwrite_check_len then
+            set v_uartwrite_next.tx_overruns to su_inc(v_uartwrite_next.tx_overruns)
+            set v_uartwrite_next to uart_update_irq(v_uartwrite_next)
+            give back {ok: no, written: v_uartwrite_written, uart: v_uartwrite_next, reason: "full"}
+        end
+        set v_uartwrite_next to uart_update_irq(v_uartwrite_next)
+        give back {ok: yes, written: v_uartwrite_written, uart: v_uartwrite_next, reason: "ok"}
+    end
+
+    to uart_write_text(v_uartwritetext_uart, v_uartwritetext_text)
+        if su_is_record(v_uartwritetext_uart) is no then
+            give back {ok: no, written: 0, uart: uart_new(), reason: "bad_uart"}
+        end
+        if v_uartwritetext_uart.initialized is not yes then
+            give back {ok: no, written: 0, uart: v_uartwritetext_uart, reason: "not_initialized"}
+        end
+        if is_text(v_uartwritetext_text) is no then
+            give back {ok: no, written: 0, uart: v_uartwritetext_uart, reason: "bad_text"}
+        end
+        if length(v_uartwritetext_text) > UART_WRITE_MAX then
+            give back {ok: no, written: 0, uart: v_uartwritetext_uart, reason: "too_large"}
+        end
+        set v_uartwritetext_bytes to bytes_from_text(v_uartwritetext_text)
+        if length(v_uartwritetext_bytes) > UART_WRITE_MAX then
+            give back {ok: no, written: 0, uart: v_uartwritetext_uart, reason: "too_large"}
+        end
+        set v_uartwritetext_result to uart_write(v_uartwritetext_uart, v_uartwritetext_bytes)
+        give back v_uartwritetext_result
+    end
+
+    // Unified RX pop shared by uart_read_byte(), uart_read() and RBR reads in
+    // uart_read_reg(): consumes rx_ring (oldest ISR-drained bytes) first, then
+    // hw_rx (bytes not yet drained by ISR). Side effects: pops one byte,
+    // refreshes hardware FIFO latches and recomputes IRQ (IIR/IIR trigger level
+    // and rx_timeout when hw_rx shrinks), without swallowing LSR error latches
+    // (hw_oe / hw_drop_err clear via LSR read / line-status service).
+    to su_rx_pop_stream(v_suxpop_uart)
+        if su_is_record(v_suxpop_uart) is no then
+            give back {ok: no, value: 0, uart: uart_new(), reason: "bad_uart"}
+        end
+        if v_suxpop_uart.initialized is not yes then
+            give back {ok: no, value: 0, uart: v_suxpop_uart, reason: "not_initialized"}
+        end
+        set v_suxpop_next to v_suxpop_uart
+        set v_suxpop_cap to su_ring_cap_or(v_suxpop_next.rx_cap, UART_RX_CAP)
+        set v_suxpop_next.rx_cap to v_suxpop_cap
+        set v_suxpop_state to su_ring_normalize(v_suxpop_next.rx_ring, v_suxpop_next.rx_head, v_suxpop_next.rx_tail, v_suxpop_next.rx_count, v_suxpop_cap)
+        set v_suxpop_next.rx_ring to v_suxpop_state.ring
+        set v_suxpop_next.rx_head to v_suxpop_state.head
+        set v_suxpop_next.rx_tail to v_suxpop_state.tail
+        set v_suxpop_next.rx_count to v_suxpop_state.count
+        if v_suxpop_next.rx_count > 0 then
+            set v_suxpop_popped to su_ring_pop({ring: v_suxpop_next.rx_ring, head: v_suxpop_next.rx_head, tail: v_suxpop_next.rx_tail, count: v_suxpop_next.rx_count}, v_suxpop_cap)
+            if v_suxpop_popped.ok is yes then
+                set v_suxpop_next.rx_ring to v_suxpop_popped.ring
+                set v_suxpop_next.rx_head to v_suxpop_popped.head
+                set v_suxpop_next.rx_tail to v_suxpop_popped.tail
+                set v_suxpop_next.rx_count to v_suxpop_popped.count
+                set v_suxpop_next to su_refresh_latches(v_suxpop_next)
+                set v_suxpop_next to uart_update_irq(v_suxpop_next)
+                give back {ok: yes, value: v_suxpop_popped.value, uart: v_suxpop_next, reason: "ok"}
+            end
+        end
+        give back uart_hw_pop(v_suxpop_next)
+    end
+
+    to uart_read_byte(v_uartreadbyte_uart)
+        give back su_rx_pop_stream(v_uartreadbyte_uart)
+    end
+
+    to uart_read(v_uartread_uart, v_uartread_max)
+        if su_is_record(v_uartread_uart) is no then
+            give back {ok: no, values: [], count: 0, uart: uart_new(), reason: "bad_uart"}
+        end
+        if v_uartread_uart.initialized is not yes then
+            give back {ok: no, values: [], count: 0, uart: v_uartread_uart, reason: "not_initialized"}
+        end
+        if su_is_count(v_uartread_max) is no then
+            give back {ok: no, values: [], count: 0, uart: v_uartread_uart, reason: "bad_count"}
+        end
+        set v_uartread_next to v_uartread_uart
+        set v_uartread_values to []
+        set v_uartread_i to 0
+        while v_uartread_i < v_uartread_max
+            set v_uartread_result to uart_read_byte(v_uartread_next)
+            if v_uartread_result.ok is no then
+                set v_uartread_next to v_uartread_result.uart
+                set v_uartread_i to v_uartread_max
+            else
+                set v_uartread_values to push(v_uartread_values, v_uartread_result.value)
+                set v_uartread_next to v_uartread_result.uart
+                set v_uartread_i to v_uartread_i + 1
+            end
+        end
+        give back {ok: yes, values: v_uartread_values, count: length(v_uartread_values), uart: v_uartread_next, reason: "ok"}
+    end
+
+    to uart_drain_rx(v_uartdrainrx_uart)
+        if su_is_record(v_uartdrainrx_uart) is no then
+            give back {ok: no, uart: uart_new(), drained: 0, reason: "bad_uart"}
+        end
+        if v_uartdrainrx_uart.initialized is not yes then
+            give back {ok: no, uart: v_uartdrainrx_uart, drained: 0, reason: "not_initialized"}
+        end
+        set v_uartdrainrx_next to v_uartdrainrx_uart
+        set v_uartdrainrx_next.rx_cap to su_ring_cap_or(v_uartdrainrx_next.rx_cap, UART_RX_CAP)
+        set v_uartdrainrx_next.hw_rx_cap to su_hw_rx_cap_or(v_uartdrainrx_next.hw_rx_cap)
+        set v_uartdrainrx_cap to su_hw_eff_cap(v_uartdrainrx_next)
+        if is_list(v_uartdrainrx_next.hw_rx) is no then
+            set v_uartdrainrx_next.hw_rx to []
+        end
+        set v_uartdrainrx_next to su_meta_aligned(v_uartdrainrx_next, length(v_uartdrainrx_next.hw_rx))
+        set v_uartdrainrx_next to su_trim_hw_rx_raw(v_uartdrainrx_next, v_uartdrainrx_cap)
+        set v_uartdrainrx_drained to 0
+        set v_uartdrainrx_guard to 0
+        set v_uartdrainrx_remain to length(v_uartdrainrx_next.hw_rx)
+        while v_uartdrainrx_remain > 0 and v_uartdrainrx_guard < v_uartdrainrx_cap
+            set v_uartdrainrx_guard to v_uartdrainrx_guard + 1
+            set v_uartdrainrx_byte to v_uartdrainrx_next.hw_rx[0]
+            // Preserve line-status of drained characters until LSR is read.
+            if length(v_uartdrainrx_next.hw_rx_meta) > 0 then
+                set v_uartdrainrx_next.hw_drop_err to su_mask_merge(v_uartdrainrx_next.hw_drop_err, v_uartdrainrx_next.hw_rx_meta[0])
+            end
+            set v_uartdrainrx_rest to []
+            set v_uartdrainrx_rest_meta to []
+            set v_uartdrainrx_i to 1
+            while v_uartdrainrx_i < v_uartdrainrx_remain
+                set v_uartdrainrx_rest to push(v_uartdrainrx_rest, v_uartdrainrx_next.hw_rx[v_uartdrainrx_i])
+                set v_uartdrainrx_rest_meta to push(v_uartdrainrx_rest_meta, v_uartdrainrx_next.hw_rx_meta[v_uartdrainrx_i])
+                set v_uartdrainrx_i to v_uartdrainrx_i + 1
+            end
+            set v_uartdrainrx_remain to length(v_uartdrainrx_rest)
+            set v_uartdrainrx_next.hw_rx to v_uartdrainrx_rest
+            set v_uartdrainrx_next.hw_rx_meta to v_uartdrainrx_rest_meta
+            if su_is_byte(v_uartdrainrx_byte) is no then
+                set v_uartdrainrx_next.rx_dropped to su_inc(v_uartdrainrx_next.rx_dropped)
+                set v_uartdrainrx_next.hw_oe to yes
+            else
+                set v_uartdrainrx_pushed to su_ring_push({ring: v_uartdrainrx_next.rx_ring, head: v_uartdrainrx_next.rx_head, tail: v_uartdrainrx_next.rx_tail, count: v_uartdrainrx_next.rx_count}, v_uartdrainrx_byte, v_uartdrainrx_next.rx_cap)
+                set v_uartdrainrx_next.rx_ring to v_uartdrainrx_pushed.ring
+                set v_uartdrainrx_next.rx_head to v_uartdrainrx_pushed.head
+                set v_uartdrainrx_next.rx_tail to v_uartdrainrx_pushed.tail
+                set v_uartdrainrx_next.rx_count to v_uartdrainrx_pushed.count
+                if v_uartdrainrx_pushed.ok is yes then
+                    set v_uartdrainrx_drained to v_uartdrainrx_drained + 1
+                else
+                    set v_uartdrainrx_next.rx_overruns to su_inc(v_uartdrainrx_next.rx_overruns)
+                    set v_uartdrainrx_next.rx_dropped to su_inc(v_uartdrainrx_next.rx_dropped)
+                    set v_uartdrainrx_next.hw_oe to yes
+                end
+            end
+        end
+        if length(v_uartdrainrx_next.hw_rx) is 0 then
+            set v_uartdrainrx_next.rx_timeout_ticks to 0
+            set v_uartdrainrx_next.rx_timeout_pending to no
+        end
+        set v_uartdrainrx_next to su_refresh_latches(v_uartdrainrx_next)
+        set v_uartdrainrx_next to uart_update_irq(v_uartdrainrx_next)
+        give back {ok: yes, uart: v_uartdrainrx_next, drained: v_uartdrainrx_drained, reason: "ok"}
+    end
+
+    to uart_drain_tx(v_uartdraintx_uart)
+        if su_is_record(v_uartdraintx_uart) is no then
+            give back {ok: no, uart: uart_new(), drained: 0, reason: "bad_uart"}
+        end
+        if v_uartdraintx_uart.initialized is not yes then
+            give back {ok: no, uart: v_uartdraintx_uart, drained: 0, reason: "not_initialized"}
+        end
+        set v_uartdraintx_next to v_uartdraintx_uart
+        set v_uartdraintx_drained to 0
+        set v_uartdraintx_batch to []
+        set v_uartdraintx_guard to 0
+        set v_uartdraintx_max to su_ring_cap_or(v_uartdraintx_next.tx_cap, UART_TX_CAP)
+        set v_uartdraintx_next.tx_cap to v_uartdraintx_max
+        set v_uartdraintx_state to su_ring_normalize(v_uartdraintx_next.tx_ring, v_uartdraintx_next.tx_head, v_uartdraintx_next.tx_tail, v_uartdraintx_next.tx_count, v_uartdraintx_max)
+        set v_uartdraintx_next.tx_ring to v_uartdraintx_state.ring
+        set v_uartdraintx_next.tx_head to v_uartdraintx_state.head
+        set v_uartdraintx_next.tx_tail to v_uartdraintx_state.tail
+        set v_uartdraintx_next.tx_count to v_uartdraintx_state.count
+        while v_uartdraintx_next.tx_count > 0 and v_uartdraintx_guard < v_uartdraintx_max
+            set v_uartdraintx_guard to v_uartdraintx_guard + 1
+            set v_uartdraintx_popped to su_ring_pop({ring: v_uartdraintx_next.tx_ring, head: v_uartdraintx_next.tx_head, tail: v_uartdraintx_next.tx_tail, count: v_uartdraintx_next.tx_count}, v_uartdraintx_max)
+            if v_uartdraintx_popped.ok is no then
+                set v_uartdraintx_next.tx_ring to v_uartdraintx_popped.ring
+                set v_uartdraintx_next.tx_head to 0
+                set v_uartdraintx_next.tx_tail to 0
+                set v_uartdraintx_next.tx_count to 0
+            else
+                set v_uartdraintx_next.tx_ring to v_uartdraintx_popped.ring
+                set v_uartdraintx_next.tx_head to v_uartdraintx_popped.head
+                set v_uartdraintx_next.tx_tail to v_uartdraintx_popped.tail
+                set v_uartdraintx_next.tx_count to v_uartdraintx_popped.count
+                if su_is_byte(v_uartdraintx_popped.value) is no then
+                    set v_uartdraintx_next.tx_overruns to su_inc(v_uartdraintx_next.tx_overruns)
+                else
+                    set v_uartdraintx_byte to su_tx_byte_for(v_uartdraintx_next, v_uartdraintx_popped.value)
+                    set v_uartdraintx_next.tx_sent to su_inc(v_uartdraintx_next.tx_sent)
+                    set v_uartdraintx_drained to v_uartdraintx_drained + 1
+                    if v_uartdraintx_next.loopback is yes then
+                        set v_uartdraintx_break to su_has_bit(su_byte_or(v_uartdraintx_next.lcr, 3), LCR_BREAK)
+                        set v_uartdraintx_break_mask to 0
+                        if v_uartdraintx_break is yes then
+                            set v_uartdraintx_break_mask to LSR_BREAK_INTERRUPT + LSR_FRAMING_ERROR
+                            set v_uartdraintx_break_lcr to su_byte_or(v_uartdraintx_next.lcr, 3)
+                            if su_has_bit(v_uartdraintx_break_lcr, LCR_PARITY_ENABLE) is yes then
+                                if su_expected_parity_bit(v_uartdraintx_break_lcr, 0) is 1 then
+                                    set v_uartdraintx_break_mask to v_uartdraintx_break_mask + LSR_PARITY_ERROR
+                                end
+                            end
+                        end
+                        set v_uartdraintx_lb to su_uart_fifo_push_meta(v_uartdraintx_next, v_uartdraintx_byte, v_uartdraintx_break_mask)
+                        set v_uartdraintx_next to v_uartdraintx_lb.uart
+                        if v_uartdraintx_lb.ok is yes then
+                            set v_uartdraintx_next.rx_received to su_inc(v_uartdraintx_next.rx_received)
+                        end
+                        if v_uartdraintx_break is yes then
+                            set v_uartdraintx_next.rx_break to su_inc(v_uartdraintx_next.rx_break)
+                            set v_uartdraintx_next.rx_framing to su_inc(v_uartdraintx_next.rx_framing)
+                            if su_has_bit(v_uartdraintx_break_mask, LSR_PARITY_ERROR) is yes then
+                                set v_uartdraintx_next.rx_parity to su_inc(v_uartdraintx_next.rx_parity)
+                            end
+                        end
+                        set v_uartdraintx_next to su_refresh_latches(v_uartdraintx_next)
+                    else
+                        set v_uartdraintx_batch to push(v_uartdraintx_batch, v_uartdraintx_byte)
+                    end
+                end
+            end
+        end
+        if length(v_uartdraintx_batch) > 0 then
+            set v_uartdraintx_next.tx_out to su_append_many_bounded(v_uartdraintx_next.tx_out, v_uartdraintx_batch, UART_TX_LOG_CAP)
+        end
+        set v_uartdraintx_next to uart_update_irq(v_uartdraintx_next)
+        give back {ok: yes, uart: v_uartdraintx_next, drained: v_uartdraintx_drained, reason: "ok"}
+    end
+
+    to uart_irq(v_uartirq_uart)
+        if su_is_record(v_uartirq_uart) is no then
+            give back {ok: no, handled: no, uart: uart_new(), rx_drained: 0, tx_drained: 0, msr: 0, reason: "bad_uart"}
+        end
+        if v_uartirq_uart.initialized is not yes then
+            give back {ok: no, handled: no, uart: v_uartirq_uart, rx_drained: 0, tx_drained: 0, msr: 0, reason: "not_initialized"}
+        end
+        set v_uartirq_next to v_uartirq_uart
+        if v_uartirq_next.mcr_irq_enabled is not yes then
+            set v_uartirq_next.irq_pending to no
+            set v_uartirq_next.irq_line to 0
+            give back {ok: yes, handled: no, uart: v_uartirq_next, rx_drained: 0, tx_drained: 0, msr: 0, reason: "irq_disabled"}
+        end
+        set v_uartirq_iir to uart_iir(v_uartirq_next)
+        if v_uartirq_iir is IIR_NO_PENDING then
+            set v_uartirq_next.irq_pending to no
+            set v_uartirq_next.irq_line to 0
+            give back {ok: yes, handled: no, uart: v_uartirq_next, rx_drained: 0, tx_drained: 0, msr: 0, reason: "idle"}
+        end
+        set v_uartirq_handled to yes
+        set v_uartirq_rx_drained to 0
+        set v_uartirq_tx_drained to 0
+        set v_uartirq_msr to 0
+        if v_uartirq_iir is IIR_LINE_STATUS then
+            // Identical latch-clearing semantics to uart_read_lsr (shared helper).
+            set v_uartirq_next to su_clear_reported_line_status(v_uartirq_next)
+            set v_uartirq_next.line_irqs to su_inc(v_uartirq_next.line_irqs)
+        end
+        if v_uartirq_iir is IIR_MODEM_STATUS then
+            // Reading MSR both returns and clears delta bits; expose that read
+            // value to the caller so changed modem lines remain observable.
+            set v_uartirq_msr to su_count_or(v_uartirq_next.msr_status, MSR_DEFAULT) % 256 + su_count_or(v_uartirq_next.msr_delta, 0) % 16
+            set v_uartirq_next.msr_delta to 0
+            set v_uartirq_next.msr_irqs to su_inc(v_uartirq_next.msr_irqs)
+        end
+        if su_has_bit(v_uartirq_next.ier, IER_RX_DATA) is yes then
+            set v_uartirq_rx_result to uart_drain_rx(v_uartirq_next)
+            set v_uartirq_next to v_uartirq_rx_result.uart
+            set v_uartirq_rx_drained to v_uartirq_rx_result.drained
+            if v_uartirq_rx_drained > 0 then
+                set v_uartirq_next.rx_irqs to su_inc(v_uartirq_next.rx_irqs)
+            end
+        end
+        if su_has_bit(v_uartirq_next.ier, IER_TX_EMPTY) is yes then
+            if su_count_or(v_uartirq_next.tx_count, 0) > 0 then
+                set v_uartirq_tx_result to uart_drain_tx(v_uartirq_next)
+                set v_uartirq_next to v_uartirq_tx_result.uart
+                set v_uartirq_tx_drained to v_uartirq_tx_result.drained
+                set v_uartirq_next.tx_irqs to su_inc(v_uartirq_next.tx_irqs)
+            end
+        end
+        set v_uartirq_next.irqs to su_inc(v_uartirq_next.irqs)
+        set v_uartirq_next to su_refresh_latches(v_uartirq_next)
+        set v_uartirq_next to uart_update_irq(v_uartirq_next)
+        give back {
+            ok: yes,
+            handled: v_uartirq_handled,
+            uart: v_uartirq_next,
+            rx_drained: v_uartirq_rx_drained,
+            tx_drained: v_uartirq_tx_drained,
+            msr: v_uartirq_msr,
+            reason: "ok"
+        }
+    end
+
+    to uart_flush_tx(v_uartflushtx_uart)
+        if su_is_record(v_uartflushtx_uart) is no then
+            give back {ok: no, drained: 0, uart: uart_new(), reason: "bad_uart"}
+        end
+        if v_uartflushtx_uart.initialized is not yes then
+            give back {ok: no, drained: 0, uart: v_uartflushtx_uart, reason: "not_initialized"}
+        end
+        set v_uartflushtx_next to v_uartflushtx_uart
+        set v_uartflushtx_drained_total to 0
+        set v_uartflushtx_guard to 0
+        set v_uartflushtx_limit to su_count_or(v_uartflushtx_next.tx_count, 0) + 2
+        if v_uartflushtx_limit > UART_RING_MAX_CAP + 2 then
+            set v_uartflushtx_limit to UART_RING_MAX_CAP + 2
+        end
+        while su_count_or(v_uartflushtx_next.tx_count, 0) > 0 and v_uartflushtx_guard < v_uartflushtx_limit
+            set v_uartflushtx_result to uart_irq(v_uartflushtx_next)
+            set v_uartflushtx_next to v_uartflushtx_result.uart
+            set v_uartflushtx_drained_total to v_uartflushtx_drained_total + v_uartflushtx_result.tx_drained
+            set v_uartflushtx_guard to v_uartflushtx_guard + 1
+            if v_uartflushtx_result.tx_drained is 0 then
+                set v_uartflushtx_queue to v_uartflushtx_next
+                set v_uartflushtx_tx_result to uart_drain_tx(v_uartflushtx_queue)
+                set v_uartflushtx_next to v_uartflushtx_tx_result.uart
+                set v_uartflushtx_drained_total to v_uartflushtx_drained_total + v_uartflushtx_tx_result.drained
+            end
+        end
+        set v_uartflushtx_remaining to su_count_or(v_uartflushtx_next.tx_count, 0)
+        if v_uartflushtx_remaining > 0 then
+            give back {ok: no, drained: v_uartflushtx_drained_total, unflushed: v_uartflushtx_remaining, uart: v_uartflushtx_next, reason: "flush_incomplete"}
+        end
+        give back {ok: yes, drained: v_uartflushtx_drained_total, unflushed: 0, uart: v_uartflushtx_next, reason: "ok"}
+    end
+
+    to uart_clear_rx(v_uartclearrx_uart)
+        if su_is_record(v_uartclearrx_uart) is no then
+            give back uart_new()
+        end
+        if v_uartclearrx_uart.initialized is not yes then
+            give back v_uartclearrx_uart
+        end
+        set v_uartclearrx_next to v_uartclearrx_uart
+        set v_uartclearrx_next.rx_cap to su_ring_cap_or(v_uartclearrx_next.rx_cap, UART_RX_CAP)
+        set v_uartclearrx_state to su_ring_clear(v_uartclearrx_next.rx_cap)
+        set v_uartclearrx_next.rx_ring to v_uartclearrx_state.ring
+        set v_uartclearrx_next.rx_head to v_uartclearrx_state.head
+        set v_uartclearrx_next.rx_tail to v_uartclearrx_state.tail
+        set v_uartclearrx_next.rx_count to v_uartclearrx_state.count
+        set v_uartclearrx_next.hw_rx_cap to su_hw_rx_cap_or(v_uartclearrx_next.hw_rx_cap)
+        set v_uartclearrx_next.hw_rx to []
+        set v_uartclearrx_next.hw_rx_meta to []
+        set v_uartclearrx_next.hw_drop_err to 0
+        set v_uartclearrx_next.hw_oe to no
+        set v_uartclearrx_next.hw_pe to no
+        set v_uartclearrx_next.hw_fe to no
+        set v_uartclearrx_next.hw_bi to no
+        set v_uartclearrx_next.hw_fifo_error to no
+        set v_uartclearrx_next.rx_timeout_ticks to 0
+        set v_uartclearrx_next.rx_timeout_pending to no
+        set v_uartclearrx_next to uart_update_irq(v_uartclearrx_next)
+        give back v_uartclearrx_next
+    end
+
+    to uart_clear_tx(v_uartcleartx_uart)
+        if su_is_record(v_uartcleartx_uart) is no then
+            give back uart_new()
+        end
+        if v_uartcleartx_uart.initialized is not yes then
+            give back v_uartcleartx_uart
+        end
+        set v_uartcleartx_next to v_uartcleartx_uart
+        set v_uartcleartx_next.tx_cap to su_ring_cap_or(v_uartcleartx_next.tx_cap, UART_TX_CAP)
+        set v_uartcleartx_state to su_ring_clear(v_uartcleartx_next.tx_cap)
+        set v_uartcleartx_next.tx_ring to v_uartcleartx_state.ring
+        set v_uartcleartx_next.tx_head to v_uartcleartx_state.head
+        set v_uartcleartx_next.tx_tail to v_uartcleartx_state.tail
+        set v_uartcleartx_next.tx_count to v_uartcleartx_state.count
+        set v_uartcleartx_next to uart_update_irq(v_uartcleartx_next)
+        give back v_uartcleartx_next
+    end
+
+    to uart_hw_pop(v_uarthwpop_uart)
+        if su_is_record(v_uarthwpop_uart) is no then
+            give back {ok: no, value: 0, uart: uart_new(), reason: "bad_uart"}
+        end
+        if v_uarthwpop_uart.initialized is not yes then
+            give back {ok: no, value: 0, uart: v_uarthwpop_uart, reason: "not_initialized"}
+        end
+        set v_uarthwpop_next to v_uarthwpop_uart
+        set v_uarthwpop_next.hw_rx_cap to su_hw_rx_cap_or(v_uarthwpop_next.hw_rx_cap)
+        if is_list(v_uarthwpop_next.hw_rx) is no then
+            set v_uarthwpop_next.hw_rx to []
+        end
+        set v_uarthwpop_next to su_meta_aligned(v_uarthwpop_next, length(v_uarthwpop_next.hw_rx))
+        set v_uarthwpop_next to su_trim_hw_rx_raw(v_uarthwpop_next, su_hw_eff_cap(v_uarthwpop_next))
+        set v_uarthwpop_hw_len to length(v_uarthwpop_next.hw_rx)
+        if v_uarthwpop_hw_len is 0 then
+            set v_uarthwpop_next to su_refresh_latches(v_uarthwpop_next)
+            set v_uarthwpop_next to uart_update_irq(v_uarthwpop_next)
+            give back {ok: no, value: 0, uart: v_uarthwpop_next, reason: "empty"}
+        end
+        set v_uarthwpop_value to v_uarthwpop_next.hw_rx[0]
+        set v_uarthwpop_rest to []
+        set v_uarthwpop_rest_meta to []
+        set v_uarthwpop_i to 1
+        while v_uarthwpop_i < v_uarthwpop_hw_len
+            set v_uarthwpop_rest to push(v_uarthwpop_rest, v_uarthwpop_next.hw_rx[v_uarthwpop_i])
+            set v_uarthwpop_rest_meta to push(v_uarthwpop_rest_meta, v_uarthwpop_next.hw_rx_meta[v_uarthwpop_i])
+            set v_uarthwpop_i to v_uarthwpop_i + 1
+        end
+        set v_uarthwpop_next.hw_rx to v_uarthwpop_rest
+        set v_uarthwpop_next.hw_rx_meta to v_uarthwpop_rest_meta
+        set v_uarthwpop_next.rx_timeout_ticks to 0
+        set v_uarthwpop_next.rx_timeout_pending to no
+        if su_is_byte(v_uarthwpop_value) is no then
+            set v_uarthwpop_next.rx_dropped to su_inc(v_uarthwpop_next.rx_dropped)
+            set v_uarthwpop_next.hw_oe to yes
+            set v_uarthwpop_next to su_refresh_latches(v_uarthwpop_next)
+            set v_uarthwpop_next to uart_update_irq(v_uarthwpop_next)
+            give back {ok: no, value: 0, uart: v_uarthwpop_next, reason: "bad_byte"}
+        end
+        set v_uarthwpop_next to su_refresh_latches(v_uarthwpop_next)
+        set v_uarthwpop_next to uart_update_irq(v_uarthwpop_next)
+        give back {ok: yes, value: v_uarthwpop_value, uart: v_uarthwpop_next, reason: "ok"}
+    end
+
+    to uart_write_reg(v_uartwritereg_uart, v_uartwritereg_offset, v_uartwritereg_value)
+        if su_is_record(v_uartwritereg_uart) is no then
+            give back {ok: no, uart: uart_new(), reason: "bad_uart"}
+        end
+        if v_uartwritereg_uart.initialized is not yes then
+            give back {ok: no, uart: v_uartwritereg_uart, reason: "not_initialized"}
+        end
+        if su_is_int(v_uartwritereg_offset) is no then
+            give back {ok: no, uart: v_uartwritereg_uart, reason: "bad_offset"}
+        end
+        if v_uartwritereg_offset < 0 or v_uartwritereg_offset > 7 then
+            give back {ok: no, uart: v_uartwritereg_uart, reason: "bad_offset"}
+        end
+        if su_is_byte(v_uartwritereg_value) is no then
+            give back {ok: no, uart: v_uartwritereg_uart, reason: "bad_value"}
+        end
+        set v_uartwritereg_next to v_uartwritereg_uart
+        if v_uartwritereg_offset is REG_RBR_THR_DLL then
+            if v_uartwritereg_next.dlab is yes then
+                set v_uartwritereg_div to su_divisor_raw_or(v_uartwritereg_next.divisor)
+                set v_uartwritereg_high to floor(v_uartwritereg_div / 256) % 256
+                set v_uartwritereg_new_div to v_uartwritereg_value + v_uartwritereg_high * 256
+                set v_uartwritereg_next.divisor to v_uartwritereg_new_div
+                give back {ok: yes, uart: v_uartwritereg_next, reason: "ok"}
+            end
+            set v_uartwritereg_w to uart_write_byte(v_uartwritereg_next, v_uartwritereg_value)
+            give back {ok: v_uartwritereg_w.ok, uart: v_uartwritereg_w.uart, reason: v_uartwritereg_w.reason}
+        end
+        if v_uartwritereg_offset is REG_IER_DLM then
+            if v_uartwritereg_next.dlab is yes then
+                set v_uartwritereg_low to su_divisor_raw_or(v_uartwritereg_next.divisor) % 256
+                set v_uartwritereg_next.divisor to v_uartwritereg_low + v_uartwritereg_value * 256
+                give back {ok: yes, uart: v_uartwritereg_next, reason: "ok"}
+            end
+            set v_uartwritereg_next.ier to v_uartwritereg_value % 16
+            set v_uartwritereg_next to uart_update_irq(v_uartwritereg_next)
+            give back {ok: yes, uart: v_uartwritereg_next, reason: "ok"}
+        end
+        if v_uartwritereg_offset is REG_IIR_FCR then
+            set v_uartwritereg_next.fcr to su_fcr_stored(v_uartwritereg_value)
+            if su_has_bit(v_uartwritereg_value, FCR_CLEAR_RX) is yes then
+                set v_uartwritereg_next.hw_rx to []
+                set v_uartwritereg_next.hw_rx_meta to []
+                set v_uartwritereg_next.hw_drop_err to 0
+                set v_uartwritereg_next.rx_timeout_ticks to 0
+                set v_uartwritereg_next.rx_timeout_pending to no
+                set v_uartwritereg_next.hw_oe to no
+                set v_uartwritereg_next.hw_pe to no
+                set v_uartwritereg_next.hw_fe to no
+                set v_uartwritereg_next.hw_bi to no
+                set v_uartwritereg_next.hw_fifo_error to no
+            end
+            if su_has_bit(v_uartwritereg_value, FCR_CLEAR_TX) is yes then
+                set v_uartwritereg_next.tx_cap to su_ring_cap_or(v_uartwritereg_next.tx_cap, UART_TX_CAP)
+                set v_uartwritereg_tx_clear to su_ring_clear(v_uartwritereg_next.tx_cap)
+                set v_uartwritereg_next.tx_ring to v_uartwritereg_tx_clear.ring
+                set v_uartwritereg_next.tx_head to v_uartwritereg_tx_clear.head
+                set v_uartwritereg_next.tx_tail to v_uartwritereg_tx_clear.tail
+                set v_uartwritereg_next.tx_count to v_uartwritereg_tx_clear.count
+            end
+            // FCR writes reconfigure FIFO mode/depth explicitly without
+            // fabricating overruns, hw_oe or rx_dropped/rx_overruns counters.
+            set v_uartwritereg_next to su_reconfigure_hw_rx(v_uartwritereg_next, su_hw_eff_cap(v_uartwritereg_next))
+            set v_uartwritereg_next to su_refresh_latches(v_uartwritereg_next)
+            set v_uartwritereg_next to uart_update_irq(v_uartwritereg_next)
+            give back {ok: yes, uart: v_uartwritereg_next, reason: "ok"}
+        end
+        if v_uartwritereg_offset is REG_LCR then
+            set v_uartwritereg_next.lcr to v_uartwritereg_value
+            if v_uartwritereg_value >= LCR_DLAB then
+                set v_uartwritereg_next.dlab to yes
+            else
+                set v_uartwritereg_next.dlab to no
+            end
+            give back {ok: yes, uart: v_uartwritereg_next, reason: "ok"}
+        end
+        if v_uartwritereg_offset is REG_MCR then
+            set v_uartwritereg_next.mcr to v_uartwritereg_value
+            if su_has_bit(v_uartwritereg_value, MCR_OUT2) is yes then
+                set v_uartwritereg_next.mcr_irq_enabled to yes
+            else
+                set v_uartwritereg_next.mcr_irq_enabled to no
+            end
+            if su_has_bit(v_uartwritereg_value, MCR_LOOPBACK) is yes then
+                set v_uartwritereg_next.loopback to yes
+            else
+                set v_uartwritereg_next.loopback to no
+            end
+            set v_uartwritereg_next to su_sync_msr(v_uartwritereg_next)
+            set v_uartwritereg_next to uart_update_irq(v_uartwritereg_next)
+            give back {ok: yes, uart: v_uartwritereg_next, reason: "ok"}
+        end
+        if v_uartwritereg_offset is REG_LSR then
+            give back {ok: no, uart: v_uartwritereg_next, reason: "read_only"}
+        end
+        if v_uartwritereg_offset is REG_MSR then
+            give back {ok: no, uart: v_uartwritereg_next, reason: "read_only"}
+        end
+        if v_uartwritereg_offset is REG_SCR then
+            set v_uartwritereg_next.scratch to v_uartwritereg_value
+            give back {ok: yes, uart: v_uartwritereg_next, reason: "ok"}
+        end
+        give back {ok: no, uart: v_uartwritereg_next, reason: "bad_offset"}
+    end
+
+    // Shared 16550 line-status acknowledge/clear rule used by BOTH uart_read_lsr
+    // and uart_irq(IIR_LINE_STATUS) so LSR-read and IRQ-service latch lifetimes
+    // are identical and can never swallow or stick error reports:
+    //   - Locate first valid byte in hw_rx within [0, min(len, eff_cap, 1024)).
+    //   - If that top FIFO entry has error metadata (top_mask > 0): clear ONLY
+    //     that entry's metadata; preserve hw_oe and hw_drop_err latches so
+    //     dropped-frame/overrun errors queued behind it are reported next.
+    //   - Otherwise (reported errors came from hw_oe/hw_drop_err latches):
+    //     clear hw_oe and hw_drop_err.
+    //   - Recompute hw_pe/hw_fe/hw_bi/hw_fifo_error from remaining metadata.
+    to su_clear_reported_line_status(v_suclrls_uart)
+        if su_is_record(v_suclrls_uart) is no then
+            give back v_suclrls_uart
+        end
+        set v_suclrls_next to v_suclrls_uart
+        set v_suclrls_top_mask to 0
+        set v_suclrls_top_index to 0 - 1
+        if is_list(v_suclrls_next.hw_rx) is yes then
+            set v_suclrls_n to length(v_suclrls_next.hw_rx)
+            if v_suclrls_n > UART_RING_MAX_CAP then
+                set v_suclrls_n to UART_RING_MAX_CAP
+            end
+            set v_suclrls_next to su_meta_aligned(v_suclrls_next, v_suclrls_n)
+            set v_suclrls_len to v_suclrls_n
+            set v_suclrls_eff to su_hw_eff_cap(v_suclrls_next)
+            if v_suclrls_len > v_suclrls_eff then
+                set v_suclrls_len to v_suclrls_eff
+            end
+            set v_suclrls_cleared to no
+            set v_suclrls_i to 0
+            while v_suclrls_i < v_suclrls_len and v_suclrls_cleared is no
+                if su_is_byte(v_suclrls_next.hw_rx[v_suclrls_i]) is yes then
+                    set v_suclrls_top_index to v_suclrls_i
+                    set v_suclrls_top_mask to su_mask_or(v_suclrls_next.hw_rx_meta[v_suclrls_i])
+                    set v_suclrls_cleared to yes
+                end
+                set v_suclrls_i to v_suclrls_i + 1
+            end
+        end
+        if v_suclrls_top_mask > 0 and v_suclrls_top_index >= 0 then
+            set v_suclrls_next.hw_rx_meta to su_list_set(v_suclrls_next.hw_rx_meta, v_suclrls_top_index, 0)
+        else
+            set v_suclrls_next.hw_oe to no
+            set v_suclrls_next.hw_drop_err to 0
+        end
+        set v_suclrls_next to su_refresh_latches(v_suclrls_next)
+        give back v_suclrls_next
+    end
+
+    to uart_read_lsr(v_uartreadlsr_uart)
+        if su_is_record(v_uartreadlsr_uart) is no then
+            give back {ok: no, value: LSR_IDLE_MASK, uart: uart_new(), reason: "bad_uart"}
+        end
+        if v_uartreadlsr_uart.initialized is not yes then
+            give back {ok: no, value: 0, uart: v_uartreadlsr_uart, reason: "not_initialized"}
+        end
+        set v_uartreadlsr_next to v_uartreadlsr_uart
+        set v_uartreadlsr_value to uart_lsr(v_uartreadlsr_next)
+        set v_uartreadlsr_next to su_clear_reported_line_status(v_uartreadlsr_next)
+        set v_uartreadlsr_next to uart_update_irq(v_uartreadlsr_next)
+        give back {ok: yes, value: v_uartreadlsr_value, uart: v_uartreadlsr_next, reason: "ok"}
+    end
+
+    to uart_msr(v_uartmsr_uart)
+        if su_is_record(v_uartmsr_uart) is no then
+            give back 0
+        end
+        if v_uartmsr_uart.initialized is not yes then
+            give back 0
+        end
+        set v_uartmsr_synced to su_sync_msr(v_uartmsr_uart)
+        set v_uartmsr_status to su_count_or(v_uartmsr_synced.msr_status, MSR_DEFAULT) % 256
+        set v_uartmsr_delta to su_count_or(v_uartmsr_synced.msr_delta, 0) % 16
+        give back v_uartmsr_status + v_uartmsr_delta
+    end
+
+    to uart_read_msr(v_uartreadmsr_uart)
+        if su_is_record(v_uartreadmsr_uart) is no then
+            give back {ok: no, value: 0, uart: uart_new(), reason: "bad_uart"}
+        end
+        if v_uartreadmsr_uart.initialized is not yes then
+            give back {ok: no, value: 0, uart: v_uartreadmsr_uart, reason: "not_initialized"}
+        end
+        set v_uartreadmsr_next to su_sync_msr(v_uartreadmsr_uart)
+        set v_uartreadmsr_value to su_count_or(v_uartreadmsr_next.msr_status, MSR_DEFAULT) % 256 + su_count_or(v_uartreadmsr_next.msr_delta, 0) % 16
+        set v_uartreadmsr_next.msr_delta to 0
+        set v_uartreadmsr_next to uart_update_irq(v_uartreadmsr_next)
+        give back {ok: yes, value: v_uartreadmsr_value, uart: v_uartreadmsr_next, reason: "ok"}
+    end
+
+    to uart_read_reg(v_uartreadreg_uart, v_uartreadreg_offset)
+        if su_is_record(v_uartreadreg_uart) is no then
+            give back {ok: no, value: 0, uart: uart_new(), reason: "bad_uart"}
+        end
+        if v_uartreadreg_uart.initialized is not yes then
+            give back {ok: no, value: 0, uart: v_uartreadreg_uart, reason: "not_initialized"}
+        end
+        if su_is_int(v_uartreadreg_offset) is no then
+            give back {ok: no, value: 0, uart: v_uartreadreg_uart, reason: "bad_offset"}
+        end
+        if v_uartreadreg_offset < 0 or v_uartreadreg_offset > 7 then
+            give back {ok: no, value: 0, uart: v_uartreadreg_uart, reason: "bad_offset"}
+        end
+        set v_uartreadreg_next to v_uartreadreg_uart
+        if v_uartreadreg_offset is REG_RBR_THR_DLL then
+            if v_uartreadreg_next.dlab is yes then
+                give back {ok: yes, value: su_divisor_or(v_uartreadreg_next.divisor) % 256, uart: v_uartreadreg_next, reason: "ok"}
+            end
+            // RBR reads consume the same unified RX queue as uart_read_byte()
+            // and respect LSR RX_DATA_READY bit (no split hw_rx vs rx_ring).
+            set v_uartreadreg_popped to su_rx_pop_stream(v_uartreadreg_next)
+            give back {ok: v_uartreadreg_popped.ok, value: v_uartreadreg_popped.value, uart: v_uartreadreg_popped.uart, reason: v_uartreadreg_popped.reason}
+        end
+        if v_uartreadreg_offset is REG_IER_DLM then
+            if v_uartreadreg_next.dlab is yes then
+                give back {ok: yes, value: floor(su_divisor_or(v_uartreadreg_next.divisor) / 256) % 256, uart: v_uartreadreg_next, reason: "ok"}
+            end
+            give back {ok: yes, value: su_byte_or(v_uartreadreg_next.ier, 0), uart: v_uartreadreg_next, reason: "ok"}
+        end
+        if v_uartreadreg_offset is REG_IIR_FCR then
+            give back {ok: yes, value: uart_iir(v_uartreadreg_next), uart: v_uartreadreg_next, reason: "ok"}
+        end
+        if v_uartreadreg_offset is REG_LCR then
+            give back {ok: yes, value: su_byte_or(v_uartreadreg_next.lcr, 3), uart: v_uartreadreg_next, reason: "ok"}
+        end
+        if v_uartreadreg_offset is REG_MCR then
+            give back {ok: yes, value: su_byte_or(v_uartreadreg_next.mcr, 0), uart: v_uartreadreg_next, reason: "ok"}
+        end
+        if v_uartreadreg_offset is REG_LSR then
+            set v_uartreadreg_lsr_result to uart_read_lsr(v_uartreadreg_next)
+            give back {ok: v_uartreadreg_lsr_result.ok, value: v_uartreadreg_lsr_result.value, uart: v_uartreadreg_lsr_result.uart, reason: v_uartreadreg_lsr_result.reason}
+        end
+        if v_uartreadreg_offset is REG_MSR then
+            set v_uartreadreg_msr_result to uart_read_msr(v_uartreadreg_next)
+            give back {ok: v_uartreadreg_msr_result.ok, value: v_uartreadreg_msr_result.value, uart: v_uartreadreg_msr_result.uart, reason: v_uartreadreg_msr_result.reason}
+        end
+        if v_uartreadreg_offset is REG_SCR then
+            give back {ok: yes, value: su_byte_or(v_uartreadreg_next.scratch, 0), uart: v_uartreadreg_next, reason: "ok"}
+        end
+        give back {ok: no, value: 0, uart: v_uartreadreg_next, reason: "bad_offset"}
+    end
+
+    to uart_tick_rx(v_uarttickrx_uart, v_uarttickrx_ticks)
+        if su_is_record(v_uarttickrx_uart) is no then
+            give back {ok: no, timeout: no, uart: uart_new(), reason: "bad_uart"}
+        end
+        if v_uarttickrx_uart.initialized is not yes then
+            give back {ok: no, timeout: no, uart: v_uarttickrx_uart, reason: "not_initialized"}
+        end
+        if su_is_count(v_uarttickrx_ticks) is no then
+            give back {ok: no, timeout: no, uart: v_uarttickrx_uart, reason: "bad_count"}
+        end
+        set v_uarttickrx_next to v_uarttickrx_uart
+        // Count validated FIFO byte entries only so forged non-byte entries
+        // cannot manufacture a timeout that uart_iir() would not report.
+        set v_uarttickrx_count to su_hw_rx_valid_count(v_uarttickrx_next)
+        set v_uarttickrx_trigger to su_rx_trigger_level(v_uarttickrx_next, v_uarttickrx_next.fcr)
+        if v_uarttickrx_count > 0 and v_uarttickrx_count < v_uarttickrx_trigger and su_fifo_enabled(v_uarttickrx_next.fcr) is yes then
+            set v_uarttickrx_next.rx_timeout_ticks to su_add_count(v_uarttickrx_next.rx_timeout_ticks, v_uarttickrx_ticks)
+            if v_uarttickrx_next.rx_timeout_ticks >= UART_RX_TIMEOUT_TICKS then
+                set v_uarttickrx_next.rx_timeout_pending to yes
+            end
+        else
+            set v_uarttickrx_next.rx_timeout_ticks to 0
+            set v_uarttickrx_next.rx_timeout_pending to no
+        end
+        set v_uarttickrx_next to uart_update_irq(v_uarttickrx_next)
+        give back {ok: yes, timeout: v_uarttickrx_next.rx_timeout_pending, uart: v_uarttickrx_next, reason: "ok"}
+    end
+
+    to uart_clock_tick(v_uartclocktick_uart, v_uartclocktick_ticks)
+        give back uart_tick_rx(v_uartclocktick_uart, v_uartclocktick_ticks)
+    end
+
+    to uart_sane(v_uartsane_uart)
+        if su_is_record(v_uartsane_uart) is no then
+            give back uart_new()
+        end
+        set v_uartsane_next to v_uartsane_uart
+        if v_uartsane_next.kind is not UART_KIND then
+            set v_uartsane_next.kind to UART_KIND
+        end
+        set v_uartsane_next.base to su_base_or(v_uartsane_next.base)
+        set v_uartsane_next.irq to su_irq_or(v_uartsane_next.irq)
+        set v_uartsane_next.vector to su_vector_or(v_uartsane_next.vector)
+        set v_uartsane_next.initialized to su_bool_or(v_uartsane_next.initialized, no)
+        set v_uartsane_next.ier to su_byte_or(v_uartsane_next.ier, 0) % 16
+        set v_uartsane_next.fcr to su_fcr_stored(su_byte_or(v_uartsane_next.fcr, 0))
+        set v_uartsane_next.lcr to su_byte_or(v_uartsane_next.lcr, 3)
+        set v_uartsane_next.mcr to su_byte_or(v_uartsane_next.mcr, 0)
+        if su_has_bit(v_uartsane_next.lcr, LCR_DLAB) is yes then
+            set v_uartsane_next.dlab to yes
+        else
+            set v_uartsane_next.dlab to no
+        end
+        if su_has_bit(v_uartsane_next.mcr, MCR_LOOPBACK) is yes then
+            set v_uartsane_next.loopback to yes
+        else
+            set v_uartsane_next.loopback to no
+        end
+        if su_has_bit(v_uartsane_next.mcr, MCR_OUT2) is yes then
+            set v_uartsane_next.mcr_irq_enabled to yes
+        else
+            set v_uartsane_next.mcr_irq_enabled to no
+        end
+        set v_uartsane_next.scratch to su_byte_or(v_uartsane_next.scratch, 0)
+        set v_uartsane_next.divisor to su_divisor_or(v_uartsane_next.divisor)
+        set v_uartsane_next.hw_oe to su_bool_or(v_uartsane_next.hw_oe, no)
+        set v_uartsane_next.hw_pe to su_bool_or(v_uartsane_next.hw_pe, no)
+        set v_uartsane_next.hw_fe to su_bool_or(v_uartsane_next.hw_fe, no)
+        set v_uartsane_next.hw_bi to su_bool_or(v_uartsane_next.hw_bi, no)
+        set v_uartsane_next.hw_fifo_error to su_bool_or(v_uartsane_next.hw_fifo_error, no)
+        set v_uartsane_next.rx_timeout_pending to su_bool_or(v_uartsane_next.rx_timeout_pending, no)
+        set v_uartsane_next.tx_sent to su_count_or(v_uartsane_next.tx_sent, 0)
+        set v_uartsane_next.rx_received to su_count_or(v_uartsane_next.rx_received, 0)
+        set v_uartsane_next.rx_dropped to su_count_or(v_uartsane_next.rx_dropped, 0)
+        set v_uartsane_next.rx_overruns to su_count_or(v_uartsane_next.rx_overruns, 0)
+        set v_uartsane_next.rx_parity to su_count_or(v_uartsane_next.rx_parity, 0)
+        set v_uartsane_next.rx_framing to su_count_or(v_uartsane_next.rx_framing, 0)
+        set v_uartsane_next.rx_break to su_count_or(v_uartsane_next.rx_break, 0)
+        set v_uartsane_next.tx_overruns to su_count_or(v_uartsane_next.tx_overruns, 0)
+        set v_uartsane_next.irqs to su_count_or(v_uartsane_next.irqs, 0)
+        set v_uartsane_next.rx_irqs to su_count_or(v_uartsane_next.rx_irqs, 0)
+        set v_uartsane_next.tx_irqs to su_count_or(v_uartsane_next.tx_irqs, 0)
+        set v_uartsane_next.line_irqs to su_count_or(v_uartsane_next.line_irqs, 0)
+        set v_uartsane_next.msr_irqs to su_count_or(v_uartsane_next.msr_irqs, 0)
+        set v_uartsane_next.rx_timeout_ticks to su_count_or(v_uartsane_next.rx_timeout_ticks, 0)
+        set v_uartsane_next.msr_status to su_count_or(v_uartsane_next.msr_status, MSR_DEFAULT) % 256
+        set v_uartsane_next.msr_delta to su_count_or(v_uartsane_next.msr_delta, 0) % 16
+        set v_uartsane_next.hw_rx_cap to su_hw_rx_cap_or(v_uartsane_next.hw_rx_cap)
+        set v_uartsane_next.hw_drop_err to su_mask_or(v_uartsane_next.hw_drop_err)
+        set v_uartsane_rx_cap to su_ring_cap_or(v_uartsane_next.rx_cap, UART_RX_CAP)
+        set v_uartsane_next.rx_cap to v_uartsane_rx_cap
+        set v_uartsane_rx_state to su_ring_normalize(v_uartsane_next.rx_ring, v_uartsane_next.rx_head, v_uartsane_next.rx_tail, v_uartsane_next.rx_count, v_uartsane_rx_cap)
+        set v_uartsane_next.rx_ring to v_uartsane_rx_state.ring
+        set v_uartsane_next.rx_head to v_uartsane_rx_state.head
+        set v_uartsane_next.rx_tail to v_uartsane_rx_state.tail
+        set v_uartsane_next.rx_count to v_uartsane_rx_state.count
+        set v_uartsane_tx_cap to su_ring_cap_or(v_uartsane_next.tx_cap, UART_TX_CAP)
+        set v_uartsane_next.tx_cap to v_uartsane_tx_cap
+        set v_uartsane_tx_state to su_ring_normalize(v_uartsane_next.tx_ring, v_uartsane_next.tx_head, v_uartsane_next.tx_tail, v_uartsane_next.tx_count, v_uartsane_tx_cap)
+        set v_uartsane_next.tx_ring to v_uartsane_tx_state.ring
+        set v_uartsane_next.tx_head to v_uartsane_tx_state.head
+        set v_uartsane_next.tx_tail to v_uartsane_tx_state.tail
+        set v_uartsane_next.tx_count to v_uartsane_tx_state.count
+        set v_uartsane_hw_filtered to []
+        set v_uartsane_hw_meta_filtered to []
+        set v_uartsane_src_meta to []
+        if is_list(v_uartsane_next.hw_rx_meta) is yes then
+            set v_uartsane_src_meta to v_uartsane_next.hw_rx_meta
+        end
+        set v_uartsane_bad to 0
+        set v_uartsane_hw_len to 0
+        if is_list(v_uartsane_next.hw_rx) is yes then
+            set v_uartsane_hw_len to length(v_uartsane_next.hw_rx)
+        end
+        set v_uartsane_hw_start to 0
+        set v_uartsane_hw_end to v_uartsane_hw_len
+        if v_uartsane_hw_len > UART_RING_MAX_CAP then
+            // Truncate forged oversized FIFO to first UART_RING_MAX_CAP (1024)
+            // entries. Discarded-frame line-status metadata inside the bounded
+            // low-offset window [eff_cap, 1024) is preserved by the
+            // su_trim_hw_rx_raw() call below (which scans i in
+            // [eff_cap, min(len, 1024)) only - never near forged hw_len).
+            set v_uartsane_hw_end to UART_RING_MAX_CAP
+            set v_uartsane_next.rx_dropped to su_add_count(v_uartsane_next.rx_dropped, v_uartsane_hw_len - UART_RING_MAX_CAP)
+        end
+        set v_uartsane_i to 0
+        while v_uartsane_i < v_uartsane_hw_end
+            if su_is_byte(v_uartsane_next.hw_rx[v_uartsane_i]) is yes then
+                set v_uartsane_hw_filtered to push(v_uartsane_hw_filtered, v_uartsane_next.hw_rx[v_uartsane_i])
+                set v_uartsane_entry_meta to 0
+                if v_uartsane_i < length(v_uartsane_src_meta) then
+                    set v_uartsane_entry_meta to su_mask_or(v_uartsane_src_meta[v_uartsane_i])
+                end
+                set v_uartsane_hw_meta_filtered to push(v_uartsane_hw_meta_filtered, v_uartsane_entry_meta)
+            else
+                set v_uartsane_bad to v_uartsane_bad + 1
+            end
+            set v_uartsane_i to v_uartsane_i + 1
+        end
+        set v_uartsane_next.hw_rx to v_uartsane_hw_filtered
+        set v_uartsane_next.hw_rx_meta to v_uartsane_hw_meta_filtered
+        if v_uartsane_bad > 0 then
+            set v_uartsane_next.rx_dropped to su_add_count(v_uartsane_next.rx_dropped, v_uartsane_bad)
+        end
+        set v_uartsane_next to su_trim_hw_rx_raw(v_uartsane_next, su_hw_eff_cap(v_uartsane_next))
+        set v_uartsane_tx_filtered to []
+        set v_uartsane_tx_len to 0
+        if is_list(v_uartsane_next.tx_out) is yes then
+            set v_uartsane_tx_len to length(v_uartsane_next.tx_out)
+        end
+        // Low-offset scan ONLY: k runs in [0, v_uartsane_tx_n) where
+        // v_uartsane_tx_n <= min(tx_len, UART_TX_LOG_CAP=4096). Index is k
+        // itself (0 <= k < 4096), never tx_len - ... + k near forged tx_len.
+        set v_uartsane_tx_n to v_uartsane_tx_len
+        if v_uartsane_tx_n > UART_TX_LOG_CAP then
+            set v_uartsane_tx_n to UART_TX_LOG_CAP
+        end
+        set v_uartsane_k to 0
+        while v_uartsane_k < v_uartsane_tx_n
+            if su_is_byte(v_uartsane_next.tx_out[v_uartsane_k]) is yes then
+                set v_uartsane_tx_filtered to push(v_uartsane_tx_filtered, v_uartsane_next.tx_out[v_uartsane_k])
+            end
+            set v_uartsane_k to v_uartsane_k + 1
+        end
+        set v_uartsane_next.tx_out to v_uartsane_tx_filtered
+        if v_uartsane_next.initialized is yes then
+            set v_uartsane_next to su_sync_msr(v_uartsane_next)
+            set v_uartsane_next to su_refresh_latches(v_uartsane_next)
+        end
+        set v_uartsane_next to uart_update_irq(v_uartsane_next)
+        give back v_uartsane_next
+    end
+
+    to uart_stats(v_uartstats_uart)
+        if su_is_record(v_uartstats_uart) is no then
+            give back uart_stats(uart_new())
+        end
+        set v_uartstats_safe to uart_sane(v_uartstats_uart)
+        give back {
+            kind: v_uartstats_safe.kind,
+            base: v_uartstats_safe.base,
+            irq: v_uartstats_safe.irq,
+            vector: v_uartstats_safe.vector,
+            initialized: v_uartstats_safe.initialized,
+            rx_pending: uart_pending_rx(v_uartstats_safe),
+            tx_pending: uart_pending_tx(v_uartstats_safe),
+            hw_rx_pending: uart_hw_rx_pending(v_uartstats_safe),
+            tx_sent: v_uartstats_safe.tx_sent,
+            rx_received: v_uartstats_safe.rx_received,
+            rx_dropped: v_uartstats_safe.rx_dropped,
+            rx_overruns: v_uartstats_safe.rx_overruns,
+            rx_parity: v_uartstats_safe.rx_parity,
+            rx_framing: v_uartstats_safe.rx_framing,
+            rx_break: v_uartstats_safe.rx_break,
+            tx_overruns: v_uartstats_safe.tx_overruns,
+            irqs: v_uartstats_safe.irqs,
+            rx_irqs: v_uartstats_safe.rx_irqs,
+            tx_irqs: v_uartstats_safe.tx_irqs,
+            line_irqs: v_uartstats_safe.line_irqs,
+            msr_irqs: v_uartstats_safe.msr_irqs,
+            irq_pending: v_uartstats_safe.irq_pending,
+            irq_line: v_uartstats_safe.irq_line,
+            lsr: uart_lsr(v_uartstats_safe),
+            iir: uart_iir(v_uartstats_safe)
+        }
+    end
+end
