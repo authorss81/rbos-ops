@@ -1,0 +1,61 @@
+ROUND=1
+> reviewer · deepseek-v4.1-flash-free
+[0m✱ [0mGlob "tests/**/*" [90m29 matches[0m
+[0m✱ [0mGlob "userland/**/*" [90m23 matches[0m
+> reviewer · deepseek-v4.1-flash-free
+[0m→ [0mRead userland/init.c 
+[0m→ [0mRead tests/headless_qemu/check_userland.sh 
+> reviewer · deepseek-v4.1-flash-free
+[BLOCKER] `userland/init.c:103-166` — "init supervisor" is a one-shot boot harness, not a supervisor: no `init->pid == 1` enforcement (`userland/init.c:103-112`), no child spawn tracking, no wait/reap loop, no SIGCHLD/signal handling, no orphan/zombie handling, no restart/exit policy, and no shutdown/reboot fail-safe. Shell is registered then invoked synchronously on PID 1's call stack (`userland/init.c:118-137`, `userland/init.c:158-164`). Test only greps markers (`tests/headless_qemu/check_userland.sh:112-125`) and never tests reaping, child failure, or supervision.
+
+[BLOCKER] `userland/init.c:47-50` and `userland/init.c:103-107` — fatal PID 1 initialization failures print a marker and `return` from `void userland_boot()`, leaving the system without init/shell and without halt/panic/reboot or a status the caller can observe. Directly contradicts fail-closed PID 1 behavior; test does not reject `RBOS_L6_INIT_FAIL` (`tests/headless_qemu/check_userland.sh:127-131`).
+
+[BLOCKER] `userland/init.c:125-137` — boot script executes synchronously and unboundedly as PID 1 before `SHELL_READY`; a malicious or buggy `/etc/rc` infinite loop/fork bomb permanently blocks boot with no timeout, watchdog, quota, or kill path. Only the test harness has an external 30s timeout (`tests/headless_qemu/check_userland.sh:52`, `tests/headless_qemu/check_userland.sh:60-63`), not the supervisor.
+
+[MAJOR] `userland/init.c:125-130` — any `ul_read_text_file` failure (ENOENT, EACCES, EIO, OOM, truncation) silently falls back to `fallback_rc`; this is fail-open and masks corrupted/tampered initrd state. An empty successful read (`length == 0`) is also accepted and executed, while no error code is logged or distinguished.
+
+[MAJOR] `userland/init.c:40`, `userland/init.c:125-137` — caller trusts `length` and parser termination with no post-read bounds/NUL check before `sh_run_script(shell, script, length)`. A full 2048-byte script, truncation, or a helper contract mismatch risks parser over-read; validate `length < sizeof(script)` and explicit termination before execution.
+
+[MAJOR] `userland/init.c:90-91`, `userland/init.c:94-98`, `userland/init.c:150-153`, `userland/init.c:159-166` — discarded failures: ELF/dynlink selftests are ignored; SMAP verification failure is only printed and boot continues; `desktop_boot()` status only changes idle ticks; `sh_interactive()` result is ignored; shell exit status is hardcoded to 0; and init exits with only the boot-script status. `RBOS_L6_BOOT_OK` can still print after failures. Test only rejects `RBOS_L6_COREUTILS_FAIL` (`tests/headless_qemu/check_userland.sh:127-131`).
+
+[MAJOR] `userland/init.c:53-87` — `ul_getrandom` is attempted once with no EINTR/partial-read retry loop, and failure is non-fatal and accepted by the test (no rejection of `RBOS_L6_GETRANDOM_FAIL` in `tests/headless_qemu/check_userland.sh:112-131`). The random stack buffer and mapped page are not zeroized before unmap, and `mmap_unmap` return value is ignored (`userland/init.c:71`).
+
+[MAJOR] `tests/headless_qemu/check_userland.sh:119` vs `userland/init.c:155-156` — `grep -qF 'SHELL_READY'` is satisfied by substring `RBOS_L6_SHELL_READY`, so standalone `SHELL_READY` can be missing and the test still passes; Python also triggers early on that substring (`tests/headless_qemu/check_userland.sh:72`).
+
+[MAJOR] `tests/headless_qemu/check_userland.sh:112` — `grep -qF 'RBOS_L6_INIT_OK PID=1'` matches `PID=10`, `PID=123`, etc.; not anchor/line-unique and not proof of actual PID 1 registration.
+
+[MAJOR] `tests/headless_qemu/check_userland.sh:34`, `tests/headless_qemu/check_userland.sh:37-38`, `tests/headless_qemu/check_userland.sh:120-123` — interactive assertions are spoofable: markers are present in the sent input strings, so terminal/line-discipline echo can satisfy `RBOS_L6_INTERACTIVE_ECHO_OK` and `interactive file` without execution; `uname` output is not tied to the interactive session. Fixed 3ms byte feeding and one global deadline (`tests/headless_qemu/check_userland.sh:52`, `tests/headless_qemu/check_userland.sh:73-81`) also create race/flakiness and can hide early pipe/exit failure (`BrokenPipeError` swallowed at lines 78-81).
+
+[MAJOR] `userland/init.c:35`, `userland/init.c:142`, `tests/headless_qemu/check_userland.sh:116` — `RBOS_L6_COREUTILS_OK` is emitted both by the fallback script and unconditionally by init whenever the script returns 0; an empty/no-op `/etc/rc` gets a success marker from init itself, and `grep -q` cannot distinguish script-emitted success from supervisor-emitted success.
+
+[MAJOR] `tests/headless_qemu/check_userland.sh:127-137` — only `RBOS_L6_COREUTILS_FAIL` is negatively checked; no rejection of `RBOS_L6_INIT_FAIL`, `RBOS_L6_GETRANDOM_FAIL`, `RBOS_L6_VMGUARD_SMAP_LIFETIME_FAIL`, duplicate/out-of-order markers, or missing standalone markers. Because init ignores most failures (`userland/init.c:90-101`, `userland/init.c:150-166`), QEMU exit 0 does not establish production boot health.
+
+NEEDS_MORE_SLICES: implement a real PID 1 supervisor loop (PID 1 assertion, spawned boot job/shell, wait/reap, SIGCHLD/signal policy, timeout/kill, exit-status propagation, fail-closed panic/halt), harden bounded/fail-closed `/etc/rc` loading, and replace marker-grep tests with anchored nonce/ordering plus truncation, read-error, hang, child-crash, reaping, and interactive-only output assertions. No `[BLOCKED_BY_CORE]` justification is present in the reviewed files.
+timestamp=2027-01-02T01:21:53.499Z level=INFO run=e00f6001 message="Sent HTTP response" http.span=89340 role=server http.method=GET http.url=/api/event http.status=200
+timestamp=2027-01-02T01:21:53.506Z level=INFO run=e00f6001 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2027-01-02T01:21:53.506Z level=INFO run=e00f6001 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo/.git/HEAD type=file http.span=89463 role=server
+timestamp=2027-01-02T01:21:53.509Z level=INFO run=e00f6001 message="watcher stopped" path=/home/runner/CLAUDE.md type=file role=server
+timestamp=2027-01-02T01:21:53.509Z level=INFO run=e00f6001 message="watcher stopped" path=/home/runner/AGENTS.md type=file role=server
+timestamp=2027-01-02T01:21:53.509Z level=INFO run=e00f6001 message="watcher stopped" path=/home/runner/work/CLAUDE.md type=file role=server
+timestamp=2027-01-02T01:21:53.509Z level=INFO run=e00f6001 message="watcher stopped" path=/home/runner/work/AGENTS.md type=file role=server
+timestamp=2027-01-02T01:21:53.509Z level=INFO run=e00f6001 message="watcher stopped" path=/home/runner/work/rbos-ops/CLAUDE.md type=file role=server
+timestamp=2027-01-02T01:21:53.510Z level=INFO run=e00f6001 message="watcher stopped" path=/home/runner/work/rbos-ops/AGENTS.md type=file role=server
+timestamp=2027-01-02T01:21:53.510Z level=INFO run=e00f6001 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/CLAUDE.md type=file role=server
+timestamp=2027-01-02T01:21:53.510Z level=INFO run=e00f6001 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/AGENTS.md type=file role=server
+timestamp=2027-01-02T01:21:53.510Z level=INFO run=e00f6001 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo/CLAUDE.md type=file role=server
+timestamp=2027-01-02T01:21:53.510Z level=INFO run=e00f6001 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo/AGENTS.md type=file role=server
+timestamp=2027-01-02T01:21:53.510Z level=INFO run=e00f6001 message="watcher stopped" path=/home/runner/.config/opencode/AGENTS.md type=file role=server
+timestamp=2027-01-02T01:21:53.510Z level=INFO run=e00f6001 message="watcher stopped" path=/home/runner/.config/opencode/skill type=file role=server
+timestamp=2027-01-02T01:21:53.510Z level=INFO run=e00f6001 message="watcher stopped" path=/home/runner/.config/opencode/skills type=file role=server
+timestamp=2027-01-02T01:21:53.510Z level=INFO run=e00f6001 message="watcher stopped" path=/home/runner/.opencode/skill type=file role=server
+timestamp=2027-01-02T01:21:53.510Z level=INFO run=e00f6001 message="watcher stopped" path=/home/runner/.opencode/skills type=file role=server
+timestamp=2027-01-02T01:21:53.519Z level=INFO run=e00f6001 message="watcher stopped" path=/etc type=entries http.span=89476 role=server
+timestamp=2027-01-02T01:21:53.519Z level=INFO run=e00f6001 message="watcher stopped" path=/ type=entries http.span=89476 role=server
+timestamp=2027-01-02T01:21:53.519Z level=INFO run=e00f6001 message="watcher stopped" path=/home type=entries http.span=89476 role=server
+timestamp=2027-01-02T01:21:53.519Z level=INFO run=e00f6001 message="watcher stopped" path=/home/runner type=entries http.span=89476 role=server
+timestamp=2027-01-02T01:21:53.519Z level=INFO run=e00f6001 message="watcher stopped" path=/home/runner/work type=entries http.span=89476 role=server
+timestamp=2027-01-02T01:21:53.519Z level=INFO run=e00f6001 message="watcher stopped" path=/home/runner/work/rbos-ops type=entries http.span=89476 role=server
+timestamp=2027-01-02T01:21:53.519Z level=INFO run=e00f6001 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops type=entries http.span=89476 role=server
+timestamp=2027-01-02T01:21:53.519Z level=INFO run=e00f6001 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo type=entries http.span=89476 role=server
+timestamp=2027-01-02T01:21:53.519Z level=INFO run=e00f6001 message="watcher stopped" path=/home/runner/.config/opencode type=directory http.span=89476 role=server
+timestamp=2027-01-02T01:21:53.520Z level=INFO run=e00f6001 message="watcher stopped" path=/home/runner/.opencode type=directory http.span=89477 role=server
