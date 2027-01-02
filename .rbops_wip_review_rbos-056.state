@@ -1,0 +1,61 @@
+ROUND=1
+timestamp=2027-01-02T02:11:33.010Z level=INFO run=13555c19 message="watcher started" path=/home/runner/work/rbos-ops/rbos-ops/target-repo/.git/HEAD type=file backend=node ignores=0 http.span=576 role=server
+[0m
+> reviewer · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const r = await tools.glob({pattern:\"**/*\", path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo/src\", limit:100});\nconst t = await tools.glob({pattern:\"**/*\", path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo/tests\", limit:100});\nreturn {src:r, tests:t};"} 
+> reviewer · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const a = await tools.glob({pattern:\"**/*fd*poll*\", path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo\", limit:100});\nconst b = await tools.glob({pattern:\"**/*readiness*\", path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo\", limit:100});\nconst c = await tools.glob({pattern:\"*\", path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo\", limit:100});\nreturn {a,b,c};"} 
+> reviewer · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const g = await tools.grep({pattern:\"poll|select|readiness|ready|POLL\", path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo/sim\", limit:200});\nconst f = await tools.read({path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo/sim/src/fd_table.rb\", limit:1000});\nreturn {g,f};"} 
+> reviewer · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const g = await tools.grep({pattern:\"SYS_POLL|sys_poll|poll_fd|fd_poll|PPOLL|POLLIN|EPOLL|select_fd|ready_fds\", path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo\", limit:100});\nconst s = await tools.execute?.({}) ;\nconst b = await tools.glob({pattern:\"sim/**/*poll*\", path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo\", limit:100});\nreturn {g,b};"} 
+> reviewer · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const g = await tools.grep({pattern:\"SYS_POLL|sys_poll|poll_fd|fd_poll|PPOLL|POLLIN|EPOLL|select_fd|ready_fds|readiness|poll\", path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo\", limit:100});\nconst b = await tools.glob({pattern:\"sim/**/*\", path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo\", limit:100});\nreturn {g,b};"} 
+> reviewer · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const a = await tools.grep({pattern:\"constant SYS_|to sys_|to syscall_\", path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo/sim/src/syscall.rb\", limit:200});\nconst b = await tools.grep({pattern:\"^    to |^    constant \", path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo/sim/src/fd_table.rb\", limit:300});\nreturn {a,b};"} 
+> reviewer · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const a = await tools.grep({pattern:\"056|fd-poll|fd_poll|poll_readiness\", path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo\", limit:100});\nconst b = await tools.glob({pattern:\"**/*056*\", path:\"/home/runner/work/rbos-ops/rbos-ops\", limit:100});\nconst c = await tools.glob({pattern:\"*\", path:\"/home/runner/work/rbos-ops/rbos-ops\", limit:100});\nreturn {a,b,c};"} 
+> reviewer · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const a = await tools.grep({pattern:\"056|fd-poll|fd_poll|poll_readiness|POLL|select\\\\(|epoll\", path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo\", limit:100});\nconst f = await tools.read({path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo/sim/src/fd_table.rb\", offset:1590, limit:300});\nreturn {a,f};"} 
+> reviewer · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const a = await tools.read({path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo/sim/src/syscall.rb\", offset:30, limit:260});\nconst b = await tools.grep({pattern:\"^test |SimFdTable\\\\.|table_\", path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo/sim/tests/sim-fd-table-dup_test.rb\", limit:200});\nreturn {a,b};"} 
+> reviewer · deepseek-v4.1-flash-free
+[0m⚙ [0mexecute {"code":"const a = await tools.grep({pattern:\"poll|select|readiness|rbos-056|RBOS-056|fd-poll\", path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo/docs/OUT_OF_SCOPE_FINDINGS_LEDGER.md\", limit:100});\nconst b = await tools.grep({pattern:\"^test \\\"\", path:\"/home/runner/work/rbos-ops/rbos-ops/target-repo/sim/tests/sim-fd-table-dup_test.rb\", limit:100});\nreturn {a,b};"} 
+> reviewer · deepseek-v4.1-flash-free
+[BLOCKER] `fd-poll-readiness` (rbos-056) is completely absent from `sim/src/` and `sim/tests/`. `sim/src/fd_table.rb:1865-1871` ends the module with no poll/select readiness constants (`POLLIN/POLLOUT/POLLHUP/POLLERR/POLLNVAL`), no readiness query, no waiter/registration/timeout state, and no poll timeout/error handling. `sim/src/syscall.rb:37-49`, `:212-217`, and `:1266-1315` expose only syscalls 0–12 and have no `poll`/`ppoll`/`select` syscall, arity, dispatch, or errno paths. This is a missing end-to-end feature, not a partial implementation.
+
+[BLOCKER] No tests cover poll readiness. `sim/tests/sim-fd-table-dup_test.rb` only tests open/close/dup/dup2/dup3/lseek/bookkeeping (first test at `:1`, last at `:1954`); there is no poll test file or test for ready masks, timeout expiry, blocking/wakeup, invalid fds, EOF/HUP, capacity/writability, or non-mutating error paths.
+
+[BLOCKER] No `[BLOCKED_BY_CORE]` ledger entry exists for poll readiness; `docs/OUT_OF_SCOPE_FINDINGS_LEDGER.md:9` contains only the unrelated RBOS-022 network note. If blocking poll/wakeup requires an absent scheduler primitive, record an explicit `[BLOCKED_BY_CORE]` entry with evidence instead of omitting the phase.
+
+[MAJOR] Required hardening for the next implementation slice: bound `nfds` and timeout validation (`nfds < 0`/fractional/non-integer, timeouts `NaN`/`Infinity`/negative/non-whole, `MAX_BYTES` overflow); return `POLLNVAL` for negative/out-of-range/closed fds without mutating state; handle `EINTR` on signal interruption; distinguish EOF/HUP from readable bytes for regular files, pipes, sockets, and endpoints closed by all writers; implement level-triggered readiness for read/write capacity (including `O_WRONLY`/`O_RDONLY` mode errors) and wake blocked waiters without lost wakeups/TOCTOU; ensure `timeout == 0` is non-blocking and `timeout == -1` blocks, with deadlines clamped and scheduler waiters bounded to prevent DoS/unbounded allocation; preserve atomic all-or-nothing behavior on invalid arguments and duplicated descriptors sharing OFD state.
+
+NEEDS_MORE_SLICES: implement complete bounded fd poll/readiness end-to-end (`fd_table` readiness APIs/constants, syscall wiring and dispatch, blocking/timeout/wakeup integration, pipe/socket/file semantics, and adversarial tests for all masks/errors/overflow/EOF/TOCTOU/wakeup paths).
+timestamp=2027-01-02T02:11:58.509Z level=INFO run=13555c19 message="Sent HTTP response" http.span=25949 role=server http.method=GET http.url=/api/event http.status=200
+timestamp=2027-01-02T02:11:58.517Z level=INFO run=13555c19 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2027-01-02T02:11:58.517Z level=INFO run=13555c19 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo/.git/HEAD type=file http.span=26083 role=server
+timestamp=2027-01-02T02:11:58.522Z level=INFO run=13555c19 message="watcher stopped" path=/home/runner/CLAUDE.md type=file role=server
+timestamp=2027-01-02T02:11:58.522Z level=INFO run=13555c19 message="watcher stopped" path=/home/runner/AGENTS.md type=file role=server
+timestamp=2027-01-02T02:11:58.522Z level=INFO run=13555c19 message="watcher stopped" path=/home/runner/work/CLAUDE.md type=file role=server
+timestamp=2027-01-02T02:11:58.523Z level=INFO run=13555c19 message="watcher stopped" path=/home/runner/work/AGENTS.md type=file role=server
+timestamp=2027-01-02T02:11:58.523Z level=INFO run=13555c19 message="watcher stopped" path=/home/runner/work/rbos-ops/CLAUDE.md type=file role=server
+timestamp=2027-01-02T02:11:58.523Z level=INFO run=13555c19 message="watcher stopped" path=/home/runner/work/rbos-ops/AGENTS.md type=file role=server
+timestamp=2027-01-02T02:11:58.523Z level=INFO run=13555c19 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/CLAUDE.md type=file role=server
+timestamp=2027-01-02T02:11:58.523Z level=INFO run=13555c19 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/AGENTS.md type=file role=server
+timestamp=2027-01-02T02:11:58.523Z level=INFO run=13555c19 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo/CLAUDE.md type=file role=server
+timestamp=2027-01-02T02:11:58.524Z level=INFO run=13555c19 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo/AGENTS.md type=file role=server
+timestamp=2027-01-02T02:11:58.524Z level=INFO run=13555c19 message="watcher stopped" path=/home/runner/.config/opencode/AGENTS.md type=file role=server
+timestamp=2027-01-02T02:11:58.524Z level=INFO run=13555c19 message="watcher stopped" path=/home/runner/.config/opencode/skill type=file role=server
+timestamp=2027-01-02T02:11:58.525Z level=INFO run=13555c19 message="watcher stopped" path=/home/runner/.config/opencode/skills type=file role=server
+timestamp=2027-01-02T02:11:58.525Z level=INFO run=13555c19 message="watcher stopped" path=/home/runner/.opencode/skill type=file role=server
+timestamp=2027-01-02T02:11:58.525Z level=INFO run=13555c19 message="watcher stopped" path=/home/runner/.opencode/skills type=file role=server
+timestamp=2027-01-02T02:11:58.538Z level=INFO run=13555c19 message="watcher stopped" path=/etc type=entries http.span=26104 role=server
+timestamp=2027-01-02T02:11:58.538Z level=INFO run=13555c19 message="watcher stopped" path=/ type=entries http.span=26104 role=server
+timestamp=2027-01-02T02:11:58.538Z level=INFO run=13555c19 message="watcher stopped" path=/home type=entries http.span=26104 role=server
+timestamp=2027-01-02T02:11:58.538Z level=INFO run=13555c19 message="watcher stopped" path=/home/runner type=entries http.span=26104 role=server
+timestamp=2027-01-02T02:11:58.538Z level=INFO run=13555c19 message="watcher stopped" path=/home/runner/work type=entries http.span=26104 role=server
+timestamp=2027-01-02T02:11:58.538Z level=INFO run=13555c19 message="watcher stopped" path=/home/runner/work/rbos-ops type=entries http.span=26104 role=server
+timestamp=2027-01-02T02:11:58.538Z level=INFO run=13555c19 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops type=entries http.span=26104 role=server
+timestamp=2027-01-02T02:11:58.539Z level=INFO run=13555c19 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo type=entries http.span=26105 role=server
+timestamp=2027-01-02T02:11:58.539Z level=INFO run=13555c19 message="watcher stopped" path=/home/runner/.config/opencode type=directory http.span=26105 role=server
+timestamp=2027-01-02T02:11:58.539Z level=INFO run=13555c19 message="watcher stopped" path=/home/runner/.opencode type=directory http.span=26105 role=server
