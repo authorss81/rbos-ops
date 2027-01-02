@@ -1,0 +1,61 @@
+ROUND=1
+[0m✱ [0mGlob "**/*" [90min tests · 29 matches[0m
+[0m✱ [0mGrep "slab|kmalloc" [90min tests · 0 matches[0m
+> reviewer · deepseek-v4.1-flash-free
+[0m✱ [0mGlob "**/*slab*" [90min . · 0 matches[0m
+[0m✱ [0mGrep "slab|kmalloc|kfree" [90min kernel · 19 matches[0m
+[0m✱ [0mGlob "**/*kmalloc*" [90min . · 0 matches[0m
+[0m✱ [0mGlob "**/*.rbl" [90min . · 0 matches[0m
+> reviewer · deepseek-v4.1-flash-free
+[0m→ [0mRead kernel/mem/mem_selftest.c 
+[0m→ [0mRead kernel/mem/heap.c 
+[0m→ [0mRead kernel/mem/heap.h 
+[0m→ [0mRead tests/headless_qemu/check_mem.sh 
+> reviewer · deepseek-v4.1-flash-free
+[BLOCKER] `kernel/mem/heap.c:313-329` — Unvalidated `kfree` metadata / unsafe unlink: `kfree` accepts any pointer inside the heap whose preceding 48 bytes happen to contain a valid magic, without verifying alignment, live-list membership, or that the header address is a real allocation header. An interior pointer (`user + 16`) with attacker-controlled bytes can forge `magic/prev/next/total` and drive `heap_live_unlink` (`kernel/mem/heap.c:74-86`) into arbitrary pointer writes, overlapping free-list insertion, and live-list corruption. Also lacks a generation/tag check, so a stale pointer to a freed-and-reallocated slot satisfies the new header's magic and frees the new allocation (ABA double-free/UAF).
+
+[BLOCKER] `kernel/mem/heap.c:24-33, 186-270, 299-330` — No locking or IRQ/SMP protection around global `free_head`, `live_head`, `heap_bump`, and accounting. This kernel has SMP and scheduling; concurrent `kmalloc`/`kfree` (thread vs thread, thread vs IRQ) will race on list splicing and bump allocation, producing overlapping allocations, duplicate free-list nodes, and arbitrary memory corruption. Requires an IRQ-safe spinlock in all alloc/free/accounting/validation paths.
+
+[BLOCKER] `kernel/mem/heap.c:129-152` — `heap_init` size overflow: `(bytes + PMM_PAGE_SIZE - 1ULL) / PMM_PAGE_SIZE` can wrap to 0 for huge `bytes`; `pmm_alloc_contiguous(0, ...)` behavior is unspecified and `heap_size` becomes 0 while `heap_ready=1`. Also re-calling `heap_init` leaks previously allocated frames and leaves old pointers accepted if base overlaps/unchanged. No upper bound or overflow validation on `bytes`.
+
+[BLOCKER] `kernel/mem/heap.c:332-357` — `heap_pointer_valid` is spoofable: it trusts `magic`, `total`, `size`, `align` from any byte position preceding the pointer without checking alignment of the pointer, header address bounds/alignment, or live-list membership. Callers using this as a security validator can be fooled by attacker-controlled payload bytes mimicking a header. `heap_pointer_valid_exact` (`kernel/mem/heap.c:359-370`) additionally rejects `expected_size == 0` while `kmalloc(0)` creates a live zero-size allocation (`kernel/mem/heap.c:154-170, 273-286`), breaking size/quota validation consistency.
+
+[MAJOR] `kernel/mem/heap.c:47-56, 176-184, 244-254` — Alignment/power-of-two inputs up to `SIZE_MAX` are accepted whenever `(alignment & (alignment-1)) == 0`; `align_up_ptr`/`align_up_size` can wrap or produce nonsensical headers. The bump path computes `header_address + HEAP_HEADER_SIZE` and `user - HEAP_HEADER_SIZE` without explicit overflow guards before the range check, relying on accidental unsigned wrap comparisons. Reject `alignment > heap_size` and overflow-check every addition.
+
+[MAJOR] `kernel/mem/heap.c:88-127` — `heap_free_insert` has no overflow/overlap validation on `start + length`, no sanity check that stale/invalid nodes cannot alias live allocations, and assumes a sorted non-overlapping free list that `kfree` does not enforce. It also silently drops fragments `< sizeof(struct heap_free)` at line 94, leaking capacity permanently. Combined with first-fit linear scan in `heap_alloc` and linear insertion/sorted scan, adversarial alloc/free fragmentation gives O(n²) worst-case allocation latency (DoS) and permanent capacity loss. This is a linked-list heap, not a hardened size-classed slab allocator (no slab caches/size classes, no canaries/redzones, no freelist encoding/hardening, no zero-on-free for secret scrubbing except magic at `kernel/mem/heap.c:328`).
+
+[MAJOR] `kernel/mem/heap.c:34-45, 163-168` — Production-exposed fault-injection hook is global, unsynchronized, and decrements the countdown before size/alignment/span validation, so failed validation consumes the budget and reported failure behavior is not deterministic. Test hooks should be compiled out or at least locked; currently any kernel code can sabotage allocation globally.
+
+[BLOCKER] `kernel/mem/mem_selftest.c:146-178` — Fake/shallow heap test: it only allocates two blocks forever, writes to them, and checks `heap_used_bytes() >= 192`. It never tests `kfree`, reuse/coalescing, double-free, interior/forged pointer rejection, `kmalloc_aligned` with alignment > 16, `kmalloc_external`, `kzalloc` zeroing, `heap_pointer_valid*`, `heap_range_*`, exhaustion/OOM returning NULL, integer-overflow sizes/alignments, concurrent/SMP safety, or `heap_init` invalid/overflow input. It leaks both allocations and masks accounting/free-list bugs. `tests/headless_qemu/check_mem.sh:32-40` only greps a single `RBOS_L2_HEAP_OK` marker, so any regression in free/validation/overflow paths still passes.
+
+[MAJOR] `kernel/mem/heap.c:412-454` — `heap_range_is_external_buffer` fails open when `heap_ready == 0` (returns 1 for any non-wrapping nonzero range, line 426-428), and when any range touches the heap it only allows ranges fully inside a live `HEAP_IO_MAGIC` allocation without checking header/list integrity. Any later corruption of `live_head`/header size makes this security boundary lie. Also relies on `buffer + length` wrapping check only in `heap_range_bounds`, not revalidated per live header `user_end` addition (`line 447-449`).
+
+NEEDS_MORE_SLICES: harden kmalloc into a real slab/size-class allocator with per-cache freelists, IRQ-safe locking, header/list membership + overflow + alignment validation, generation-tag/redzone/UAF+double-free detection, overflow-safe `heap_init`/arithmetic, fail-closed range checks, and exhaustive adversarial/fault-injection/concurrency selftests.
+timestamp=2027-01-01T23:38:15.489Z level=INFO run=7add2d76 message="Sent HTTP response" http.span=43478 role=server http.method=GET http.url=/api/event http.status=200
+timestamp=2027-01-01T23:38:15.497Z level=INFO run=7add2d76 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2027-01-01T23:38:15.497Z level=INFO run=7add2d76 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo/.git/HEAD type=file http.span=43620 role=server
+timestamp=2027-01-01T23:38:15.503Z level=INFO run=7add2d76 message="watcher stopped" path=/home/runner/CLAUDE.md type=file role=server
+timestamp=2027-01-01T23:38:15.503Z level=INFO run=7add2d76 message="watcher stopped" path=/home/runner/AGENTS.md type=file role=server
+timestamp=2027-01-01T23:38:15.503Z level=INFO run=7add2d76 message="watcher stopped" path=/home/runner/work/CLAUDE.md type=file role=server
+timestamp=2027-01-01T23:38:15.503Z level=INFO run=7add2d76 message="watcher stopped" path=/home/runner/work/AGENTS.md type=file role=server
+timestamp=2027-01-01T23:38:15.503Z level=INFO run=7add2d76 message="watcher stopped" path=/home/runner/work/rbos-ops/CLAUDE.md type=file role=server
+timestamp=2027-01-01T23:38:15.503Z level=INFO run=7add2d76 message="watcher stopped" path=/home/runner/work/rbos-ops/AGENTS.md type=file role=server
+timestamp=2027-01-01T23:38:15.503Z level=INFO run=7add2d76 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/CLAUDE.md type=file role=server
+timestamp=2027-01-01T23:38:15.504Z level=INFO run=7add2d76 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/AGENTS.md type=file role=server
+timestamp=2027-01-01T23:38:15.504Z level=INFO run=7add2d76 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo/CLAUDE.md type=file role=server
+timestamp=2027-01-01T23:38:15.504Z level=INFO run=7add2d76 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo/AGENTS.md type=file role=server
+timestamp=2027-01-01T23:38:15.504Z level=INFO run=7add2d76 message="watcher stopped" path=/home/runner/.config/opencode/AGENTS.md type=file role=server
+timestamp=2027-01-01T23:38:15.505Z level=INFO run=7add2d76 message="watcher stopped" path=/home/runner/.config/opencode/skill type=file role=server
+timestamp=2027-01-01T23:38:15.505Z level=INFO run=7add2d76 message="watcher stopped" path=/home/runner/.config/opencode/skills type=file role=server
+timestamp=2027-01-01T23:38:15.505Z level=INFO run=7add2d76 message="watcher stopped" path=/home/runner/.opencode/skill type=file role=server
+timestamp=2027-01-01T23:38:15.505Z level=INFO run=7add2d76 message="watcher stopped" path=/home/runner/.opencode/skills type=file role=server
+timestamp=2027-01-01T23:38:15.526Z level=INFO run=7add2d76 message="watcher stopped" path=/etc type=entries http.span=43649 role=server
+timestamp=2027-01-01T23:38:15.526Z level=INFO run=7add2d76 message="watcher stopped" path=/ type=entries http.span=43649 role=server
+timestamp=2027-01-01T23:38:15.526Z level=INFO run=7add2d76 message="watcher stopped" path=/home type=entries http.span=43649 role=server
+timestamp=2027-01-01T23:38:15.526Z level=INFO run=7add2d76 message="watcher stopped" path=/home/runner type=entries http.span=43649 role=server
+timestamp=2027-01-01T23:38:15.526Z level=INFO run=7add2d76 message="watcher stopped" path=/home/runner/work type=entries http.span=43649 role=server
+timestamp=2027-01-01T23:38:15.526Z level=INFO run=7add2d76 message="watcher stopped" path=/home/runner/work/rbos-ops type=entries http.span=43649 role=server
+timestamp=2027-01-01T23:38:15.526Z level=INFO run=7add2d76 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops type=entries http.span=43649 role=server
+timestamp=2027-01-01T23:38:15.526Z level=INFO run=7add2d76 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo type=entries http.span=43649 role=server
+timestamp=2027-01-01T23:38:15.526Z level=INFO run=7add2d76 message="watcher stopped" path=/home/runner/.config/opencode type=directory http.span=43649 role=server
+timestamp=2027-01-01T23:38:15.527Z level=INFO run=7add2d76 message="watcher stopped" path=/home/runner/.opencode type=directory http.span=43650 role=server
