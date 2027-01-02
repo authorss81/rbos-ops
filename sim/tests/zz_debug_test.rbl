@@ -1,0 +1,18 @@
+test "debug"
+    import SimPci
+    set out to [0,0,0,0,0,0,0,0]
+    set i to 0
+    while i < 2
+        set b to floor(4334 / SimPci.pow2(i * 8)) mod 256
+        if i is 1 then
+            expect b to be 16
+        end
+        set out to SimPci.list_set(out, i, b)
+        if i is 1 then
+            expect out[1] to be 16
+        end
+        set i to i + 1
+    end
+    expect i to be 2
+    expect out[1] to be 16
+end

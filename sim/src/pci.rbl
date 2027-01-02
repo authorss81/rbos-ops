@@ -1,0 +1,1633 @@
+module SimPci
+    constant PCI_VENDOR_ANY to 65535
+    constant PCI_VENDOR_VIRTIO to 6884
+    constant PCI_HEADER_TYPE_MASK to 127
+    constant PCI_HEADER_NORMAL to 0
+    constant PCI_HEADER_BRIDGE to 1
+    constant PCI_HEADER_CARDBUS to 2
+    constant PCI_STATUS_CAP_LIST to 16
+    constant PCI_COMMAND_IO to 1
+    constant PCI_COMMAND_MEMORY to 2
+    constant PCI_COMMAND_BUS_MASTER to 4
+    constant PCI_CONFIG_SIZE to 256
+    constant PCI_ECAM_SPACE to 4096
+    constant PCI_ECAM_FUNCTION_STRIDE to 4096
+    constant PCI_ECAM_SLOT_STRIDE to 32768
+    constant PCI_ECAM_BUS_STRIDE to 1048576
+    constant PCI_CF8_ENABLE to 2147483648
+    constant PCI_BAR_OFFSET to 16
+    constant PCI_ROM_OFFSET to 48
+    constant PCI_CAP_POINTER to 52
+    constant PCI_CAP_START to 64
+    constant PCI_CAP_END to 253
+    constant PCI_CAP_MAX to 48
+    constant PCI_32_LIMIT to 4294967296
+    constant PCI_16_LIMIT to 65536
+    constant PCI_64_LIMIT to 18446744073709551616
+    constant PCI_MAX_MEM32_SIZE to 2147483648
+    constant PCI_MAX_MEM64_SIZE to 9223372036854775808
+
+    to list_get(list_get__items, list_get__index)
+        if list_get__index < 0 then
+            give back nothing
+        end
+        if list_get__index >= length(list_get__items) then
+            give back nothing
+        end
+        give back list_get__items[list_get__index]
+    end
+
+    to list_set(list_set__items, list_set__index, list_set__value)
+        set list_set__out to []
+        set list_set__i to 0
+        for each list_set__item in list_set__items
+            if list_set__i is list_set__index then
+                set list_set__out to push(list_set__out, list_set__value)
+            else
+                set list_set__out to push(list_set__out, list_set__item)
+            end
+            set list_set__i to list_set__i + 1
+        end
+        give back list_set__out
+    end
+
+    to list_contains(list_contains__items, list_contains__value)
+        for each list_contains__item in list_contains__items
+            if list_contains__item is list_contains__value then
+                give back yes
+            end
+        end
+        give back no
+    end
+
+    to pow2(pow2__exp)
+        set pow2__value to 1
+        set pow2__i to 0
+        while pow2__i < pow2__exp
+            set pow2__value to pow2__value * 2
+            set pow2__i to pow2__i + 1
+        end
+        give back pow2__value
+    end
+
+    to is_power_of_two(is_power_of_two__value)
+        if is_power_of_two__value <= 0 then
+            give back no
+        end
+        set is_power_of_two__x to is_power_of_two__value
+        while is_power_of_two__x > 1
+            if is_power_of_two__x mod 2 is not 0 then
+                give back no
+            end
+            set is_power_of_two__x to floor(is_power_of_two__x / 2)
+        end
+        give back yes
+    end
+
+    to bit_get(bit_get__value, bit_get__bit)
+        set bit_get__x to bit_get__value
+        set bit_get__i to 0
+        while bit_get__i < bit_get__bit
+            set bit_get__x to floor(bit_get__x / 2)
+            set bit_get__i to bit_get__i + 1
+        end
+        give back bit_get__x mod 2
+    end
+
+    to bit_set(bit_set__value, bit_set__bit)
+        set bit_set__mask to pow2(bit_set__bit)
+        if bit_get(bit_set__value, bit_set__bit) is 0 then
+            give back bit_set__value + bit_set__mask
+        end
+        give back bit_set__value
+    end
+
+    to mask_ge_free_count(mask_ge_free_count__host)
+        give back length(mask_ge_free_count__host.devices)
+    end
+
+    to config_byte(config_byte__dev, config_byte__offset)
+        if config_byte__dev is nothing then
+            give back 0
+        end
+        if config_byte__offset < 0 or config_byte__offset >= length(config_byte__dev.config) then
+            give back 0
+        end
+        give back config_byte__dev.config[config_byte__offset]
+    end
+
+    to read_le(read_le__config, read_le__offset, read_le__size)
+        if read_le__size is 1 then
+            if read_le__offset < 0 or read_le__offset >= length(read_le__config) then
+                give back 0
+            end
+            give back read_le__config[read_le__offset]
+        end
+        if read_le__size is 2 then
+            if read_le__offset < 0 or read_le__offset + 2 > length(read_le__config) then
+                give back 0
+            end
+            give back read_le__config[read_le__offset] + read_le__config[read_le__offset + 1] * 256
+        end
+        if read_le__size is 4 then
+            if read_le__offset < 0 or read_le__offset + 4 > length(read_le__config) then
+                give back 0
+            end
+            give back read_le__config[read_le__offset] + read_le__config[read_le__offset + 1] * 256 + read_le__config[read_le__offset + 2] * 65536 + read_le__config[read_le__offset + 3] * 16777216
+        end
+        give back 0
+    end
+
+    to write_le(write_le__config, write_le__offset, write_le__size, write_le__value)
+        set write_le__out to write_le__config
+        set write_le__v to write_le__value mod pow2(write_le__size * 8)
+        set write_le__i to 0
+        while write_le__i < write_le__size
+            set write_le__byte to floor(write_le__v / pow2(write_le__i * 8)) mod 256
+            set write_le__out to list_set(write_le__out, write_le__offset + write_le__i, write_le__byte)
+            set write_le__i to write_le__i + 1
+        end
+        give back write_le__out
+    end
+
+    to config_u16(config_u16__dev, config_u16__offset)
+        if config_u16__dev is nothing then
+            give back 65535
+        end
+        give back read_le(config_u16__dev.config, config_u16__offset, 2)
+    end
+
+    to config_u32(config_u32__dev, config_u32__offset)
+        if config_u32__dev is nothing then
+            give back 4294967295
+        end
+        give back read_le(config_u32__dev.config, config_u32__offset, 4)
+    end
+
+    to vendor_id(vendor_id__dev)
+        give back config_u16(vendor_id__dev, 0)
+    end
+
+    to device_id(device_id__dev)
+        give back config_u16(device_id__dev, 2)
+    end
+
+    to revision_id(revision_id__dev)
+        give back config_byte(revision_id__dev, 8)
+    end
+
+    to prog_if(prog_if__dev)
+        give back config_byte(prog_if__dev, 9)
+    end
+
+    to subclass(subclass__dev)
+        give back config_byte(subclass__dev, 10)
+    end
+
+    to class_code(class_code__dev)
+        give back config_byte(class_code__dev, 11)
+    end
+
+    to header_type_raw(header_type_raw__dev)
+        give back config_byte(header_type_raw__dev, 14)
+    end
+
+    to header_type(header_type__dev)
+        give back config_byte(header_type__dev, 14) mod 128
+    end
+
+    to is_multifunction(is_multifunction__dev)
+        if config_byte(is_multifunction__dev, 14) >= 128 then
+            give back yes
+        end
+        give back no
+    end
+
+    to command(command__dev)
+        give back config_u16(command__dev, 4)
+    end
+
+    to status(status__dev)
+        give back config_u16(status__dev, 6)
+    end
+
+    to interrupt_pin(interrupt_pin__dev)
+        give back config_byte(interrupt_pin__dev, 61)
+    end
+
+    to interrupt_line(interrupt_line__dev)
+        give back config_byte(interrupt_line__dev, 60)
+    end
+
+    to device_new(device_new__bus, device_new__slot, device_new__fn, device_new__vendor, device_new__device)
+        set device_new__cfg to []
+        repeat PCI_CONFIG_SIZE times
+            set device_new__cfg to push(device_new__cfg, 0)
+        end
+        set device_new__dev to {
+            kind: "pci_device",
+            uid: 0,
+            bus: device_new__bus,
+            slot: device_new__slot,
+            function: device_new__fn,
+            config: device_new__cfg,
+            config_size: PCI_CONFIG_SIZE,
+            present: yes,
+            ari: no,
+            bar_masks: [0, 0, 0, 0, 0, 0],
+            bar_high: [no, no, no, no, no, no],
+            rom_present: no,
+            rom_size: 0
+        }
+        set device_new__dev to pci_set_ids(device_new__dev, device_new__vendor, device_new__device)
+        give back device_new__dev
+    end
+
+    to pci_set_ids(pci_set_ids__dev, pci_set_ids__vendor, pci_set_ids__device)
+        set pci_set_ids__dev.config to write_le(pci_set_ids__dev.config, 0, 2, pci_set_ids__vendor)
+        set pci_set_ids__dev.config to write_le(pci_set_ids__dev.config, 2, 2, pci_set_ids__device)
+        give back pci_set_ids__dev
+    end
+
+    to pci_set_class(pci_set_class__dev, pci_set_class__cls, pci_set_class__subclass_value, pci_set_class__prog_if_value)
+        set pci_set_class__dev.config to list_set(pci_set_class__dev.config, 11, pci_set_class__cls mod 256)
+        set pci_set_class__dev.config to list_set(pci_set_class__dev.config, 10, pci_set_class__subclass_value mod 256)
+        set pci_set_class__dev.config to list_set(pci_set_class__dev.config, 9, pci_set_class__prog_if_value mod 256)
+        give back pci_set_class__dev
+    end
+
+    to pci_set_revision(pci_set_revision__dev, pci_set_revision__revision)
+        set pci_set_revision__dev.config to list_set(pci_set_revision__dev.config, 8, pci_set_revision__revision mod 256)
+        give back pci_set_revision__dev
+    end
+
+    to pci_set_header_type(pci_set_header_type__dev, pci_set_header_type__htype, pci_set_header_type__multifunction)
+        if pci_set_header_type__htype < 0 or pci_set_header_type__htype > 2 then
+            give back pci_set_header_type__dev
+        end
+        set pci_set_header_type__value to pci_set_header_type__htype
+        if pci_set_header_type__multifunction is yes then
+            set pci_set_header_type__value to pci_set_header_type__value + 128
+        end
+        set pci_set_header_type__dev.config to list_set(pci_set_header_type__dev.config, 14, pci_set_header_type__value)
+        give back pci_set_header_type__dev
+    end
+
+    to pci_set_interrupt(pci_set_interrupt__dev, pci_set_interrupt__pin, pci_set_interrupt__line)
+        set pci_set_interrupt__dev.config to list_set(pci_set_interrupt__dev.config, 61, pci_set_interrupt__pin mod 256)
+        set pci_set_interrupt__dev.config to list_set(pci_set_interrupt__dev.config, 60, pci_set_interrupt__line mod 256)
+        give back pci_set_interrupt__dev
+    end
+
+    to pci_set_ari(pci_set_ari__dev)
+        set pci_set_ari__dev.ari to yes
+        give back pci_set_ari__dev
+    end
+
+    to pci_device_extend_config(pci_device_extend_config__dev)
+        while length(pci_device_extend_config__dev.config) < PCI_ECAM_SPACE
+            set pci_device_extend_config__dev.config to push(pci_device_extend_config__dev.config, 0)
+        end
+        set pci_device_extend_config__dev.config_size to PCI_ECAM_SPACE
+        give back pci_device_extend_config__dev
+    end
+
+    to pci_set_bridge_buses(pci_set_bridge_buses__dev, pci_set_bridge_buses__primary, pci_set_bridge_buses__secondary, pci_set_bridge_buses__subordinate)
+        set pci_set_bridge_buses__dev.config to list_set(pci_set_bridge_buses__dev.config, 24, pci_set_bridge_buses__primary mod 256)
+        set pci_set_bridge_buses__dev.config to list_set(pci_set_bridge_buses__dev.config, 25, pci_set_bridge_buses__secondary mod 256)
+        set pci_set_bridge_buses__dev.config to list_set(pci_set_bridge_buses__dev.config, 26, pci_set_bridge_buses__subordinate mod 256)
+        give back pci_set_bridge_buses__dev
+    end
+
+    to bar_type_bits(bar_type_bits__kind, bar_type_bits__prefetchable)
+        if bar_type_bits__kind is "io" then
+            give back 1
+        end
+        if bar_type_bits__kind is "mem64" then
+            if bar_type_bits__prefetchable is yes then
+                give back 12
+            end
+            give back 4
+        end
+        if bar_type_bits__prefetchable is yes then
+            give back 8
+        end
+        give back 0
+    end
+
+    to pci_set_bar(pci_set_bar__dev, pci_set_bar__index, pci_set_bar__kind, pci_set_bar__size, pci_set_bar__base)
+        give back pci_set_bar_full(pci_set_bar__dev, pci_set_bar__index, pci_set_bar__kind, pci_set_bar__size, pci_set_bar__base, no)
+    end
+
+    to pci_set_bar_full(pci_set_bar_full__dev, pci_set_bar_full__index, pci_set_bar_full__kind, pci_set_bar_full__size, pci_set_bar_full__base, pci_set_bar_full__prefetchable)
+        if pci_set_bar_full__index < 0 or pci_set_bar_full__index > 5 then
+            give back {ok: no, device: pci_set_bar_full__dev, reason: "bad_bar_index"}
+        end
+        if header_type(pci_set_bar_full__dev) is not PCI_HEADER_NORMAL then
+            give back {ok: no, device: pci_set_bar_full__dev, reason: "unsupported_header"}
+        end
+        if is_power_of_two(pci_set_bar_full__size) is no then
+            give back {ok: no, device: pci_set_bar_full__dev, reason: "bad_bar_size"}
+        end
+        if pci_set_bar_full__base < 0 then
+            give back {ok: no, device: pci_set_bar_full__dev, reason: "bad_bar_base"}
+        end
+        if pci_set_bar_full__base mod pci_set_bar_full__size is not 0 then
+            give back {ok: no, device: pci_set_bar_full__dev, reason: "unaligned_bar_base"}
+        end
+        if pci_set_bar_full__kind is "io" then
+            if pci_set_bar_full__size < 4 or pci_set_bar_full__size > PCI_16_LIMIT then
+                give back {ok: no, device: pci_set_bar_full__dev, reason: "bad_bar_size"}
+            end
+            if pci_set_bar_full__base + pci_set_bar_full__size > PCI_16_LIMIT then
+                give back {ok: no, device: pci_set_bar_full__dev, reason: "bar_overflow"}
+            end
+            set pci_set_bar_full__typebits to bar_type_bits(pci_set_bar_full__kind, pci_set_bar_full__prefetchable)
+            set pci_set_bar_full__mask to PCI_16_LIMIT - pci_set_bar_full__size + pci_set_bar_full__typebits
+            set pci_set_bar_full__dev.config to write_le(pci_set_bar_full__dev.config, PCI_BAR_OFFSET + pci_set_bar_full__index * 4, 4, pci_set_bar_full__base + pci_set_bar_full__typebits)
+            set pci_set_bar_full__dev.bar_masks to list_set(pci_set_bar_full__dev.bar_masks, pci_set_bar_full__index, pci_set_bar_full__mask)
+            set pci_set_bar_full__dev.bar_high to list_set(pci_set_bar_full__dev.bar_high, pci_set_bar_full__index, no)
+            give back {ok: yes, device: pci_set_bar_full__dev, reason: "ok"}
+        end
+        if pci_set_bar_full__kind is "mem32" then
+            if pci_set_bar_full__size > PCI_MAX_MEM32_SIZE or pci_set_bar_full__size < 16 then
+                give back {ok: no, device: pci_set_bar_full__dev, reason: "bad_bar_size"}
+            end
+            if pci_set_bar_full__base + pci_set_bar_full__size > PCI_32_LIMIT then
+                give back {ok: no, device: pci_set_bar_full__dev, reason: "bar_overflow"}
+            end
+            set pci_set_bar_full__typebits to bar_type_bits(pci_set_bar_full__kind, pci_set_bar_full__prefetchable)
+            set pci_set_bar_full__mask to PCI_32_LIMIT - pci_set_bar_full__size + pci_set_bar_full__typebits
+            set pci_set_bar_full__dev.config to write_le(pci_set_bar_full__dev.config, PCI_BAR_OFFSET + pci_set_bar_full__index * 4, 4, pci_set_bar_full__base + pci_set_bar_full__typebits)
+            set pci_set_bar_full__dev.bar_masks to list_set(pci_set_bar_full__dev.bar_masks, pci_set_bar_full__index, pci_set_bar_full__mask)
+            set pci_set_bar_full__dev.bar_high to list_set(pci_set_bar_full__dev.bar_high, pci_set_bar_full__index, no)
+            give back {ok: yes, device: pci_set_bar_full__dev, reason: "ok"}
+        end
+        if pci_set_bar_full__kind is "mem64" then
+            if pci_set_bar_full__index > 4 then
+                give back {ok: no, device: pci_set_bar_full__dev, reason: "bar_needs_pair"}
+            end
+            if pci_set_bar_full__size < 16 or pci_set_bar_full__size > PCI_MAX_MEM64_SIZE then
+                give back {ok: no, device: pci_set_bar_full__dev, reason: "bad_bar_size"}
+            end
+            if pci_set_bar_full__base + pci_set_bar_full__size > PCI_64_LIMIT then
+                give back {ok: no, device: pci_set_bar_full__dev, reason: "bar_overflow"}
+            end
+            set pci_set_bar_full__typebits to bar_type_bits(pci_set_bar_full__kind, pci_set_bar_full__prefetchable)
+            set pci_set_bar_full__low_size to pci_set_bar_full__size
+            if pci_set_bar_full__low_size > PCI_32_LIMIT then
+                set pci_set_bar_full__low_size to PCI_32_LIMIT
+            end
+            set pci_set_bar_full__high_size to floor(pci_set_bar_full__size / PCI_32_LIMIT)
+            if pci_set_bar_full__high_size < 1 then
+                set pci_set_bar_full__high_size to 1
+            end
+            set pci_set_bar_full__low_mask to PCI_32_LIMIT - pci_set_bar_full__low_size + pci_set_bar_full__typebits
+            set pci_set_bar_full__high_mask to PCI_32_LIMIT - pci_set_bar_full__high_size
+            set pci_set_bar_full__low_base to pci_set_bar_full__base mod PCI_32_LIMIT
+            set pci_set_bar_full__high_base to floor(pci_set_bar_full__base / PCI_32_LIMIT) mod PCI_32_LIMIT
+            set pci_set_bar_full__dev.config to write_le(pci_set_bar_full__dev.config, PCI_BAR_OFFSET + pci_set_bar_full__index * 4, 4, pci_set_bar_full__low_base + pci_set_bar_full__typebits)
+            set pci_set_bar_full__dev.config to write_le(pci_set_bar_full__dev.config, PCI_BAR_OFFSET + (pci_set_bar_full__index + 1) * 4, 4, pci_set_bar_full__high_base)
+            set pci_set_bar_full__dev.bar_masks to list_set(pci_set_bar_full__dev.bar_masks, pci_set_bar_full__index, pci_set_bar_full__low_mask)
+            set pci_set_bar_full__dev.bar_masks to list_set(pci_set_bar_full__dev.bar_masks, pci_set_bar_full__index + 1, pci_set_bar_full__high_mask)
+            set pci_set_bar_full__dev.bar_high to list_set(pci_set_bar_full__dev.bar_high, pci_set_bar_full__index, no)
+            set pci_set_bar_full__dev.bar_high to list_set(pci_set_bar_full__dev.bar_high, pci_set_bar_full__index + 1, yes)
+            give back {ok: yes, device: pci_set_bar_full__dev, reason: "ok"}
+        end
+        give back {ok: no, device: pci_set_bar_full__dev, reason: "bad_bar_kind"}
+    end
+
+    to pci_set_rom_bar(pci_set_rom_bar__dev, pci_set_rom_bar__size, pci_set_rom_bar__base, pci_set_rom_bar__enabled)
+        if header_type(pci_set_rom_bar__dev) is not PCI_HEADER_NORMAL then
+            give back {ok: no, device: pci_set_rom_bar__dev, reason: "unsupported_header"}
+        end
+        if is_power_of_two(pci_set_rom_bar__size) is no or pci_set_rom_bar__size < 2048 or pci_set_rom_bar__size > PCI_MAX_MEM32_SIZE then
+            give back {ok: no, device: pci_set_rom_bar__dev, reason: "bad_rom_size"}
+        end
+        if pci_set_rom_bar__base < 0 or pci_set_rom_bar__base mod pci_set_rom_bar__size is not 0 then
+            give back {ok: no, device: pci_set_rom_bar__dev, reason: "unaligned_rom_base"}
+        end
+        if pci_set_rom_bar__base + pci_set_rom_bar__size > PCI_32_LIMIT then
+            give back {ok: no, device: pci_set_rom_bar__dev, reason: "rom_overflow"}
+        end
+        set pci_set_rom_bar__value to pci_set_rom_bar__base
+        if pci_set_rom_bar__enabled is yes then
+            set pci_set_rom_bar__value to pci_set_rom_bar__value + 1
+        end
+        set pci_set_rom_bar__dev.config to write_le(pci_set_rom_bar__dev.config, PCI_ROM_OFFSET, 4, pci_set_rom_bar__value)
+        set pci_set_rom_bar__dev.rom_present to yes
+        set pci_set_rom_bar__dev.rom_size to pci_set_rom_bar__size
+        give back {ok: yes, device: pci_set_rom_bar__dev, reason: "ok"}
+    end
+
+    to pci_set_capabilities(pci_set_capabilities__dev, pci_set_capabilities__ids)
+        if length(pci_set_capabilities__ids) > 47 then
+            give back {ok: no, device: pci_set_capabilities__dev, reason: "cap_overflow"}
+        end
+        set pci_set_capabilities__offset to PCI_CAP_START
+        set pci_set_capabilities__previous to -1
+        for each pci_set_capabilities__cap_id in pci_set_capabilities__ids
+            if pci_set_capabilities__offset + 4 > PCI_CONFIG_SIZE then
+                give back {ok: no, device: pci_set_capabilities__dev, reason: "cap_overflow"}
+            end
+            set pci_set_capabilities__dev.config to list_set(pci_set_capabilities__dev.config, pci_set_capabilities__offset, pci_set_capabilities__cap_id mod 256)
+            if pci_set_capabilities__previous >= 0 then
+                set pci_set_capabilities__dev.config to list_set(pci_set_capabilities__dev.config, pci_set_capabilities__previous + 1, pci_set_capabilities__offset)
+            end
+            set pci_set_capabilities__previous to pci_set_capabilities__offset
+            set pci_set_capabilities__offset to pci_set_capabilities__offset + 4
+        end
+        if length(pci_set_capabilities__ids) > 0 then
+            set pci_set_capabilities__st to status(pci_set_capabilities__dev)
+            set pci_set_capabilities__st to bit_set(pci_set_capabilities__st, 4)
+            set pci_set_capabilities__dev.config to write_le(pci_set_capabilities__dev.config, 6, 2, pci_set_capabilities__st)
+            set pci_set_capabilities__dev.config to list_set(pci_set_capabilities__dev.config, PCI_CAP_POINTER, PCI_CAP_START)
+        end
+        give back {ok: yes, device: pci_set_capabilities__dev, reason: "ok"}
+    end
+
+    to host_new()
+        give back {
+            kind: "pci_host",
+            devices: [],
+            next_uid: 1,
+            config_busy: no,
+            lock_owner: "",
+            ecam_enabled: no,
+            ecam_base: 0,
+            ecam_size: 0,
+            mmconfig_reads: 0,
+            mmconfig_writes: 0,
+            config_reads: 0,
+            config_writes: 0,
+            enumerations: 0
+        }
+    end
+
+    to pci_host_add_device(pci_host_add_device__host, pci_host_add_device__dev)
+        if pci_host_add_device__host is nothing or pci_host_add_device__dev is nothing then
+            give back {ok: no, host: pci_host_add_device__host, device: pci_host_add_device__dev, reason: "bad_argument"}
+        end
+        if pci_host_add_device__host.kind is not "pci_host" then
+            give back {ok: no, host: pci_host_add_device__host, device: pci_host_add_device__dev, reason: "bad_host"}
+        end
+        if pci_host_add_device__dev.kind is not "pci_device" then
+            give back {ok: no, host: pci_host_add_device__host, device: pci_host_add_device__dev, reason: "bad_device"}
+        end
+        if pci_host_add_device__dev.bus < 0 or pci_host_add_device__dev.bus > 255 then
+            give back {ok: no, host: pci_host_add_device__host, device: pci_host_add_device__dev, reason: "bad_bus"}
+        end
+        if pci_host_add_device__dev.slot < 0 or pci_host_add_device__dev.slot > 31 then
+            give back {ok: no, host: pci_host_add_device__host, device: pci_host_add_device__dev, reason: "bad_slot"}
+        end
+        if pci_host_add_device__dev.function < 0 or pci_host_add_device__dev.function > 255 then
+            give back {ok: no, host: pci_host_add_device__host, device: pci_host_add_device__dev, reason: "bad_function"}
+        end
+        if pci_host_add_device__dev.function > 7 and pci_host_add_device__dev.ari is no then
+            give back {ok: no, host: pci_host_add_device__host, device: pci_host_add_device__dev, reason: "bad_function"}
+        end
+        if length(pci_host_add_device__dev.config) < PCI_CONFIG_SIZE then
+            give back {ok: no, host: pci_host_add_device__host, device: pci_host_add_device__dev, reason: "bad_config"}
+        end
+        if config_u16(pci_host_add_device__dev, 0) is PCI_VENDOR_ANY then
+            give back {ok: no, host: pci_host_add_device__host, device: pci_host_add_device__dev, reason: "bad_vendor"}
+        end
+        if _find_device(pci_host_add_device__host, pci_host_add_device__dev.bus, pci_host_add_device__dev.slot, pci_host_add_device__dev.function) is not nothing then
+            give back {ok: no, host: pci_host_add_device__host, device: pci_host_add_device__dev, reason: "duplicate_device"}
+        end
+        set pci_host_add_device__dev.uid to pci_host_add_device__host.next_uid
+        set pci_host_add_device__dev.present to yes
+        set pci_host_add_device__host.next_uid to pci_host_add_device__host.next_uid + 1
+        set pci_host_add_device__host.devices to push(pci_host_add_device__host.devices, pci_host_add_device__dev)
+        give back {ok: yes, host: pci_host_add_device__host, device: pci_host_add_device__dev, reason: "ok"}
+    end
+
+    to _find_device(_find_device__host, _find_device__bus, _find_device__slot, _find_device__fn)
+        if _find_device__host is nothing then
+            give back nothing
+        end
+        for each _find_device__dev in _find_device__host.devices
+            if _find_device__dev.present is yes and _find_device__dev.bus is _find_device__bus and _find_device__dev.slot is _find_device__slot and _find_device__dev.function is _find_device__fn then
+                give back _find_device__dev
+            end
+        end
+        give back nothing
+    end
+
+    to _find_device_uid(_find_device_uid__host, _find_device_uid__uid)
+        if _find_device_uid__host is nothing then
+            give back nothing
+        end
+        for each _find_device_uid__dev in _find_device_uid__host.devices
+            if _find_device_uid__dev.uid is _find_device_uid__uid then
+                give back _find_device_uid__dev
+            end
+        end
+        give back nothing
+    end
+
+    to _replace_device(_replace_device__host, _replace_device__rec)
+        set _replace_device__out to []
+        set _replace_device__i to 0
+        for each _replace_device__dev in _replace_device__host.devices
+            if _replace_device__dev.uid is _replace_device__rec.uid then
+                set _replace_device__out to push(_replace_device__out, _replace_device__rec)
+            else
+                set _replace_device__out to push(_replace_device__out, _replace_device__dev)
+            end
+            set _replace_device__i to _replace_device__i + 1
+        end
+        set _replace_device__host.devices to _replace_device__out
+        give back _replace_device__host
+    end
+
+    to _validate_device(_validate_device__host, _validate_device__dev)
+        if _validate_device__host is nothing or _validate_device__dev is nothing then
+            give back {ok: no, record: nothing, reason: "bad_argument"}
+        end
+        if _validate_device__host.kind is not "pci_host" then
+            give back {ok: no, record: nothing, reason: "bad_host"}
+        end
+        if _validate_device__dev.kind is not "pci_device" then
+            give back {ok: no, record: nothing, reason: "bad_device"}
+        end
+        if _validate_device__dev.uid <= 0 then
+            give back {ok: no, record: nothing, reason: "stale_descriptor"}
+        end
+        set _validate_device__rec to _find_device_uid(_validate_device__host, _validate_device__dev.uid)
+        if _validate_device__rec is nothing then
+            give back {ok: no, record: nothing, reason: "stale_descriptor"}
+        end
+        if _validate_device__rec.present is no then
+            give back {ok: no, record: nothing, reason: "device_absent"}
+        end
+        if _validate_device__rec.bus is not _validate_device__dev.bus or _validate_device__rec.slot is not _validate_device__dev.slot or _validate_device__rec.function is not _validate_device__dev.function then
+            give back {ok: no, record: nothing, reason: "stale_descriptor"}
+        end
+        if _validate_device__rec.bus < 0 or _validate_device__rec.bus > 255 or _validate_device__rec.slot < 0 or _validate_device__rec.slot > 31 or _validate_device__rec.function < 0 or _validate_device__rec.function > 255 then
+            give back {ok: no, record: nothing, reason: "forged_descriptor"}
+        end
+        if _validate_device__rec.function > 7 and _validate_device__rec.ari is no then
+            give back {ok: no, record: nothing, reason: "bad_function"}
+        end
+        if config_u16(_validate_device__rec, 0) is PCI_VENDOR_ANY then
+            give back {ok: no, record: nothing, reason: "device_absent"}
+        end
+        give back {ok: yes, record: _validate_device__rec, reason: "ok"}
+    end
+
+    to pci_lock(pci_lock__host, pci_lock__owner)
+        if pci_lock__host is nothing then
+            give back {ok: no, host: pci_lock__host, owner: "", reason: "bad_argument"}
+        end
+        if pci_lock__host.kind is not "pci_host" then
+            give back {ok: no, host: pci_lock__host, owner: "", reason: "bad_host"}
+        end
+        if pci_lock__host.config_busy is yes then
+            give back {ok: no, host: pci_lock__host, owner: pci_lock__host.lock_owner, reason: "busy"}
+        end
+        set pci_lock__host.config_busy to yes
+        set pci_lock__host.lock_owner to pci_lock__owner
+        give back {ok: yes, host: pci_lock__host, owner: pci_lock__owner, reason: "ok"}
+    end
+
+    to pci_unlock(pci_unlock__host, pci_unlock__owner)
+        if pci_unlock__host is nothing then
+            give back {ok: no, host: pci_unlock__host, reason: "bad_argument"}
+        end
+        if pci_unlock__host.kind is not "pci_host" then
+            give back {ok: no, host: pci_unlock__host, reason: "bad_host"}
+        end
+        if pci_unlock__host.config_busy is no then
+            give back {ok: no, host: pci_unlock__host, reason: "not_locked"}
+        end
+        if pci_unlock__host.lock_owner is not pci_unlock__owner then
+            give back {ok: no, host: pci_unlock__host, reason: "not_owner"}
+        end
+        set pci_unlock__host.config_busy to no
+        set pci_unlock__host.lock_owner to ""
+        give back {ok: yes, host: pci_unlock__host, reason: "ok"}
+    end
+
+    to _read_locked(_read_locked__host, _read_locked__bus, _read_locked__slot, _read_locked__fn, _read_locked__offset, _read_locked__size)
+        if _read_locked__size is not 1 and _read_locked__size is not 2 and _read_locked__size is not 4 then
+            give back {ok: no, host: _read_locked__host, device: nothing, value: 0, reason: "bad_size"}
+        end
+        if _read_locked__offset < 0 or _read_locked__offset mod _read_locked__size is not 0 then
+            give back {ok: no, host: _read_locked__host, device: nothing, value: 0, reason: "bad_offset"}
+        end
+        set _read_locked__rec to _find_device(_read_locked__host, _read_locked__bus, _read_locked__slot, _read_locked__fn)
+        if _read_locked__rec is nothing then
+            give back {ok: no, host: _read_locked__host, device: nothing, value: 0, reason: "device_absent"}
+        end
+        if _read_locked__offset + _read_locked__size > _read_locked__rec.config_size then
+            give back {ok: no, host: _read_locked__host, device: _read_locked__rec, value: 0, reason: "out_of_range"}
+        end
+        set _read_locked__value to read_le(_read_locked__rec.config, _read_locked__offset, _read_locked__size)
+        give back {ok: yes, host: _read_locked__host, device: _read_locked__rec, value: _read_locked__value, reason: "ok"}
+    end
+
+    to _bar_intercept_write(_bar_intercept_write__rec, _bar_intercept_write__offset, _bar_intercept_write__value)
+        if header_type(_bar_intercept_write__rec) is not PCI_HEADER_NORMAL then
+            give back {handled: no, rec: _bar_intercept_write__rec}
+        end
+        if _bar_intercept_write__offset is PCI_ROM_OFFSET and _bar_intercept_write__rec.rom_present is yes then
+            set _bar_intercept_write__size to _bar_intercept_write__rec.rom_size
+            set _bar_intercept_write__stored to floor((_bar_intercept_write__value mod PCI_32_LIMIT) / _bar_intercept_write__size) * _bar_intercept_write__size + (_bar_intercept_write__value mod 2)
+            set _bar_intercept_write__rec.config to write_le(_bar_intercept_write__rec.config, _bar_intercept_write__offset, 4, _bar_intercept_write__stored)
+            give back {handled: yes, rec: _bar_intercept_write__rec}
+        end
+        if _bar_intercept_write__offset < PCI_BAR_OFFSET or _bar_intercept_write__offset > 36 then
+            give back {handled: no, rec: _bar_intercept_write__rec}
+        end
+        if (_bar_intercept_write__offset - PCI_BAR_OFFSET) mod 4 is not 0 then
+            give back {handled: no, rec: _bar_intercept_write__rec}
+        end
+        set _bar_intercept_write__index to floor((_bar_intercept_write__offset - PCI_BAR_OFFSET) / 4)
+        if _bar_intercept_write__index < 0 or _bar_intercept_write__index > 5 then
+            give back {handled: no, rec: _bar_intercept_write__rec}
+        end
+        if _bar_intercept_write__rec.bar_high[_bar_intercept_write__index] is yes then
+            set _bar_intercept_write__high_mask to _bar_intercept_write__rec.bar_masks[_bar_intercept_write__index]
+            set _bar_intercept_write__high_size to PCI_32_LIMIT - _bar_intercept_write__high_mask
+            if _bar_intercept_write__high_size < 1 then
+                set _bar_intercept_write__high_size to 1
+            end
+            set _bar_intercept_write__stored to floor((_bar_intercept_write__value mod PCI_32_LIMIT) / _bar_intercept_write__high_size) * _bar_intercept_write__high_size
+            set _bar_intercept_write__rec.config to write_le(_bar_intercept_write__rec.config, _bar_intercept_write__offset, 4, _bar_intercept_write__stored)
+            give back {handled: yes, rec: _bar_intercept_write__rec}
+        end
+        set _bar_intercept_write__mask to _bar_intercept_write__rec.bar_masks[_bar_intercept_write__index]
+        if _bar_intercept_write__mask is 0 then
+            give back {handled: yes, rec: _bar_intercept_write__rec}
+        end
+        set _bar_intercept_write__low2 to _bar_intercept_write__mask mod 4
+        if _bar_intercept_write__low2 is 1 then
+            set _bar_intercept_write__size to PCI_16_LIMIT - (_bar_intercept_write__mask - _bar_intercept_write__low2)
+            set _bar_intercept_write__stored to floor((_bar_intercept_write__value mod PCI_16_LIMIT) / _bar_intercept_write__size) * _bar_intercept_write__size + _bar_intercept_write__low2
+            set _bar_intercept_write__rec.config to write_le(_bar_intercept_write__rec.config, _bar_intercept_write__offset, 4, _bar_intercept_write__stored)
+            give back {handled: yes, rec: _bar_intercept_write__rec}
+        end
+        set _bar_intercept_write__typebits to _bar_intercept_write__mask mod 16
+        set _bar_intercept_write__align to _bar_intercept_write__mask - _bar_intercept_write__typebits
+        set _bar_intercept_write__size to PCI_32_LIMIT - _bar_intercept_write__align
+        if _bar_intercept_write__size <= 0 then
+            set _bar_intercept_write__size to 1
+        end
+        set _bar_intercept_write__stored to _bar_intercept_write__typebits + floor((_bar_intercept_write__value mod PCI_32_LIMIT) / _bar_intercept_write__size) * _bar_intercept_write__size
+        set _bar_intercept_write__rec.config to write_le(_bar_intercept_write__rec.config, _bar_intercept_write__offset, 4, _bar_intercept_write__stored)
+        give back {handled: yes, rec: _bar_intercept_write__rec}
+    end
+
+    to _write_locked(_write_locked__host, _write_locked__bus, _write_locked__slot, _write_locked__fn, _write_locked__offset, _write_locked__size, _write_locked__value)
+        if _write_locked__size is not 1 and _write_locked__size is not 2 and _write_locked__size is not 4 then
+            give back {ok: no, host: _write_locked__host, device: nothing, reason: "bad_size"}
+        end
+        if _write_locked__value < 0 or _write_locked__value >= pow2(_write_locked__size * 8) then
+            give back {ok: no, host: _write_locked__host, device: nothing, reason: "bad_value"}
+        end
+        if _write_locked__offset < 0 or _write_locked__offset mod _write_locked__size is not 0 then
+            give back {ok: no, host: _write_locked__host, device: nothing, reason: "bad_offset"}
+        end
+        set _write_locked__rec to _find_device(_write_locked__host, _write_locked__bus, _write_locked__slot, _write_locked__fn)
+        if _write_locked__rec is nothing then
+            give back {ok: no, host: _write_locked__host, device: nothing, reason: "device_absent"}
+        end
+        if _write_locked__offset + _write_locked__size > _write_locked__rec.config_size then
+            give back {ok: no, host: _write_locked__host, device: _write_locked__rec, reason: "out_of_range"}
+        end
+        if _write_locked__size is 4 then
+            set _write_locked__intercepted to _bar_intercept_write(_write_locked__rec, _write_locked__offset, _write_locked__value)
+            if _write_locked__intercepted.handled is yes then
+                set _write_locked__rec to _write_locked__intercepted.rec
+                set _write_locked__host to _replace_device(_write_locked__host, _write_locked__rec)
+                set _write_locked__host.config_writes to _write_locked__host.config_writes + 1
+                give back {ok: yes, host: _write_locked__host, device: _write_locked__rec, reason: "ok"}
+            end
+        end
+        set _write_locked__rec.config to write_le(_write_locked__rec.config, _write_locked__offset, _write_locked__size, _write_locked__value)
+        set _write_locked__host to _replace_device(_write_locked__host, _write_locked__rec)
+        set _write_locked__host.config_writes to _write_locked__host.config_writes + 1
+        give back {ok: yes, host: _write_locked__host, device: _write_locked__rec, reason: "ok"}
+    end
+
+    to pci_read32(pci_read32__host, pci_read32__dev, pci_read32__offset)
+        give back _public_read(pci_read32__host, pci_read32__dev, pci_read32__offset, 4)
+    end
+
+    to pci_read16(pci_read16__host, pci_read16__dev, pci_read16__offset)
+        give back _public_read(pci_read16__host, pci_read16__dev, pci_read16__offset, 2)
+    end
+
+    to pci_read8(pci_read8__host, pci_read8__dev, pci_read8__offset)
+        give back _public_read(pci_read8__host, pci_read8__dev, pci_read8__offset, 1)
+    end
+
+    to _public_read(_public_read__host, _public_read__dev, _public_read__offset, _public_read__size)
+        set _public_read__checked to _validate_device(_public_read__host, _public_read__dev)
+        if _public_read__checked.ok is no then
+            give back {ok: no, host: _public_read__host, device: _public_read__dev, value: 0, reason: _public_read__checked.reason}
+        end
+        set _public_read__locked to pci_lock(_public_read__host, "config_read")
+        if _public_read__locked.ok is no then
+            give back {ok: no, host: _public_read__host, device: _public_read__dev, value: 0, reason: "busy"}
+        end
+        set _public_read__rec to _public_read__checked.record
+        set _public_read__result to _read_locked(_public_read__locked.host, _public_read__rec.bus, _public_read__rec.slot, _public_read__rec.function, _public_read__offset, _public_read__size)
+        if _public_read__result.ok is yes then
+            set _public_read__rhost to _public_read__result.host
+            set _public_read__rhost.config_reads to _public_read__rhost.config_reads + 1
+            set _public_read__result.host to _public_read__rhost
+            set _public_read__result.device to _public_read__rec
+        end
+        set _public_read__unlocked to pci_unlock(_public_read__result.host, "config_read")
+        give back {ok: _public_read__result.ok, host: _public_read__unlocked.host, device: _public_read__result.device, value: _public_read__result.value, reason: _public_read__result.reason}
+    end
+
+    to pci_write32(pci_write32__host, pci_write32__dev, pci_write32__offset, pci_write32__value)
+        give back _public_write(pci_write32__host, pci_write32__dev, pci_write32__offset, 4, pci_write32__value)
+    end
+
+    to pci_write16(pci_write16__host, pci_write16__dev, pci_write16__offset, pci_write16__value)
+        give back _public_write(pci_write16__host, pci_write16__dev, pci_write16__offset, 2, pci_write16__value)
+    end
+
+    to pci_write8(pci_write8__host, pci_write8__dev, pci_write8__offset, pci_write8__value)
+        give back _public_write(pci_write8__host, pci_write8__dev, pci_write8__offset, 1, pci_write8__value)
+    end
+
+    to _public_write(_public_write__host, _public_write__dev, _public_write__offset, _public_write__size, _public_write__value)
+        set _public_write__checked to _validate_device(_public_write__host, _public_write__dev)
+        if _public_write__checked.ok is no then
+            give back {ok: no, host: _public_write__host, device: _public_write__dev, reason: _public_write__checked.reason}
+        end
+        set _public_write__locked to pci_lock(_public_write__host, "config_write")
+        if _public_write__locked.ok is no then
+            give back {ok: no, host: _public_write__host, device: _public_write__dev, reason: "busy"}
+        end
+        set _public_write__rec to _public_write__checked.record
+        set _public_write__result to _write_locked(_public_write__locked.host, _public_write__rec.bus, _public_write__rec.slot, _public_write__rec.function, _public_write__offset, _public_write__size, _public_write__value)
+        set _public_write__unlocked to pci_unlock(_public_write__result.host, "config_write")
+        give back {ok: _public_write__result.ok, host: _public_write__unlocked.host, device: _public_write__result.device, reason: _public_write__result.reason}
+    end
+
+    to pci_cf8_address(pci_cf8_address__bus, pci_cf8_address__slot, pci_cf8_address__fn, pci_cf8_address__offset)
+        if pci_cf8_address__bus < 0 or pci_cf8_address__bus > 255 then
+            give back {ok: no, address: 0, reason: "bad_bus"}
+        end
+        if pci_cf8_address__slot < 0 or pci_cf8_address__slot > 31 then
+            give back {ok: no, address: 0, reason: "bad_slot"}
+        end
+        if pci_cf8_address__fn < 0 or pci_cf8_address__fn > 7 then
+            give back {ok: no, address: 0, reason: "bad_function"}
+        end
+        if pci_cf8_address__offset < 0 or pci_cf8_address__offset > 255 or pci_cf8_address__offset mod 4 is not 0 then
+            give back {ok: no, address: 0, reason: "bad_offset"}
+        end
+        set pci_cf8_address__address to PCI_CF8_ENABLE + pci_cf8_address__bus * 65536 + pci_cf8_address__slot * 2048 + pci_cf8_address__fn * 256 + pci_cf8_address__offset
+        give back {ok: yes, address: pci_cf8_address__address, reason: "ok"}
+    end
+
+    to pci_cf8_read32(pci_cf8_read32__host, pci_cf8_read32__dev, pci_cf8_read32__offset)
+        set pci_cf8_read32__ef to pci_cf8_address(pci_cf8_read32__dev.bus, pci_cf8_read32__dev.slot, pci_cf8_read32__dev.function, pci_cf8_read32__offset)
+        if pci_cf8_read32__ef.ok is no then
+            give back {ok: no, host: pci_cf8_read32__host, device: pci_cf8_read32__dev, value: 0, address: 0, reason: pci_cf8_read32__ef.reason}
+        end
+        set pci_cf8_read32__r to pci_read32(pci_cf8_read32__host, pci_cf8_read32__dev, pci_cf8_read32__offset)
+        give back {ok: pci_cf8_read32__r.ok, host: pci_cf8_read32__r.host, device: pci_cf8_read32__r.device, value: pci_cf8_read32__r.value, address: pci_cf8_read32__ef.address, reason: pci_cf8_read32__r.reason}
+    end
+
+    to pci_cf8_write32(pci_cf8_write32__host, pci_cf8_write32__dev, pci_cf8_write32__offset, pci_cf8_write32__value)
+        set pci_cf8_write32__ef to pci_cf8_address(pci_cf8_write32__dev.bus, pci_cf8_write32__dev.slot, pci_cf8_write32__dev.function, pci_cf8_write32__offset)
+        if pci_cf8_write32__ef.ok is no then
+            give back {ok: no, host: pci_cf8_write32__host, device: pci_cf8_write32__dev, address: 0, reason: pci_cf8_write32__ef.reason}
+        end
+        set pci_cf8_write32__r to pci_write32(pci_cf8_write32__host, pci_cf8_write32__dev, pci_cf8_write32__offset, pci_cf8_write32__value)
+        give back {ok: pci_cf8_write32__r.ok, host: pci_cf8_write32__r.host, device: pci_cf8_write32__r.device, address: pci_cf8_write32__ef.address, reason: pci_cf8_write32__r.reason}
+    end
+
+    to pci_enable_mmconfig(pci_enable_mmconfig__host, pci_enable_mmconfig__base, pci_enable_mmconfig__size)
+        if pci_enable_mmconfig__host is nothing or pci_enable_mmconfig__host.kind is not "pci_host" then
+            give back {ok: no, host: pci_enable_mmconfig__host, reason: "bad_host"}
+        end
+        if pci_enable_mmconfig__base < 0 or pci_enable_mmconfig__base mod PCI_ECAM_BUS_STRIDE is not 0 then
+            give back {ok: no, host: pci_enable_mmconfig__host, reason: "bad_ecam_base"}
+        end
+        if is_power_of_two(pci_enable_mmconfig__size) is no or pci_enable_mmconfig__size < PCI_ECAM_BUS_STRIDE or pci_enable_mmconfig__size mod PCI_ECAM_BUS_STRIDE is not 0 then
+            give back {ok: no, host: pci_enable_mmconfig__host, reason: "bad_ecam_size"}
+        end
+        if pci_enable_mmconfig__base + pci_enable_mmconfig__size > PCI_64_LIMIT then
+            give back {ok: no, host: pci_enable_mmconfig__host, reason: "ecam_overflow"}
+        end
+        set pci_enable_mmconfig__host.ecam_enabled to yes
+        set pci_enable_mmconfig__host.ecam_base to pci_enable_mmconfig__base
+        set pci_enable_mmconfig__host.ecam_size to pci_enable_mmconfig__size
+        give back {ok: yes, host: pci_enable_mmconfig__host, reason: "ok"}
+    end
+
+    to pci_ecam_address(pci_ecam_address__host, pci_ecam_address__bus, pci_ecam_address__slot, pci_ecam_address__fn, pci_ecam_address__offset, pci_ecam_address__size)
+        if pci_ecam_address__host is nothing or pci_ecam_address__host.kind is not "pci_host" then
+            give back {ok: no, host: pci_ecam_address__host, address: 0, reason: "bad_host"}
+        end
+        if pci_ecam_address__host.ecam_enabled is no then
+            give back {ok: no, host: pci_ecam_address__host, address: 0, reason: "ecam_disabled"}
+        end
+        if pci_ecam_address__bus < 0 or pci_ecam_address__bus > 255 then
+            give back {ok: no, host: pci_ecam_address__host, address: 0, reason: "bad_bus"}
+        end
+        if pci_ecam_address__slot < 0 or pci_ecam_address__slot > 31 then
+            give back {ok: no, host: pci_ecam_address__host, address: 0, reason: "bad_slot"}
+        end
+        if pci_ecam_address__fn < 0 or pci_ecam_address__fn > 7 then
+            give back {ok: no, host: pci_ecam_address__host, address: 0, reason: "bad_function"}
+        end
+        if pci_ecam_address__size is not 1 and pci_ecam_address__size is not 2 and pci_ecam_address__size is not 4 then
+            give back {ok: no, host: pci_ecam_address__host, address: 0, reason: "bad_size"}
+        end
+        if pci_ecam_address__offset < 0 or pci_ecam_address__offset mod pci_ecam_address__size is not 0 or pci_ecam_address__offset + pci_ecam_address__size > PCI_ECAM_SPACE then
+            give back {ok: no, host: pci_ecam_address__host, address: 0, reason: "bad_offset"}
+        end
+        set pci_ecam_address__rel to pci_ecam_address__bus * PCI_ECAM_BUS_STRIDE + pci_ecam_address__slot * PCI_ECAM_SLOT_STRIDE + pci_ecam_address__fn * PCI_ECAM_FUNCTION_STRIDE + pci_ecam_address__offset
+        if pci_ecam_address__rel + pci_ecam_address__size > pci_ecam_address__host.ecam_size then
+            give back {ok: no, host: pci_ecam_address__host, address: 0, reason: "ecam_out_of_range"}
+        end
+        give back {ok: yes, host: pci_ecam_address__host, address: pci_ecam_address__host.ecam_base + pci_ecam_address__rel, reason: "ok"}
+    end
+
+    to pci_ecam_read32(pci_ecam_read32__host, pci_ecam_read32__dev, pci_ecam_read32__offset)
+        set pci_ecam_read32__checked to _validate_device(pci_ecam_read32__host, pci_ecam_read32__dev)
+        if pci_ecam_read32__checked.ok is no then
+            give back {ok: no, host: pci_ecam_read32__host, device: pci_ecam_read32__dev, value: 0, address: 0, reason: pci_ecam_read32__checked.reason}
+        end
+        set pci_ecam_read32__rec to pci_ecam_read32__checked.record
+        set pci_ecam_read32__ea to pci_ecam_address(pci_ecam_read32__host, pci_ecam_read32__rec.bus, pci_ecam_read32__rec.slot, pci_ecam_read32__rec.function, pci_ecam_read32__offset, 4)
+        if pci_ecam_read32__ea.ok is no then
+            give back {ok: no, host: pci_ecam_read32__host, device: pci_ecam_read32__rec, value: 0, address: 0, reason: pci_ecam_read32__ea.reason}
+        end
+        if pci_ecam_read32__offset + 4 > pci_ecam_read32__rec.config_size then
+            give back {ok: no, host: pci_ecam_read32__host, device: pci_ecam_read32__rec, value: 0, address: pci_ecam_read32__ea.address, reason: "out_of_range"}
+        end
+        set pci_ecam_read32__locked to pci_lock(pci_ecam_read32__host, "ecam_read")
+        if pci_ecam_read32__locked.ok is no then
+            give back {ok: no, host: pci_ecam_read32__host, device: pci_ecam_read32__rec, value: 0, address: pci_ecam_read32__ea.address, reason: "busy"}
+        end
+        set pci_ecam_read32__result to _read_locked(pci_ecam_read32__locked.host, pci_ecam_read32__rec.bus, pci_ecam_read32__rec.slot, pci_ecam_read32__rec.function, pci_ecam_read32__offset, 4)
+        if pci_ecam_read32__result.ok is yes then
+            set pci_ecam_read32__rhost to pci_ecam_read32__result.host
+            set pci_ecam_read32__rhost.mmconfig_reads to pci_ecam_read32__rhost.mmconfig_reads + 1
+            set pci_ecam_read32__result.host to pci_ecam_read32__rhost
+            set pci_ecam_read32__result.device to pci_ecam_read32__rec
+        end
+        set pci_ecam_read32__unlocked to pci_unlock(pci_ecam_read32__result.host, "ecam_read")
+        give back {ok: pci_ecam_read32__result.ok, host: pci_ecam_read32__unlocked.host, device: pci_ecam_read32__result.device, value: pci_ecam_read32__result.value, address: pci_ecam_read32__ea.address, reason: pci_ecam_read32__result.reason}
+    end
+
+    to pci_ecam_write32(pci_ecam_write32__host, pci_ecam_write32__dev, pci_ecam_write32__offset, pci_ecam_write32__value)
+        set pci_ecam_write32__checked to _validate_device(pci_ecam_write32__host, pci_ecam_write32__dev)
+        if pci_ecam_write32__checked.ok is no then
+            give back {ok: no, host: pci_ecam_write32__host, device: pci_ecam_write32__dev, address: 0, reason: pci_ecam_write32__checked.reason}
+        end
+        set pci_ecam_write32__rec to pci_ecam_write32__checked.record
+        set pci_ecam_write32__ea to pci_ecam_address(pci_ecam_write32__host, pci_ecam_write32__rec.bus, pci_ecam_write32__rec.slot, pci_ecam_write32__rec.function, pci_ecam_write32__offset, 4)
+        if pci_ecam_write32__ea.ok is no then
+            give back {ok: no, host: pci_ecam_write32__host, device: pci_ecam_write32__rec, address: 0, reason: pci_ecam_write32__ea.reason}
+        end
+        if pci_ecam_write32__offset + 4 > pci_ecam_write32__rec.config_size then
+            give back {ok: no, host: pci_ecam_write32__host, device: pci_ecam_write32__rec, address: pci_ecam_write32__ea.address, reason: "out_of_range"}
+        end
+        set pci_ecam_write32__locked to pci_lock(pci_ecam_write32__host, "ecam_write")
+        if pci_ecam_write32__locked.ok is no then
+            give back {ok: no, host: pci_ecam_write32__host, device: pci_ecam_write32__rec, address: pci_ecam_write32__ea.address, reason: "busy"}
+        end
+        set pci_ecam_write32__result to _write_locked(pci_ecam_write32__locked.host, pci_ecam_write32__rec.bus, pci_ecam_write32__rec.slot, pci_ecam_write32__rec.function, pci_ecam_write32__offset, 4, pci_ecam_write32__value)
+        if pci_ecam_write32__result.ok is yes then
+            set pci_ecam_write32__rhost to pci_ecam_write32__result.host
+            set pci_ecam_write32__rhost.mmconfig_writes to pci_ecam_write32__rhost.mmconfig_writes + 1
+            set pci_ecam_write32__result.host to pci_ecam_write32__rhost
+        end
+        set pci_ecam_write32__unlocked to pci_unlock(pci_ecam_write32__result.host, "ecam_write")
+        give back {ok: pci_ecam_write32__result.ok, host: pci_ecam_write32__unlocked.host, device: pci_ecam_write32__result.device, address: pci_ecam_write32__ea.address, reason: pci_ecam_write32__result.reason}
+    end
+
+    to _bus_records(_bus_records__host, _bus_records__bus)
+        set _bus_records__out to []
+        set _bus_records__slot to 0
+        while _bus_records__slot < 32
+            set _bus_records__rec0 to _find_device(_bus_records__host, _bus_records__bus, _bus_records__slot, 0)
+            if _bus_records__rec0 is not nothing then
+                set _bus_records__out to push(_bus_records__out, _bus_records__rec0)
+                set _bus_records__max_fn to 7
+                if _bus_records__rec0.ari is yes then
+                    set _bus_records__max_fn to 255
+                else if is_multifunction(_bus_records__rec0) is no then
+                    set _bus_records__max_fn to 0
+                end
+                set _bus_records__fn to 1
+                while _bus_records__fn <= _bus_records__max_fn
+                    set _bus_records__rec to _find_device(_bus_records__host, _bus_records__bus, _bus_records__slot, _bus_records__fn)
+                    if _bus_records__rec is not nothing then
+                        set _bus_records__out to push(_bus_records__out, _bus_records__rec)
+                    end
+                    set _bus_records__fn to _bus_records__fn + 1
+                end
+            else
+                set _bus_records__fn to 1
+                while _bus_records__fn <= 7
+                    set _bus_records__rec to _find_device(_bus_records__host, _bus_records__bus, _bus_records__slot, _bus_records__fn)
+                    if _bus_records__rec is not nothing then
+                        set _bus_records__out to push(_bus_records__out, _bus_records__rec)
+                    end
+                    set _bus_records__fn to _bus_records__fn + 1
+                end
+            end
+            set _bus_records__slot to _bus_records__slot + 1
+        end
+        give back _bus_records__out
+    end
+
+    to _enumerate_locked(_enumerate_locked__host, _enumerate_locked__capacity)
+        set _enumerate_locked__devices to []
+        set _enumerate_locked__required to 0
+        set _enumerate_locked__truncated to no
+        set _enumerate_locked__pending_buses to [0]
+        set _enumerate_locked__visited to []
+        set _enumerate_locked__buses to []
+        while length(_enumerate_locked__pending_buses) > 0
+            set _enumerate_locked__bus to _enumerate_locked__pending_buses[0]
+            set _enumerate_locked__pending_buses to list_remove_at(_enumerate_locked__pending_buses, 0)
+            if list_contains(_enumerate_locked__visited, _enumerate_locked__bus) is no and _enumerate_locked__bus >= 0 and _enumerate_locked__bus <= 255 then
+                set _enumerate_locked__visited to push(_enumerate_locked__visited, _enumerate_locked__bus)
+                set _enumerate_locked__buses to push(_enumerate_locked__buses, _enumerate_locked__bus)
+                for each _enumerate_locked__rec in _bus_records(_enumerate_locked__host, _enumerate_locked__bus)
+                    set _enumerate_locked__required to _enumerate_locked__required + 1
+                    if length(_enumerate_locked__devices) < _enumerate_locked__capacity then
+                        set _enumerate_locked__devices to push(_enumerate_locked__devices, _enumerate_locked__rec)
+                    else
+                        set _enumerate_locked__truncated to yes
+                    end
+                    if header_type(_enumerate_locked__rec) is PCI_HEADER_BRIDGE then
+                        set _enumerate_locked__primary to config_byte(_enumerate_locked__rec, 24)
+                        set _enumerate_locked__secondary to config_byte(_enumerate_locked__rec, 25)
+                        set _enumerate_locked__subordinate to config_byte(_enumerate_locked__rec, 26)
+                        if _enumerate_locked__secondary > 0 and _enumerate_locked__secondary >= _enumerate_locked__primary and _enumerate_locked__secondary <= _enumerate_locked__subordinate and _enumerate_locked__secondary <= 255 then
+                            if list_contains(_enumerate_locked__visited, _enumerate_locked__secondary) is no and list_contains(_enumerate_locked__pending_buses, _enumerate_locked__secondary) is no then
+                                set _enumerate_locked__pending_buses to push(_enumerate_locked__pending_buses, _enumerate_locked__secondary)
+                            end
+                        end
+                    end
+                end
+            end
+        end
+        set _enumerate_locked__host.enumerations to _enumerate_locked__host.enumerations + 1
+        give back {
+            ok: yes,
+            host: _enumerate_locked__host,
+            devices: _enumerate_locked__devices,
+            count: length(_enumerate_locked__devices),
+            required: _enumerate_locked__required,
+            truncated: _enumerate_locked__truncated,
+            buses: _enumerate_locked__buses,
+            reason: "ok"
+        }
+    end
+
+    to list_remove_at(list_remove_at__items, list_remove_at__index)
+        set list_remove_at__out to []
+        set list_remove_at__i to 0
+        for each list_remove_at__item in list_remove_at__items
+            if list_remove_at__i is not list_remove_at__index then
+                set list_remove_at__out to push(list_remove_at__out, list_remove_at__item)
+            end
+            set list_remove_at__i to list_remove_at__i + 1
+        end
+        give back list_remove_at__out
+    end
+
+    to pci_enumerate(pci_enumerate__host, pci_enumerate__capacity)
+        if pci_enumerate__host is nothing or pci_enumerate__host.kind is not "pci_host" then
+            give back {ok: no, host: pci_enumerate__host, devices: [], count: 0, required: 0, truncated: no, buses: [], reason: "bad_host"}
+        end
+        if pci_enumerate__capacity <= 0 or pci_enumerate__capacity > 65536 then
+            give back {ok: no, host: pci_enumerate__host, devices: [], count: 0, required: 0, truncated: no, buses: [], reason: "bad_capacity"}
+        end
+        set pci_enumerate__locked to pci_lock(pci_enumerate__host, "enumerate")
+        if pci_enumerate__locked.ok is no then
+            give back {ok: no, host: pci_enumerate__host, devices: [], count: 0, required: 0, truncated: no, buses: [], reason: "busy"}
+        end
+        set pci_enumerate__result to _enumerate_locked(pci_enumerate__locked.host, pci_enumerate__capacity)
+        set pci_enumerate__unlocked to pci_unlock(pci_enumerate__result.host, "enumerate")
+        set pci_enumerate__result.host to pci_enumerate__unlocked.host
+        give back pci_enumerate__result
+    end
+
+    to pci_find_device(pci_find_device__host, pci_find_device__vendor, pci_find_device__device)
+        if pci_find_device__host is nothing or pci_find_device__host.kind is not "pci_host" then
+            give back {ok: no, host: pci_find_device__host, device: nothing, found: no, reason: "bad_host"}
+        end
+        if pci_find_device__vendor < 0 or pci_find_device__vendor > 65535 or pci_find_device__device < 0 or pci_find_device__device > 65535 then
+            give back {ok: no, host: pci_find_device__host, device: nothing, found: no, reason: "bad_id"}
+        end
+        set pci_find_device__locked to pci_lock(pci_find_device__host, "find_device")
+        if pci_find_device__locked.ok is no then
+            give back {ok: no, host: pci_find_device__host, device: nothing, found: no, reason: "busy"}
+        end
+        set pci_find_device__host to pci_find_device__locked.host
+        set pci_find_device__found to nothing
+        for each pci_find_device__rec in pci_find_device__host.devices
+            if pci_find_device__found is nothing and pci_find_device__rec.present is yes and config_u16(pci_find_device__rec, 0) is pci_find_device__vendor and config_u16(pci_find_device__rec, 2) is pci_find_device__device then
+                set pci_find_device__found to pci_find_device__rec
+            end
+        end
+        set pci_find_device__unlocked to pci_unlock(pci_find_device__host, "find_device")
+        set pci_find_device__host to pci_find_device__unlocked.host
+        if pci_find_device__found is nothing then
+            give back {ok: yes, host: pci_find_device__host, device: nothing, found: no, reason: "not_found"}
+        end
+        give back {ok: yes, host: pci_find_device__host, device: pci_find_device__found, found: yes, reason: "ok"}
+    end
+
+    to pci_find_class(pci_find_class__host, pci_find_class__cls, pci_find_class__subclass_value)
+        if pci_find_class__host is nothing or pci_find_class__host.kind is not "pci_host" then
+            give back {ok: no, host: pci_find_class__host, devices: [], count: 0, reason: "bad_host"}
+        end
+        set pci_find_class__locked to pci_lock(pci_find_class__host, "find_class")
+        if pci_find_class__locked.ok is no then
+            give back {ok: no, host: pci_find_class__host, devices: [], count: 0, reason: "busy"}
+        end
+        set pci_find_class__host to pci_find_class__locked.host
+        set pci_find_class__out to []
+        for each pci_find_class__rec in pci_find_class__host.devices
+            if pci_find_class__rec.present is yes and config_byte(pci_find_class__rec, 11) is pci_find_class__cls and config_byte(pci_find_class__rec, 10) is pci_find_class__subclass_value then
+                set pci_find_class__out to push(pci_find_class__out, pci_find_class__rec)
+            end
+        end
+        set pci_find_class__unlocked to pci_unlock(pci_find_class__host, "find_class")
+        give back {ok: yes, host: pci_find_class__unlocked.host, devices: pci_find_class__out, count: length(pci_find_class__out), reason: "ok"}
+    end
+
+    to _decode_bar_kind_type(_decode_bar_kind_type__raw)
+        if _decode_bar_kind_type__raw mod 2 is 1 then
+            give back {kind: "io", typebits: _decode_bar_kind_type__raw mod 4, prefetch: 0, valid: yes}
+        end
+        set _decode_bar_kind_type__nibble to _decode_bar_kind_type__raw mod 16
+        set _decode_bar_kind_type__tbits to floor(_decode_bar_kind_type__nibble / 2) mod 4
+        set _decode_bar_kind_type__prefetch to floor(_decode_bar_kind_type__nibble / 8) mod 2
+        if _decode_bar_kind_type__tbits is 0 then
+            give back {kind: "mem32", typebits: _decode_bar_kind_type__nibble, prefetch: _decode_bar_kind_type__prefetch, valid: yes}
+        end
+        if _decode_bar_kind_type__tbits is 2 then
+            give back {kind: "mem64", typebits: _decode_bar_kind_type__nibble, prefetch: _decode_bar_kind_type__prefetch, valid: yes}
+        end
+        give back {kind: "bad", typebits: _decode_bar_kind_type__nibble, prefetch: _decode_bar_kind_type__prefetch, valid: no}
+    end
+
+    to pci_probe_bar(pci_probe_bar__host, pci_probe_bar__dev, pci_probe_bar__index)
+        set pci_probe_bar__checked to _validate_device(pci_probe_bar__host, pci_probe_bar__dev)
+        if pci_probe_bar__checked.ok is no then
+            give back {ok: no, host: pci_probe_bar__host, device: pci_probe_bar__dev, bar: nothing, reason: pci_probe_bar__checked.reason}
+        end
+        if header_type(pci_probe_bar__checked.record) is not PCI_HEADER_NORMAL then
+            give back {ok: no, host: pci_probe_bar__host, device: pci_probe_bar__checked.record, bar: nothing, reason: "unsupported_header"}
+        end
+        if pci_probe_bar__index < 0 or pci_probe_bar__index > 5 then
+            give back {ok: no, host: pci_probe_bar__host, device: pci_probe_bar__checked.record, bar: nothing, reason: "bad_bar_index"}
+        end
+        if pci_probe_bar__checked.record.bar_high[pci_probe_bar__index] is yes then
+            give back {ok: no, host: pci_probe_bar__host, device: pci_probe_bar__checked.record, bar: nothing, reason: "bar_upper_half"}
+        end
+        set pci_probe_bar__locked to pci_lock(pci_probe_bar__host, "probe_bar")
+        if pci_probe_bar__locked.ok is no then
+            give back {ok: no, host: pci_probe_bar__host, device: pci_probe_bar__checked.record, bar: nothing, reason: "busy"}
+        end
+        set pci_probe_bar__result to _probe_bar_locked(pci_probe_bar__locked.host, pci_probe_bar__checked.record, pci_probe_bar__index)
+        set pci_probe_bar__unlocked to pci_unlock(pci_probe_bar__result.host, "probe_bar")
+        give back {ok: pci_probe_bar__result.ok, host: pci_probe_bar__unlocked.host, device: pci_probe_bar__result.device, bar: pci_probe_bar__result.bar, reason: pci_probe_bar__result.reason}
+    end
+
+    to _probe_bar_locked(_probe_bar_locked__host, _probe_bar_locked__rec, _probe_bar_locked__index)
+        set _probe_bar_locked__offset to PCI_BAR_OFFSET + _probe_bar_locked__index * 4
+        set _probe_bar_locked__orig to _read_locked(_probe_bar_locked__host, _probe_bar_locked__rec.bus, _probe_bar_locked__rec.slot, _probe_bar_locked__rec.function, _probe_bar_locked__offset, 4)
+        if _probe_bar_locked__orig.ok is no then
+            give back {ok: no, host: _probe_bar_locked__orig.host, device: _probe_bar_locked__rec, bar: nothing, reason: _probe_bar_locked__orig.reason}
+        end
+        set _probe_bar_locked__orig_low to _probe_bar_locked__orig.value
+        set _probe_bar_locked__orig_high to 0
+        if _probe_bar_locked__index < 5 then
+            set _probe_bar_locked__high_read to _read_locked(_probe_bar_locked__orig.host, _probe_bar_locked__rec.bus, _probe_bar_locked__rec.slot, _probe_bar_locked__rec.function, _probe_bar_locked__offset + 4, 4)
+            if _probe_bar_locked__high_read.ok is yes then
+                set _probe_bar_locked__orig_high to _probe_bar_locked__high_read.value
+                set _probe_bar_locked__host to _probe_bar_locked__high_read.host
+            end
+        end
+        set _probe_bar_locked__host to _probe_bar_locked__orig.host
+        set _probe_bar_locked__wrote to _write_locked(_probe_bar_locked__host, _probe_bar_locked__rec.bus, _probe_bar_locked__rec.slot, _probe_bar_locked__rec.function, _probe_bar_locked__offset, 4, 4294967295)
+        if _probe_bar_locked__wrote.ok is no then
+            give back {ok: no, host: _probe_bar_locked__wrote.host, device: _probe_bar_locked__rec, bar: nothing, reason: _probe_bar_locked__wrote.reason}
+        end
+        set _probe_bar_locked__host to _probe_bar_locked__wrote.host
+        set _probe_bar_locked__probed to _read_locked(_probe_bar_locked__host, _probe_bar_locked__rec.bus, _probe_bar_locked__rec.slot, _probe_bar_locked__rec.function, _probe_bar_locked__offset, 4)
+        set _probe_bar_locked__host to _probe_bar_locked__probed.host
+        if _probe_bar_locked__probed.ok is no then
+            set _probe_bar_locked__host to _restore_bar_value(_probe_bar_locked__host, _probe_bar_locked__rec, _probe_bar_locked__index, _probe_bar_locked__orig_low, _probe_bar_locked__orig_high, no)
+            give back {ok: no, host: _probe_bar_locked__host, device: _probe_bar_locked__rec, bar: nothing, reason: _probe_bar_locked__probed.reason}
+        end
+        set _probe_bar_locked__probe_low to _probe_bar_locked__probed.value
+        if _probe_bar_locked__probe_low is 0 then
+            set _probe_bar_locked__host to _restore_bar_value(_probe_bar_locked__host, _probe_bar_locked__rec, _probe_bar_locked__index, _probe_bar_locked__orig_low, _probe_bar_locked__orig_high, no)
+            give back {ok: no, host: _probe_bar_locked__host, device: _probe_bar_locked__rec, bar: nothing, reason: "bar_absent"}
+        end
+        set _probe_bar_locked__decoded to _decode_bar_kind_type(_probe_bar_locked__probe_low)
+        if _probe_bar_locked__decoded.valid is no then
+            set _probe_bar_locked__host to _restore_bar_value(_probe_bar_locked__host, _probe_bar_locked__rec, _probe_bar_locked__index, _probe_bar_locked__orig_low, _probe_bar_locked__orig_high, no)
+            give back {ok: no, host: _probe_bar_locked__host, device: _probe_bar_locked__rec, bar: nothing, reason: "bar_invalid_mask"}
+        end
+        set _probe_bar_locked__restore_high to no
+        set _probe_bar_locked__probe_high to 0
+        if _probe_bar_locked__decoded.kind is "mem64" then
+            if _probe_bar_locked__index > 4 then
+                set _probe_bar_locked__host to _restore_bar_value(_probe_bar_locked__host, _probe_bar_locked__rec, _probe_bar_locked__index, _probe_bar_locked__orig_low, _probe_bar_locked__orig_high, no)
+                give back {ok: no, host: _probe_bar_locked__host, device: _probe_bar_locked__rec, bar: nothing, reason: "bar_needs_pair"}
+            end
+            set _probe_bar_locked__high_write to _write_locked(_probe_bar_locked__host, _probe_bar_locked__rec.bus, _probe_bar_locked__rec.slot, _probe_bar_locked__rec.function, _probe_bar_locked__offset + 4, 4, 4294967295)
+            if _probe_bar_locked__high_write.ok is no then
+                set _probe_bar_locked__host to _restore_bar_value(_probe_bar_locked__high_write.host, _probe_bar_locked__rec.bus, _probe_bar_locked__rec.slot, _probe_bar_locked__rec.function, _probe_bar_locked__index, _probe_bar_locked__orig_low, _probe_bar_locked__orig_high, no)
+                give back {ok: no, host: _probe_bar_locked__host, device: _probe_bar_locked__rec, bar: nothing, reason: _probe_bar_locked__high_write.reason}
+            end
+            set _probe_bar_locked__host to _probe_bar_locked__high_write.host
+            set _probe_bar_locked__restore_high to yes
+            set _probe_bar_locked__high_probe to _read_locked(_probe_bar_locked__host, _probe_bar_locked__rec.bus, _probe_bar_locked__rec.slot, _probe_bar_locked__rec.function, _probe_bar_locked__offset + 4, 4)
+            set _probe_bar_locked__host to _probe_bar_locked__high_probe.host
+            if _probe_bar_locked__high_probe.ok is no then
+                set _probe_bar_locked__host to _restore_bar_value(_probe_bar_locked__host, _probe_bar_locked__rec.bus, _probe_bar_locked__rec.slot, _probe_bar_locked__rec.function, _probe_bar_locked__index, _probe_bar_locked__orig_low, _probe_bar_locked__orig_high, yes)
+                give back {ok: no, host: _probe_bar_locked__host, device: _probe_bar_locked__rec, bar: nothing, reason: _probe_bar_locked__high_probe.reason}
+            end
+            set _probe_bar_locked__probe_high to _probe_bar_locked__high_probe.value
+        end
+        set _probe_bar_locked__reason to ""
+        set _probe_bar_locked__bar to nothing
+        if _probe_bar_locked__decoded.kind is "io" then
+            if _probe_bar_locked__probe_low > 65535 then
+                set _probe_bar_locked__reason to "bar_invalid_mask"
+            else
+                set _probe_bar_locked__low16 to _probe_bar_locked__probe_low mod 65536
+                if _probe_bar_locked__low16 mod 4 is not 1 then
+                    set _probe_bar_locked__reason to "bar_invalid_mask"
+                else
+                    set _probe_bar_locked__align to _probe_bar_locked__low16 - (_probe_bar_locked__low16 mod 4)
+                    set _probe_bar_locked__size to 65536 - _probe_bar_locked__align
+                    if is_power_of_two(_probe_bar_locked__size) is no or _probe_bar_locked__size < 4 then
+                        set _probe_bar_locked__reason to "bar_invalid_mask"
+                    else if _probe_bar_locked__orig_low > 65535 then
+                        set _probe_bar_locked__reason to "bar_invalid_base"
+                    else
+                        set _probe_bar_locked__base to (_probe_bar_locked__orig_low mod 65536) - ((_probe_bar_locked__orig_low mod 65536) mod 4)
+                        if _probe_bar_locked__base mod _probe_bar_locked__size is not 0 then
+                            set _probe_bar_locked__reason to "unaligned_bar_base"
+                        else if _probe_bar_locked__base + _probe_bar_locked__size > 65536 then
+                            set _probe_bar_locked__reason to "bar_overflow"
+                        else
+                            set _probe_bar_locked__bar to {
+                                index: _probe_bar_locked__index,
+                                kind: "io",
+                                base: _probe_bar_locked__base,
+                                size: _probe_bar_locked__size,
+                                bar_end: _probe_bar_locked__base + _probe_bar_locked__size,
+                                prefetchable: no,
+                                io: yes
+                            }
+                        end
+                    end
+                end
+            end
+        else if _probe_bar_locked__decoded.kind is "mem32" then
+            set _probe_bar_locked__typebits to _probe_bar_locked__decoded.typebits
+            set _probe_bar_locked__align to _probe_bar_locked__probe_low - _probe_bar_locked__typebits
+            set _probe_bar_locked__size to PCI_32_LIMIT - _probe_bar_locked__align
+            if _probe_bar_locked__size > PCI_MAX_MEM32_SIZE or _probe_bar_locked__size < 16 or is_power_of_two(_probe_bar_locked__size) is no then
+                set _probe_bar_locked__reason to "bar_size_overflow"
+            else
+                set _probe_bar_locked__base to _probe_bar_locked__orig_low - (_probe_bar_locked__orig_low mod 16)
+                if _probe_bar_locked__base mod _probe_bar_locked__size is not 0 then
+                    set _probe_bar_locked__reason to "unaligned_bar_base"
+                else if _probe_bar_locked__base + _probe_bar_locked__size > PCI_32_LIMIT then
+                    set _probe_bar_locked__reason to "bar_overflow"
+                else
+                    set _probe_bar_locked__bar to {
+                        index: _probe_bar_locked__index,
+                        kind: "mem32",
+                        base: _probe_bar_locked__base,
+                        size: _probe_bar_locked__size,
+                        bar_end: _probe_bar_locked__base + _probe_bar_locked__size,
+                        prefetchable: _probe_bar_locked__decoded.prefetch is 1,
+                        io: no
+                    }
+                end
+            end
+        else if _probe_bar_locked__decoded.kind is "mem64" then
+            set _probe_bar_locked__typebits to _probe_bar_locked__decoded.typebits
+            set _probe_bar_locked__align_low to _probe_bar_locked__probe_low - _probe_bar_locked__typebits
+            set _probe_bar_locked__align64 to _probe_bar_locked__probe_high * PCI_32_LIMIT + _probe_bar_locked__align_low
+            set _probe_bar_locked__size to PCI_64_LIMIT - _probe_bar_locked__align64
+            if _probe_bar_locked__size < 16 or _probe_bar_locked__size > PCI_MAX_MEM64_SIZE or is_power_of_two(_probe_bar_locked__size) is no then
+                set _probe_bar_locked__reason to "bar_size_overflow"
+            else
+                set _probe_bar_locked__base_low to _probe_bar_locked__orig_low - (_probe_bar_locked__orig_low mod 16)
+                set _probe_bar_locked__base to _probe_bar_locked__orig_high * PCI_32_LIMIT + _probe_bar_locked__base_low
+                if _probe_bar_locked__base mod _probe_bar_locked__size is not 0 then
+                    set _probe_bar_locked__reason to "unaligned_bar_base"
+                else if _probe_bar_locked__base + _probe_bar_locked__size > PCI_64_LIMIT then
+                    set _probe_bar_locked__reason to "bar_overflow"
+                else
+                    set _probe_bar_locked__bar to {
+                        index: _probe_bar_locked__index,
+                        kind: "mem64",
+                        base: _probe_bar_locked__base,
+                        size: _probe_bar_locked__size,
+                        bar_end: _probe_bar_locked__base + _probe_bar_locked__size,
+                        prefetchable: _probe_bar_locked__decoded.prefetch is 1,
+                        io: no
+                    }
+                end
+            end
+        else
+            set _probe_bar_locked__reason to "bar_invalid_mask"
+        end
+        set _probe_bar_locked__host to _restore_bar_value(_probe_bar_locked__host, _probe_bar_locked__rec.bus, _probe_bar_locked__rec.slot, _probe_bar_locked__rec.function, _probe_bar_locked__index, _probe_bar_locked__orig_low, _probe_bar_locked__orig_high, _probe_bar_locked__restore_high)
+        if _probe_bar_locked__reason is not "" then
+            give back {ok: no, host: _probe_bar_locked__host, device: _probe_bar_locked__rec, bar: nothing, reason: _probe_bar_locked__reason}
+        end
+        give back {ok: yes, host: _probe_bar_locked__host, device: _probe_bar_locked__rec, bar: _probe_bar_locked__bar, reason: "ok"}
+    end
+
+    to _restore_bar_value(_restore_bar_value__host, _restore_bar_value__bus, _restore_bar_value__slot, _restore_bar_value__fn, _restore_bar_value__index, _restore_bar_value__orig_low, _restore_bar_value__orig_high, _restore_bar_value__restore_high)
+        set _restore_bar_value__offset to PCI_BAR_OFFSET + _restore_bar_value__index * 4
+        set _restore_bar_value__low to _write_locked(_restore_bar_value__host, _restore_bar_value__bus, _restore_bar_value__slot, _restore_bar_value__fn, _restore_bar_value__offset, 4, _restore_bar_value__orig_low)
+        set _restore_bar_value__host to _restore_bar_value__low.host
+        if _restore_bar_value__restore_high is yes then
+            set _restore_bar_value__high to _write_locked(_restore_bar_value__host, _restore_bar_value__bus, _restore_bar_value__slot, _restore_bar_value__fn, _restore_bar_value__offset + 4, 4, _restore_bar_value__orig_high)
+            set _restore_bar_value__host to _restore_bar_value__high.host
+        end
+        give back _restore_bar_value__host
+    end
+
+    to pci_map_bar(pci_map_bar__host, pci_map_bar__dev, pci_map_bar__index, pci_map_bar__new_base)
+        set pci_map_bar__checked to _validate_device(pci_map_bar__host, pci_map_bar__dev)
+        if pci_map_bar__checked.ok is no then
+            give back {ok: no, host: pci_map_bar__host, device: pci_map_bar__dev, bar: nothing, reason: pci_map_bar__checked.reason}
+        end
+        set pci_map_bar__rec to pci_map_bar__checked.record
+        if header_type(pci_map_bar__rec) is not PCI_HEADER_NORMAL then
+            give back {ok: no, host: pci_map_bar__host, device: pci_map_bar__rec, bar: nothing, reason: "unsupported_header"}
+        end
+        if pci_map_bar__index < 0 or pci_map_bar__index > 5 then
+            give back {ok: no, host: pci_map_bar__host, device: pci_map_bar__rec, bar: nothing, reason: "bad_bar_index"}
+        end
+        if pci_map_bar__rec.bar_high[pci_map_bar__index] is yes then
+            give back {ok: no, host: pci_map_bar__host, device: pci_map_bar__rec, bar: nothing, reason: "bar_upper_half"}
+        end
+        set pci_map_bar__mask to pci_map_bar__rec.bar_masks[pci_map_bar__index]
+        if pci_map_bar__mask is 0 then
+            give back {ok: no, host: pci_map_bar__host, device: pci_map_bar__rec, bar: nothing, reason: "bar_absent"}
+        end
+        if pci_map_bar__new_base < 0 then
+            give back {ok: no, host: pci_map_bar__host, device: pci_map_bar__rec, bar: nothing, reason: "unaligned_bar_base"}
+        end
+        set pci_map_bar__low2 to pci_map_bar__mask mod 4
+        set pci_map_bar__kind to "mem32"
+        set pci_map_bar__size to 0
+        set pci_map_bar__typebits to pci_map_bar__mask mod 16
+        if pci_map_bar__low2 is 1 then
+            set pci_map_bar__kind to "io"
+            set pci_map_bar__typebits to pci_map_bar__low2
+            set pci_map_bar__size to PCI_16_LIMIT - (pci_map_bar__mask - pci_map_bar__low2)
+        else
+            set pci_map_bar__align to pci_map_bar__mask - pci_map_bar__typebits
+            set pci_map_bar__low_size to PCI_32_LIMIT - pci_map_bar__align
+            set pci_map_bar__tbits to floor(pci_map_bar__typebits / 2) mod 4
+            if pci_map_bar__tbits is 0 then
+                set pci_map_bar__kind to "mem32"
+                set pci_map_bar__size to pci_map_bar__low_size
+            else if pci_map_bar__tbits is 2 then
+                set pci_map_bar__kind to "mem64"
+                if pci_map_bar__index > 4 then
+                    give back {ok: no, host: pci_map_bar__host, device: pci_map_bar__rec, bar: nothing, reason: "bar_needs_pair"}
+                end
+                set pci_map_bar__high_mask to pci_map_bar__rec.bar_masks[pci_map_bar__index + 1]
+                set pci_map_bar__high_align to pci_map_bar__high_mask
+                set pci_map_bar__size to PCI_64_LIMIT - (pci_map_bar__high_align * PCI_32_LIMIT + pci_map_bar__align)
+            else
+                give back {ok: no, host: pci_map_bar__host, device: pci_map_bar__rec, bar: nothing, reason: "bar_invalid_mask"}
+            end
+        end
+        if pci_map_bar__new_base mod pci_map_bar__size is not 0 then
+            give back {ok: no, host: pci_map_bar__host, device: pci_map_bar__rec, bar: nothing, reason: "unaligned_bar_base"}
+        end
+        set pci_map_bar__limit to PCI_32_LIMIT
+        if pci_map_bar__kind is "io" then
+            set pci_map_bar__limit to PCI_16_LIMIT
+        else if pci_map_bar__kind is "mem64" then
+            set pci_map_bar__limit to PCI_64_LIMIT
+        end
+        if pci_map_bar__new_base + pci_map_bar__size > pci_map_bar__limit then
+            give back {ok: no, host: pci_map_bar__host, device: pci_map_bar__rec, bar: nothing, reason: "bar_overflow"}
+        end
+        set pci_map_bar__locked to pci_lock(pci_map_bar__host, "map_bar")
+        if pci_map_bar__locked.ok is no then
+            give back {ok: no, host: pci_map_bar__host, device: pci_map_bar__rec, bar: nothing, reason: "busy"}
+        end
+        set pci_map_bar__host to pci_map_bar__locked.host
+        set pci_map_bar__low_value to (pci_map_bar__new_base mod PCI_32_LIMIT) + pci_map_bar__typebits
+        set pci_map_bar__low_write to _write_locked(pci_map_bar__host, pci_map_bar__rec.bus, pci_map_bar__rec.slot, pci_map_bar__rec.function, PCI_BAR_OFFSET + pci_map_bar__index * 4, 4, pci_map_bar__low_value)
+        set pci_map_bar__host to pci_map_bar__low_write.host
+        if pci_map_bar__kind is "mem64" then
+            set pci_map_bar__high_value to floor(pci_map_bar__new_base / PCI_32_LIMIT) mod PCI_32_LIMIT
+            set pci_map_bar__high_write to _write_locked(pci_map_bar__host, pci_map_bar__rec.bus, pci_map_bar__rec.slot, pci_map_bar__rec.function, PCI_BAR_OFFSET + (pci_map_bar__index + 1) * 4, 4, pci_map_bar__high_value)
+            set pci_map_bar__host to pci_map_bar__high_write.host
+        end
+        set pci_map_bar__readback to _read_locked(pci_map_bar__host, pci_map_bar__rec.bus, pci_map_bar__rec.slot, pci_map_bar__rec.function, PCI_BAR_OFFSET + pci_map_bar__index * 4, 4)
+        set pci_map_bar__host to pci_map_bar__readback.host
+        set pci_map_bar__expected_low to (pci_map_bar__new_base mod PCI_32_LIMIT) + pci_map_bar__typebits
+        set pci_map_bar__reason to "ok"
+        if pci_map_bar__readback.ok is no or pci_map_bar__readback.value is not pci_map_bar__expected_low then
+            set pci_map_bar__reason to "map_verify_failed"
+        end
+        if pci_map_bar__reason is "ok" and pci_map_bar__kind is "mem64" then
+            set pci_map_bar__high_read to _read_locked(pci_map_bar__host, pci_map_bar__rec.bus, pci_map_bar__rec.slot, pci_map_bar__rec.function, PCI_BAR_OFFSET + (pci_map_bar__index + 1) * 4, 4)
+            set pci_map_bar__host to pci_map_bar__high_read.host
+            set pci_map_bar__expected_high to floor(pci_map_bar__new_base / PCI_32_LIMIT) mod PCI_32_LIMIT
+            if pci_map_bar__high_read.ok is no or pci_map_bar__high_read.value is not pci_map_bar__expected_high then
+                set pci_map_bar__reason to "map_verify_failed"
+            end
+        end
+        set pci_map_bar__unlocked to pci_unlock(pci_map_bar__host, "map_bar")
+        set pci_map_bar__host to pci_map_bar__unlocked.host
+        if pci_map_bar__reason is not "ok" then
+            give back {ok: no, host: pci_map_bar__host, device: pci_map_bar__rec, bar: nothing, reason: pci_map_bar__reason}
+        end
+        give back {
+            ok: yes,
+            host: pci_map_bar__host,
+            device: pci_map_bar__rec,
+            bar: {
+                index: pci_map_bar__index,
+                kind: pci_map_bar__kind,
+                base: pci_map_bar__new_base,
+                size: pci_map_bar__size,
+                bar_end: pci_map_bar__new_base + pci_map_bar__size,
+                prefetchable: bit_get(pci_map_bar__typebits, 3) is 1,
+                io: pci_map_bar__kind is "io"
+            },
+            reason: "ok"
+        }
+    end
+
+    to pci_probe_rom_bar(pci_probe_rom_bar__host, pci_probe_rom_bar__dev)
+        set pci_probe_rom_bar__checked to _validate_device(pci_probe_rom_bar__host, pci_probe_rom_bar__dev)
+        if pci_probe_rom_bar__checked.ok is no then
+            give back {ok: no, host: pci_probe_rom_bar__host, device: pci_probe_rom_bar__dev, bar: nothing, reason: pci_probe_rom_bar__checked.reason}
+        end
+        set pci_probe_rom_bar__rec to pci_probe_rom_bar__checked.record
+        if header_type(pci_probe_rom_bar__rec) is not PCI_HEADER_NORMAL then
+            give back {ok: no, host: pci_probe_rom_bar__host, device: pci_probe_rom_bar__rec, bar: nothing, reason: "unsupported_header"}
+        end
+        if pci_probe_rom_bar__rec.rom_present is no then
+            give back {ok: no, host: pci_probe_rom_bar__host, device: pci_probe_rom_bar__rec, bar: nothing, reason: "rom_absent"}
+        end
+        set pci_probe_rom_bar__locked to pci_lock(pci_probe_rom_bar__host, "probe_rom")
+        if pci_probe_rom_bar__locked.ok is no then
+            give back {ok: no, host: pci_probe_rom_bar__host, device: pci_probe_rom_bar__rec, bar: nothing, reason: "busy"}
+        end
+        set pci_probe_rom_bar__host to pci_probe_rom_bar__locked.host
+        set pci_probe_rom_bar__orig_res to _read_locked(pci_probe_rom_bar__host, pci_probe_rom_bar__rec.bus, pci_probe_rom_bar__rec.slot, pci_probe_rom_bar__rec.function, PCI_ROM_OFFSET, 4)
+        if pci_probe_rom_bar__orig_res.ok is no then
+            set pci_probe_rom_bar__unlocked to pci_unlock(pci_probe_rom_bar__orig_res.host, "probe_rom")
+            give back {ok: no, host: pci_probe_rom_bar__unlocked.host, device: pci_probe_rom_bar__rec, bar: nothing, reason: pci_probe_rom_bar__orig_res.reason}
+        end
+        set pci_probe_rom_bar__host to pci_probe_rom_bar__orig_res.host
+        set pci_probe_rom_bar__orig to pci_probe_rom_bar__orig_res.value
+        set pci_probe_rom_bar__wr to _write_locked(pci_probe_rom_bar__host, pci_probe_rom_bar__rec.bus, pci_probe_rom_bar__rec.slot, pci_probe_rom_bar__rec.function, PCI_ROM_OFFSET, 4, 4294967294)
+        set pci_probe_rom_bar__host to pci_probe_rom_bar__wr.host
+        set pci_probe_rom_bar__pr to _read_locked(pci_probe_rom_bar__host, pci_probe_rom_bar__rec.bus, pci_probe_rom_bar__rec.slot, pci_probe_rom_bar__rec.function, PCI_ROM_OFFSET, 4)
+        set pci_probe_rom_bar__host to pci_probe_rom_bar__pr.host
+        set pci_probe_rom_bar__reason to "ok"
+        set pci_probe_rom_bar__bar to nothing
+        if pci_probe_rom_bar__pr.ok is no then
+            set pci_probe_rom_bar__reason to pci_probe_rom_bar__pr.reason
+        else if pci_probe_rom_bar__pr.value is 0 then
+            set pci_probe_rom_bar__reason to "rom_absent"
+        else if pci_probe_rom_bar__pr.value mod 2048 is not 0 then
+            set pci_probe_rom_bar__reason to "rom_invalid_mask"
+        else
+            set pci_probe_rom_bar__size to PCI_32_LIMIT - pci_probe_rom_bar__pr.value
+            if pci_probe_rom_bar__size < 2048 or pci_probe_rom_bar__size > PCI_MAX_MEM32_SIZE or is_power_of_two(pci_probe_rom_bar__size) is no then
+                set pci_probe_rom_bar__reason to "rom_size_overflow"
+            else
+                set pci_probe_rom_bar__base to pci_probe_rom_bar__orig - (pci_probe_rom_bar__orig mod 2048)
+                if pci_probe_rom_bar__base mod pci_probe_rom_bar__size is not 0 then
+                    set pci_probe_rom_bar__reason to "unaligned_rom_base"
+                else if pci_probe_rom_bar__base + pci_probe_rom_bar__size > PCI_32_LIMIT then
+                    set pci_probe_rom_bar__reason to "rom_overflow"
+                else
+                    set pci_probe_rom_bar__bar to {
+                        index: -1,
+                        kind: "rom",
+                        base: pci_probe_rom_bar__base,
+                        size: pci_probe_rom_bar__size,
+                        bar_end: pci_probe_rom_bar__base + pci_probe_rom_bar__size,
+                        enabled: pci_probe_rom_bar__orig mod 2 is 1,
+                        prefetchable: no,
+                        io: no
+                    }
+                end
+            end
+        end
+        set pci_probe_rom_bar__restore to _write_locked(pci_probe_rom_bar__host, pci_probe_rom_bar__rec.bus, pci_probe_rom_bar__rec.slot, pci_probe_rom_bar__rec.function, PCI_ROM_OFFSET, 4, pci_probe_rom_bar__orig)
+        set pci_probe_rom_bar__host to pci_probe_rom_bar__restore.host
+        set pci_probe_rom_bar__unlocked to pci_unlock(pci_probe_rom_bar__host, "probe_rom")
+        set pci_probe_rom_bar__host to pci_probe_rom_bar__unlocked.host
+        if pci_probe_rom_bar__reason is not "ok" then
+            give back {ok: no, host: pci_probe_rom_bar__host, device: pci_probe_rom_bar__rec, bar: nothing, reason: pci_probe_rom_bar__reason}
+        end
+        give back {ok: yes, host: pci_probe_rom_bar__host, device: pci_probe_rom_bar__rec, bar: pci_probe_rom_bar__bar, reason: "ok"}
+    end
+
+    to pci_enable_device(pci_enable_device__host, pci_enable_device__dev, pci_enable_device__flags)
+        set pci_enable_device__checked to _validate_device(pci_enable_device__host, pci_enable_device__dev)
+        if pci_enable_device__checked.ok is no then
+            give back {ok: no, host: pci_enable_device__host, device: pci_enable_device__dev, command: 0, reason: pci_enable_device__checked.reason}
+        end
+        if pci_enable_device__flags < 0 or pci_enable_device__flags > 7 then
+            give back {ok: no, host: pci_enable_device__host, device: pci_enable_device__checked.record, command: 0, reason: "bad_flags"}
+        end
+        set pci_enable_device__locked to pci_lock(pci_enable_device__host, "enable_device")
+        if pci_enable_device__locked.ok is no then
+            give back {ok: no, host: pci_enable_device__host, device: pci_enable_device__checked.record, command: 0, reason: "busy"}
+        end
+        set pci_enable_device__host to pci_enable_device__locked.host
+        set pci_enable_device__rec to pci_enable_device__checked.record
+        set pci_enable_device__old_res to _read_locked(pci_enable_device__host, pci_enable_device__rec.bus, pci_enable_device__rec.slot, pci_enable_device__rec.function, 4, 2)
+        if pci_enable_device__old_res.ok is no then
+            set pci_enable_device__unlocked to pci_unlock(pci_enable_device__host, "enable_device")
+            give back {ok: no, host: pci_enable_device__unlocked.host, device: pci_enable_device__rec, command: 0, reason: pci_enable_device__old_res.reason}
+        end
+        set pci_enable_device__new_cmd to (pci_enable_device__old_res.value - (pci_enable_device__old_res.value mod 8)) + pci_enable_device__flags
+        set pci_enable_device__wr to _write_locked(pci_enable_device__host, pci_enable_device__rec.bus, pci_enable_device__rec.slot, pci_enable_device__rec.function, 4, 2, pci_enable_device__new_cmd)
+        set pci_enable_device__host to pci_enable_device__wr.host
+        set pci_enable_device__rb to _read_locked(pci_enable_device__host, pci_enable_device__rec.bus, pci_enable_device__rec.slot, pci_enable_device__rec.function, 4, 2)
+        set pci_enable_device__host to pci_enable_device__rb.host
+        set pci_enable_device__reason to "ok"
+        if pci_enable_device__wr.ok is no then
+            set pci_enable_device__reason to pci_enable_device__wr.reason
+        else if pci_enable_device__rb.ok is no or pci_enable_device__rb.value is not pci_enable_device__new_cmd then
+            set pci_enable_device__reason to "enable_verify_failed"
+        end
+        set pci_enable_device__unlocked to pci_unlock(pci_enable_device__host, "enable_device")
+        set pci_enable_device__host to pci_enable_device__unlocked.host
+        if pci_enable_device__reason is not "ok" then
+            give back {ok: no, host: pci_enable_device__host, device: pci_enable_device__rec, command: pci_enable_device__old_res.value, reason: pci_enable_device__reason}
+        end
+        give back {ok: yes, host: pci_enable_device__host, device: pci_enable_device__rec, command: pci_enable_device__new_cmd, reason: "ok"}
+    end
+
+    to pci_disable_device(pci_disable_device__host, pci_disable_device__dev)
+        give back pci_enable_device(pci_disable_device__host, pci_disable_device__dev, 0)
+    end
+
+    to pci_parse_capabilities(pci_parse_capabilities__host, pci_parse_capabilities__dev)
+        set pci_parse_capabilities__checked to _validate_device(pci_parse_capabilities__host, pci_parse_capabilities__dev)
+        if pci_parse_capabilities__checked.ok is no then
+            give back {ok: no, host: pci_parse_capabilities__host, device: pci_parse_capabilities__dev, caps: [], count: 0, reason: pci_parse_capabilities__checked.reason}
+        end
+        set pci_parse_capabilities__locked to pci_lock(pci_parse_capabilities__host, "parse_capabilities")
+        if pci_parse_capabilities__locked.ok is no then
+            give back {ok: no, host: pci_parse_capabilities__host, device: pci_parse_capabilities__checked.record, caps: [], count: 0, reason: "busy"}
+        end
+        set pci_parse_capabilities__host to pci_parse_capabilities__locked.host
+        set pci_parse_capabilities__rec to pci_parse_capabilities__checked.record
+        set pci_parse_capabilities__st_res to _read_locked(pci_parse_capabilities__host, pci_parse_capabilities__rec.bus, pci_parse_capabilities__rec.slot, pci_parse_capabilities__rec.function, 6, 2)
+        if pci_parse_capabilities__st_res.ok is no then
+            set pci_parse_capabilities__unlocked to pci_unlock(pci_parse_capabilities__host, "parse_capabilities")
+            give back {ok: no, host: pci_parse_capabilities__unlocked.host, device: pci_parse_capabilities__rec, caps: [], count: 0, reason: pci_parse_capabilities__st_res.reason}
+        end
+        set pci_parse_capabilities__caps to []
+        set pci_parse_capabilities__reason to "ok"
+        if bit_get(pci_parse_capabilities__st_res.value, 4) is 1 then
+            set pci_parse_capabilities__ptr_res to _read_locked(pci_parse_capabilities__host, pci_parse_capabilities__rec.bus, pci_parse_capabilities__rec.slot, pci_parse_capabilities__rec.function, PCI_CAP_POINTER, 1)
+            set pci_parse_capabilities__host to pci_parse_capabilities__ptr_res.host
+            if pci_parse_capabilities__ptr_res.ok is no then
+                set pci_parse_capabilities__reason to pci_parse_capabilities__ptr_res.reason
+            else
+                set pci_parse_capabilities__pointer to pci_parse_capabilities__ptr_res.value
+                if pci_parse_capabilities__pointer < PCI_CAP_START or pci_parse_capabilities__pointer > PCI_CAP_END or pci_parse_capabilities__pointer mod 4 is not 0 then
+                    set pci_parse_capabilities__reason to "bad_cap_pointer"
+                else
+                    set pci_parse_capabilities__visited to []
+                    while pci_parse_capabilities__pointer is not 0 and pci_parse_capabilities__reason is "ok"
+                        if pci_parse_capabilities__pointer < PCI_CAP_START or pci_parse_capabilities__pointer > PCI_CAP_END or pci_parse_capabilities__pointer mod 4 is not 0 then
+                            set pci_parse_capabilities__reason to "bad_cap_pointer"
+                        else if list_contains(pci_parse_capabilities__visited, pci_parse_capabilities__pointer) then
+                            set pci_parse_capabilities__reason to "cap_loop"
+                        else if length(pci_parse_capabilities__caps) >= PCI_CAP_MAX then
+                            set pci_parse_capabilities__reason to "cap_overflow"
+                        else
+                            set pci_parse_capabilities__visited to push(pci_parse_capabilities__visited, pci_parse_capabilities__pointer)
+                            set pci_parse_capabilities__id_res to _read_locked(pci_parse_capabilities__host, pci_parse_capabilities__rec.bus, pci_parse_capabilities__rec.slot, pci_parse_capabilities__rec.function, pci_parse_capabilities__pointer, 1)
+                            set pci_parse_capabilities__host to pci_parse_capabilities__id_res.host
+                            set pci_parse_capabilities__next_res to _read_locked(pci_parse_capabilities__host, pci_parse_capabilities__rec.bus, pci_parse_capabilities__rec.slot, pci_parse_capabilities__rec.function, pci_parse_capabilities__pointer + 1, 1)
+                            set pci_parse_capabilities__host to pci_parse_capabilities__next_res.host
+                            if pci_parse_capabilities__id_res.ok is no or pci_parse_capabilities__next_res.ok is no then
+                                set pci_parse_capabilities__reason to "bad_cap_pointer"
+                            else
+                                set pci_parse_capabilities__caps to push(pci_parse_capabilities__caps, {id: pci_parse_capabilities__id_res.value, offset: pci_parse_capabilities__pointer, next: pci_parse_capabilities__next_res.value})
+                                set pci_parse_capabilities__pointer to pci_parse_capabilities__next_res.value
+                            end
+                        end
+                    end
+                end
+            end
+        end
+        set pci_parse_capabilities__unlocked to pci_unlock(pci_parse_capabilities__host, "parse_capabilities")
+        set pci_parse_capabilities__host to pci_parse_capabilities__unlocked.host
+        if pci_parse_capabilities__reason is not "ok" then
+            give back {ok: no, host: pci_parse_capabilities__host, device: pci_parse_capabilities__rec, caps: pci_parse_capabilities__caps, count: length(pci_parse_capabilities__caps), reason: pci_parse_capabilities__reason}
+        end
+        give back {ok: yes, host: pci_parse_capabilities__host, device: pci_parse_capabilities__rec, caps: pci_parse_capabilities__caps, count: length(pci_parse_capabilities__caps), reason: "ok"}
+    end
+
+    to pci_find_capability(pci_find_capability__host, pci_find_capability__dev, pci_find_capability__cap_id)
+        set pci_find_capability__parsed to pci_parse_capabilities(pci_find_capability__host, pci_find_capability__dev)
+        if pci_find_capability__parsed.ok is no then
+            give back {ok: no, host: pci_find_capability__parsed.host, device: pci_find_capability__parsed.device, capability: nothing, offset: -1, reason: pci_find_capability__parsed.reason}
+        end
+        for each pci_find_capability__cap in pci_find_capability__parsed.caps
+            if pci_find_capability__cap.id is pci_find_capability__cap_id then
+                give back {ok: yes, host: pci_find_capability__parsed.host, device: pci_find_capability__parsed.device, capability: pci_find_capability__cap, offset: pci_find_capability__cap.offset, reason: "ok"}
+            end
+        end
+        give back {ok: yes, host: pci_find_capability__parsed.host, device: pci_find_capability__parsed.device, capability: nothing, offset: -1, reason: "not_found"}
+    end
+
+    to virtio_legacy_id(virtio_legacy_id__dev_id)
+        if virtio_legacy_id__dev_id >= 4096 and virtio_legacy_id__dev_id <= 4159 then
+            give back virtio_legacy_id__dev_id - 4096
+        end
+        give back -1
+    end
+
+    to virtio_modern_id(virtio_modern_id__dev_id)
+        if virtio_modern_id__dev_id >= 4160 and virtio_modern_id__dev_id <= 4223 then
+            give back virtio_modern_id__dev_id - 4160
+        end
+        give back -1
+    end
+
+    to pci_collect_virtio(pci_collect_virtio__host, pci_collect_virtio__capacity)
+        if pci_collect_virtio__host is nothing or pci_collect_virtio__host.kind is not "pci_host" then
+            give back {ok: no, host: pci_collect_virtio__host, devices: [], count: 0, required: 0, truncated: no, reason: "bad_host"}
+        end
+        if pci_collect_virtio__capacity <= 0 then
+            give back {ok: no, host: pci_collect_virtio__host, devices: [], count: 0, required: 0, truncated: no, reason: "bad_capacity"}
+        end
+        set pci_collect_virtio__enum_res to pci_enumerate(pci_collect_virtio__host, 65536)
+        if pci_collect_virtio__enum_res.ok is no then
+            give back {ok: no, host: pci_collect_virtio__enum_res.host, devices: [], count: 0, required: 0, truncated: no, reason: pci_collect_virtio__enum_res.reason}
+        end
+        set pci_collect_virtio__out to []
+        set pci_collect_virtio__required to 0
+        set pci_collect_virtio__truncated to pci_collect_virtio__enum_res.truncated
+        for each pci_collect_virtio__rec in pci_collect_virtio__enum_res.devices
+            set pci_collect_virtio__vid to config_u16(pci_collect_virtio__rec, 0)
+            set pci_collect_virtio__did to config_u16(pci_collect_virtio__rec, 2)
+            if pci_collect_virtio__vid is PCI_VENDOR_VIRTIO and pci_collect_virtio__did >= 4096 and pci_collect_virtio__did <= 4351 then
+                set pci_collect_virtio__required to pci_collect_virtio__required + 1
+                if length(pci_collect_virtio__out) < pci_collect_virtio__capacity then
+                    set pci_collect_virtio__out to push(pci_collect_virtio__out, {
+                        device: pci_collect_virtio__rec,
+                        bus: pci_collect_virtio__rec.bus,
+                        slot: pci_collect_virtio__rec.slot,
+                        function: pci_collect_virtio__rec.function,
+                        vendor_id: pci_collect_virtio__vid,
+                        device_id: pci_collect_virtio__did,
+                        legacy_id: virtio_legacy_id(pci_collect_virtio__did),
+                        modern_id: virtio_modern_id(pci_collect_virtio__did),
+                        class_code: config_byte(pci_collect_virtio__rec, 11),
+                        header_type: header_type(pci_collect_virtio__rec)
+                    })
+                else
+                    set pci_collect_virtio__truncated to yes
+                end
+            end
+        end
+        give back {
+            ok: yes,
+            host: pci_collect_virtio__enum_res.host,
+            devices: pci_collect_virtio__out,
+            count: length(pci_collect_virtio__out),
+            required: pci_collect_virtio__required,
+            truncated: pci_collect_virtio__truncated,
+            reason: "ok"
+        }
+    end
+
+    export all
+end

@@ -1,0 +1,61 @@
+ROUND=1
+   - Consumers only grep that string with no device count/BAR/config assertions: `tests/headless_qemu/check_peripherals.sh:39`, `check_virtio.sh:36`, `check_nvme.sh:206`. This would pass even if `pci.c` were entirely stubbed. There are no negative/edge-case tests for `0xFFFF` absence, multifunction, header type 1/2, 64-bit/IO BARs, capacity truncation, or malformed inputs.
+
+2. **Stack buffer overflow (CWE-787) in `pci_collect_virtio`.**
+   - `kernel/drivers/pci.c:178-179` checks `count < capacity` only at bus/slot loop boundaries; the inner function loop at `pci.c:195-210` has no capacity guard and does `devices[count++] = probe` at `pci.c:209`.
+   - A hostile PCI device exposing a multifunction slot with several matching virtio IDs can overflow the fixed `devices[32]` stack arrays at `pci.c:220` and `pci.c:282` (e.g., 31 matches + 8 functions = write through index 38). Must bound per-item and return overflow error.
+
+3. **`pci_get_bar` performs destructive config writes on non-type-0 devices.**
+   - `kernel/drivers/pci.c:317-386` never validates `dev->header_type & 0x7F == 0`. For PCI-to-PCI bridges (type 1) and CardBus bridges (type 2), offsets `0x10..0x24` are not all BARs; `pci.c:354`, `pci.c:357`, `pci.c:361` write `0xFFFFFFFF`/restore over bridge bus/window/ROM registers, which can corrupt bus forwarding or hang the machine. It also accepts nonexistent devices (`vendor_id == 0xFFFF`) and stale/forged descriptors.
+   - `pci.c:342-348` treats the high dword of a 64-bit BAR as an independent BAR when caller passes `index+1`; probing/restoring it rewrites the low BAR's upper half. Caller reaches this via `virtio.c:466-508` capability BAR indices.
+
+## [MAJOR] Findings
+
+4. **No synchronization around PCI config-space I/O.**
+   - `pci.c:27-61` and `pci.c:350-362` perform bare CF8/CFC port I/O and non-atomic read-modify-write sequences with no lock/IRQ mask, while SMP spinlocks already exist (e.g., `kernel/drivers/entropy.c:53`). Concurrent `pci_read32`/`pci_write16`/BAR probing can interleave address/data latches and corrupt unrelated device registers; a second CPU using a device while `pci_get_bar` clears IO/MEMORY decode (`pci.c:351-352`) can trigger faults.
+
+5. **Unvalidated device descriptors and offsets allow config-address aliasing / null deref.**
+   - `pci_address` (`pci.c:18-25`) trusts `bus/slot/function` from a publicly writable struct; `slot > 31` or `function > 7` bleeds bits into adjacent address fields and reads/writes the wrong device.
+   - Null `dev` dereferences in `pci_read32/16/8` (`pci.c:27-45`), `pci_write32/16` (`pci.c:47-61`), `pci_enable_device` (`pci.c:307-315`), and `pci_get_bar` (`pci.c:333` is guarded but read/write helpers are not). `pci_read16`/`pci_write16` silently ignore odd offsets (`pci.c:35,37,55`) and `pci_read32` aliases `0xFD..0xFF` to `0xFC` (`pci.c:24`), with no extended-config-space range check.
+
+6. **BAR sizing/base logic has overflow and fabricated-value bugs.**
+   - IO BARs are computed as 32-bit values including reserved upper 16 bits (`pci.c:367-372`); 32-bit 4 GiB BAR sizes wrap to 0; an unimplemented all-ones BAR yields `mem_mask=0xFFFFFFF0`, `size=0x10`, `base=0xFFFFFFF0` (`pci.c:381-385`); size 0 is silently fabricated as `0x1000` (`pci.c:388-390`) instead of erroring. No check that size is a power of two, base is aligned, or `base+size` does not overflow. Treating `original == 0` as absent (`pci.c:334-340`) also misclassifies a valid BAR at address 0.
+
+7. **Enumeration is incomplete and silently lossy.**
+   - `pci.c:91-123`, `pci.c:135-168`, `pci.c:236-278` skip a whole slot if function 0 returns `0xFFFF` (`pci.c:99`, `143`, `252`), never enumerate ARI functions 8–255, never traverse buses via PCI bridge secondary/subordinate ranges or ACPI `_CRS`/MCFG/ECAM, and have no capability-list parsing, MSI/MSI-X, interrupt-pin, or ROM-BAR handling.
+   - `pci_enumerate` returns `0` for both error (`devices == 0 || capacity <= 0`, `pci.c:240-242`) and zero devices, and truncates at `capacity` with no `truncated`/required-count output (`pci.c:244,270`), so `fs/sysfs.c:374` cannot detect missing devices.
+   - Every `pci_find_*` call performs a full 256-bus CF8 scan with no topology cache; repeated probes are an unbounded-ish boot-time DoS on slow/hostile bus fabrics.
+
+8. **Public helper API lacks input/state safety.**
+   - `pci_enable_device` (`pci.c:307-315`) writes command bits and reports success solely on `PCI_COMMAND_MEMORY`, even for IO-only/nonexistent devices or failed writes. `pci_collect_virtio` computes legacy ID with potential uint16 underflow for `virtio_id == 0` (`pci.c:197`). `pci_find_device` treats `vendor_id == 0` / `device_id == 0` as wildcards (`pci.c:116-117`), making exact device 0 unsearchable.
+
+VERDICT: NOT PRODUCTION-READY
+NEEDS_MORE_SLICES: Rewrite PCI enumeration around a locked, validated descriptor/config-access layer: fix `pci_collect_virtio` capacity overflow, gate BAR probing by header type/index/64-bit pair, handle all-ones/overflow/BAR alignment, add SMP locking + field/offset validation, support complete multifunction/ARI/bridge/ECAM or explicitly ledger-core-blocked behavior, and replace the unconditional marker with real end-to-end QEMU and negative tests asserting enumerated device/BAR state.
+timestamp=2027-01-01T21:52:08.417Z level=INFO run=3c0e0996 message="Sent HTTP response" http.span=62119 role=server http.method=GET http.url=/api/event http.status=200
+timestamp=2027-01-01T21:52:08.424Z level=INFO run=3c0e0996 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2027-01-01T21:52:08.424Z level=INFO run=3c0e0996 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo/.git/HEAD type=file http.span=62226 role=server
+timestamp=2027-01-01T21:52:08.428Z level=INFO run=3c0e0996 message="watcher stopped" path=/home/runner/CLAUDE.md type=file role=server
+timestamp=2027-01-01T21:52:08.428Z level=INFO run=3c0e0996 message="watcher stopped" path=/home/runner/AGENTS.md type=file role=server
+timestamp=2027-01-01T21:52:08.428Z level=INFO run=3c0e0996 message="watcher stopped" path=/home/runner/work/CLAUDE.md type=file role=server
+timestamp=2027-01-01T21:52:08.428Z level=INFO run=3c0e0996 message="watcher stopped" path=/home/runner/work/AGENTS.md type=file role=server
+timestamp=2027-01-01T21:52:08.428Z level=INFO run=3c0e0996 message="watcher stopped" path=/home/runner/work/rbos-ops/CLAUDE.md type=file role=server
+timestamp=2027-01-01T21:52:08.428Z level=INFO run=3c0e0996 message="watcher stopped" path=/home/runner/work/rbos-ops/AGENTS.md type=file role=server
+timestamp=2027-01-01T21:52:08.428Z level=INFO run=3c0e0996 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/CLAUDE.md type=file role=server
+timestamp=2027-01-01T21:52:08.429Z level=INFO run=3c0e0996 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/AGENTS.md type=file role=server
+timestamp=2027-01-01T21:52:08.429Z level=INFO run=3c0e0996 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo/CLAUDE.md type=file role=server
+timestamp=2027-01-01T21:52:08.429Z level=INFO run=3c0e0996 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo/AGENTS.md type=file role=server
+timestamp=2027-01-01T21:52:08.429Z level=INFO run=3c0e0996 message="watcher stopped" path=/home/runner/.config/opencode/AGENTS.md type=file role=server
+timestamp=2027-01-01T21:52:08.429Z level=INFO run=3c0e0996 message="watcher stopped" path=/home/runner/.config/opencode/skill type=file role=server
+timestamp=2027-01-01T21:52:08.429Z level=INFO run=3c0e0996 message="watcher stopped" path=/home/runner/.config/opencode/skills type=file role=server
+timestamp=2027-01-01T21:52:08.429Z level=INFO run=3c0e0996 message="watcher stopped" path=/home/runner/.opencode/skill type=file role=server
+timestamp=2027-01-01T21:52:08.429Z level=INFO run=3c0e0996 message="watcher stopped" path=/home/runner/.opencode/skills type=file role=server
+timestamp=2027-01-01T21:52:08.437Z level=INFO run=3c0e0996 message="watcher stopped" path=/etc type=entries http.span=62239 role=server
+timestamp=2027-01-01T21:52:08.437Z level=INFO run=3c0e0996 message="watcher stopped" path=/ type=entries http.span=62239 role=server
+timestamp=2027-01-01T21:52:08.437Z level=INFO run=3c0e0996 message="watcher stopped" path=/home type=entries http.span=62239 role=server
+timestamp=2027-01-01T21:52:08.437Z level=INFO run=3c0e0996 message="watcher stopped" path=/home/runner type=entries http.span=62239 role=server
+timestamp=2027-01-01T21:52:08.437Z level=INFO run=3c0e0996 message="watcher stopped" path=/home/runner/work type=entries http.span=62239 role=server
+timestamp=2027-01-01T21:52:08.437Z level=INFO run=3c0e0996 message="watcher stopped" path=/home/runner/work/rbos-ops type=entries http.span=62239 role=server
+timestamp=2027-01-01T21:52:08.437Z level=INFO run=3c0e0996 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops type=entries http.span=62239 role=server
+timestamp=2027-01-01T21:52:08.437Z level=INFO run=3c0e0996 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo type=entries http.span=62239 role=server
+timestamp=2027-01-01T21:52:08.438Z level=INFO run=3c0e0996 message="watcher stopped" path=/home/runner/.config/opencode type=directory http.span=62240 role=server
+timestamp=2027-01-01T21:52:08.442Z level=INFO run=3c0e0996 message="watcher stopped" path=/home/runner/.opencode type=directory http.span=62244 role=server

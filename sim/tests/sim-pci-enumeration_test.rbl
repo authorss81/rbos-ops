@@ -1,0 +1,552 @@
+test "pci-enumeration: host device validation and config space access"
+    import SimPci
+    set host to SimPci.host_new()
+    expect host.kind to be "pci_host"
+    expect host.devices to be []
+    expect host.config_busy to be no
+
+    set dev to SimPci.device_new(0, 1, 0, 32902, 4660)
+    set dev to SimPci.pci_set_class(dev, 2, 0, 0)
+    set added to SimPci.pci_host_add_device(host, dev)
+    expect added.ok to be yes
+    expect added.reason to be "ok"
+    expect added.device.uid to be 1
+    set host to added.host
+    set dev to added.device
+
+    set dup to SimPci.pci_host_add_device(host, SimPci.device_new(0, 1, 0, 32902, 39321))
+    expect dup.ok to be no
+    expect dup.reason to be "duplicate_device"
+    expect SimPci.pci_host_add_device(host, SimPci.device_new(0, 32, 0, 1, 2)).reason to be "bad_slot"
+    expect SimPci.pci_host_add_device(host, SimPci.device_new(0, 0, 8, 1, 2)).reason to be "bad_function"
+    expect SimPci.pci_host_add_device(host, SimPci.device_new(0, 0, 0, 65535, 2)).reason to be "bad_vendor"
+    expect SimPci.pci_host_add_device(host, SimPci.device_new(256, 0, 0, 1, 2)).reason to be "bad_bus"
+
+    set rv to SimPci.pci_read16(host, dev, 0)
+    expect rv.ok to be yes
+    expect rv.value to be 32902
+    expect SimPci.vendor_id(dev) to be 32902
+    expect SimPci.device_id(dev) to be 4660
+    expect SimPci.class_code(dev) to be 2
+    expect SimPci.pci_read16(rv.host, dev, 2).value to be 4660
+    set rv to SimPci.pci_read32(rv.host, dev, 0)
+    expect rv.value to be 4660 * 65536 + 32902
+    set host to rv.host
+
+    set odd to SimPci.pci_read16(host, dev, 1)
+    expect odd.ok to be no
+    expect odd.reason to be "bad_offset"
+    expect odd.value to be 0
+    set oob to SimPci.pci_read32(host, dev, 256)
+    expect oob.ok to be no
+    expect oob.reason to be "out_of_range"
+    set unaligned to SimPci.pci_read32(host, dev, 254)
+    expect unaligned.ok to be no
+    expect unaligned.reason to be "bad_offset"
+
+    set wr to SimPci.pci_write8(host, dev, 8, 7)
+    expect wr.ok to be yes
+    set host to wr.host
+    expect SimPci.revision_id(wr.device) to be 7
+    set wr32 to SimPci.pci_write32(host, dev, 16, 305419896)
+    expect wr32.ok to be yes
+    set host to wr32.host
+    expect SimPci.pci_read32(host, wr32.device, 16).value to be 305419896
+    expect SimPci.pci_write16(host, dev, 4, 70000).reason to be "bad_value"
+    expect SimPci.pci_write16(host, dev, 5, 1).reason to be "bad_offset"
+
+    set forged to {
+        kind: "pci_device",
+        uid: dev.uid,
+        bus: 2,
+        slot: 0,
+        function: 0
+    }
+    set fr to SimPci.pci_read32(host, forged, 0)
+    expect fr.ok to be no
+    expect fr.reason to be "stale_descriptor"
+    set zero to SimPci.device_new(3, 0, 0, 1, 2)
+    expect SimPci.pci_read32(host, zero, 0).reason to be "stale_descriptor"
+    expect SimPci.pci_read32(host, nothing, 0).reason to be "bad_argument"
+end
+
+test "pci-enumeration: config locking serializes access and validates owner"
+    import SimPci
+    set host to SimPci.host_new()
+    set added to SimPci.pci_host_add_device(host, SimPci.device_new(0, 1, 0, 4334, 51966))
+    set host to added.host
+    set dev to added.device
+
+    set lk to SimPci.pci_lock(host, "cpu0")
+    expect lk.ok to be yes
+    set host to lk.host
+    expect SimPci.pci_lock(host, "cpu1").ok to be no
+    expect SimPci.pci_lock(host, "cpu1").reason to be "busy"
+    set blocked to SimPci.pci_read32(host, dev, 0)
+    expect blocked.ok to be no
+    expect blocked.reason to be "busy"
+    expect SimPci.pci_enumerate(host, 8).reason to be "busy"
+    expect SimPci.pci_unlock(host, "cpu1").reason to be "not_owner"
+    set ul to SimPci.pci_unlock(host, "cpu0")
+    expect ul.ok to be yes
+    set host to ul.host
+    expect SimPci.pci_unlock(host, "cpu0").reason to be "not_locked"
+    set okread to SimPci.pci_read16(host, dev, 0)
+    expect okread.ok to be yes
+    expect okread.value to be 4334
+    set host to okread.host
+    expect host.config_reads to be 1
+    set w to SimPci.pci_write8(host, dev, 8, 3)
+    set host to w.host
+    expect host.config_writes to be 1
+end
+
+test "pci-enumeration: cf8 addressing and exact device lookup"
+    import SimPci
+    set ef to SimPci.pci_cf8_address(0, 1, 2, 64)
+    expect ef.ok to be yes
+    expect ef.address to be 2147483648 + 2048 + 512 + 64
+    expect SimPci.pci_cf8_address(1, 0, 0, 0).address to be 2147483648 + 65536
+    expect SimPci.pci_cf8_address(256, 0, 0, 0).reason to be "bad_bus"
+    expect SimPci.pci_cf8_address(0, 32, 0, 0).reason to be "bad_slot"
+    expect SimPci.pci_cf8_address(0, 0, 8, 0).reason to be "bad_function"
+    expect SimPci.pci_cf8_address(0, 0, 0, 2).reason to be "bad_offset"
+    expect SimPci.pci_cf8_address(0, 0, 0, 256).reason to be "bad_offset"
+
+    set host to SimPci.host_new()
+    set added to SimPci.pci_host_add_device(host, SimPci.device_new(0, 2, 0, 0, 0))
+    set host to added.host
+    set dev to added.device
+    set cf8 to SimPci.pci_cf8_read32(host, dev, 0)
+    expect cf8.ok to be yes
+    expect cf8.value to be 0
+    expect cf8.address to be 2147483648 + 4096
+    expect SimPci.pci_cf8_read32(cf8.host, dev, 256).reason to be "bad_offset"
+
+    set exact to SimPci.pci_find_device(cf8.host, 0, 0)
+    expect exact.ok to be yes
+    expect exact.found to be yes
+    expect exact.device.uid to be dev.uid
+    set missing to SimPci.pci_find_device(exact.host, 65535, 0)
+    expect missing.ok to be yes
+    expect missing.found to be no
+    expect missing.reason to be "not_found"
+    set other to SimPci.pci_find_device(missing.host, 4334, 0)
+    expect other.found to be no
+    expect SimPci.pci_find_device(missing.host, 70000, 0).reason to be "bad_id"
+end
+
+test "pci-enumeration: union scan covers multifunction bridges ari and orphan exclusion"
+    import SimPci
+    set host to SimPci.host_new()
+    set bridge to SimPci.device_new(0, 0, 0, 32902, 9240)
+    set bridge to SimPci.pci_set_header_type(bridge, 1, yes)
+    set bridge to SimPci.pci_set_bridge_buses(bridge, 0, 1, 2)
+    set b0 to SimPci.pci_host_add_device(host, bridge)
+    set host to b0.host
+
+    set bridge_fn1 to SimPci.device_new(0, 0, 1, 32902, 4660)
+    set host to SimPci.pci_host_add_device(host, bridge_fn1).host
+    set rootdev to SimPci.device_new(0, 1, 0, 6900, 4097)
+    set host to SimPci.pci_host_add_device(host, rootdev).host
+
+    set ari0 to SimPci.device_new(0, 2, 0, 6900, 4161)
+    set ari0 to SimPci.pci_set_header_type(ari0, 0, yes)
+    set ari0 to SimPci.pci_set_ari(ari0)
+    set host to SimPci.pci_host_add_device(host, ari0).host
+    set ari8 to SimPci.device_new(0, 2, 12, 6900, 4162)
+    set ari8 to SimPci.pci_set_ari(ari8)
+    set host to SimPci.pci_host_add_device(host, ari8).host
+
+    set orphanfn to SimPci.device_new(0, 5, 2, 4660, 22136)
+    set host to SimPci.pci_host_add_device(host, orphanfn).host
+
+    set nonmf0 to SimPci.device_new(0, 6, 0, 4369, 8738)
+    set host to SimPci.pci_host_add_device(host, nonmf0).host
+    set hiddenfn to SimPci.device_new(0, 6, 1, 4369, 13107)
+    set host to SimPci.pci_host_add_device(host, hiddenfn).host
+
+    set bus1bridge to SimPci.device_new(1, 1, 0, 32902, 9288)
+    set bus1bridge to SimPci.pci_set_header_type(bus1bridge, 1, no)
+    set bus1bridge to SimPci.pci_set_bridge_buses(bus1bridge, 1, 2, 2)
+    set host to SimPci.pci_host_add_device(host, bus1bridge).host
+    set bus1dev to SimPci.device_new(1, 0, 0, 6900, 4096)
+    set host to SimPci.pci_host_add_device(host, bus1dev).host
+    set bus2dev to SimPci.device_new(2, 0, 0, 6900, 4163)
+    set host to SimPci.pci_host_add_device(host, bus2dev).host
+    set bus9dev to SimPci.device_new(9, 0, 0, 57005, 48879)
+    set host to SimPci.pci_host_add_device(host, bus9dev).host
+
+    set en to SimPci.pci_enumerate(host, 32)
+    expect en.ok to be yes
+    expect en.reason to be "ok"
+    expect en.buses to be [0, 1, 2]
+    expect en.required to be 10
+    expect en.count to be 10
+    expect en.truncated to be no
+    set saw_fn1 to no
+    set saw_ari12 to no
+    set saw_orphanfn to no
+    set saw_hiddenfn to no
+    set saw_bus9 to no
+    for each rec in en.devices
+        if rec.function is 1 and rec.slot is 0 then
+            set saw_fn1 to yes
+        end
+        if rec.function is 12 and rec.slot is 2 then
+            set saw_ari12 to yes
+        end
+        if rec.function is 2 and rec.slot is 5 then
+            set saw_orphanfn to yes
+        end
+        if rec.function is 1 and rec.slot is 6 then
+            set saw_hiddenfn to yes
+        end
+        if rec.bus is 9 then
+            set saw_bus9 to yes
+        end
+    end
+    expect saw_fn1 to be yes
+    expect saw_ari12 to be yes
+    expect saw_orphanfn to be yes
+    expect saw_hiddenfn to be no
+    expect saw_bus9 to be no
+
+    set trunc to SimPci.pci_enumerate(en.host, 3)
+    expect trunc.ok to be yes
+    expect trunc.count to be 3
+    expect trunc.required to be 10
+    expect trunc.truncated to be yes
+    expect SimPci.pci_enumerate(trunc.host, 0).reason to be "bad_capacity"
+    set empty to SimPci.pci_enumerate(SimPci.host_new(), 4)
+    expect empty.ok to be yes
+    expect empty.count to be 0
+    expect empty.required to be 0
+end
+
+test "pci-enumeration: BAR probing handles mem32 mem64 io absent zero-base and errors"
+    import SimPci
+    set host to SimPci.host_new()
+    set dev to SimPci.device_new(0, 1, 0, 6966, 1)
+    set b0 to SimPci.pci_set_bar(dev, 0, "mem32", 16384, 4026531840)
+    expect b0.ok to be yes
+    set dev to b0.device
+    set b2 to SimPci.pci_set_bar_full(dev, 2, "mem64", 65536, 8589934592, yes)
+    expect b2.ok to be yes
+    set dev to b2.device
+    set b4 to SimPci.pci_set_bar(dev, 4, "io", 256, 57344)
+    expect b4.ok to be yes
+    set dev to b4.device
+    set b5 to SimPci.pci_set_bar(dev, 5, "mem32", 4096, 0)
+    expect b5.ok to be yes
+    set dev to b5.device
+    set added to SimPci.pci_host_add_device(host, dev)
+    set host to added.host
+    set dev to added.device
+
+    set p0 to SimPci.pci_probe_bar(host, dev, 0)
+    expect p0.ok to be yes
+    expect p0.bar.kind to be "mem32"
+    expect p0.bar.base to be 4026531840
+    expect p0.bar.size to be 16384
+    expect p0.bar.bar_end to be 4026548224
+    expect p0.bar.prefetchable to be no
+    expect p0.bar.io to be no
+    set host to p0.host
+
+    set p1 to SimPci.pci_probe_bar(host, dev, 1)
+    expect p1.ok to be no
+    expect p1.reason to be "bar_absent"
+    set host to p1.host
+
+    set p2 to SimPci.pci_probe_bar(host, dev, 2)
+    expect p2.ok to be yes
+    expect p2.bar.kind to be "mem64"
+    expect p2.bar.base to be 8589934592
+    expect p2.bar.size to be 65536
+    expect p2.bar.prefetchable to be yes
+    set host to p2.host
+    expect SimPci.pci_probe_bar(host, dev, 3).reason to be "bar_upper_half"
+
+    set p4 to SimPci.pci_probe_bar(host, dev, 4)
+    expect p4.ok to be yes
+    expect p4.bar.kind to be "io"
+    expect p4.bar.base to be 57344
+    expect p4.bar.size to be 256
+    expect p4.bar.io to be yes
+    set host to p4.host
+
+    set p5 to SimPci.pci_probe_bar(host, dev, 5)
+    expect p5.ok to be yes
+    expect p5.bar.base to be 0
+    expect p5.bar.size to be 4096
+    set host to p5.host
+
+    expect SimPci.pci_probe_bar(host, dev, 6).reason to be "bad_bar_index"
+    expect SimPci.pci_probe_bar(host, dev, -1).reason to be "bad_bar_index"
+    expect SimPci.pci_read32(host, dev, 16).value to be 4026531840
+    expect SimPci.pci_read32(host, dev, 24).value to be 4
+    expect SimPci.pci_read32(host, dev, 28).value to be 2
+    expect SimPci.pci_read32(host, dev, 32).value to be 57345
+
+    set bridge to SimPci.device_new(0, 3, 0, 32902, 4369)
+    set bridge to SimPci.pci_set_header_type(bridge, 1, no)
+    set bridge to SimPci.pci_set_bridge_buses(bridge, 0, 4, 4)
+    set addedb to SimPci.pci_host_add_device(host, bridge)
+    set host to addedb.host
+    set bdev to addedb.device
+    expect SimPci.pci_probe_bar(host, bdev, 0).reason to be "unsupported_header"
+    set bwr to SimPci.pci_write32(host, bdev, 16, 4294967295)
+    expect bwr.ok to be yes
+    set host to bwr.host
+    expect SimPci.pci_read32(host, bdev, 16).value to be 4294967295
+end
+
+test "pci-enumeration: BAR configuration validation and mapping"
+    import SimPci
+    set dev to SimPci.device_new(0, 1, 0, 4096, 8192)
+    expect SimPci.pci_set_bar(dev, 0, "mem32", 3000, 0).reason to be "bad_bar_size"
+    expect SimPci.pci_set_bar(dev, 0, "mem32", 4096, 256).reason to be "unaligned_bar_base"
+    expect SimPci.pci_set_bar(dev, 0, "mem32", 4096, 4294963200).reason to be "bar_overflow"
+    expect SimPci.pci_set_bar(dev, 0, "mem32", 2147483648, 0).reason to be "bar_overflow"
+    expect SimPci.pci_set_bar(dev, 0, "mem32", 4096, -16).reason to be "bad_bar_base"
+    expect SimPci.pci_set_bar(dev, 5, "mem64", 4096, 0).reason to be "bar_needs_pair"
+    expect SimPci.pci_set_bar(dev, 0, "weird", 4096, 0).reason to be "bad_bar_kind"
+    expect SimPci.pci_set_bar(dev, 6, "mem32", 4096, 0).reason to be "bad_bar_index"
+    expect SimPci.pci_set_bar(dev, 0, "io", 4096, 65408).reason to be "bar_overflow"
+
+    set d0 to SimPci.pci_set_bar(dev, 0, "mem32", 16384, 4026531840)
+    set dev to d0.device
+    set d1 to SimPci.pci_set_bar(dev, 1, "mem64", 65536, 8589934592)
+    set dev to d1.device
+    set d2 to SimPci.pci_set_bar(dev, 2, "io", 256, 57344)
+    set dev to d2.device
+    set host to SimPci.host_new()
+    set added to SimPci.pci_host_add_device(host, dev)
+    set host to added.host
+    set dev to added.device
+
+    set m0 to SimPci.pci_map_bar(host, dev, 0, 3758096384)
+    expect m0.ok to be yes
+    expect m0.bar.base to be 3758096384
+    expect m0.bar.size to be 16384
+    set host to m0.host
+    expect SimPci.pci_read32(host, dev, 16).value to be 3758096384
+    expect SimPci.pci_map_bar(host, dev, 0, 3758096640).reason to be "unaligned_bar_base"
+    expect SimPci.pci_map_bar(host, dev, 0, 4294963200).reason to be "bar_overflow"
+    expect SimPci.pci_map_bar(host, dev, 3, 0).reason to be "bar_absent"
+
+    set m1 to SimPci.pci_map_bar(host, dev, 1, 12884901888)
+    expect m1.ok to be yes
+    expect m1.bar.kind to be "mem64"
+    expect m1.bar.base to be 12884901888
+    expect m1.bar.size to be 65536
+    set host to m1.host
+    expect SimPci.pci_read32(host, dev, 20).value to be 4
+    expect SimPci.pci_read32(host, dev, 24).value to be 3
+    expect SimPci.pci_probe_bar(host, dev, 1).bar.base to be 12884901888
+    expect SimPci.pci_map_bar(host, dev, 1, 12884934656).reason to be "unaligned_bar_base"
+
+    set m2 to SimPci.pci_map_bar(host, dev, 2, 53248)
+    expect m2.ok to be yes
+    set host to m2.host
+    expect SimPci.pci_read32(host, dev, 24).value to be 53249
+    expect SimPci.pci_map_bar(host, dev, 2, 61440).reason to be "bar_overflow"
+
+    set rom to SimPci.pci_set_rom_bar(dev, 65536, 786432, yes)
+    expect rom.ok to be yes
+    set dev to rom.device
+    set host to SimPci.host_new()
+    set added2 to SimPci.pci_host_add_device(host, dev)
+    set host to added2.host
+    set dev to added2.device
+    set pr to SimPci.pci_probe_rom_bar(host, dev)
+    expect pr.ok to be yes
+    expect pr.bar.kind to be "rom"
+    expect pr.bar.base to be 786432
+    expect pr.bar.size to be 65536
+    expect pr.bar.enabled to be yes
+    expect SimPci.pci_read32(pr.host, dev, 48).value to be 786433
+
+    set no_rom to SimPci.pci_host_add_device(pr.host, SimPci.device_new(0, 2, 0, 1, 2))
+    set dev2 to no_rom.device
+    expect SimPci.pci_probe_rom_bar(no_rom.host, dev2).reason to be "rom_absent"
+    expect SimPci.pci_set_rom_bar(dev2, 65536, 291, no).reason to be "unaligned_rom_base"
+end
+
+test "pci-enumeration: enable device flags write command and verify readback"
+    import SimPci
+    set host to SimPci.host_new()
+    set added to SimPci.pci_host_add_device(host, SimPci.device_new(0, 1, 0, 32902, 4110))
+    set host to added.host
+    set dev to added.device
+    expect SimPci.command(dev) to be 0
+    set en to SimPci.pci_enable_device(host, dev, 3)
+    expect en.ok to be yes
+    expect en.command to be 3
+    set host to en.host
+    expect SimPci.command(en.device) to be 3
+    expect SimPci.pci_read16(host, en.device, 4).value to be 3
+    set full to SimPci.pci_enable_device(host, dev, 7)
+    expect full.command to be 7
+    set host to full.host
+    set dis to SimPci.pci_disable_device(host, dev)
+    expect dis.ok to be yes
+    expect dis.command to be 0
+    expect SimPci.command(dis.device) to be 0
+    expect SimPci.pci_enable_device(dis.host, dis.device, 8).reason to be "bad_flags"
+    expect SimPci.pci_enable_device(dis.host, dis.device, -1).reason to be "bad_flags"
+    expect SimPci.pci_enable_device(dis.host, nothing, 1).reason to be "bad_argument"
+end
+
+test "pci-enumeration: capability chain parsing finds capabilities and detects faults"
+    import SimPci
+    set host to SimPci.host_new()
+    set dev to SimPci.device_new(0, 1, 0, 32902, 4307)
+    set caps to SimPci.pci_set_capabilities(dev, [5, 17, 16])
+    expect caps.ok to be yes
+    set dev to caps.device
+    set added to SimPci.pci_host_add_device(host, dev)
+    set host to added.host
+    set dev to added.device
+    set parsed to SimPci.pci_parse_capabilities(host, dev)
+    expect parsed.ok to be yes
+    expect parsed.count to be 3
+    expect parsed.reason to be "ok"
+    expect parsed.caps[0].id to be 5
+    expect parsed.caps[0].offset to be 64
+    expect parsed.caps[1].id to be 17
+    expect parsed.caps[1].offset to be 68
+    expect parsed.caps[2].id to be 16
+    expect parsed.caps[2].offset to be 72
+    set host to parsed.host
+    set found to SimPci.pci_find_capability(host, dev, 17)
+    expect found.ok to be yes
+    expect found.offset to be 68
+    expect found.capability.id to be 17
+    expect SimPci.pci_find_capability(host, dev, 153).offset to be -1
+    expect SimPci.pci_find_capability(host, dev, 153).reason to be "not_found"
+
+    set badhost to SimPci.host_new()
+    set bdev to SimPci.device_new(0, 1, 0, 32902, 4308)
+    set addedb to SimPci.pci_host_add_device(badhost, bdev)
+    set badhost to addedb.host
+    set bdev to addedb.device
+    set s1 to SimPci.pci_write16(badhost, bdev, 6, 16)
+    set badhost to s1.host
+    set p1 to SimPci.pci_write8(badhost, bdev, 52, 66)
+    set badhost to p1.host
+    set badptr to SimPci.pci_parse_capabilities(badhost, bdev)
+    expect badptr.ok to be no
+    expect badptr.reason to be "bad_cap_pointer"
+
+    set loop_host to SimPci.host_new()
+    set ldev to SimPci.device_new(0, 1, 0, 32902, 4309)
+    set addedl to SimPci.pci_host_add_device(loop_host, ldev)
+    set loop_host to addedl.host
+    set ldev to addedl.device
+    set s2 to SimPci.pci_write16(loop_host, ldev, 6, 16)
+    set loop_host to s2.host
+    set p2 to SimPci.pci_write8(loop_host, ldev, 52, 64)
+    set loop_host to p2.host
+    set idw to SimPci.pci_write8(loop_host, ldev, 64, 1)
+    set loop_host to idw.host
+    set nxw to SimPci.pci_write8(loop_host, ldev, 65, 64)
+    set loop_host to nxw.host
+    set looped to SimPci.pci_parse_capabilities(loop_host, ldev)
+    expect looped.ok to be no
+    expect looped.reason to be "cap_loop"
+
+    set nocap to SimPci.device_new(0, 2, 0, 1, 2)
+    set addn to SimPci.pci_host_add_device(loop_host, nocap)
+    set nc to SimPci.pci_parse_capabilities(addn.host, addn.device)
+    expect nc.ok to be yes
+    expect nc.count to be 0
+    expect SimPci.pci_set_capabilities(nocap, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48]).reason to be "cap_overflow"
+end
+
+test "pci-enumeration: ecam configuration address bounds and extended config"
+    import SimPci
+    set host to SimPci.host_new()
+    set dev to SimPci.device_new(0, 1, 0, 6900, 4161)
+    set added to SimPci.pci_host_add_device(host, dev)
+    set host to added.host
+    set dev to added.device
+    expect SimPci.pci_ecam_address(host, 0, 1, 0, 0, 4).reason to be "ecam_disabled"
+    expect SimPci.pci_ecam_read32(host, dev, 0).reason to be "ecam_disabled"
+    expect SimPci.pci_enable_mmconfig(host, 3758096384, 1048576).ok to be yes
+    set mm to SimPci.pci_enable_mmconfig(host, 3758096384, 1048576)
+    set host to mm.host
+    set ea to SimPci.pci_ecam_address(host, 0, 1, 0, 0, 4)
+    expect ea.ok to be yes
+    expect ea.address to be 3758096384 + 32768
+    expect SimPci.pci_ecam_address(host, 0, 0, 0, 4096, 4).reason to be "bad_offset"
+    expect SimPci.pci_ecam_address(host, 0, 0, 8, 0, 4).reason to be "bad_function"
+    expect SimPci.pci_ecam_address(host, 1, 0, 0, 0, 4).reason to be "ecam_out_of_range"
+    expect SimPci.pci_enable_mmconfig(host, 3758100480, 1048576).reason to be "bad_ecam_base"
+    expect SimPci.pci_enable_mmconfig(host, 3758096384, 100).reason to be "bad_ecam_size"
+
+    set er to SimPci.pci_ecam_read32(host, dev, 0)
+    expect er.ok to be yes
+    expect er.value to be 4161 * 65536 + 6900
+    expect er.address to be 3758096384 + 32768
+    set host to er.host
+    expect host.mmconfig_reads to be 1
+    expect SimPci.pci_ecam_read32(host, dev, 256).reason to be "out_of_range"
+    expect SimPci.pci_ecam_read32(host, dev, 2).reason to be "bad_offset"
+    set ext to SimPci.pci_device_extend_config(dev)
+    set ew to SimPci.pci_ecam_write32(host, ext, 256, 3735928559)
+    expect ew.ok to be yes
+    set host to ew.host
+    set er2 to SimPci.pci_ecam_read32(host, ext, 256)
+    expect er2.ok to be yes
+    expect er2.value to be 3735928559
+    expect er2.host.mmconfig_writes to be 1
+end
+
+test "pci-enumeration: virtio collection is bounded and computes ids safely"
+    import SimPci
+    expect SimPci.virtio_legacy_id(0) to be -1
+    expect SimPci.virtio_legacy_id(4096) to be 0
+    expect SimPci.virtio_legacy_id(4097) to be 1
+    expect SimPci.virtio_legacy_id(4160) to be -1
+    expect SimPci.virtio_modern_id(4162) to be 2
+    expect SimPci.virtio_modern_id(4097) to be -1
+
+    set host to SimPci.host_new()
+    set v0 to SimPci.device_new(0, 1, 0, 6884, 4097)
+    set added0 to SimPci.pci_host_add_device(host, v0)
+    set host to added0.host
+    set v1 to SimPci.device_new(0, 2, 0, 6884, 4162)
+    set added1 to SimPci.pci_host_add_device(host, v1)
+    set host to added1.host
+    set v2 to SimPci.device_new(0, 3, 0, 6884, 4096)
+    set added2 to SimPci.pci_host_add_device(host, v2)
+    set host to added2.host
+    set nv to SimPci.device_new(0, 4, 0, 32902, 4110)
+    set addedn to SimPci.pci_host_add_device(host, nv)
+    set host to addedn.host
+
+    set all to SimPci.pci_collect_virtio(host, 10)
+    expect all.ok to be yes
+    expect all.count to be 3
+    expect all.required to be 3
+    expect all.truncated to be no
+    expect all.devices[0].legacy_id to be 1
+    expect all.devices[0].modern_id to be -1
+    expect all.devices[1].legacy_id to be -1
+    expect all.devices[1].modern_id to be 2
+    expect all.devices[2].legacy_id to be 0
+    set host to all.host
+
+    set cap to SimPci.pci_collect_virtio(host, 2)
+    expect cap.ok to be yes
+    expect cap.count to be 2
+    expect cap.required to be 3
+    expect cap.truncated to be yes
+    set cap1 to SimPci.pci_collect_virtio(cap.host, 1)
+    expect cap1.count to be 1
+    expect cap1.required to be 3
+    expect cap1.truncated to be yes
+    expect SimPci.pci_collect_virtio(cap1.host, 0).reason to be "bad_capacity"
+end
