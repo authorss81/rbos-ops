@@ -1,0 +1,61 @@
+ROUND=1
+timestamp=2027-01-02T00:04:59.706Z level=INFO run=e1099e37 message=event event.id=evt_2d3b6c2ba002hn2p8YjpVxUQGa event.created=1798848299706 event.type=command.updated event.location.directory=/home/runner/work/rbos-ops/rbos-ops/target-repo event.location.workspaceID=undefined event.data={} http.span=434 role=server
+timestamp=2027-01-02T00:04:59.744Z level=INFO run=e1099e37 message="watcher started" path=/home/runner/work/rbos-ops/rbos-ops/target-repo/.git/HEAD type=file backend=node ignores=0 http.span=472 role=server
+[0m
+> reviewer · deepseek-v4.1-flash-free
+[0m✱ [0mGlob "**/*msix*" [90min . · 0 matches[0m
+[0m✱ [0mGrep "MSI-X|msix|MSIX" [90min sim · 0 matches[0m
+[0m✱ [0mGlob "sim/{src,tests}/**/*" [90min . · 29 matches[0m
+> reviewer · deepseek-v4.1-flash-free
+[0m✱ [0mGrep "msix|MSI-X|MSIX|pci-msix|rbos-050" [90min . · 0 matches[0m
+[0m✱ [0mGlob "**/*pci*" [90min . · 2 matches[0m
+> reviewer · deepseek-v4.1-flash-free
+[0m✱ [0mGlob "**/{src,tests}/**/*" [90min . · 58 matches[0m
+[0m✱ [0mGlob "kernel/**/*pci*" [90min . · 2 matches[0m
+[0m→ [0mRead kernel/drivers/pci.c 
+> reviewer · deepseek-v4.1-flash-free
+[0m→ [0mRead kernel/drivers/pci.h 
+[0m✱ [0mGrep "pci|PCI|msix|MSI|interrupt" [90min sim · 2 matches[0m
+> reviewer · deepseek-v4.1-flash-free
+[BLOCKER] Entire `pci-msix-interrupts` feature is absent. No MSI-X source or test file exists under `sim/src/` or `sim/tests/`; the only PCI code is the legacy `kernel/drivers/pci.c|h` below.
+
+[BLOCKER] No MSI-X capability discovery. `struct pci_device` has no capability-list pointer, capability IDs, MSI-X Message Control, Table Size, Table BIR/Offset, or PBA BIR/Offset fields (`kernel/drivers/pci.h:20-34`), and no API walks the PCI capability list (`kernel/drivers/pci.h:36-52`; `kernel/drivers/pci.c:63-82` only reads fixed legacy fields such as `irq_line` at `pci.c:79`). Must walk `PCI_STATUS_CAP_LIST`/`0x34`, reject loops/malformed next-pointers, handle absence/duplicates, and expose full MSI-X capability metadata.
+
+[BLOCKER] No MSI-X table/PBA mapping or vector programming. `pci_get_bar` (`kernel/drivers/pci.c:317-393`) returns raw BAR geometry but there is no implementation that resolves the capability's Table BIR/offset, bounds-checks `offset + 16 * (table_size + 1)` and PBA `offset + ceil(table_size/64)*8` against mapped BAR size, maps MMIO, programs vector address/data/control, respects per-vector mask and function mask, or safely disables/restores legacy INTx. Must also validate BIR is a memory BAR, non-overflow offsets, reserved bits, and MMIO access width/alignment (each entry is 16 bytes; PBA 64-bit, no split atomicity mistakes).
+
+[BLOCKER] No MSI-X enable/disable lifecycle or interrupt-path integration. `pci_enable_device` only sets I/O, memory, and bus-master bits (`kernel/drivers/pci.c:307-315`); it never enables MSI/MSI-X or masks INTx. No code allocates/assigns APIC vector/address/data, enables MSI-X while masking all entries first, unmasks per-vector after setup, handles function mask, acknowledges/EOIs MSI-X interrupts, or tears down cleanly on error/disable. Missing path must avoid enabling before table is valid, must mask on failure, and must restore PCI command status.
+
+[BLOCKER] Zero MSI-X tests. `sim/tests/` contains no PCI/MSI-X test suite (only legacy IRQ/timer and scheduler interrupt-text matches in `sim/tests/sim-irq-timer_test.rb:30` and `sim/tests/sim-sched_test.rb:514`), and `tests/headless_qemu/` has no PCI MSI-X check. Need passing unit tests for capability parsing/loops, table-size/BIR/offset bounds including overflow, vector address/data programming, mask/pending semantics, enable/disable rollback, malformed configs, and a QEMU-observable MSI-X assertion.
+
+[MAJOR] Existing PCI core has an align/width hazard relevant to capability and MSI-X config work: `pci_write16` computes `shift = (offset & 2u) * 8u` and reads/writes the aligned dword without rejecting or correctly handling odd byte offsets (`kernel/drivers/pci.c:53-60`). Capability walks must guard malformed offsets/next pointers and reject unaligned config accesses instead of silently corrupting adjacent config bits (`kernel/drivers/pci.c:27-45`).
+
+VERDICT: BLOCKER
+NEEDS_MORE_SLICES: Implement full PCI MSI-X capability parsing, bounds-checked BAR/table/PBA MMIO mapping, vector assignment/mask lifecycle, interrupt dispatch/EOI, legacy INTx suppression, and comprehensive unit plus QEMU tests.
+timestamp=2027-01-02T00:05:22.723Z level=INFO run=e1099e37 message="Sent HTTP response" http.span=23343 role=server http.method=GET http.url=/api/event http.status=200
+timestamp=2027-01-02T00:05:22.731Z level=INFO run=e1099e37 message="shutdown started" signal=SIGTERM role=cli
+timestamp=2027-01-02T00:05:22.731Z level=INFO run=e1099e37 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo/.git/HEAD type=file http.span=23459 role=server
+timestamp=2027-01-02T00:05:22.735Z level=INFO run=e1099e37 message="watcher stopped" path=/home/runner/CLAUDE.md type=file role=server
+timestamp=2027-01-02T00:05:22.735Z level=INFO run=e1099e37 message="watcher stopped" path=/home/runner/AGENTS.md type=file role=server
+timestamp=2027-01-02T00:05:22.735Z level=INFO run=e1099e37 message="watcher stopped" path=/home/runner/work/CLAUDE.md type=file role=server
+timestamp=2027-01-02T00:05:22.735Z level=INFO run=e1099e37 message="watcher stopped" path=/home/runner/work/AGENTS.md type=file role=server
+timestamp=2027-01-02T00:05:22.735Z level=INFO run=e1099e37 message="watcher stopped" path=/home/runner/work/rbos-ops/CLAUDE.md type=file role=server
+timestamp=2027-01-02T00:05:22.736Z level=INFO run=e1099e37 message="watcher stopped" path=/home/runner/work/rbos-ops/AGENTS.md type=file role=server
+timestamp=2027-01-02T00:05:22.736Z level=INFO run=e1099e37 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/CLAUDE.md type=file role=server
+timestamp=2027-01-02T00:05:22.736Z level=INFO run=e1099e37 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/AGENTS.md type=file role=server
+timestamp=2027-01-02T00:05:22.736Z level=INFO run=e1099e37 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo/CLAUDE.md type=file role=server
+timestamp=2027-01-02T00:05:22.736Z level=INFO run=e1099e37 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo/AGENTS.md type=file role=server
+timestamp=2027-01-02T00:05:22.736Z level=INFO run=e1099e37 message="watcher stopped" path=/home/runner/.config/opencode/AGENTS.md type=file role=server
+timestamp=2027-01-02T00:05:22.737Z level=INFO run=e1099e37 message="watcher stopped" path=/home/runner/.config/opencode/skill type=file role=server
+timestamp=2027-01-02T00:05:22.737Z level=INFO run=e1099e37 message="watcher stopped" path=/home/runner/.config/opencode/skills type=file role=server
+timestamp=2027-01-02T00:05:22.737Z level=INFO run=e1099e37 message="watcher stopped" path=/home/runner/.opencode/skill type=file role=server
+timestamp=2027-01-02T00:05:22.737Z level=INFO run=e1099e37 message="watcher stopped" path=/home/runner/.opencode/skills type=file role=server
+timestamp=2027-01-02T00:05:22.747Z level=INFO run=e1099e37 message="watcher stopped" path=/etc type=entries http.span=23475 role=server
+timestamp=2027-01-02T00:05:22.747Z level=INFO run=e1099e37 message="watcher stopped" path=/ type=entries http.span=23475 role=server
+timestamp=2027-01-02T00:05:22.747Z level=INFO run=e1099e37 message="watcher stopped" path=/home type=entries http.span=23475 role=server
+timestamp=2027-01-02T00:05:22.747Z level=INFO run=e1099e37 message="watcher stopped" path=/home/runner type=entries http.span=23475 role=server
+timestamp=2027-01-02T00:05:22.747Z level=INFO run=e1099e37 message="watcher stopped" path=/home/runner/work type=entries http.span=23475 role=server
+timestamp=2027-01-02T00:05:22.747Z level=INFO run=e1099e37 message="watcher stopped" path=/home/runner/work/rbos-ops type=entries http.span=23475 role=server
+timestamp=2027-01-02T00:05:22.747Z level=INFO run=e1099e37 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops type=entries http.span=23475 role=server
+timestamp=2027-01-02T00:05:22.747Z level=INFO run=e1099e37 message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo type=entries http.span=23475 role=server
+timestamp=2027-01-02T00:05:22.747Z level=INFO run=e1099e37 message="watcher stopped" path=/home/runner/.config/opencode type=directory http.span=23475 role=server
+timestamp=2027-01-02T00:05:22.750Z level=INFO run=e1099e37 message="watcher stopped" path=/home/runner/.opencode type=directory http.span=23478 role=server
