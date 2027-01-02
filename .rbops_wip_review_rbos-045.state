@@ -1,0 +1,61 @@
+ROUND=1
+> reviewer · deepseek-v4.1-flash-free
+[0m✗ [0mGrep "rbos-045|syscall-msr-dispatch|LSTAR|STAR|MSR_SYSCALL|IA32_FMASK" failed
+[91m[1mError: [0mPermission denied: external_directory
+[0m→ [0mRead sim/src/syscall.rb [90m[limit=500][0m
+> reviewer · deepseek-v4.1-flash-free
+[0m→ [0mRead sim/src/syscall.rb [90m[offset=501, limit=1100][0m
+[0m→ [0mRead sim/tests/sim-syscall-entry_test.rb [90m[limit=1200][0m
+> reviewer · deepseek-v4.1-flash-free
+[0m→ [0mRead . [90m[limit=200][0m
+[0m→ [0mRead sim/src [90m[limit=100][0m
+> reviewer · deepseek-v4.1-flash-free
+[BLOCKER] `syscall-msr-dispatch` (rbos-045) is not implemented anywhere in `sim/src/` or `sim/tests/`. `sim/src/syscall.rb:1366-1429` only emulates legacy `int 0x80`-style vector-128 trap dispatch (`SYSCALL_VECTOR` at `sim/src/syscall.rb:3`). There are zero MSR definitions/reads/writes and no `IA32_EFER.SCE`, `IA32_LSTAR`, `IA32_STAR`, `IA32_FMASK`, `SYSCALL`/`SYSRET`, CS/SS selector derivation, `swapgs`, or kernel-stack switch logic. No `[BLOCKED_BY_CORE]` ledger fallback is present for missing core primitives.
+
+[BLOCKER] No .rbl implementation/tests were added, contrary to `AGENTS.md` Tier 1 rule; only pre-existing .rb files exist.
+
+[BLOCKER] `sim/src/syscall.rb:1366-1429` entry/return semantics are architecturally wrong for MSR dispatch: it never clobbers `rcx` with return RIP or `r11` with saved RFLAGS, never applies FMASK to clear flags, ignores STAR-based CS/SS selection, never validates canonical RIP/RSP, and leaves `cs`/`ss`/`cpl` inconsistent in the frame (`sim/src/syscall.rb:313-315`, `sim/src/syscall.rb:1415-1416`). Privilege is taken from a mutable `frame.cpl` field rather than decoded from `cs` (`sim/src/syscall.rb:1396-1410`); tests even set `cpl=0` while leaving `cs=0x23` (`sim/tests/sim-syscall-entry_test.rb:389-391`), masking the flaw.
+
+[MAJOR] Tests are self-referential and do not cover the slice: `sim/tests/sim-syscall-entry_test.rb:369-404` only validates vector-128 emulation and checks fields set by the same helper. No tests for MSR bit layout/round-trip, SCE gating, malformed/width-truncated MSR writes, FMASK clearing TF/DF/IF, RCX/R11 clobbering, GS/swapgs, kernel stack switch, ring-3-only `SYSRET`, canonical-address rejection, or nested/reentrant syscalls.
+
+[MAJOR] `syscall_dispatch` never enforces the advertised `syscall_arities` table (`sim/src/syscall.rb:219-221`, `1266-1313`); extra args ≤6 are silently accepted and missing args zero-filled (`sim/src/syscall.rb:1271`, `279-291`). No test covers wrong arity.
+
+[MAJOR] Termination bypass: `syscall_invoke`/`syscall_dispatch` (`sim/src/syscall.rb:1266`, `1352`) do not reject `STATE_EXITED`; only `syscall_entry` does (`sim/src/syscall.rb:1368-1380`). A direct dispatch can mutate/exit an exited process repeatedly; tests only exercise denied path through `entry` (`sim/tests/sim-syscall-entry_test.rb:444-458`).
+
+[MAJOR] Unbounded allocations/DoS: `sys_read` on `/dev/zero` allocates `count` bytes with no cap (`sim/src/syscall.rb:1020-1022`), `sys_mmap` accepts enormous lengths and allocates via `zero_bytes` (`sim/src/syscall.rb:1229-1240`, `495`), and `audit`/`errno_log`/`console_out` grow without bound (`sim/src/syscall.rb:938`, `1325-1339`). `mem_find_region`/`mem_map` do `addr + count` arithmetic without overflow/cap validation (`sim/src/syscall.rb:523`, `547`).
+
+[MAJOR] File/offset semantics are partially stubbed: writes always append to `file.data` regardless of fd offset (`sim/src/syscall.rb:952-955`), so `lseek` followed by `write` corrupts data; `O_APPEND` is only an initial offset (`sim/src/syscall.rb:1101-1103`); `O_TRUNC` leaves other descriptors' offsets stale (`sim/src/syscall.rb:1078-1080`); `mem_unmap` removes an entire region even for partial `size <= region.size` (`sim/src/syscall.rb:667-683`) and `munmap` does not align length (`sim/src/syscall.rb:1251-1263`).
+
+[MAJOR] `brk` only records an integer with no mapping/zeroing/overlap checks (`sim/src/syscall.rb:1171-1182`); `mmap` ignores `prot` and forces writable (`sim/src/syscall.rb:1240`), silently rounds up unaligned addresses instead of applying MAP_FIXED semantics, and can overlap `brk`/stack. `sys_read` increments `console_reads` before EFAULT validation (`sim/src/syscall.rb:1002`).
+
+[MAJOR] Path handling lacks NUL-byte rejection, component normalization, or traversal checks; byte length vs UTF-8 text length can diverge around `bytes_text`/`length`/`text.slice` (`sim/src/syscall.rb:1058-1069`) and embedded NULs/trailing bytes are accepted as distinct paths.
+
+NEEDS_MORE_SLICES: implement genuine IA32_EFER.SCE/LSTAR/STAR/FMASK MSR programming, SYSCALL/SYSRET entry/return with RCX/R11/FMASK/CS-SS/kernel-stack/swapgs semantics, canonical and user-range pointer validation, arity/flag/length caps, terminal-state enforcement, and adversarial tests; or log `[BLOCKED_BY_CORE]` if the required MSR/privilege-transition primitives do not exist.
+timestamp=2027-01-01T23:12:17.562Z level=INFO run=28c0d96a message="Sent HTTP response" http.span=45233 role=server http.method=GET http.url=/api/event http.status=200
+timestamp=2027-01-01T23:12:17.570Z level=INFO run=28c0d96a message="shutdown started" signal=SIGTERM role=cli
+timestamp=2027-01-01T23:12:17.570Z level=INFO run=28c0d96a message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo/.git/HEAD type=file http.span=45340 role=server
+timestamp=2027-01-01T23:12:17.574Z level=INFO run=28c0d96a message="watcher stopped" path=/home/runner/CLAUDE.md type=file role=server
+timestamp=2027-01-01T23:12:17.574Z level=INFO run=28c0d96a message="watcher stopped" path=/home/runner/AGENTS.md type=file role=server
+timestamp=2027-01-01T23:12:17.574Z level=INFO run=28c0d96a message="watcher stopped" path=/home/runner/work/CLAUDE.md type=file role=server
+timestamp=2027-01-01T23:12:17.574Z level=INFO run=28c0d96a message="watcher stopped" path=/home/runner/work/AGENTS.md type=file role=server
+timestamp=2027-01-01T23:12:17.574Z level=INFO run=28c0d96a message="watcher stopped" path=/home/runner/work/rbos-ops/CLAUDE.md type=file role=server
+timestamp=2027-01-01T23:12:17.575Z level=INFO run=28c0d96a message="watcher stopped" path=/home/runner/work/rbos-ops/AGENTS.md type=file role=server
+timestamp=2027-01-01T23:12:17.575Z level=INFO run=28c0d96a message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/CLAUDE.md type=file role=server
+timestamp=2027-01-01T23:12:17.575Z level=INFO run=28c0d96a message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/AGENTS.md type=file role=server
+timestamp=2027-01-01T23:12:17.575Z level=INFO run=28c0d96a message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo/CLAUDE.md type=file role=server
+timestamp=2027-01-01T23:12:17.575Z level=INFO run=28c0d96a message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo/AGENTS.md type=file role=server
+timestamp=2027-01-01T23:12:17.575Z level=INFO run=28c0d96a message="watcher stopped" path=/home/runner/.config/opencode/AGENTS.md type=file role=server
+timestamp=2027-01-01T23:12:17.576Z level=INFO run=28c0d96a message="watcher stopped" path=/home/runner/.config/opencode/skill type=file role=server
+timestamp=2027-01-01T23:12:17.576Z level=INFO run=28c0d96a message="watcher stopped" path=/home/runner/.config/opencode/skills type=file role=server
+timestamp=2027-01-01T23:12:17.576Z level=INFO run=28c0d96a message="watcher stopped" path=/home/runner/.opencode/skill type=file role=server
+timestamp=2027-01-01T23:12:17.576Z level=INFO run=28c0d96a message="watcher stopped" path=/home/runner/.opencode/skills type=file role=server
+timestamp=2027-01-01T23:12:17.585Z level=INFO run=28c0d96a message="watcher stopped" path=/etc type=entries http.span=45355 role=server
+timestamp=2027-01-01T23:12:17.585Z level=INFO run=28c0d96a message="watcher stopped" path=/ type=entries http.span=45355 role=server
+timestamp=2027-01-01T23:12:17.585Z level=INFO run=28c0d96a message="watcher stopped" path=/home type=entries http.span=45355 role=server
+timestamp=2027-01-01T23:12:17.585Z level=INFO run=28c0d96a message="watcher stopped" path=/home/runner type=entries http.span=45355 role=server
+timestamp=2027-01-01T23:12:17.585Z level=INFO run=28c0d96a message="watcher stopped" path=/home/runner/work type=entries http.span=45355 role=server
+timestamp=2027-01-01T23:12:17.585Z level=INFO run=28c0d96a message="watcher stopped" path=/home/runner/work/rbos-ops type=entries http.span=45355 role=server
+timestamp=2027-01-01T23:12:17.585Z level=INFO run=28c0d96a message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops type=entries http.span=45355 role=server
+timestamp=2027-01-01T23:12:17.585Z level=INFO run=28c0d96a message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo type=entries http.span=45355 role=server
+timestamp=2027-01-01T23:12:17.585Z level=INFO run=28c0d96a message="watcher stopped" path=/home/runner/.config/opencode type=directory http.span=45355 role=server
+timestamp=2027-01-01T23:12:17.586Z level=INFO run=28c0d96a message="watcher stopped" path=/home/runner/.opencode type=directory http.span=45356 role=server
