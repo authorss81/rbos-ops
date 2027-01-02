@@ -1,0 +1,61 @@
+ROUND=1
+timestamp=2027-01-02T08:45:34.143Z level=INFO run=87b32d5a message="watcher started" path=/home/runner/work/rbos-ops/rbos-ops/target-repo/.git/HEAD type=file backend=node ignores=0 http.span=630 role=server
+[0m
+> reviewer · deepseek-v4.1-flash-free
+[0m✗ [0mGrep "tlb|shootdown|IPI|ipi" failed
+[91m[1mError: [0mSearch path does not exist: src
+[0m✱ [0mGlob "src/**/*" [90m0 matches[0m
+[0m✱ [0mGlob "tests/**/*" [90m29 matches[0m
+[0m✱ [0mGrep "tlb|shootdown|IPI|ipi" [90min tests · 3 matches[0m
+> reviewer · deepseek-v4.1-flash-free
+[0m→ [0mRead . [90m[limit=200][0m
+> reviewer · deepseek-v4.1-flash-free
+[0m✱ [0mGlob "**/src/**/*" [90m14 matches[0m
+[0m✱ [0mGrep "tlb|shootdown|flush_tlb|invlpg|rbos-068|RBOS_068|TLB" [90min . · 76 matches[0m
+> reviewer · deepseek-v4.1-flash-free
+[0m→ [0mRead sim/src/cpu.rb [90m[limit=600][0m
+[0m→ [0mRead sim/src/mem.rb [90m[limit=600][0m
+[0m→ [0mRead sim/tests/sim-mem_test.rb [90m[limit=400][0m
+> reviewer · deepseek-v4.1-flash-free
+[BLOCKER] `rbos-068` is not implemented. `sim/src/mem.rb` only has per-MMU TLB operations (`tlb_lookup`/`tlb_insert`/`tlb_invalidate`/`tlb_flush` at `sim/src/mem.rb:279-343`), and map/protect/unmap only invalidate the local object (`sim/src/mem.rb:368`, `:402`, `:415`). There is no CPU identity, active-CPU mask, IPI vector/handler, shootdown initiator, generation/sequence, acknowledgment barrier, timeout, dead-CPU handling, or retry path. A remote CPU therefore retains stale mappings after unmap/protect/free — a direct write-after-unmap/UAF-style security hole.
+
+[BLOCKER] Stale TLB entries survive local frame free and reuse. `frame_free` (`sim/src/mem.rb:237-251`) only clears the bitmap and never invalidates any TLB entry or bumps a mapping generation; `translate`’s hit path checks only `frame_used` (`sim/src/mem.rb:459-469`). After a frame is freed and reallocated to another owner/mapping, the old TLB entry is accepted again and aliases the new frame. No generation/ASID/ownership validation exists in `tlb_entry` (`sim/src/mem.rb:275-277`) or `tlb_lookup` (`sim/src/mem.rb:279-287`).
+
+[BLOCKER] The model cannot express SMP coherence or a correct shootdown protocol. `new_mmu` stores one private `page_table` and `tlb` per MMU (`sim/src/mem.rb:115-133`), with no shared address-space state, per-CPU TLB ownership, shootdown queue, pending mask, coalescing, interrupt-state/deadlock handling, or lost/duplicate-IPI semantics.
+
+[BLOCKER] Tests do not exercise the target at all. `sim/tests/sim-mem_test.rb:271-312` only tests single-MMU flush, and `:314-334` only TLB capacity eviction. There are zero multi-CPU/shared-MMU tests, no shootdown acknowledgment/barrier tests, no timeout/dead-interrupt tests, no duplicate/lost IPI tests, no concurrent map/protect/unmap/free-and-reuse tests, and no stale-translation regression test; the suite can pass while the security bug above is fully exploitable.
+
+[MAJOR] Unbounded resource allocation/DoS: `new_mmu` (`sim/src/mem.rb:110-134`) and `page_table_new` (`sim/src/mem.rb:102-108`) allocate O(`frame_count`) page-table/bitmap entries with no upper bound or allocation-failure path. A large untrusted `frame_count` hangs/OOMs the process.
+
+[MAJOR] Translation permission checks are incomplete: `translate` checks only `ACCESS_WRITE` against `writable` (`sim/src/mem.rb:465-467`, `:495-497`); `ACCESS_EXEC` is never denied by any execute bit, and the cached/PTE `user` flag is never enforced. `translate_exec` (`sim/src/mem.rb:523-525`) can execute any mapped page, including mappings without user/exec permission.
+
+NEEDS_MORE_SLICES: Implement a complete `.rbl` SMP TLB-shootdown IPI protocol: shared address-space/per-CPU TLB model, generation/ASID-tagged entries, map/protect/unmap/frame-free invalidation propagation, initiator IPI broadcast + acknowledgment barrier with timeout/dead-CPU/lost-and-duplicate-IPI handling, bounded frame counts, enforced user/write/exec permissions, and adversarial multi-CPU/reuse/concurrency tests.
+VERDICT: NOT CLEAN
+timestamp=2027-01-02T08:46:20.519Z level=INFO run=87b32d5a message="Sent HTTP response" http.span=46867 role=server http.method=GET http.url=/api/event http.status=200
+timestamp=2027-01-02T08:46:20.529Z level=INFO run=87b32d5a message="shutdown started" signal=SIGTERM role=cli
+timestamp=2027-01-02T08:46:20.529Z level=INFO run=87b32d5a message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo/.git/HEAD type=file http.span=47016 role=server
+timestamp=2027-01-02T08:46:20.536Z level=INFO run=87b32d5a message="watcher stopped" path=/home/runner/CLAUDE.md type=file role=server
+timestamp=2027-01-02T08:46:20.536Z level=INFO run=87b32d5a message="watcher stopped" path=/home/runner/AGENTS.md type=file role=server
+timestamp=2027-01-02T08:46:20.536Z level=INFO run=87b32d5a message="watcher stopped" path=/home/runner/work/CLAUDE.md type=file role=server
+timestamp=2027-01-02T08:46:20.536Z level=INFO run=87b32d5a message="watcher stopped" path=/home/runner/work/AGENTS.md type=file role=server
+timestamp=2027-01-02T08:46:20.536Z level=INFO run=87b32d5a message="watcher stopped" path=/home/runner/work/rbos-ops/CLAUDE.md type=file role=server
+timestamp=2027-01-02T08:46:20.537Z level=INFO run=87b32d5a message="watcher stopped" path=/home/runner/work/rbos-ops/AGENTS.md type=file role=server
+timestamp=2027-01-02T08:46:20.537Z level=INFO run=87b32d5a message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/CLAUDE.md type=file role=server
+timestamp=2027-01-02T08:46:20.537Z level=INFO run=87b32d5a message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/AGENTS.md type=file role=server
+timestamp=2027-01-02T08:46:20.537Z level=INFO run=87b32d5a message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo/CLAUDE.md type=file role=server
+timestamp=2027-01-02T08:46:20.537Z level=INFO run=87b32d5a message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo/AGENTS.md type=file role=server
+timestamp=2027-01-02T08:46:20.538Z level=INFO run=87b32d5a message="watcher stopped" path=/home/runner/.config/opencode/AGENTS.md type=file role=server
+timestamp=2027-01-02T08:46:20.539Z level=INFO run=87b32d5a message="watcher stopped" path=/home/runner/.config/opencode/skill type=file role=server
+timestamp=2027-01-02T08:46:20.539Z level=INFO run=87b32d5a message="watcher stopped" path=/home/runner/.config/opencode/skills type=file role=server
+timestamp=2027-01-02T08:46:20.539Z level=INFO run=87b32d5a message="watcher stopped" path=/home/runner/.opencode/skill type=file role=server
+timestamp=2027-01-02T08:46:20.539Z level=INFO run=87b32d5a message="watcher stopped" path=/home/runner/.opencode/skills type=file role=server
+timestamp=2027-01-02T08:46:20.551Z level=INFO run=87b32d5a message="watcher stopped" path=/etc type=entries http.span=47038 role=server
+timestamp=2027-01-02T08:46:20.552Z level=INFO run=87b32d5a message="watcher stopped" path=/ type=entries http.span=47039 role=server
+timestamp=2027-01-02T08:46:20.552Z level=INFO run=87b32d5a message="watcher stopped" path=/home type=entries http.span=47039 role=server
+timestamp=2027-01-02T08:46:20.552Z level=INFO run=87b32d5a message="watcher stopped" path=/home/runner type=entries http.span=47039 role=server
+timestamp=2027-01-02T08:46:20.552Z level=INFO run=87b32d5a message="watcher stopped" path=/home/runner/work type=entries http.span=47039 role=server
+timestamp=2027-01-02T08:46:20.552Z level=INFO run=87b32d5a message="watcher stopped" path=/home/runner/work/rbos-ops type=entries http.span=47039 role=server
+timestamp=2027-01-02T08:46:20.552Z level=INFO run=87b32d5a message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops type=entries http.span=47039 role=server
+timestamp=2027-01-02T08:46:20.552Z level=INFO run=87b32d5a message="watcher stopped" path=/home/runner/work/rbos-ops/rbos-ops/target-repo type=entries http.span=47039 role=server
+timestamp=2027-01-02T08:46:20.552Z level=INFO run=87b32d5a message="watcher stopped" path=/home/runner/.config/opencode type=directory http.span=47039 role=server
+timestamp=2027-01-02T08:46:20.553Z level=INFO run=87b32d5a message="watcher stopped" path=/home/runner/.opencode type=directory http.span=47040 role=server
